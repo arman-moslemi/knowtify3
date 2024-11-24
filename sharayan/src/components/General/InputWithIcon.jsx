@@ -21,7 +21,7 @@ const InputWithIcon = ({
         placeholder={placeholder}
         value={value}
         onChange={onChange}
-        className="border-none outline-none font-IRANYekanNormal text-base w-full"
+        className="border-none outline-none font-IRANYekanNormal text-[12px] w-full"
       />
     </div>
   );

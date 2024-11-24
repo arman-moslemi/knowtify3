@@ -57,7 +57,8 @@ module.exports = {
       green:'#0F9B0C',
       tripDone:'#FFBD14',
       linkBlue: '#0889A5',
-      navyBlue:"#0D296E"     
+      navyBlue:"#0D296E",
+      inputBorder:'rgba(129, 150, 182, 0.39)',     
     },
     fontFamily: {
       IRANYekanExtra :["IRANYekanExtra","sans-serif"],
@@ -94,7 +95,7 @@ module.exports = {
         'yellowShadow':'0px 0px 8px rgba(224, 193, 93, 0.69)',
         'white-shadow':'0px 2px 20px rgba(105, 105, 105, 0.28)',
         'price-shadow':'0px 0px 50px rgba(24, 69, 72, 0.4)',
-
+        'login-box':' 0 2px 50px 0 rgba(0, 0, 0, 0.07)',
       },
       backgroundImage: {
         'ThingPic1-bg': "url('./assets/img/UserImg/ThingPic1.png')", 

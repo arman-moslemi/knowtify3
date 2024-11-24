@@ -1,9 +1,4 @@
-//-----------------------------------------------------------------------
-// *****user*****
-// page
 
-// export {default as MainAdminWriters} from "../pages/MainAdminPage/MainAdminWriters";
-// export {default as MainAdminPublishedNewses} from "../pages/MainAdminPage/MainAdminPublishedNewses";
 export {default as Main} from "../pages/UserPage/Main";
 export {default as RegistrationPage} from "../pages/UserPage/RegistrationPage";
 
@@ -22,31 +17,12 @@ export {default as RegisterRowOrder} from "./User/Registration/RegisterRowOrder"
 export {default as RegisterRowSpecialOrder} from "./User/Registration/RegisterRowSpecialOrder";
 export {default as RegisterRowTitle} from "./User/Registration/RegisterRowTitle";
 export {default as RegisterRowTitles} from "./User/Registration/RegisterRowTitles";
-// export {default as MainAdminSidebar} from "./MainAdmin/MainAdminSidebar";
-// export {default as MainAdminTop} from "./MainAdmin/MainAdminTop";
-// export {default as MainAdminTables} from "./MainAdmin/Table/MainAdminTables";
-// export {default as AddModalWriters} from "./MainAdmin/Modals/AddModalWriters";
-// export {default as DeleteModalWriters} from "./MainAdmin/Modals/DeleteModalWriters";
 
-//-----------------------------------------------------------------------
-// *****main admin*****
-// page
-
-// export {default as MainAdminWriters} from "../pages/MainAdminPage/MainAdminWriters";
-// export {default as MainAdminPublishedNewses} from "../pages/MainAdminPage/MainAdminPublishedNewses";
-
-// components
-
-// export {default as MainAdminSidebar} from "./MainAdmin/MainAdminSidebar";
-// export {default as MainAdminTop} from "./MainAdmin/MainAdminTop";
-// export {default as MainAdminTables} from "./MainAdmin/Table/MainAdminTables";
-// export {default as AddModalWriters} from "./MainAdmin/Modals/AddModalWriters";
-// export {default as DeleteModalWriters} from "./MainAdmin/Modals/DeleteModalWriters";
-
-//-----------------------------------------------------------------------
-// *****General*****
 
 export {default as ButtonMain} from "./General/ButtonMain";
 export {default as SmallNews} from "./General/SmallNews";
 export {default as GroupNews} from "./General/GroupNews";
 export {default as WhyNews} from "./General/WhyNews";
+
+//login
+export {default as Login} from "./User/Login/Login";

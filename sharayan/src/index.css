@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import "./assets/fonts/stylesheet.css"; 
+
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* #myImg{
+  background-image: url('./assets/img/UserImg/Group60.svg'),url('./assets/img/UserImg/Group59.svg') ;
+  background-size: 360px, 345px;
+  background-repeat: no-repeat;
+  background-position: left bottom, right top;
+  background-position-y: 0px, -165px;
+  background-position-x: 0px, 1363px; 
+} */

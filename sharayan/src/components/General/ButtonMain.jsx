@@ -1,0 +1,9 @@
+const ButtonMain = (props) => {
+    return(
+        <button className={`w-full h-full ${props.color === 'secondColor' ? "bg-secondColor" : props.color === 'white' ? "bg-white" : "bg-mainColor" } ${props.rounded === '10px' ? "rounded-[10px]" : "rounded-[5px]"} shadow-button `}>
+            <p className={`text-white ${props.text === '15px' ? "text-[15px]" : props.text === '14px' ? "text-[14px]" : "text-[20px]"} font-IRANYekanBold`}>{props.children}</p>
+        </button>
+    )
+}
+
+export default ButtonMain;

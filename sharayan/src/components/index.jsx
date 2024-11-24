@@ -22,6 +22,7 @@ export {default as RegisterRowOrder} from "./User/Registration/RegisterRowOrder"
 export {default as RegisterRowSpecialOrder} from "./User/Registration/RegisterRowSpecialOrder";
 export {default as RegisterRowTitle} from "./User/Registration/RegisterRowTitle";
 export {default as RegisterRowTitles} from "./User/Registration/RegisterRowTitles";
+export {default as RegisterRowOrderModal} from "./User/Registration/RegisterRowOrderModal";
 // export {default as MainAdminSidebar} from "./MainAdmin/MainAdminSidebar";
 // export {default as MainAdminTop} from "./MainAdmin/MainAdminTop";
 // export {default as MainAdminTables} from "./MainAdmin/Table/MainAdminTables";
@@ -50,3 +51,4 @@ export {default as ButtonMain} from "./General/ButtonMain";
 export {default as SmallNews} from "./General/SmallNews";
 export {default as GroupNews} from "./General/GroupNews";
 export {default as WhyNews} from "./General/WhyNews";
+export {default as MainModal} from "./General/MainModal";

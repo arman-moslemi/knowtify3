@@ -1,4 +1,5 @@
-import {RegisterRowTitles, RegisterRowOrder, RegisterRowSpecialOrder} from "../../../components";
+import React, { useState, useEffect } from "react";
+import {RegisterRowTitles, RegisterRowOrder, RegisterRowSpecialOrder, MainModal, RegisterRowOrderModal} from "../../../components";
 import Thing10 from "../../../assets/icon/User/Thing10";
 
 const RegisterMain = () => {
@@ -89,10 +90,15 @@ const RegisterMain = () => {
             filterByLocationAndGender: true,
         },
     ];
-
+ 
+    const [showBronzeModal, setShowBronzeModal] = useState(false);
+    const [showSilverModal, setShowSilverModal] = useState(false);
+    const [showGoldModal, setShowGoldModal] = useState(false);
+    const [showDiamondModal, setShowDiamondModal] = useState(false);
+    const [showSpecialModal, setShowSpecialModal] = useState(false);
 
     return(
-        <div className="pt-[46px] px-[50px] pb-[300px]">
+        <div className="pt-[46px] px-[50px] pb-[300px] bg-ThingPic3-bg bg-no-repeat bg-[left_bottom_8rem] ">
             <div className="mb-[32px]">
                 <p className="font-IRANYekanExtra text-[20px] mb-[10px]">ثبت نام</p>
                 <p className="font-IRANYekanBold text-[18px]">ابتدا با توجه به نوع نیاز خود اشتراک مورد نظر خود را انتخاب کنید و یا ویژگی های دلخواه خود را در اشتراک ویژه شخصی سازی کنید.</p>
@@ -104,7 +110,7 @@ const RegisterMain = () => {
                 </div>
                 <div className="w-[78%] flex mt-[78px]">
 
-                    <div className="w-[18%] mr-[1%] ml-[2%]"><RegisterRowOrder title={collection[0].title}
+                    <div className="w-[18%] mr-[1%] ml-[2%]"><RegisterRowOrder setShowModal={setShowBronzeModal} title={collection[0].title}
                     monthlyPrice={collection[0].monthlyPrice} numberOfContents={collection[0].numberOfContents}
                     numberOfReports={collection[0].numberOfReports} numberOfKeywords={collection[0].numberOfKeywords}
                     numberOfTopics={collection[0].numberOfTopics} updateTime={collection[0].updateTime}
@@ -116,7 +122,7 @@ const RegisterMain = () => {
                     filterByEmotionType={collection[0].filterByEmotionType} filterByLocationAndGender={collection[0].filterByLocationAndGender}
                     /></div>
 
-                    <div className="w-[18%] ml-[2%]"><RegisterRowOrder title={collection[1].title}
+                    <div className="w-[18%] ml-[2%]"><RegisterRowOrder setShowModal={setShowSilverModal} title={collection[1].title}
                     monthlyPrice={collection[1].monthlyPrice} numberOfContents={collection[1].numberOfContents}
                     numberOfReports={collection[1].numberOfReports} numberOfKeywords={collection[1].numberOfKeywords}
                     numberOfTopics={collection[1].numberOfTopics} updateTime={collection[1].updateTime}
@@ -128,7 +134,7 @@ const RegisterMain = () => {
                     filterByEmotionType={collection[1].filterByEmotionType} filterByLocationAndGender={collection[1].filterByLocationAndGender}
                     /></div>
 
-                    <div className="w-[18%] ml-[2%]"><RegisterRowOrder title={collection[2].title}
+                    <div className="w-[18%] ml-[2%]"><RegisterRowOrder setShowModal={setShowGoldModal} title={collection[2].title}
                     monthlyPrice={collection[2].monthlyPrice} numberOfContents={collection[2].numberOfContents}
                     numberOfReports={collection[2].numberOfReports} numberOfKeywords={collection[2].numberOfKeywords}
                     numberOfTopics={collection[2].numberOfTopics} updateTime={collection[2].updateTime}
@@ -140,7 +146,7 @@ const RegisterMain = () => {
                     filterByEmotionType={collection[2].filterByEmotionType} filterByLocationAndGender={collection[2].filterByLocationAndGender}
                     /></div>
 
-                    <div className="w-[18%] ml-[2%]"><RegisterRowOrder title={collection[3].title}
+                    <div className="w-[18%] ml-[2%]"><RegisterRowOrder setShowModal={setShowDiamondModal} title={collection[3].title}
                     monthlyPrice={collection[3].monthlyPrice} numberOfContents={collection[3].numberOfContents}
                     numberOfReports={collection[3].numberOfReports} numberOfKeywords={collection[3].numberOfKeywords}
                     numberOfTopics={collection[3].numberOfTopics} updateTime={collection[3].updateTime}
@@ -152,10 +158,17 @@ const RegisterMain = () => {
                     filterByEmotionType={collection[3].filterByEmotionType} filterByLocationAndGender={collection[3].filterByLocationAndGender}
                     /></div>
 
-                    <div className="w-[18%] ml-[1%]"><RegisterRowSpecialOrder/></div>
+                    <div className="w-[18%] ml-[1%]"><RegisterRowSpecialOrder setShowModal={setShowSpecialModal}/></div>
                     
                 </div>
             </div>
+
+            {showBronzeModal ? <MainModal w={'22%'} title={'خرید اشتراک برنزی'} buttonName={'خرید اشتراک'} setShowModal={setShowBronzeModal}><RegisterRowOrderModal/></MainModal> : null} 
+            {showSilverModal ? <MainModal w={'22%'} title={'خرید اشتراک نقره ای'} buttonName={'خرید اشتراک'} setShowModal={setShowSilverModal} ><RegisterRowOrderModal/></MainModal> : null}
+            {showGoldModal ? <MainModal w={'22%'} title={'خرید اشتراک طلایی'} buttonName={'خرید اشتراک'} setShowModal={setShowGoldModal} ><RegisterRowOrderModal/></MainModal> : null}
+            {showDiamondModal ? <MainModal w={'22%'} title={'خرید اشتراک الماسی'} buttonName={'خرید اشتراک'} setShowModal={setShowDiamondModal} ><RegisterRowOrderModal/></MainModal> : null}
+            {showSpecialModal ? <MainModal w={'22%'} title={'خرید اشتراک برنزی'} buttonName={'خرید اشتراک'} setShowModal={setShowSpecialModal} ><RegisterRowOrderModal/></MainModal> : null}
+
         </div>
     )
 }

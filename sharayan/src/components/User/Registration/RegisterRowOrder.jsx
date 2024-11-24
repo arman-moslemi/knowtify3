@@ -158,20 +158,20 @@ const RegisterRowOrder = (props) => {
                     </div>
                 </div>
             </div>
-            <div className={ `w-[154px] h-[87px] rounded-[10px] -mb-14 flex flex-col justify-center px-[5px] 
+            <button onClick={() => props.setShowModal(true)} className={ `w-[154px] h-[87px] rounded-[10px] -mb-14 flex flex-col justify-center px-[5px] 
                 ${props.title === 'برنزی' ? "bg-gradient-to-l from-bronze to-bronzs" : 
                     props.title === 'نقره ای' ? "bg-gradient-to-l from-silvere to-silvers" : 
                     props.title === 'طلایی' ? "bg-gradient-to-l from-golde to-golds" : 
                     props.title === 'الماسی' ? "bg-gradient-to-l from-diamonde to-diamonds" : 
                     "bg-gradient-to-l from-darkBlue to-bronzs"} `}>
-                <div className="flex items-center justify-between mb-2">
+                <div className="flex w-full items-center justify-between mb-2">
                     <p className="text-[20px] font-IRANYekanExtra text-white">ماهیانه</p>
                     <p className="text-[15px] font-IRANYekanMedium text-white border-b-[1px] border-dashed pb-[1px]">سفارش</p>
                 </div>
                 <div>
                     <p className="text-[20px] font-IRANYekanExtra text-white">{props.monthlyPrice} تومان</p>
                 </div>
-            </div>
+            </button>
         </div>
     )
 }

@@ -26,6 +26,8 @@ module.exports = {
       speciale: 'rgba(68, 113, 58, 1)',
       borderGray: '#DBDBDB',
       gray2: 'rgba(193, 193, 193, 1)',
+      redBg: 'rgba(255, 0, 18, 1)',
+
 
 
       darkBlue:'#03194E',
@@ -98,7 +100,8 @@ module.exports = {
       },
       backgroundImage: {
         'ThingPic1-bg': "url('./assets/img/UserImg/ThingPic1.png')", 
-        'ThingPic2-bg': "url('./assets/img/UserImg/ThingPic2.png')", 
+        'ThingPic2-bg': "url('./assets/img/UserImg/ThingPic2.png')",
+        'ThingPic3-bg': "url('./assets/img/UserImg/ThingPic3.png')",  
         'hero-pattern': "url('./assets/img/UserImg/map.png')",
         'topbox-background':"url('./assets/img/SingleBack.jpg')",
         'contact-background':"url('./assets/img/contactBanner.jpg')",

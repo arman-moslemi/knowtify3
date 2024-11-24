@@ -11,13 +11,24 @@ const Login = () => {
             ورود به سامانه
           </span>
           <InputWithIcon
+          label="ایمیل"
         icon={<User />}
         placeholder="ایمیل خود را وارد کنید"
         type="email"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
         width="300px"
-        marginTop="20px"
+        marginBlock="20px"
+      />
+
+<InputWithIcon
+        icon={<User />}
+        placeholder="ایمیل خود را وارد کنید"
+        type="email"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        width="300px"
+        marginBlock="20px"
       />
         </div>
         <div className="w-[50%]">

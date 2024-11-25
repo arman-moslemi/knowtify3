@@ -95,7 +95,7 @@ const updateTime = [
 ]
   
 
-const RegisterRowSpecialOrder = () => {
+const RegisterRowSpecialOrder = (props) => {
 
    const [selectedNumberOfContents, setSelectedNumberOfContents] = useState("")
    const [selectedNumberOfReports, setSelectedNumberOfReports] = useState("")
@@ -314,51 +314,159 @@ const RegisterRowSpecialOrder = () => {
                 </Listbox>
                 </div>
                 <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                    <p className="font-IRANYekanBold text-[25px]">slm</p>
+                    <div className="flex items-center justify-center">
+                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px]">
+                    <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="IsMa" value="true" />
+                    بله
+                    </label> 
+                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px]">
+                    <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="IsMa" value="false" />
+                    خیر
+                    </label>
+                    </div>
                 </div>
                 <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                    <p className="font-IRANYekanBold text-[25px]">slm</p>
+                <div className="flex items-center justify-center">
+                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px]">
+                    <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="IsM" value="true" />
+                    بله
+                    </label> 
+                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px]">
+                    <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="IsM" value="false" />
+                    خیر
+                    </label>
+                    </div>
                 </div>
                 <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                    <p className="font-IRANYekanBold text-[25px]">slm</p>
+                <div className="flex items-center justify-center">
+                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px]">
+                    <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Isj" value="true" />
+                    بله
+                    </label> 
+                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px]">
+                    <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Isj" value="false" />
+                    خیر
+                    </label>
+                    </div>
                 </div>
                 <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                    <p className="font-IRANYekanBold text-[25px]">slm</p>
+                <div className="flex items-center justify-center">
+                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px]">
+                    <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Isi" value="true" />
+                    بله
+                    </label> 
+                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px]">
+                    <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Isi" value="false" />
+                    خیر
+                    </label>
+                    </div>
                 </div>
                 <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                    <p className="font-IRANYekanBold text-[25px]">slm</p>
+                <div className="flex items-center justify-center">
+                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px]">
+                    <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Ish" value="true" />
+                    بله
+                    </label> 
+                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px]">
+                    <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Ish" value="false" />
+                    خیر
+                    </label>
+                    </div>
                 </div>
                 <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                    <p className="font-IRANYekanBold text-[25px]">slm</p>
+                <div className="flex items-center justify-center">
+                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px]">
+                    <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Isg" value="true" />
+                    بله
+                    </label> 
+                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px]">
+                    <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Isg" value="false" />
+                    خیر
+                    </label>
+                    </div>
                 </div>
                 <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                    <p className="font-IRANYekanBold text-[25px]">slm</p>
+                <div className="flex items-center justify-center">
+                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px]">
+                    <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Isf" value="true" />
+                    بله
+                    </label> 
+                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px]">
+                    <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Isf" value="false" />
+                    خیر
+                    </label>
+                    </div>
                 </div>
                 <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                    <p className="font-IRANYekanBold text-[25px]">slm</p>
+                <div className="flex items-center justify-center">
+                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px]">
+                    <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Ise" value="true" />
+                    بله
+                    </label> 
+                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px]">
+                    <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Ise" value="false" />
+                    خیر
+                    </label>
+                    </div>
                 </div>
                 <div className="h-[70px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                    <p className="font-IRANYekanBold text-[25px]">slm</p>
+                <div className="flex items-center justify-center">
+                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px]">
+                    <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Isd" value="true" />
+                    بله
+                    </label> 
+                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px]">
+                    <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Isd" value="false" />
+                    خیر
+                    </label>
+                    </div>
                 </div>
                 <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                    <p className="font-IRANYekanBold text-[25px]">slm</p>
+                <div className="flex items-center justify-center">
+                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px]">
+                    <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Isc" value="true" />
+                    بله
+                    </label> 
+                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px]">
+                    <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Isc" value="false" />
+                    خیر
+                    </label>
+                    </div>
                 </div>
                 <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                    <p className="font-IRANYekanBold text-[25px]">slm</p>
+                <div className="flex items-center justify-center">
+                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px]">
+                    <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Isb" value="true" />
+                    بله
+                    </label> 
+                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px]">
+                    <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Isb" value="false" />
+                    خیر
+                    </label>
+                    </div>
                 </div>
                 <div className="h-[53px] w-full mb-5 flex justify-center items-center ">
-                    <p className="font-IRANYekanBold text-[25px]">slm</p>
+                <div className="flex items-center justify-center">
+                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px]">
+                    <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Isa" value="true" />
+                    بله
+                    </label> 
+                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px]">
+                    <input className="w-[15px] h-[15px] ml-[5px] " type="radio" name="Isa" value="false" />
+                    خیر
+                    </label>
+                    </div>
                 </div>
             </div>
-            <div className="w-[154px] h-[87px] rounded-[10px] -mb-14 flex flex-col justify-center px-[5px]  bg-gradient-to-l from-speciale to-specials">
-                <div className="flex items-center justify-between mb-2">
+            <button onClick={() => props.setShowModal(true)} className="w-[154px] h-[87px] rounded-[10px] -mb-14 flex flex-col justify-center px-[5px]  bg-gradient-to-l from-speciale to-specials">
+                <div className="flex w-full items-center justify-between mb-2">
                     <p className="text-[20px] font-IRANYekanExtra text-white">ماهیانه</p>
                     <p className="text-[12px] font-IRANYekanMedium text-white border-b-[1px] border-dashed pb-[1px]">شخصی سازی</p>
                 </div>
                 <div>
                     <p className="text-[20px] font-IRANYekanExtra text-white">125000 تومان</p>
                 </div>
-            </div>
+            </button>
         </div>
     )
 }

@@ -18,7 +18,16 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
 
+/* حذف اسلایدر عدد در مرورگرهای فایرفاکس */
+input[type="number"] {
+  -moz-appearance: textfield;
+}
 /* #myImg{
   background-image: url('./assets/img/UserImg/Group60.svg'),url('./assets/img/UserImg/Group59.svg') ;
   background-size: 360px, 345px;

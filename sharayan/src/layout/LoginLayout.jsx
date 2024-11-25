@@ -7,7 +7,7 @@ const LoginLayout = () =>{
         <>
        
         <div className="w-full h-screen bg-secondColor py-[100px]">
-            <div className="bg-white shadow-login-box rounded-2xl p-10 w-[60%] mx-auto ">
+            <div className="bg-white shadow-login-box rounded-2xl p-10 w-[55%] mx-auto ">
                 <Outlet/>
             </div>
         </div>

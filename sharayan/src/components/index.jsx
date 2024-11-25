@@ -32,4 +32,5 @@ export {default as WhyNews} from "./General/WhyNews";
 
 //login
 export {default as Login} from "./User/Login/Login";
+export {default as ForgetPassword} from "./User/Login/ForgetPassword";
 export {default as MainModal} from "./General/MainModal";

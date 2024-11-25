@@ -1,6 +1,6 @@
-import React, {useState} from "react";
+import React, { useState } from "react";
 import PropTypes from "prop-types";
-import {FaEye, FaEyeSlash} from "react-icons/fa";
+import { FaEye, FaEyeSlash } from "react-icons/fa";
 
 const InputWithIcon = ({
     label,
@@ -11,39 +11,38 @@ const InputWithIcon = ({
     type = "text",
     width = "100%",
     marginBlock = "0px",
-    iconColor = "gray"
+    iconColor = "gray",
+    errorIcon="#dc313d",
+    error, // پراپ جدید برای پیام خطا
 }) => {
-    const [isPasswordVisible,
-        setPasswordVisible] = useState(false);
+    const [isPasswordVisible, setPasswordVisible] = useState(false);
 
     // تعیین نوع اینپوت برای رمز عبور
-    const inputType = type === "password" && isPasswordVisible
-        ? "text"
-        : type;
+    const inputType = type === "password" && isPasswordVisible ? "text" : type;
 
     return (
-        <div style={{
-            width,
-            marginBlock
-        }}>
+        <div style={{ width, marginBlock }}>
             {/* لیبل */}
             {label && (
-                <label
-                    className="block mb-2 text-sm font-medium text-black font-IRANYekanExtra">
+                <label className="block mb-2 text-sm font-medium text-black font-IRANYekanExtra">
                     {label}
                 </label>
             )}
 
             {/* کانتینر اینپوت */}
             <div
-                className="border border-inputBorder flex align-middle rounded-md items-center py-[5px] px-[10px] bg-white h-[40px]">
+                className={`border flex align-middle rounded-md items-center py-[5px] px-[10px] bg-white h-[40px] ${
+                    error ? "border-bronze" : "border-inputBorder"
+                }`}
+            >
                 {/* آیکون سمت چپ */}
                 {icon && (
                     <span
                         className="ml-2"
                         style={{
-                        color: iconColor
-                    }}>
+                           color: error ? errorIcon : iconColor
+                        }}
+                    >
                         {icon}
                     </span>
                 )}
@@ -54,20 +53,25 @@ const InputWithIcon = ({
                     placeholder={placeholder}
                     value={value}
                     onChange={onChange}
-                    className="border-none outline-none font-IRANYekanNormal text-sm w-full"/> {/* آیکون چشم برای رمز عبور */}
+                    className="border-none outline-none font-IRANYekanNormal text-sm w-full"
+                />
+
+                {/* آیکون چشم برای رمز عبور */}
                 {type === "password" && (
                     <span
                         className="cursor-pointer ml-2"
                         onClick={() => setPasswordVisible(!isPasswordVisible)}
                         style={{
-                        color: iconColor
-                    }}>
-                        {isPasswordVisible
-                            ? <FaEyeSlash/>
-                            : <FaEye/>}
+                            color: iconColor,
+                        }}
+                    >
+                        {isPasswordVisible ? <FaEyeSlash /> : <FaEye />}
                     </span>
                 )}
             </div>
+
+            {/* پیام خطا */}
+            {error && <p className="text-bronze font-IRANYekanNormal text-xs mt-1">{error}</p>}
         </div>
     );
 };
@@ -81,7 +85,9 @@ InputWithIcon.propTypes = {
     type: PropTypes.string,
     width: PropTypes.string,
     marginTop: PropTypes.string,
-    iconColor: PropTypes.string, // تعریف پراپ رنگ آیکون
+    iconColor: PropTypes.string,
+    errorIcon:PropTypes.string,
+    error: PropTypes.string, // تعریف پراپ پیام خطا
 };
 
 export default InputWithIcon;

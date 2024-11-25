@@ -1,8 +1,9 @@
 import { createBrowserRouter } from "react-router-dom";
-import { Main, RegistrationPage,Login } from "../components";
+import { Main, RegistrationPage } from "../components";
 import Layout from "../layout/Layout";
 import LoginLayout from "../layout/LoginLayout";
-
+import LoginPage from "../pages/Login/LoginPage";
+import ForgetPasswordPage from "../pages/Login/ForgetPasswordPage";
 export const router =createBrowserRouter([
     {
         path: "/",
@@ -34,7 +35,12 @@ export const router =createBrowserRouter([
         children: [
             {
                 path:'/login',
-                element:<Login/>,
+                element:<LoginPage/>,
+             
+            },
+            {
+                path:'/forgetPassword',
+                element:<ForgetPasswordPage/>,
              
             },
           

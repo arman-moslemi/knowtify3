@@ -50,7 +50,7 @@ module.exports = {
       backGreen2: 'rgba(24, 69, 72, 0.53)',
 
       borderT:'rgba(224, 224, 224, 0.16)',
-      
+      verifyBg:'rgba(129, 150, 182, 0.16)',
       
       darkGray:'#696969',
       red:'#E50000',

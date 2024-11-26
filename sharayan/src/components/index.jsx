@@ -1,6 +1,9 @@
 
 export {default as Main} from "../pages/UserPage/Main";
 export {default as RegistrationPage} from "../pages/UserPage/RegistrationPage";
+export {default as ServicePage} from "../pages/UserPage/ServicePage";
+export {default as AboutUsPage} from "../pages/UserPage/AboutUsPage";
+export {default as ContactUsPage} from "../pages/UserPage/ContactUsPage";
 
 // components
 
@@ -18,6 +21,11 @@ export {default as RegisterRowSpecialOrder} from "./User/Registration/RegisterRo
 export {default as RegisterRowTitle} from "./User/Registration/RegisterRowTitle";
 export {default as RegisterRowTitles} from "./User/Registration/RegisterRowTitles";
 export {default as RegisterRowOrderModal} from "./User/Registration/RegisterRowOrderModal";
+export {default as RegisterRowSpecialModal} from "./User/Registration/RegisterRowSpecialModal";
+export {default as Service} from "./User/ServiceComponent/Service";
+export {default as AboutUs} from "./User/AboutUs/AboutUs";
+export {default as ContactUs} from "./User/ContactUs/ContactUs";
+export {default as ContactUsBox} from "./User/ContactUs/ContactUsBox";
 // export {default as MainAdminSidebar} from "./MainAdmin/MainAdminSidebar";
 // export {default as MainAdminTop} from "./MainAdmin/MainAdminTop";
 // export {default as MainAdminTables} from "./MainAdmin/Table/MainAdminTables";

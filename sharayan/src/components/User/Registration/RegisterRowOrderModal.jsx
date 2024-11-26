@@ -1,6 +1,6 @@
 const RegisterRowOrderModal = (props) => {
     return(
-        <div className="px-[20px] pb-[24px]">
+        <div className="px-[20px] pb-[24px] pt-[26px]">
             <div className="flex justify-between items-center mb-5">
                 <label className="flex items-center justify-center font-IRANYekanBold text-[15px]">
                 <input className="w-[15px] h-[15px] ml-[15px]" type="radio" name="IsMa" value="true" />

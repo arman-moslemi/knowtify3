@@ -14,6 +14,7 @@ module.exports = {
       bgGray: 'rgba(224, 224, 224, 0.2)',
       backGray:'#F6F6F6',
       videoButton: 'rgba(255, 199, 39, 0.68)',
+      textYellow: 'rgba(255, 199, 39, 1)',
       bronzs: 'rgba(247, 130, 72, 1)',
       bronze: 'rgba(220, 49, 61, 1)',
       silvers: 'rgba(214, 214, 214, 1)',
@@ -26,6 +27,7 @@ module.exports = {
       speciale: 'rgba(68, 113, 58, 1)',
       borderGray: '#DBDBDB',
       gray2: 'rgba(193, 193, 193, 1)',
+      textGray: '#929292',
       redBg: 'rgba(255, 0, 18, 1)',
 
 
@@ -78,6 +80,8 @@ module.exports = {
         'box': '0px 2px 22px 0px rgba(0, 0, 0, 0.07)',
         'small': '0px 3px 16px 1px rgba(255, 199, 39, 0.27)',
         'row': '0px 1px 30px 5px rgba(166, 166, 166, 0.15)',
+        'yellow': '0px 3px 16px 1px #FFC72745',
+
 
 
 

@@ -1,4 +1,5 @@
 import {SmallNews} from "../../components";
+import { Outlet, Link } from "react-router-dom";
 
 const GroupNews = (props) => {
     return(
@@ -12,7 +13,7 @@ const GroupNews = (props) => {
                 <div className="flex items-center mb-[14px]">
                     <div className="w-[23px] h-[10px] rounded-[50px] bg-mainColor ml-[5px]"></div>
                     <div className="w-[10px] h-[10px] rounded-full bg-mainColor ml-[10px]"></div>
-                    <p className="text-[30px] text-textColor font-IRANYekanExtra pb-1">{props.title}</p>
+                    <Link to={props.link}><p className="text-[30px] text-textColor font-IRANYekanExtra pb-1">{props.title}</p></Link>
                 </div>
                 <div className="pr-[48px]">
                     <p className="text-[20px] text-textColor text-justify font-IRANYekanBold mb-[38px]">{props.text}</p>

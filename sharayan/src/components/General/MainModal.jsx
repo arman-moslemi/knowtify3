@@ -10,7 +10,7 @@ const MainModal = (props) => {
             <div className={`relative ${props.w === '22%' ? "w-[23%]" : "w-[30%]" }  my-5 mx-auto `}>
 
               <div className="border-0 rounded-[20px] p-[25px] shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none">
-                 <div className="flex justify-between items-center pb-[30px] ">
+                 <div className="flex justify-between items-center">
                     <p className="text-[15px] font-IRANYekanExtra ">{props.title}</p>
                     <button onClick={() => props.setShowModal(false)}><Cross/></button>
                  </div>

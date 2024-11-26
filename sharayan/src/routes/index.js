@@ -1,5 +1,5 @@
 import { createBrowserRouter } from "react-router-dom";
-import { Main, RegistrationPage } from "../components";
+import { Main, RegistrationPage, ServicePage, ContactUsPage, AboutUsPage } from "../components";
 import Layout from "../layout/Layout";
 import LoginLayout from "../layout/LoginLayout";
 import LoginPage from "../pages/Login/LoginPage";
@@ -20,6 +20,21 @@ export const router =createBrowserRouter([
             {
                 path:'/registration',
                 element:<RegistrationPage/>,
+             
+            },
+            {
+                path:'/service',
+                element:<ServicePage/>,
+             
+            },
+            {
+                path:'/contactUs',
+                element:<ContactUsPage/>,
+             
+            },
+            {
+                path:'/aboutUs',
+                element:<AboutUsPage/>,
              
             }
 

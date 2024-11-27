@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import {RegisterRowTitles, RegisterRowOrder, RegisterRowSpecialOrder, MainModal, RegisterRowOrderModal} from "../../../components";
 import Thing10 from "../../../assets/icon/User/Thing10";
 
@@ -98,7 +98,7 @@ const RegisterMain = () => {
     const [showSpecialModal, setShowSpecialModal] = useState(false);
 
     return(
-        <div className="pt-[46px] px-[50px] pb-[300px] bg-ThingPic3-bg bg-no-repeat bg-[left_bottom_8rem] ">
+        <div className="relative pt-[46px] px-[50px] pb-[300px] bg-ThingPic3-bg bg-no-repeat bg-[left_bottom_8rem] ">
             <div className="mb-[32px]">
                 <p className="font-IRANYekanExtra text-[20px] mb-[10px]">ثبت نام</p>
                 <p className="font-IRANYekanBold text-[18px]">ابتدا با توجه به نوع نیاز خود اشتراک مورد نظر خود را انتخاب کنید و یا ویژگی های دلخواه خود را در اشتراک ویژه شخصی سازی کنید.</p>

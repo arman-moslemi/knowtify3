@@ -28,11 +28,19 @@ input[type="number"]::-webkit-outer-spin-button {
 input[type="number"] {
   -moz-appearance: textfield;
 }
-/* #myImg{
-  background-image: url('./assets/img/UserImg/Group60.svg'),url('./assets/img/UserImg/Group59.svg') ;
-  background-size: 360px, 345px;
-  background-repeat: no-repeat;
-  background-position: left bottom, right top;
-  background-position-y: 0px, -165px;
-  background-position-x: 0px, 1363px; 
-} */
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+  margin:auto !important;
+  display: block;
+}
+

@@ -4,6 +4,10 @@ import Layout from "../layout/Layout";
 import LoginLayout from "../layout/LoginLayout";
 import LoginPage from "../pages/Login/LoginPage";
 import ForgetPasswordPage from "../pages/Login/ForgetPasswordPage";
+import Verify from "../pages/Login/Verify";
+import SetPassword from "../pages/Login/SetPassword";
+import SignUp from "../pages/Login/SignUp";
+import SetupProject from "../pages/UserPanel.jsx/SetupProject";
 export const router =createBrowserRouter([
     {
         path: "/",
@@ -43,10 +47,35 @@ export const router =createBrowserRouter([
                 element:<ForgetPasswordPage/>,
              
             },
+            {
+                path:'/verify',
+                element:<Verify/>,
+             
+            },
+            {
+                path:'/setPassword',
+                element:<SetPassword/>,
+             
+            },
+            {
+                path:'/signup',
+                element:<SignUp/>,
+             
+            },
+          
           
 
     
         ],
+    },
+    {
+        path:'/setUpProject',
+        element:<SetupProject/>,
+        errorElement: (
+            <h3 className="text-center">Nothing !</h3>
+        ),
+      
     }
+    
     
 ])

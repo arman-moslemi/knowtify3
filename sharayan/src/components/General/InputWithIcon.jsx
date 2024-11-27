@@ -12,8 +12,9 @@ const InputWithIcon = ({
     width = "100%",
     marginBlock = "0px",
     iconColor = "gray",
-    errorIcon="#dc313d",
-    error, // پراپ جدید برای پیام خطا
+    errorIcon = "#dc313d",
+    error, // پیام خطا
+    helperText, // متن کمکی جدید
 }) => {
     const [isPasswordVisible, setPasswordVisible] = useState(false);
 
@@ -40,7 +41,7 @@ const InputWithIcon = ({
                     <span
                         className="ml-2"
                         style={{
-                           color: error ? errorIcon : iconColor
+                            color: error ? errorIcon : iconColor,
                         }}
                     >
                         {icon}
@@ -71,7 +72,18 @@ const InputWithIcon = ({
             </div>
 
             {/* پیام خطا */}
-            {error && <p className="text-bronze font-IRANYekanNormal text-xs mt-1">{error}</p>}
+            {error && (
+                <p className="text-bronze font-IRANYekanNormal text-xs mt-1">
+                    {error}
+                </p>
+            )}
+
+            {/* متن کمکی */}
+            {helperText && !error && (
+                <p className="text-[#929292] font-IRANYekanNormal text-xs mt-1">
+                    {helperText}
+                </p>
+            )}
         </div>
     );
 };
@@ -84,10 +96,11 @@ InputWithIcon.propTypes = {
     value: PropTypes.string.isRequired,
     type: PropTypes.string,
     width: PropTypes.string,
-    marginTop: PropTypes.string,
+    marginBlock: PropTypes.string,
     iconColor: PropTypes.string,
-    errorIcon:PropTypes.string,
-    error: PropTypes.string, // تعریف پراپ پیام خطا
+    errorIcon: PropTypes.string,
+    error: PropTypes.string, // پیام خطا
+    helperText: PropTypes.string, // متن کمکی
 };
 
 export default InputWithIcon;

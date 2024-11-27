@@ -33,4 +33,11 @@ export {default as WhyNews} from "./General/WhyNews";
 //login
 export {default as Login} from "./User/Login/Login";
 export {default as ForgetPassword} from "./User/Login/ForgetPassword";
+export {default as VerifyForm} from "./User/Login/VerifyForm";
+export {default as SetPasswordForm} from "./User/Login/SetPasswordForm";
+export {default as SignUpForm} from "./User/Login/SignUpForm";
 export {default as MainModal} from "./General/MainModal";
+
+
+//user-panle
+export {default as Setup} from "./Dashboard/Setup";

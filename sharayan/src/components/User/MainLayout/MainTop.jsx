@@ -13,7 +13,7 @@ const MainTop = () => {
                 <div><SmallNews icon={<Diagram/>} text={"در جریان هشتگ‌ها قرار بگیرید تا موفق شوید!"} title={"آگاهی از آمار نظرات کاربران"}/></div>
             </div>
             <div className="flex flex-col items-center mx-[60px]">
-                <p className="text-[30px] text-textColor font-IRANYekanExtra mb-[24px]">رصد وتحلیل شبکه های اجتماعی</p>
+                <p className="text-[30px] text-textColor font-IRANYekanExtra mb-[24px]">رصد و تحلیل شبکه های اجتماعی</p>
                 <MainTopPic/>
             </div>
             <div>

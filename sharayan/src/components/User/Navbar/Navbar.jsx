@@ -14,7 +14,7 @@ const Navbar = () => {
     return(
         <div className="h-[100px] px-[50px] py-[24px] flex justify-between items-center shadow-navbar">
             <div className="flex justify-start items-center">
-                <Link to={"/"}><Logo color={'#2E3F59'} /></Link>
+                <Link to={"/"}><Logo color={'#2E3F59'}  width="80px" /></Link>
                 <div className="flex justify-start items-center mr-10">
             <Menu as="div" className="relative inline-block text-left ml-11">
       <div>

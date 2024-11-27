@@ -1,37 +1,33 @@
 import { useState } from "react";
-import { FaUser, FaLock, FaRedo ,FaChevronLeft } from "react-icons/fa";
+import { FaUser, FaLock, FaRedo } from "react-icons/fa";
+import { ImSpinner8 } from "react-icons/im"; // آیکون اسپینر
 import LoginImg from "../../../assets/icon/login/loginImg";
 import { InputWithIcon } from "../../General";
 import ButtonMain from "../../General/ButtonMain";
 import { Link } from "react-router-dom";
 import MinimalLeftIcon from "../../../assets/icon/login/minimalLeft";
-// تابع تولید کد امنیتی (6 رقمی)
+
 const generateSecurityCode = () => Math.floor(100000 + Math.random() * 900000);
 
 const Login = () => {
-  // استیت‌ها
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [securityCode, setSecurityCode] = useState("");
   const [generatedCode, setGeneratedCode] = useState(generateSecurityCode());
-  const [rememberMe, setRememberMe] = useState(false); // استیت چک‌باکس
-
-  // استیت خطاها
+  const [loading, setLoading] = useState(false);
+  const [rememberMe, setRememberMe] = useState(false); // 
   const [errors, setErrors] = useState({
     email: "",
     password: "",
     securityCode: "",
   });
 
-  // مدیریت تغییر کد امنیتی
   const handleRefreshCode = () => setGeneratedCode(generateSecurityCode());
 
-  // مدیریت تغییر مقدار ایمیل و اعتبارسنجی لحظه‌ای
   const handleEmailChange = (e) => {
     const value = e.target.value;
     setEmail(value);
 
-    // اعتبارسنجی لحظه‌ای ایمیل
     if (!value) {
       setErrors((prevErrors) => ({ ...prevErrors, email: "ایمیل نباید خالی باشد !" }));
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
@@ -41,12 +37,10 @@ const Login = () => {
     }
   };
 
-  // مدیریت تغییر مقدار رمز عبور و اعتبارسنجی لحظه‌ای
   const handlePasswordChange = (e) => {
     const value = e.target.value;
     setPassword(value);
 
-    // اعتبارسنجی لحظه‌ای رمز عبور
     if (!value) {
       setErrors((prevErrors) => ({ ...prevErrors, password: "رمز عبور نباید خالی باشد !" }));
     } else if (value.length < 6) {
@@ -56,12 +50,10 @@ const Login = () => {
     }
   };
 
-  // مدیریت تغییر مقدار کد امنیتی و اعتبارسنجی لحظه‌ای
   const handleSecurityCodeChange = (e) => {
     const value = e.target.value;
     setSecurityCode(value);
 
-    // اعتبارسنجی لحظه‌ای کد امنیتی
     if (!value) {
       setErrors((prevErrors) => ({ ...prevErrors, securityCode: "کد امنیتی نباید خالی باشد !" }));
     } else if (value !== generatedCode.toString()) {
@@ -71,7 +63,6 @@ const Login = () => {
     }
   };
 
-  // مدیریت اعتبارسنجی کلی فرم
   const validateForm = () => {
     const newErrors = {
       email: "",
@@ -99,28 +90,27 @@ const Login = () => {
 
     setErrors(newErrors);
 
-    // بررسی اگر خطایی وجود نداشته باشد
     return !Object.values(newErrors).some((error) => error);
   };
 
-  // مدیریت ارسال فرم
   const handleSubmit = (e) => {
     e.preventDefault();
     if (validateForm()) {
-      console.log("فرم با موفقیت ارسال شد:", { email, password, securityCode });
-      // ارسال داده‌ها به سرور یا انجام عملیات دیگر
+      setLoading(true);
+      setTimeout(() => {
+        console.log("فرم با موفقیت ارسال شد:", { email, password, securityCode });
+        setLoading(false);
+      }, 2000);
     }
   };
 
   return (
     <div className="flex justify-between items-center">
-      {/* فرم ورود */}
       <form onSubmit={handleSubmit} className="w-[50%]">
         <h1 className="font-IRANYekanExtra text-xl text-secondColor mb-6">
           ورود به سامانه
         </h1>
 
-        {/* فیلد ایمیل */}
         <InputWithIcon
           label="ایمیل"
           icon={<FaUser />}
@@ -132,10 +122,9 @@ const Login = () => {
           marginBlock="20px"
           iconColor="#ced6e3"
           errorIcon="#dc313d"
-          error={errors.email} // نمایش پیام خطا
+          error={errors.email}
         />
 
-        {/* فیلد رمز عبور */}
         <InputWithIcon
           label="رمز عبور"
           icon={<FaLock />}
@@ -147,12 +136,10 @@ const Login = () => {
           marginBlock="20px"
           iconColor="#ced6e3"
           errorIcon="#dc313d"
-          error={errors.password} // نمایش پیام خطا
+          error={errors.password}
         />
 
-        {/* کد امنیتی */}
         <div className="flex items-center">
-          {/* فیلد وارد کردن کد */}
           <InputWithIcon
             label="کد امنیتی"
             icon={<FaLock />}
@@ -165,28 +152,23 @@ const Login = () => {
             marginBlock="0px"
             iconColor="#ced6e3"
             errorIcon="#dc313d"
-            error={errors.securityCode} // نمایش پیام خطا
+            error={errors.securityCode}
           />
 
-          {/* نمایش کد تولید شده */}
-          <div   className={`text-sm font-extrabold text-gray-500 bg-verifyBg h-[40px] w-[80px] rounded-md flex justify-center items-center ${
+          <div className={`text-sm font-extrabold text-gray-500 bg-verifyBg h-[40px] w-[80px] rounded-md flex justify-center items-center ${
                 errors.securityCode ? "mt-[10px]" : "mt-[28px]"
               } mr-4`}>
             {generatedCode}
           </div>
 
-          {/* دکمه رفرش کد */}
           <button
             type="button"
             onClick={handleRefreshCode}
-            className={`px-4 py-2 bg-blue-500 text-black rounded-md ml-2 ${  errors.securityCode ? "mt-[10px]" : "mt-[28px]"
-          }`}
+            className={`px-4 py-2 bg-blue-500 text-black rounded-md ml-2 ${errors.securityCode ? "mt-[10px]" : "mt-[28px]"}`}
           >
             <FaRedo color="#ffb921" />
           </button>
         </div>
-
-        {/* چک‌باکس "مرا به خاطر بسپار" */}
         <div className="mt-4 flex items-center">
           <input
             type="checkbox"
@@ -203,52 +185,57 @@ const Login = () => {
           </label>
         </div>
 
-        <div className="w-[300px] h-[40px] mt-2">
-          <ButtonMain type="submit">ورود</ButtonMain>
+        <div className="w-[300px] h-[40px] mt-4">
+          <ButtonMain type="submit" disabled={loading}>
+            {loading ? <ImSpinner8 className="animate-spin" size={16} /> : "ورود"}
+          </ButtonMain>
         </div>
         <div className="flex items-center justify-start mt-2">
             <p className="text-xs font-IRANYekanMedium ml-2">
              رمز عبور خود را فراموش کرده اید ؟
             </p>
           <div className="flex items-center">
-          <Link to="/" className="text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor">
+          <Link to="/forgetPassword" className="text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor">
               فراموشی رمز عبور
             </Link>
            <MinimalLeftIcon/>
           </div>
           </div>
+
       </form>
 
-      {/* تصویر سمت چپ */}
       <div className="w-[50%]">
-   
-          <div className="flex items-center justify-end mb-2">
-            <p className="text-xs font-IRANYekanMedium ml-2">
-              حساب کاربری ندارید ؟
-            </p>
+        <div className="flex items-center justify-end mb-2">
+          <p className="text-xs font-IRANYekanMedium ml-2">
+            حساب کاربری ندارید ؟
+          </p>
           <div className="flex items-center">
-          <Link to="/" className="text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor">
+            <Link
+              to="/signup"
+              className="text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor"
+            >
               ثبت نام کنید
             </Link>
-           <MinimalLeftIcon/>
+            <MinimalLeftIcon />
           </div>
-          </div>
-      
+        </div>
+
         <LoginImg />
         <div className="flex items-center justify-end mt-2">
-           
           <div className="flex items-center">
-          <Link to="/" className="text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor">
-             بازگشت به سایت
+            <Link
+              to="/"
+              className="text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor"
+            >
+              بازگشت به سایت
             </Link>
-           <MinimalLeftIcon/>
+            <MinimalLeftIcon />
           </div>
-          </div>
+        </div>
       </div>
+
     </div>
   );
 };
 
 export default Login;
-
-//yasaman

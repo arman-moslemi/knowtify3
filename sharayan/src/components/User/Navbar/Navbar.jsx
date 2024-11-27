@@ -168,7 +168,7 @@ const Navbar = () => {
             </Menu>
             <Menu as="div" className="relative inline-block text-left ml-11">
       <div>
-      <Link to={"/archive"} 
+      <Link to={"/contactUs"} 
         className="text-textColor test font-IRANYekanBold text-[20px] inline-flex w-full justify-center items-center  ">
          تماس با ما  
    
@@ -180,7 +180,7 @@ const Navbar = () => {
             </Menu>
             <Menu as="div" className="relative inline-block text-left ml-11">
       <div>
-        <Link to={"/archive"}  
+        <Link to={"/aboutUs"}  
         className="text-textColor test font-IRANYekanBold text-[20px] inline-flex w-full justify-center  items-center ">
           درباره ما 
        

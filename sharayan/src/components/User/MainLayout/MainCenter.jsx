@@ -53,20 +53,23 @@ const MainCenter = () => {
 
     return(
         <div className="px-[50px]">
-            <div className="bg-bgGray rounded-[50px] mb-[57px]"><GroupNews 
+            <div className="bg-bgGray rounded-[50px] mb-[57px]"><GroupNews
+            link={'/service'} 
             title={"رصد پیام‌های مرتبط با برند"}
             text={"با توجه به تحلیل‌های صورت گرفته، کلید واژه مناسب برای محتوای مورد نظر شما را ارائه می‌دهد تا به کمک ابزارهای مختلف این کلید واژه را گسترش دهید و در تولید محتوا روی این کلمه ی خاص مانور دهید."}
             pic={<Pic1/>}
             collection={Collection1}
             /></div>
-            <div className="mb-[38px]"><GroupNews 
+            <div className="mb-[38px]"><GroupNews
+            link={'/service'} 
             title={"تحلیل‌ها و آمارها"}
             text={"کامنت‌ها ، محتواها و منشن‌ها را رصد کنید تا در جریان آمار موافقین و مخالفین خود قرار بگیرید.با آنالیز این آمار مثبت یا منفی بدانید که در چه مسیری را نیاز است طی کنید."}
             pic={<Pic2/>}
             collection={Collection2}
             left={true}
             /></div>
-            <div className="bg-bgGray rounded-[50px]"><GroupNews 
+            <div className="bg-bgGray rounded-[50px]"><GroupNews
+            link={'/service'} 
             title={"آگاهی از موضوعات جدید و پربازدید"}
             text={"هشتگ‌های مختلف را ردیابی کنید و اینفلوئنسرها را شناسایی کنید.اثرات یک هشتگ را بررسی کنید.تعاملات مرتبط با آن هشتگ را رصد کنید و میزان تعامل کاربر با آن را ارزیابی کنید."}
             pic={<Pic3/>}

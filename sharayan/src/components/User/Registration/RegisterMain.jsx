@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import {RegisterRowTitles, RegisterRowOrder, RegisterRowSpecialOrder, MainModal, RegisterRowOrderModal} from "../../../components";
+import {RegisterRowTitles, RegisterRowOrder, RegisterRowSpecialOrder, MainModal, RegisterRowOrderModal, RegisterRowSpecialModal} from "../../../components";
 import Thing10 from "../../../assets/icon/User/Thing10";
 
 const RegisterMain = () => {
@@ -167,7 +167,7 @@ const RegisterMain = () => {
             {showSilverModal ? <MainModal w={'22%'} title={'خرید اشتراک نقره ای'} buttonName={'خرید اشتراک'} setShowModal={setShowSilverModal} ><RegisterRowOrderModal/></MainModal> : null}
             {showGoldModal ? <MainModal w={'22%'} title={'خرید اشتراک طلایی'} buttonName={'خرید اشتراک'} setShowModal={setShowGoldModal} ><RegisterRowOrderModal/></MainModal> : null}
             {showDiamondModal ? <MainModal w={'22%'} title={'خرید اشتراک الماسی'} buttonName={'خرید اشتراک'} setShowModal={setShowDiamondModal} ><RegisterRowOrderModal/></MainModal> : null}
-            {showSpecialModal ? <MainModal w={'22%'} title={'خرید اشتراک برنزی'} buttonName={'خرید اشتراک'} setShowModal={setShowSpecialModal} ><RegisterRowOrderModal/></MainModal> : null}
+            {showSpecialModal ? <MainModal w={'22%'} title={'خرید اشتراک ویژه'} buttonName={'ثبت درخواست'} setShowModal={setShowSpecialModal} ><RegisterRowSpecialModal/></MainModal> : null}
 
         </div>
     )

@@ -1,0 +1,12 @@
+export {default as Menu} from "./dashboard/Menu"
+export {default as Calendar} from "./dashboard/Calendar";
+export {default as ClockIcon} from "./dashboard/Clock";
+export {default as SettingIcon} from "./dashboard/settingIcon";
+export {default as ExitIcon} from "./dashboard/ExitIcon";
+export {default as UpIcon} from "./dashboard/upIcon";
+export {default as AnalysisIcon} from "./dashboard/analysisIcon";
+export {default as CompareIcon} from "./dashboard/compareIcon";
+export {default as ExcelIcon} from "./dashboard/excelIcon";
+export {default as MentionsIcon} from "./dashboard/mentionsIcon";
+export {default as PdfIcon} from "./dashboard/pdfIcon";
+export {default as ProjectIcon} from "./dashboard/projectIcon";

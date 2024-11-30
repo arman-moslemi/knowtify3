@@ -7,7 +7,9 @@ import ForgetPasswordPage from "../pages/Login/ForgetPasswordPage";
 import Verify from "../pages/Login/Verify";
 import SetPassword from "../pages/Login/SetPassword";
 import SignUp from "../pages/Login/SignUp";
-import SetupProject from "../pages/UserPanel.jsx/SetupProject";
+import SetupProject from "../pages/UserPanel/SetupProject";
+import DashboardLayout from "../layout/DashboardLayout";
+import Projects from "../pages/UserPanel/Projects";
 export const router =createBrowserRouter([
     {
         path: "/",
@@ -90,7 +92,15 @@ export const router =createBrowserRouter([
             <h3 className="text-center">Nothing !</h3>
         ),
       
+    },
+    {
+        element: <DashboardLayout />,
+        path: '/dashboard',
+        errorElement: <h3 className="text-center">Nothing !</h3>,
+        children: [
+            
+            { path: 'projects', element: <Projects /> },  // صفحه پروژه‌ها (نسبی)
+        ]
     }
-    
     
 ])

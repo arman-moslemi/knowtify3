@@ -43,4 +43,38 @@ input[type="number"] {
   margin:auto !important;
   display: block;
 }
+/* استایل سفارشی برای اسکرول‌بار */
+::-webkit-scrollbar {
+  width: 8px; /* عرض اسکرول‌بار */
+  height: 8px; /* ارتفاع اسکرول‌بار برای اسکرول افقی */
+}
 
+::-webkit-scrollbar-thumb {
+  background: #b3b3b3; /* رنگ دسته اسکرول */
+  border-radius: 10px; /* گرد کردن گوشه‌ها */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8a8a8a; /* رنگ هنگام هاور */
+}
+
+::-webkit-scrollbar-track {
+  background: #f4f4f4; /* رنگ زمینه اسکرول‌بار */
+  border-radius: 10px; /* گرد کردن گوشه‌ها */
+}
+
+/* برای سایر مرورگرها */
+.scrollable {
+  scrollbar-color: #b3b3b3 #f4f4f4; /* رنگ دسته و زمینه */
+  scrollbar-width: thin; /* باریک کردن اسکرول */
+}
+#myRounded > div > div  {
+  border-radius: 50px !important;
+  height: 35px !important;
+}
+#myRounded input{
+font-size: 12px;
+}
+#detailBox{
+  box-shadow: 0 1px 30px 5px rgba(166, 166, 166, 0.15), 0 1px 30px 5px rgba(166, 166, 166, 0.15);
+}

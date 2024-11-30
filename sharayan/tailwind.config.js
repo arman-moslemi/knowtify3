@@ -29,7 +29,7 @@ module.exports = {
       gray2: 'rgba(193, 193, 193, 1)',
       textGray: '#929292',
       redBg: 'rgba(255, 0, 18, 1)',
-
+      navbarGray:'#929292',
 
 
       darkBlue:'#03194E',

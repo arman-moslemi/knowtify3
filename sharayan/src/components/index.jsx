@@ -1,12 +1,15 @@
+// pages
 
 export {default as Main} from "../pages/UserPage/Main";
 export {default as RegistrationPage} from "../pages/UserPage/RegistrationPage";
 export {default as ServicePage} from "../pages/UserPage/ServicePage";
 export {default as AboutUsPage} from "../pages/UserPage/AboutUsPage";
 export {default as ContactUsPage} from "../pages/UserPage/ContactUsPage";
+export {default as WeblogPage} from "../pages/UserPage/WeblogPage";
 
 // components
 
+// user
 export {default as Footer} from "./User/Footer/Footer";
 export {default as MainLayout} from "./User/MainLayout/MainLayout";
 export {default as Navbar} from "./User/Navbar/Navbar";
@@ -26,13 +29,11 @@ export {default as Service} from "./User/ServiceComponent/Service";
 export {default as AboutUs} from "./User/AboutUs/AboutUs";
 export {default as ContactUs} from "./User/ContactUs/ContactUs";
 export {default as ContactUsBox} from "./User/ContactUs/ContactUsBox";
-// export {default as MainAdminSidebar} from "./MainAdmin/MainAdminSidebar";
-// export {default as MainAdminTop} from "./MainAdmin/MainAdminTop";
-// export {default as MainAdminTables} from "./MainAdmin/Table/MainAdminTables";
-// export {default as AddModalWriters} from "./MainAdmin/Modals/AddModalWriters";
-// export {default as DeleteModalWriters} from "./MainAdmin/Modals/DeleteModalWriters";
+export {default as WeblogMain} from "./User/Weblog/WeblogMain";
+export {default as WeblogSmallBox} from "./User/Weblog/WeblogSmallBox";
+export {default as WeblogBigBox} from "./User/Weblog/WeblogBigBox";
 
-
+// General
 export {default as ButtonMain} from "./General/ButtonMain";
 export {default as SmallNews} from "./General/SmallNews";
 export {default as GroupNews} from "./General/GroupNews";

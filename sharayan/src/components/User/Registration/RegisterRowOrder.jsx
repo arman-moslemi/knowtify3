@@ -4,7 +4,7 @@ import TickWhite from "../../../assets/icon/User/TickWhite";
 const RegisterRowOrder = (props) => {
     
     return(
-        <div className="w-full h-[1080px] rounded-[10px] shadow-row flex flex-col items-center">
+        <div className="w-full h-[1080px] rounded-[10px] bg-white shadow-row flex flex-col items-center">
             <div className={` w-[154px] relative h-[89px] rounded-[10px] flex justify-center items-center -mt-[18px] 
                 ${props.title === 'برنزی' ? "bg-gradient-to-l from-bronze to-bronzs" : 
                 props.title === 'نقره ای' ? "bg-gradient-to-l from-silvere to-silvers" : 

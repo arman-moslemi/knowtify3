@@ -1,0 +1,35 @@
+import { useState } from "react";
+import { Filter } from "../../components/Dashboard";
+
+const Mentions = () => {
+  const [filterOpen, setFilterOpen] = useState(true); // وضعیت برای باز و بسته کردن فیلتر
+
+  // تابع برای تغییر وضعیت filterOpen
+  const toggleFilter = () => {
+    setFilterOpen((prev) => !prev);
+  };
+
+  return (
+    <div
+      className={`px-[20px] mt-4 grid ${filterOpen ? "grid-cols-7" : "grid-cols-12"} gap-4`} // تنظیم گرید
+    >
+      <div
+        className={`h-20 bg-white rounded-xl transition-all duration-300  ${
+          filterOpen ? "col-span-5" : "col-span-11"
+        }`}
+      >
+        {/* ستون محتوا */}
+      </div>
+      <div
+        className={` bg-white rounded-xl transition-all duration-300 ${
+          filterOpen ? "col-span-2" : "col-span-1"
+        }`}
+      >
+        {/* فیلتر */}
+        <Filter onToggleFilter={toggleFilter} />
+      </div>
+    </div>
+  );
+};
+
+export default Mentions;

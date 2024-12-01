@@ -30,8 +30,8 @@ module.exports = {
       textGray: '#929292',
       redBg: 'rgba(255, 0, 18, 1)',
       navbarGray:'#929292',
-
-
+      filterGray:'#e6e6e6',
+      midGray:'#c1c1c1',
       darkBlue:'#03194E',
       black:'#000000',
       white:'#ffffff',
@@ -102,6 +102,7 @@ module.exports = {
         'white-shadow':'0px 2px 20px rgba(105, 105, 105, 0.28)',
         'price-shadow':'0px 0px 50px rgba(24, 69, 72, 0.4)',
         'login-box':' 0 2px 50px 0 rgba(0, 0, 0, 0.07)',
+        'dropbox-shadow' : '0 1px 30px 5px rgba(166, 166, 166, 0.15), 0 1px 30px 5px rgba(166, 166, 166, 0.15)',
       },
       backgroundImage: {
         'ThingPic1-bg': "url('./assets/img/UserImg/ThingPic1.png')", 

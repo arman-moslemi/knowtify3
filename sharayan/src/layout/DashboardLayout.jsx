@@ -3,12 +3,10 @@ import { Outlet } from "react-router-dom";
 import { Sidebar, DashbaordNavbar } from "../components/Dashboard";
 
 const DashboardLayout = () => {
-  // State برای مدیریت وضعیت سایدبار (باز و بسته)
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
 
-  // تابع برای تغییر وضعیت سایدبار
   const toggleSidebar = () => {
-    setIsSidebarOpen(!isSidebarOpen); // تغییر وضعیت
+    setIsSidebarOpen(!isSidebarOpen);
   };
 
   return (
@@ -19,22 +17,26 @@ const DashboardLayout = () => {
       </div>
 
       {/* Layout */}
-      <div className="relative h-screen bg-[#f1f1f3]">
+      <div
+        className="relative h-screen bg-[#f1f1f3] grid"
+        style={{
+          gridTemplateColumns: `${isSidebarOpen ? "280px" : "100px"} 1fr`, // دو ستون: اول سایدبار، دوم محتوا
+        }}
+      >
         {/* Sidebar */}
         <div
-          className={`fixed top-0 right-0 h-full transition-all duration-300 ease-in-out ${
-            isSidebarOpen ? "w-[280px]" : "w-[100px]"
-          } bg-secondColor z-20`}
-          style={{ backgroundColor: "#2C3E50" }}
+          className="bg-secondColor h-full fixed top-0 right-0 z-20"
+          style={{
+            width: isSidebarOpen ? "280px" : "100px",
+            backgroundColor: "#2C3E50",
+          }}
         >
-          <Sidebar sideBarOpen={isSidebarOpen}/>
+          <Sidebar sideBarOpen={isSidebarOpen} />
         </div>
 
         {/* Main Content */}
-        <div
-          className={`ml-[${isSidebarOpen ? "80%" : "10%"}] h-full bg-[#f1f1f3]`}
-        >
-          <div className="p-4">ستون ۲</div>
+        <div className="bg-[#f1f1f3] h-full col-start-2 py-5">
+        
           <Outlet />
         </div>
       </div>
@@ -43,3 +45,5 @@ const DashboardLayout = () => {
 };
 
 export default DashboardLayout;
+
+//yasaman

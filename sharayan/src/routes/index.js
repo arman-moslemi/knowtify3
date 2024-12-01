@@ -10,6 +10,7 @@ import SignUp from "../pages/Login/SignUp";
 import SetupProject from "../pages/UserPanel/SetupProject";
 import DashboardLayout from "../layout/DashboardLayout";
 import Projects from "../pages/UserPanel/Projects";
+import Mentions from "../pages/UserPanel/Mentions";
 export const router =createBrowserRouter([
     {
         path: "/",
@@ -99,7 +100,8 @@ export const router =createBrowserRouter([
         errorElement: <h3 className="text-center">Nothing !</h3>,
         children: [
             
-            { path: 'projects', element: <Projects /> },  // صفحه پروژه‌ها (نسبی)
+            { path: 'projects', element: <Projects /> },
+            { path: 'mentions', element: <Mentions /> }, 
         ]
     }
     

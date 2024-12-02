@@ -155,7 +155,7 @@ const Navbar = () => {
             </Menu>
             <Menu as="div" className="relative inline-block text-left ml-11">
       <div>
-        <Link to={"/archive"} 
+        <Link to={"/weblog"} 
         className="inline-flex w-full test justify-center text-textColor  font-IRANYekanBold text-[20px]">
       
       وبلاگ

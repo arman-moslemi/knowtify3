@@ -104,7 +104,7 @@ const RegisterRowSpecialOrder = (props) => {
    const [selectedUpdateTime, setSelectedUpdateTime] = useState("")
     
     return(
-        <div className="w-full h-[1080px] rounded-[10px] shadow-row flex flex-col items-center">
+        <div className="w-full h-[1080px] rounded-[10px] bg-white shadow-row flex flex-col items-center">
             <div className=" w-[154px] relative h-[89px] rounded-[10px] flex justify-center items-center -mt-[18px] bg-gradient-to-l from-speciale to-specials ">
                 <p className="text-[30px] font-IRANYekanExtra text-white">ویژه</p>
                 <div className=" w-4 h-4 bg-transparent right-0 -mb-[40.5px] shadow-4xl  absolute rounded-br-[12px]"></div>

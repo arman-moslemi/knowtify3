@@ -81,13 +81,14 @@ module.exports = {
         'small': '0px 3px 16px 1px rgba(255, 199, 39, 0.27)',
         'row': '0px 1px 30px 5px rgba(166, 166, 166, 0.15)',
         'yellow': '0px 3px 16px 1px #FFC72745',
-
-
-
-
-
-
         '3xl': '0px 2px 20px 0px rgba(105, 105, 105, 0.28)',
+        'bigbox': '0px 4px 10px 0px rgba(0, 0, 0, 0.16)',
+        'smallyellow': '0px 3px 16px 1px rgba(255, 199, 39, 0.27)',
+
+
+
+
+
         '4xl': '6px 6px 0px 0px rgba(255, 255, 255, 1)',
         '4xl2': '0px 6px 0px 0px rgba(255, 255, 255, 1)',
         '5xl': '4px 5px 0px 0px rgba(255, 255, 255, 1)',
@@ -107,7 +108,8 @@ module.exports = {
       backgroundImage: {
         'ThingPic1-bg': "url('./assets/img/UserImg/ThingPic1.png')", 
         'ThingPic2-bg': "url('./assets/img/UserImg/ThingPic2.png')",
-        'ThingPic3-bg': "url('./assets/img/UserImg/ThingPic3.png')",  
+        'ThingPic3-bg': "url('./assets/img/UserImg/ThingPic3.png')",
+        'ThingPic5-bg': "url('./assets/img/UserImg/ThingPic5.png')",  
         'hero-pattern': "url('./assets/img/UserImg/map.png')",
         'topbox-background':"url('./assets/img/SingleBack.jpg')",
         'contact-background':"url('./assets/img/contactBanner.jpg')",

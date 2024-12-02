@@ -48,7 +48,7 @@ const Footer = () => {
             </div>
             <div >
                 <div className="flex items-center mb-3">
-                    <Logo color={'#E0E0E0'}/>
+                    <Logo color={'#E0E0E0'} width={'83px'} height={'52px'}/>
                     <p className="text-[20px] text-mainWhite font-IRANYekanExtra mr-[14px]">لوگو</p>
                 </div>
                 <p className="text-[18px] text-mainWhite font-IRANYekanMedium w-[380px] text-justify mb-5">لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان گرافیک است، چاپگرها و متون بلکه روزنامه </p>

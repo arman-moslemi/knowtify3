@@ -31,7 +31,7 @@ const RegisterRowOrder = (props) => {
                     <p className="font-IRANYekanBold text-[25px]">{props.numberOfTopics}</p>
                 </div>
                 <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                    {props.updateTime == 0 ?
+                    {props.updateTime === 0 ?
                     <p className="font-IRANYekanBold text-[25px]">لحظه ای</p>
                     : 
                     <p className="font-IRANYekanBold text-[25px]">هر {props.updateTime} ساعت</p>

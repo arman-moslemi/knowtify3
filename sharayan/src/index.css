@@ -87,3 +87,25 @@ font-size: 12px;
 .dynamic-padding.menu-closed {
   padding-right: 120px !important;
 }
+/* تغییر رنگ نوار فعال (مقدار انتخاب‌شده) */
+.range-slider__track--active {
+  background-color: #ffc727 !important; /* رنگ زرد */
+}
+
+/* تغییر رنگ دستگیره‌ها */
+.range-slider__thumb {
+  background-color: #ffc727 !important;
+  width:9px !important;
+  height:9px !important; /* رنگ زرد */
+  border: none !important; /* اضافه کردن حاشیه */
+}
+.range-slider{
+  height:4px !important;
+}
+/* تغییر رنگ نوار غیر فعال (خاکستری) */
+.range-slider__track {
+  background-color: #d9d9d9 !important; /* رنگ خاکستری */
+}
+.range-slider .range-slider__range{
+  background-color: #ffc727 !important;
+}

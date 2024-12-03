@@ -42,11 +42,11 @@ module.exports = {
       mainGreen: '#46AE32',
       mainyellow: '#FFD704',
       lightGray:'#CED5E5',
-      
+      lightYellow:'rgba(255, 199, 39, 0.27)',
       Orange2: '#FF5E04',
       lightBlue2: '#E8EEFF',
       borderGray2: '#8196B663',
-
+      lightRed:'rgba(232, 80, 91, 0.23)',
 
       mainColor2: '#184548',
       nextColor: '#BD9F3F',

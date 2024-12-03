@@ -1,5 +1,5 @@
 import { createBrowserRouter } from "react-router-dom";
-import { Main, RegistrationPage, ServicePage, ContactUsPage, AboutUsPage, WeblogPage } from "../components";
+import { Main, RegistrationPage, ServicePage, ContactUsPage, AboutUsPage, WeblogPage, ArtikelPage } from "../components";
 import Layout from "../layout/Layout";
 import LoginLayout from "../layout/LoginLayout";
 import LoginPage from "../pages/Login/LoginPage";
@@ -47,6 +47,11 @@ export const router =createBrowserRouter([
             {
                 path:'/weblog',
                 element:<WeblogPage/>,
+             
+            },
+            {
+                path:'/artikel',
+                element:<ArtikelPage/>,
              
             }
 

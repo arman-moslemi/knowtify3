@@ -6,6 +6,7 @@ export {default as ServicePage} from "../pages/UserPage/ServicePage";
 export {default as AboutUsPage} from "../pages/UserPage/AboutUsPage";
 export {default as ContactUsPage} from "../pages/UserPage/ContactUsPage";
 export {default as WeblogPage} from "../pages/UserPage/WeblogPage";
+export {default as ArtikelPage} from "../pages/UserPage/ArtikelPage";
 
 // components
 
@@ -32,6 +33,7 @@ export {default as ContactUsBox} from "./User/ContactUs/ContactUsBox";
 export {default as WeblogMain} from "./User/Weblog/WeblogMain";
 export {default as WeblogSmallBox} from "./User/Weblog/WeblogSmallBox";
 export {default as WeblogBigBox} from "./User/Weblog/WeblogBigBox";
+export {default as Artikel} from "./User/Artikel/Artikel";
 
 // General
 export {default as ButtonMain} from "./General/ButtonMain";

@@ -47,6 +47,7 @@ module.exports = {
       lightBlue2: '#E8EEFF',
       borderGray2: '#8196B663',
       lightRed:'rgba(232, 80, 91, 0.23)',
+      borderGray3:'#EDEDED',
 
       mainColor2: '#184548',
       nextColor: '#BD9F3F',

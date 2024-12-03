@@ -50,3 +50,6 @@ export {default as MainModal} from "./General/MainModal";
 
 //user-panle
 export {default as Setup} from "./Dashboard/Setup";
+
+export {default as AllMentions} from "./Dashboard/Mentions/AllMentions";
+export {default as MentionCard} from "./Dashboard/Mentions/MentionCard";

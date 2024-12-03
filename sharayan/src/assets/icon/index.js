@@ -22,3 +22,8 @@ export {default as Instagram} from "./dashboard/Instagram";
 export {default as YoutubeIcon} from "./dashboard/Youtube";
 export {default as Twitter} from "./dashboard/Twitter";
 export {default as WebIcon} from "./dashboard/webIcon";
+export {default as EmptyHeart} from "./dashboard/EmptyHeart";
+export {default as FillHeart} from "./dashboard/FillHeart";
+export {default as Comment} from "./dashboard/comment";
+export {default as Like} from "./dashboard/like";
+export {default as Share} from "./dashboard/Share";

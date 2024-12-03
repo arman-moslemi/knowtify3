@@ -2,8 +2,8 @@ import * as React from "react";
 
 const Instagram = (props) => (
   <svg
-    width={23}
-    height={22}
+    width={33}
+    height={32}
     viewBox="0 0 23 22"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"

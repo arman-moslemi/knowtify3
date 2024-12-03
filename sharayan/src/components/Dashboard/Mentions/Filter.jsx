@@ -13,12 +13,36 @@ const Filter = ({ onToggleFilter, props }) => {
   const [isLocationDropDown,setIsLocationDropDown] = useState(false);
   const [selectedLocation, setSelectedLocation] = useState("ایران"); // برای انتخاب بازه زمانی
   const [isVisible, setIsVisible] = useState(true);
-  const [showTagModal, setShowTagModal] = useState(false); // اصلاح اینجا
+  const [showTagModal, setShowTagModal] = useState(false);
+   // اصلاح اینجا
+   const [showConfirmModal, setShowConfirmModal] = useState(false); // وضعیت نمایش مودال تأیید
+   const [deleteTagIndex, setDeleteTagIndex] = useState(null); // ذخیره ایندکس تگی که باید حذف شود
+ 
   const [tags, setTags] = useState([
     "تگ نشده",
     "فایل txt",
     "هشتگ مهم",
   ]);
+  const [editTagIndex, setEditTagIndex] = useState(null); // ایندکس تگ در حال ویرایش
+  const [newTagText, setNewTagText] = useState(""); // متن جدید تگ در حال ویرایش
+  const handleEdit = (index) => {
+    setEditTagIndex(index); // ایندکس تگ در حال ویرایش را ذخیره می‌کند
+    setNewTagText(tags[index]); // متن تگ در حال ویرایش را برای نمایش در اینپوت قرار می‌دهیم
+  };
+ 
+  const handleSave = () => {
+    if (editTagIndex !== null) {
+      const updatedTags = [...tags];
+      updatedTags[editTagIndex] = newTagText;
+      setTags(updatedTags);
+      setEditTagIndex(null);
+      setNewTagText("");
+    
+    }
+  };
+
+  const [editTag,setEditTag] = useState(false);
+  const [newTag, setNewTag] = useState("");
   // تابع برای تغییر وضعیت متن
   const toggleTextVisibility = () => {
     setIsTextVisible((prev) => !prev); // تغییر وضعیت نمایش متن
@@ -49,9 +73,40 @@ const toggleLocationDropDown = () =>{
  
 
   // تابع برای حذف تگ
-  const handleRemove = (index) => {
-    // حذف تگ از آرایه
-    setTags((prevTags) => prevTags.filter((_, i) => i !== index));
+  // const handleRemove = (index) => {
+  //   // حذف تگ از آرایه
+  //   setTags((prevTags) => prevTags.filter((_, i) => i !== index));
+  // };
+    // باز کردن مودال تأیید حذف
+    const handleRemove = (index) => {
+      setDeleteTagIndex(index);
+      setShowTagModal(false);
+      setShowConfirmModal(true); // نمایش مودال تأیید
+    };
+  const handleAddTag = () => {
+    if (newTag.trim() !== "") {
+      setTags((prevTags) => [...prevTags, newTag.trim()]); // اضافه کردن تگ به لیست
+      setNewTag(""); // پاک کردن TextBox
+    }
+  };
+
+
+
+  // حذف تگ پس از تأیید
+  const confirmDelete = () => {
+    if (deleteTagIndex !== null) {
+      const updatedTags = tags.filter((_, i) => i !== deleteTagIndex);
+      setTags(updatedTags);
+      setShowConfirmModal(false); // بستن مودال تأیید
+      setDeleteTagIndex(null); // پاک کردن ایندکس حذف
+      showTagModal(true);
+    }
+  };
+
+  // لغو حذف
+  const cancelDelete = () => {
+    setShowConfirmModal(false); // بستن مودال تأیید
+    setDeleteTagIndex(null); // پاک کردن ایندکس حذف
   };
   return (
     <div className="py-5 px-3">
@@ -283,42 +338,113 @@ const toggleLocationDropDown = () =>{
 
       {/* نمایش مدال */}
       {showTagModal && (
-        <MainModal w={'30%'} title={'مدیریت تگ‌ها'} buttonName={'ذخیره'} setShowModal={showTagModal}>
-          <InputWithIcon
-          marginBlock="10px"
-          placeholder="جستجو کنید ..."
-          icon={<FaSearch/>}/>
-
-          <span className="font-IRANYekanBold text-base text-black">
-            افزودن تگ جدید
-          </span>
-          <div className="flex items-center justify-between my-2">
-            <InputWithIcon placeholder="عنوان تگ جدید را بنویسید"/>
-            <button className="bg-mainColor mr-2 w-[40px] h-[40px] hover:cursor-pointer rounded-lg shadow-smallyellow flex justify-center items-center">
-              <FaPlus fill="#fff"/>
+         <MainModal w={"30%"} title={"مدیریت تگ‌ها"} buttonName={"ذخیره"} setShowModal={showTagModal}>
+         <InputWithIcon
+           marginBlock="10px"
+           placeholder="جستجو کنید ..."
+           icon={<FaSearch />}
+         />
+   
+         <span className="font-IRANYekanBold text-base text-black">
+           افزودن تگ جدید
+         </span>
+         <div className="flex items-center justify-between my-2">
+           <InputWithIcon
+             placeholder="عنوان تگ جدید را بنویسید"
+             value={newTag} // مقدار ورودی از State
+             onChange={(e) => setNewTag(e.target.value)} // ذخیره مقدار ورودی
+           />
+           <button
+             onClick={handleAddTag} // اضافه کردن تگ به لیست
+             className="bg-mainColor mr-2 w-[40px] h-[40px] hover:cursor-pointer rounded-lg shadow-smallyellow flex justify-center items-center"
+           >
+             <FaPlus fill="#fff" />
+           </button>
+         </div>
+   
+         <span className="font-IRANYekanBold text-base text-black">
+           لیست تگ‌ها
+         </span>
+         <div className="max-h-[200px] overflow-y-auto">
+         {tags.map((tag, index) => (
+        <div key={index} className="my-2 bg-[#efefef] w-full rounded-md p-2 flex justify-between items-center">
+          {/* اگر تگ در حال ویرایش است اینپوت نمایش داده می‌شود */}
+          {editTagIndex === index ? (
+            <div className="flex items-center justify-between">
+            
+              <InputWithIcon
+                placeholder="مقدار جدید تگ"
+                value={newTagText}
+                onChange={(e) => setNewTagText(e.target.value)}
+                // بروزرسانی متن وارد شده
+              />
+            
+       
+              <button onClick={handleSave} className="ml-2 bg-mainColor text-white px-2 py-1 rounded-md font-IRANYekanMedium mr-2 h-[40px]">
+              ذخیره
             </button>
+              </div>
+          ) : (
+            <span className="text-sm font-IRANYekanMedium">{tag}</span> // اگر تگ در حالت عادی باشد، فقط نام تگ را نمایش می‌دهیم
+          )}
 
+          {/* دکمه‌های ویرایش و حذف */}
+          <div className="flex items-center justify-between">
+            {editTagIndex === index ? (
+              // وقتی تگ در حال ویرایش است دکمه‌ها غیر فعال می‌شوند
+              <span></span>
+            ) : (
+              <>
+                <div
+                  onClick={() => handleEdit(index)} // شروع ویرایش
+                  className="w-[35px] h-[35px] bg-lightYellow rounded-full flex justify-center items-center hover:cursor-pointer"
+                >
+                  <FaPen fill="#f7ba34" />
+                </div>
+                <div
+                onClick={() => handleRemove(index)}
+                className="w-[35px] h-[35px] bg-lightRed rounded-full flex justify-center items-center mr-2 hover:cursor-pointer"
+              >
+                <FaTrash fill="#ff0012" />
+              </div>
+              </>
+            )}
           </div>
-          <span className="font-IRANYekanBold text-base text-black">
-          لیست تگ‌ها
-          </span>
-          <div className="my-2 bg-[#efefef] w-full rounded-md p-2 flex justify-between items-center">
-            <span className="text-sm font-IRANYekanMedium">
-              تگ نشده 
-            </span>
-            <div className="flex items-center">
-              <div className="w-[35px] h-[35px] bg-lightYellow rounded-full flex justify-center items-center hover:cursor-pointer">
-                <FaPen fill="#f7ba34"/>
-              </div>
-               <div className="w-[35px] h-[35px] bg-lightRed rounded-full flex justify-center items-center mr-2 hover:cursor-pointer">
-                <FaTrash fill="#ff0012"/>
-              </div>
-            </div>
+        </div>
+      ))}
+         </div>
+       </MainModal>
+      )}
+       {showConfirmModal && (
+        <MainModal
+        
+          w={"10%"}
+          title={"تأیید حذف"}
+          
+          buttonName={null}
+        >
+          <p className="text-center text-black font-IRANYekanMedium my-4">
+           آیا از حذف تگ انتخاب شده اطمینان دارید ؟
+          </p>
+          <div className="flex justify-center mt-4">
+            <button
+              onClick={confirmDelete}
+              className="bg-redBg text-white px-4 py-2 rounded-md font-IRANYekanBold mx-2"
+            >
+              بله
+            </button>
+            <button
+              onClick={cancelDelete}
+              className="bg-gray-300 text-black px-4 py-2 rounded-md font-IRANYekanBold mx-2"
+            >
+              خیر
+            </button>
           </div>
         </MainModal>
       )}
     </div>
   );
 };
+   
 
 export default Filter;

@@ -109,3 +109,10 @@ font-size: 12px;
 .range-slider .range-slider__range{
   background-color: #ffc727 !important;
 }
+.pageTitle{
+  font-family: IRANYekanExtra;
+  color:#2e3f59;
+  font-size:15px;
+  margin-right:10px;
+  margin-left:5px;
+}

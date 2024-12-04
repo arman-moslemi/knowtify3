@@ -27,7 +27,10 @@ const AllMentions = ({ props }) => {
     setSelectedStatusOption(option); // ذخیره مقدار انتخاب‌شده وضعیت خواندن
     setIsStatusDropdownOpen(false); // بستن دراپ‌داون پس از انتخاب
   };
-
+  const handleDelete = (mentionId) => {
+    // فیلتر کردن منشن‌های باقی‌مانده
+    setMentionsData((prevData) => prevData.filter((mention, index) => index !== mentionId));
+  };
   const sortOptions = [
     "جدیدترین",
     "قدیمی‌ترین",
@@ -40,6 +43,64 @@ const AllMentions = ({ props }) => {
     "خوانده نشده",
     "همه",
   ]; // مقادیر وضعیت خواندن
+  const [mentionsData, setMentionsData] = useState([
+    {
+      imageSrc: "Telegram",
+      title: "کانال اطلاع رسانی مهندس رضوی",
+      socialName: "تلگرام",
+      follower: "12 دنبال کننده",
+      influence: "میزان نفوذ 5/10",
+      date: "1403/07/05",
+      time: "12:43",
+      emotion: "مثبت",
+      text: "لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ...",
+      comment: "12",
+      like: "5",
+      share: "40",
+    },
+    {
+      imageSrc: "Twitter",
+      title: "آگهی‌های جدید در توییتر",
+      socialName: "توییتر",
+      follower: "5 دنبال کننده",
+      influence: "میزان نفوذ 4/10",
+      date: "1403/07/10",
+      time: "14:00",
+      emotion: "منفی",
+      text: "توییت‌ها همیشه به سرعت منتشر می‌شوند و تاثیر زیادی دارند...",
+      comment: "8",
+      like: "3",
+      share: "20",
+    },
+    {
+      imageSrc: "Youtube",
+      title: "ویدیوهای جدید در یوتیوب",
+      socialName: "یوتیوب",
+      follower: "100 دنبال کننده",
+      influence: "میزان نفوذ 8/10",
+      date: "1403/07/15",
+      time: "16:00",
+      emotion: "مثبت",
+      text: "ویدیوها در یوتیوب می‌توانند به سرعت محبوب شوند...",
+      comment: "25",
+      like: "50",
+      share: "100",
+    },
+    {
+      imageSrc: "Telegram",
+      title: "پست جدید در کانال تلگرام",
+      socialName: "تلگرام",
+      follower: "200 دنبال کننده",
+      influence: "میزان نفوذ 7/10",
+      date: "1403/07/20",
+      time: "18:30",
+      emotion: "خنثی",
+      text: "پست‌های جدید می‌توانند تاثیر زیادی در ارتباطات داشته باشند...",
+      comment: "30",
+      like: "15",
+      share: "60",
+    },
+  ]);
 
   return (
     <>
@@ -122,17 +183,25 @@ const AllMentions = ({ props }) => {
         </div>
       </div>
     
-      <MentionCard 
-        imageSrc="Telegram"
-        title="کانال اطلاع رسانی مهندس رضوی"
-        socialName="تلگرام"
-        follower="12 دنبال کننده"
-        influence="میزان نفوذ 5/10"
-        date="1403/07/05"
-        time="12:43"
-        emotion="مثبت"
-        text="لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان گرافیک است، چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است، و برای شرایط فعلی تکنولوژی لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان گرافیک است، چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است، و برای شرایط فعلی تکنولوژی"
-      />
+      {mentionsData.map((mention, index) => (
+        <MentionCard
+       
+          key={index}
+          imageSrc={mention.imageSrc}
+          title={mention.title}
+          socialName={mention.socialName}
+          follower={mention.follower}
+          influence={mention.influence}
+          date={mention.date}
+          time={mention.time}
+          emotion={mention.emotion}
+          text={mention.text}
+          comment={mention.comment}
+          like={mention.like}
+          share={mention.share}
+          onDelete={() => handleDelete(index)}
+        />
+      ))}
     </>
   );
 };

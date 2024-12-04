@@ -338,7 +338,7 @@ const toggleLocationDropDown = () =>{
 
       {/* نمایش مدال */}
       {showTagModal && (
-         <MainModal w={"30%"} title={"مدیریت تگ‌ها"} buttonName={"ذخیره"} setShowModal={showTagModal}>
+         <MainModal w={"30%"} title={"مدیریت تگ‌ها"} buttonName={"ذخیره"} setShowModal={setShowTagModal}>
          <InputWithIcon
            marginBlock="10px"
            placeholder="جستجو کنید ..."

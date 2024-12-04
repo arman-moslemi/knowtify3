@@ -1,6 +1,8 @@
 import { createBrowserRouter } from "react-router-dom";
 import { Main, RegistrationPage, ServicePage, ContactUsPage, AboutUsPage, WeblogPage, ArtikelPage } from "../components";
+import { SystemAdminsPage, SystemUsersPage } from "../components";
 import Layout from "../layout/Layout";
+import MainAdminLayout from "../layout/MainAdminLayout";
 import LoginLayout from "../layout/LoginLayout";
 import LoginPage from "../pages/Login/LoginPage";
 import ForgetPasswordPage from "../pages/Login/ForgetPasswordPage";
@@ -112,6 +114,16 @@ export const router =createBrowserRouter([
             
             { path: 'projects', element: <Projects /> },
             { path: 'mentions', element: <Mentions /> }, 
+        ]
+    },
+    {
+        element: <MainAdminLayout />,
+        path: '/mainAdmin',
+        errorElement: <h3 className="text-center">Nothing !</h3>,
+        children: [
+            
+            { path: '/systemUsers', element: <SystemUsersPage /> },
+            { path: '/systemAdmins', element: <SystemAdminsPage /> }, 
         ]
     }
     

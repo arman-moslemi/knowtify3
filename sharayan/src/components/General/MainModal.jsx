@@ -18,7 +18,9 @@ const MainModal = (props) => {
                  {props.buttonName ?
                  <div className="flex justify-center">
                     
-                    <div className={` h-[33px] ${props.buttonName === 'خرید اشتراک' ? "w-[126px]" : props.buttonName === 'ثبت درخواست' ? "w-[144px]" : "w-[72px]"} `}><ButtonMain text={"15px"}>{props.buttonName}</ButtonMain></div>
+                    <div className={` h-[33px] ${props.buttonName === 'خرید اشتراک' ? "w-[126px]" : props.buttonName === 'ثبت درخواست' ? "w-[144px]" : "w-[72px]"} `}>
+                      <ButtonMain btFunction={props.modalFunction} text={"15px"}>{props.buttonName}</ButtonMain>
+                      </div>
                     <button onClick={() => props.setShowModal(false)} className="w-[72px] h-[33px] flex justify-center items-center"><p className="font-IRANYekanBold text-[15px]">بستن</p></button>
                     
                  </div>

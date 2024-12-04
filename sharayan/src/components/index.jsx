@@ -1,5 +1,6 @@
-// pages
+// -------pages
 
+// user
 export {default as Main} from "../pages/UserPage/Main";
 export {default as RegistrationPage} from "../pages/UserPage/RegistrationPage";
 export {default as ServicePage} from "../pages/UserPage/ServicePage";
@@ -8,7 +9,11 @@ export {default as ContactUsPage} from "../pages/UserPage/ContactUsPage";
 export {default as WeblogPage} from "../pages/UserPage/WeblogPage";
 export {default as ArtikelPage} from "../pages/UserPage/ArtikelPage";
 
-// components
+// admin
+export {default as SystemUsersPage} from "../pages/MainAdminPage/SystemUsersPage";
+export {default as SystemAdminsPage} from "../pages/MainAdminPage/SystemAdminsPage";
+
+// ------components
 
 // user
 export {default as Footer} from "./User/Footer/Footer";
@@ -34,6 +39,10 @@ export {default as WeblogMain} from "./User/Weblog/WeblogMain";
 export {default as WeblogSmallBox} from "./User/Weblog/WeblogSmallBox";
 export {default as WeblogBigBox} from "./User/Weblog/WeblogBigBox";
 export {default as Artikel} from "./User/Artikel/Artikel";
+
+// admin
+export {default as SystemUsers} from "./MainAdmin/SystemUsers/SystemUsers";
+export {default as SystemAdmins} from "./MainAdmin/SystemAdmins/SystemAdmins";
 
 // General
 export {default as ButtonMain} from "./General/ButtonMain";

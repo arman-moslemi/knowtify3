@@ -96,6 +96,23 @@ const RegisterMain = () => {
     const [showGoldModal, setShowGoldModal] = useState(false);
     const [showDiamondModal, setShowDiamondModal] = useState(false);
     const [showSpecialModal, setShowSpecialModal] = useState(false);
+    
+    const buySubscriptionBronze = () => {
+        setShowBronzeModal(false);
+    }
+    const buySubscriptionSilver = () => {
+        setShowSilverModal(false);
+    }
+    const buySubscriptionGold = () => {
+        setShowGoldModal(false);
+    }
+    const buySubscriptionDiamond = () => {
+        setShowDiamondModal(false);
+    }
+    const buySubscriptionSpecial = () => {
+        setShowSpecialModal(false);
+    }
+
 
     return(
         <div className="relative pt-[46px] px-[50px] pb-[300px] bg-ThingPic3-bg bg-no-repeat bg-[left_bottom_8rem] ">
@@ -110,64 +127,24 @@ const RegisterMain = () => {
                 </div>
                 <div className="w-[78%] flex mt-[78px]">
 
-                    <div className="w-[18%] mr-[1%] ml-[2%]"><RegisterRowOrder setShowModal={setShowBronzeModal} title={collection[0].title}
-                    monthlyPrice={collection[0].monthlyPrice} numberOfContents={collection[0].numberOfContents}
-                    numberOfReports={collection[0].numberOfReports} numberOfKeywords={collection[0].numberOfKeywords}
-                    numberOfTopics={collection[0].numberOfTopics} updateTime={collection[0].updateTime}
-                    comparisonWithCompetitors={collection[0].comparisonWithCompetitors} hashtagAnalysis={collection[0].hashtagAnalysis}
-                    sentimentAnalysis={collection[0].sentimentAnalysis} bigWords={collection[0].bigWords}
-                    similarComments={collection[0].similarComments} influencerAnalysis={collection[0].influencerAnalysis}
-                    locationAnalysis={collection[0].locationAnalysis} personalization={collection[0].personalization}
-                    marketResponseWithAI={collection[0].marketResponseWithAI} filterByPlatformAndDate={collection[0].filterByPlatformAndDate}
-                    filterByEmotionType={collection[0].filterByEmotionType} filterByLocationAndGender={collection[0].filterByLocationAndGender}
-                    /></div>
+                    <div className="w-[18%] mr-[1%] ml-[2%]"><RegisterRowOrder setShowModal={setShowBronzeModal} data={collection[0]} /></div>
 
-                    <div className="w-[18%] ml-[2%]"><RegisterRowOrder setShowModal={setShowSilverModal} title={collection[1].title}
-                    monthlyPrice={collection[1].monthlyPrice} numberOfContents={collection[1].numberOfContents}
-                    numberOfReports={collection[1].numberOfReports} numberOfKeywords={collection[1].numberOfKeywords}
-                    numberOfTopics={collection[1].numberOfTopics} updateTime={collection[1].updateTime}
-                    comparisonWithCompetitors={collection[1].comparisonWithCompetitors} hashtagAnalysis={collection[1].hashtagAnalysis}
-                    sentimentAnalysis={collection[1].sentimentAnalysis} bigWords={collection[1].bigWords}
-                    similarComments={collection[1].similarComments} influencerAnalysis={collection[1].influencerAnalysis}
-                    locationAnalysis={collection[1].locationAnalysis} personalization={collection[1].personalization}
-                    marketResponseWithAI={collection[1].marketResponseWithAI} filterByPlatformAndDate={collection[1].filterByPlatformAndDate}
-                    filterByEmotionType={collection[1].filterByEmotionType} filterByLocationAndGender={collection[1].filterByLocationAndGender}
-                    /></div>
+                    <div className="w-[18%] ml-[2%]"><RegisterRowOrder setShowModal={setShowSilverModal} data={collection[1]} /></div>
 
-                    <div className="w-[18%] ml-[2%]"><RegisterRowOrder setShowModal={setShowGoldModal} title={collection[2].title}
-                    monthlyPrice={collection[2].monthlyPrice} numberOfContents={collection[2].numberOfContents}
-                    numberOfReports={collection[2].numberOfReports} numberOfKeywords={collection[2].numberOfKeywords}
-                    numberOfTopics={collection[2].numberOfTopics} updateTime={collection[2].updateTime}
-                    comparisonWithCompetitors={collection[2].comparisonWithCompetitors} hashtagAnalysis={collection[2].hashtagAnalysis}
-                    sentimentAnalysis={collection[2].sentimentAnalysis} bigWords={collection[2].bigWords}
-                    similarComments={collection[2].similarComments} influencerAnalysis={collection[2].influencerAnalysis}
-                    locationAnalysis={collection[2].locationAnalysis} personalization={collection[2].personalization}
-                    marketResponseWithAI={collection[2].marketResponseWithAI} filterByPlatformAndDate={collection[2].filterByPlatformAndDate}
-                    filterByEmotionType={collection[2].filterByEmotionType} filterByLocationAndGender={collection[2].filterByLocationAndGender}
-                    /></div>
+                    <div className="w-[18%] ml-[2%]"><RegisterRowOrder setShowModal={setShowGoldModal} data={collection[2]} /></div>
 
-                    <div className="w-[18%] ml-[2%]"><RegisterRowOrder setShowModal={setShowDiamondModal} title={collection[3].title}
-                    monthlyPrice={collection[3].monthlyPrice} numberOfContents={collection[3].numberOfContents}
-                    numberOfReports={collection[3].numberOfReports} numberOfKeywords={collection[3].numberOfKeywords}
-                    numberOfTopics={collection[3].numberOfTopics} updateTime={collection[3].updateTime}
-                    comparisonWithCompetitors={collection[3].comparisonWithCompetitors} hashtagAnalysis={collection[3].hashtagAnalysis}
-                    sentimentAnalysis={collection[3].sentimentAnalysis} bigWords={collection[3].bigWords}
-                    similarComments={collection[3].similarComments} influencerAnalysis={collection[3].influencerAnalysis}
-                    locationAnalysis={collection[3].locationAnalysis} personalization={collection[3].personalization}
-                    marketResponseWithAI={collection[3].marketResponseWithAI} filterByPlatformAndDate={collection[3].filterByPlatformAndDate}
-                    filterByEmotionType={collection[3].filterByEmotionType} filterByLocationAndGender={collection[3].filterByLocationAndGender}
-                    /></div>
+                    <div className="w-[18%] ml-[2%]"><RegisterRowOrder setShowModal={setShowDiamondModal}  data={collection[3]} /></div>
 
                     <div className="w-[18%] ml-[1%]"><RegisterRowSpecialOrder setShowModal={setShowSpecialModal}/></div>
                     
                 </div>
             </div>
 
-            {showBronzeModal ? <MainModal w={'22%'} title={'خرید اشتراک برنزی'} buttonName={'خرید اشتراک'} setShowModal={setShowBronzeModal}><RegisterRowOrderModal/></MainModal> : null} 
-            {showSilverModal ? <MainModal w={'22%'} title={'خرید اشتراک نقره ای'} buttonName={'خرید اشتراک'} setShowModal={setShowSilverModal} ><RegisterRowOrderModal/></MainModal> : null}
-            {showGoldModal ? <MainModal w={'22%'} title={'خرید اشتراک طلایی'} buttonName={'خرید اشتراک'} setShowModal={setShowGoldModal} ><RegisterRowOrderModal/></MainModal> : null}
-            {showDiamondModal ? <MainModal w={'22%'} title={'خرید اشتراک الماسی'} buttonName={'خرید اشتراک'} setShowModal={setShowDiamondModal} ><RegisterRowOrderModal/></MainModal> : null}
-            {showSpecialModal ? <MainModal w={'22%'} title={'خرید اشتراک ویژه'} buttonName={'ثبت درخواست'} setShowModal={setShowSpecialModal} ><RegisterRowSpecialModal/></MainModal> : null}
+            {showBronzeModal ? <MainModal w={'22%'} title={'خرید اشتراک برنزی'} buttonName={'خرید اشتراک'} setShowModal={setShowBronzeModal} modalFunction={buySubscriptionBronze}><RegisterRowOrderModal/></MainModal> : null} 
+            {showSilverModal ? <MainModal w={'22%'} title={'خرید اشتراک نقره ای'} buttonName={'خرید اشتراک'} setShowModal={setShowSilverModal} modalFunction={buySubscriptionSilver} ><RegisterRowOrderModal/></MainModal> : null}
+            {showGoldModal ? <MainModal w={'22%'} title={'خرید اشتراک طلایی'} buttonName={'خرید اشتراک'} setShowModal={setShowGoldModal} modalFunction={buySubscriptionGold} ><RegisterRowOrderModal/></MainModal> : null}
+            {showDiamondModal ? <MainModal w={'22%'} title={'خرید اشتراک الماسی'} buttonName={'خرید اشتراک'} setShowModal={setShowDiamondModal} modalFunction={buySubscriptionDiamond} ><RegisterRowOrderModal/></MainModal> : null}
+            {showSpecialModal ? <MainModal w={'22%'} title={'خرید اشتراک ویژه'} buttonName={'ثبت درخواست'} setShowModal={setShowSpecialModal} modalFunction={buySubscriptionSpecial} ><RegisterRowSpecialModal/></MainModal> : null}
 
         </div>
     )

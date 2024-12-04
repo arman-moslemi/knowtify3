@@ -1,5 +1,6 @@
 import RightSmallGray from "../../../assets/icon/User/RightSmallGray";
 import LeftSmallGray from "../../../assets/icon/User/LeftSmallGray";
+import {WeblogBigBox, WeblogSmallBox} from "../../../components";
 
 const WeblogMain = (props) =>{
     return(
@@ -10,7 +11,18 @@ const WeblogMain = (props) =>{
                     <div className="w-[10px] h-[10px] rounded-full shadow-smallyellow bg-mainColor mr-[5px] ml-[10px]"></div>
                     <p className="font-IRANYekanExtra text-[30px] text-textColor">وبلاگ</p>
                 </div>
-                <div></div>
+                <div className="w-full pt-[22px] px-[40px] flex flex-wrap">
+                    <div className="w-[72%] ml-[2%] mb-10"><WeblogBigBox/></div>
+                    <div className="w-[26%] mb-10"><WeblogSmallBox/></div>
+                    <div className="w-[32%] ml-[2%] mb-10"><WeblogSmallBox/></div>
+                    <div className="w-[32%] ml-[2%] mb-10"><WeblogSmallBox/></div>
+                    <div className="w-[32%] mb-10"><WeblogSmallBox/></div>
+                    <div className="w-[32%] ml-[2%] mb-10"><WeblogSmallBox/></div>
+                    <div className="w-[32%] ml-[2%] mb-10"><WeblogSmallBox/></div>
+                    <div className="w-[32%] mb-10"><WeblogSmallBox/></div>
+                    <div className="w-[26%] ml-[2%]"><WeblogSmallBox/></div>
+                    <div className="w-[72%]"><WeblogBigBox/></div>
+                </div>
                 <div className="w-full flex justify-center mt-[59px]">
                     <button className="w-[25px] h-[25px] border-[1px] border-secondColor rounded-full ml-[7px] flex justify-center items-center"><RightSmallGray/></button>
                     <button className="w-[25px] h-[25px] border-[1px] border-secondColor rounded-full ml-[7px] flex justify-center items-center"><p className="text-[14px] text-gray2 font-IRANYekanBold">3</p></button>

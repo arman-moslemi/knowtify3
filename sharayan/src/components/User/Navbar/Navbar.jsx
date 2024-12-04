@@ -18,7 +18,7 @@ const Navbar = () => {
                 <div className="flex justify-start items-center mr-10">
             <Menu as="div" className="relative inline-block text-left ml-11">
       <div>
-        <Link   to={"/archive"} 
+        <Link   to={"/"} 
         className="inline-flex w-full justify-center items-center test  font-IRANYekanBold text-textColor  text-[20px] ">
          
          صفحه اصلی

@@ -3,7 +3,7 @@ import { Filter } from "../../components/Dashboard";
 import { AllMentions } from "../../components";
 const Mentions = () => {
   const [filterOpen, setFilterOpen] = useState(true); // وضعیت برای باز و بسته کردن فیلتر
-
+ 
   // تابع برای تغییر وضعیت filterOpen
   const toggleFilter = () => {
     setFilterOpen((prev) => !prev);
@@ -18,7 +18,7 @@ const Mentions = () => {
           filterOpen ? "col-span-5" : "col-span-11"
         }`}
       >
-      <AllMentions/>
+      <AllMentions />
       </div>
       <div
         className={` bg-white rounded-xl transition-all duration-300 ${

@@ -85,7 +85,7 @@ module.exports = {
         '3xl': '0px 2px 20px 0px rgba(105, 105, 105, 0.28)',
         'bigbox': '0px 4px 10px 0px rgba(0, 0, 0, 0.16)',
         'smallyellow': '0px 3px 16px 1px rgba(255, 199, 39, 0.27)',
-
+        'medium-shadow':'0 0 4px 0 rgba(0, 0, 0, 0.1), 0 4px 4px 0 rgba(0, 0, 0, 0.1)',
 
 
 

@@ -48,6 +48,7 @@ module.exports = {
       borderGray2: '#8196B663',
       lightRed:'rgba(232, 80, 91, 0.23)',
       borderGray3:'#EDEDED',
+      adminColor: '#395953',
 
       mainColor2: '#184548',
       nextColor: '#BD9F3F',

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Outlet } from "react-router-dom";
-import { Sidebar, DashbaordNavbar } from "../components/Dashboard";
+import { MainAdminSidebar, MainAdminNavbar } from "../components";
 
 const MainAdminLayout = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
@@ -13,7 +13,7 @@ const MainAdminLayout = () => {
     <>
       {/* Navbar */}
       <div className="relative z-10">
-        <DashbaordNavbar onMenuClick={toggleSidebar} />
+        <MainAdminNavbar onMenuClick={toggleSidebar} />
       </div>
 
       {/* Layout */}
@@ -28,10 +28,10 @@ const MainAdminLayout = () => {
           className="bg-secondColor h-full fixed top-0 right-0 z-20"
           style={{
             width: isSidebarOpen ? "280px" : "100px",
-            backgroundColor: "#2C3E50",
+            backgroundColor: "#395953",
           }}
         >
-          <Sidebar sideBarOpen={isSidebarOpen} />
+          <MainAdminSidebar sideBarOpen={isSidebarOpen} />
         </div>
 
         {/* Main Content */}

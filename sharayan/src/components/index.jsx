@@ -41,6 +41,8 @@ export {default as WeblogBigBox} from "./User/Weblog/WeblogBigBox";
 export {default as Artikel} from "./User/Artikel/Artikel";
 
 // admin
+export {default as MainAdminNavbar} from "./MainAdmin/Navbar/MainAdminNavbar";
+export {default as MainAdminSidebar} from "./MainAdmin/Sidebar/MainAdminSidebar";
 export {default as SystemUsers} from "./MainAdmin/SystemUsers/SystemUsers";
 export {default as SystemAdmins} from "./MainAdmin/SystemAdmins/SystemAdmins";
 

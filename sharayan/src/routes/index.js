@@ -122,8 +122,8 @@ export const router =createBrowserRouter([
         errorElement: <h3 className="text-center">Nothing !</h3>,
         children: [
             
-            { path: '/systemUsers', element: <SystemUsersPage /> },
-            { path: '/systemAdmins', element: <SystemAdminsPage /> }, 
+            { path: 'systemUsers', element: <SystemUsersPage /> },
+            { path: 'systemAdmins', element: <SystemAdminsPage /> }, 
         ]
     }
     

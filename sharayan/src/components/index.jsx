@@ -51,6 +51,7 @@ export {default as ButtonMain} from "./General/ButtonMain";
 export {default as SmallNews} from "./General/SmallNews";
 export {default as GroupNews} from "./General/GroupNews";
 export {default as WhyNews} from "./General/WhyNews";
+export {default as TableMain} from "./General/TableMain";
 
 //login
 export {default as Login} from "./User/Login/Login";

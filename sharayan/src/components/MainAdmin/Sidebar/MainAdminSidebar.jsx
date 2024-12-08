@@ -1,17 +1,15 @@
 import {useLocation, Link} from "react-router-dom";
+import { useState, useEffect } from "react";
+import { FaCaretDown } from "react-icons/fa";
+import { FaCaretUp } from "react-icons/fa";
+import { FaUsers } from "react-icons/fa";
 import WhiteLogo from "../../../assets/img/whiteLogo.png";
-import ButtonMain from "../../General/ButtonMain";
-import {
-    UpIcon,
-    ProjectIcon,
-    MentionsIcon,
-    AnalysisIcon,
-    CompareIcon,
-    PdfIcon,
-    ExcelIcon
-} from "../../../assets/icon";
+
 
 const MainAdminSidebar = ({sideBarOpen, props}) => {
+
+    const [texts, setTexts] = useState(false);
+
     const location = useLocation(); // دریافت مسیر فعلی
 
     const isActive = (path) => location.pathname === path; // بررسی لینک فعال
@@ -38,119 +36,158 @@ const MainAdminSidebar = ({sideBarOpen, props}) => {
                                 content: "''"
                             }}></span>
                         )}
+                        <FaUsers  fill="#fff" size={'25'}/>
                         <span
-                            className={`text-white font-IRANYekanMedium `}>
+                            className={`text-white font-IRANYekanMedium mr-[10px] ${sideBarOpen
+                                ? "block"
+                                : "hidden"} `}>
                             کاربران سامانه
                         </span>
                     </Link>
                 </li>
                 <li>
                 <Link
-                        to="/dashboard/mentions"
+                        to="/mainAdmin/systemAdmins"
                         className="relative flex items-center my-[10px] pr-6 py-4">
-                        {isActive("/dashboard/mentions") && (
+                        {isActive("/mainAdmin/systemAdmins") && (
                             <span
                                 className="absolute right-0 top-0 h-full w-[8px] bg-mainColor rounded-l-[20px]"
                                 style={{
                                 content: "''"
                             }}></span>
                         )}
+                        <FaUsers  fill="#fff" size={'25'}/>
                         <span
-                            className={`text-white font-IRANYekanMedium }`}>
-                            منشن‌ها
+                            className={`text-white font-IRANYekanMedium mr-[10px] ${sideBarOpen
+                                ? "block"
+                                : "hidden"} `}>
+                            ادمین‌ها
                         </span>
                     </Link>
                 </li>
                 <li>
                 <Link
-                        to="/dashboard/analysis"
+                        to="/mainAdmin/systemUserss"
                         className="relative flex items-center my-[10px] pr-6 py-4">
-                        {isActive("/dashboard/analysis") && (
+                        {isActive("/mainAdmin/systemUserss") && (
                             <span
                                 className="absolute right-0 top-0 h-full w-[8px] bg-mainColor rounded-l-[20px]"
                                 style={{
                                 content: "''"
                             }}></span>
                         )}
-                        <AnalysisIcon fill="#fff" width="25px" height="25px"/>
+                        <FaUsers  fill="#fff" size={'25'}/>
                         <span
-                            className={`text-white font-IRANYekanMedium mr-4 ${sideBarOpen
-                            ? "block"
-                            : "hidden"}`}>
-                            آنالیزها
+                            className={`text-white font-IRANYekanMedium mr-[10px] ${sideBarOpen
+                                ? "block"
+                                : "hidden"} `}>
+                            اشتراک‌ها
                         </span>
                     </Link>
                 </li>
                 <li>
-                <Link
-                        to="/dashboard/compare"
-                        className="relative flex items-center my-[10px] pr-6 py-4">
-                        {isActive("/dashboard/compare") && (
+                <div
+                        className="relative  ">
+                        
+                        <button onClick={()=>setTexts(!texts)} className="flex justify-between items-center w-full pr-6 pt-4 pb-2 pl-3" >
+                            <div className="flex">
+                                <FaUsers  fill="#fff" size={'25'}/>
+                                <p className={`text-white font-IRANYekanMedium mr-[10px] ${sideBarOpen
+                                ? "block"
+                                : "hidden"} `}>متن‌ها</p>
+                            </div>
+                            {texts === true ?
+                            <FaCaretUp  fill="#fff"/>
+                            :
+                            <FaCaretDown fill="#fff"/>
+                            }
+                        </button>
+                        {texts === true ? 
+                        <ul>
+                            <li>
+                            <Link
+                            to="/mainAdmin/systemUsers"
+                            className="relative flex items-center  pr-12 pt-4 pb-2">
+                            {isActive("/mainAdmin/systemUsers") && (
                             <span
                                 className="absolute right-0 top-0 h-full w-[8px] bg-mainColor rounded-l-[20px]"
                                 style={{
                                 content: "''"
                             }}></span>
-                        )}
-                        <CompareIcon fill="#fff" width="25px" height="25px"/>
-                        <span
-                            className={`text-white font-IRANYekanMedium mr-4 ${sideBarOpen
-                            ? "block"
-                            : "hidden"}`}>
-                            مقایسه
-                        </span>
-                    </Link>
+                            )}
+                            <span
+                            className={`text-white font-IRANYekanMedium mr-[10px] ${sideBarOpen
+                                ? "block"
+                                : "hidden"} `}>
+                            درباره ما 
+                            </span>
+                            </Link>
+                            </li>
+                            <li>
+                            <Link
+                            to="/mainAdmin/systemUsers"
+                            className="relative flex items-center  pr-12 py-2">
+                            {isActive("/mainAdmin/systemUsers") && (
+                            <span
+                                className="absolute right-0 top-0 h-full w-[8px] bg-mainColor rounded-l-[20px]"
+                                style={{
+                                content: "''"
+                            }}></span>
+                            )}
+                            <span
+                            className={`text-white font-IRANYekanMedium mr-[10px] ${sideBarOpen
+                                ? "block"
+                                : "hidden"} `}>
+                            تماس با ما 
+                            </span>
+                            </Link>
+                            </li>
+                            <li>
+                            <Link
+                            to="/mainAdmin/systemUsers"
+                            className="relative flex items-center  pr-12 py-2">
+                            {isActive("/mainAdmin/systemUsers") && (
+                            <span
+                                className="absolute right-0 top-0 h-full w-[8px] bg-mainColor rounded-l-[20px]"
+                                style={{
+                                content: "''"
+                            }}></span>
+                            )}
+                            <span
+                            className={`text-white font-IRANYekanMedium mr-[10px] ${sideBarOpen
+                                ? "block"
+                                : "hidden"} `}>
+                            محتوای بخش اول 
+                            </span>
+                            </Link>
+                            </li>
+                            <li>
+                            <Link
+                            to="/mainAdmin/systemUsers"
+                            className="relative flex items-center  pr-12 py-2">
+                            {isActive("/mainAdmin/systemUsers") && (
+                            <span
+                                className="absolute right-0 top-0 h-full w-[8px] bg-mainColor rounded-l-[20px]"
+                                style={{
+                                content: "''"
+                            }}></span>
+                            )}
+                            <span
+                            className={`text-white font-IRANYekanMedium mr-[10px] ${sideBarOpen
+                                ? "block"
+                                : "hidden"} `}>
+                            خدمات 
+                            </span>
+                            </Link>
+                            </li>
+                        </ul>
+                        :
+                        null
+                        }
+                    </div>
                 </li>
             </ul>
-            <hr className="border-b border-b-borderGray mb-4"/>
-            <span
-                className={`text-white font-IRANYekanBold mt-4 mx-4 ${sideBarOpen
-                ? "block"
-                : "hidden"}`}>
-                گزارش‌ها
-            </span>
-            <ul className="">
-                <li>
-                <Link
-                        to="/dashboard/pdf"
-                        className="relative flex items-center my-[10px] pr-6 py-4">
-                        {isActive("/dashboard/pdf") && (
-                            <span
-                                className="absolute right-0 top-0 h-full w-[8px] bg-mainColor rounded-l-[20px]"
-                                style={{
-                                content: "''"
-                            }}></span>
-                        )}
-                        <PdfIcon fill="#fff" width="25px" height="25px"/>
-                        <span
-                            className={`text-white font-IRANYekanMedium mr-4 ${sideBarOpen
-                            ? "block"
-                            : "hidden"}`}>
-                            گزارش با فرمت PDF
-                        </span>
-                    </Link>
-                </li>
-                <li>
-                <Link
-                        to="/dashboard/excel"
-                        className="relative flex items-center my-[10px] pr-6 py-4">
-                        {isActive("/dashboard/excel") && (
-                            <span
-                                className="absolute right-0 top-0 h-full w-[8px] bg-mainColor rounded-l-[20px]"
-                                style={{
-                                content: "''"
-                            }}></span>
-                        )}
-                        <ExcelIcon fill="#fff" width="25px" height="25px"/>
-                        <span
-                            className={`text-white font-IRANYekanMedium mr-4 ${sideBarOpen
-                            ? "block"
-                            : "hidden"}`}>
-                            گزارش با فرمت Excel
-                        </span>
-                    </Link>
-                </li>
-            </ul>
+            
         </div>
     );
 };

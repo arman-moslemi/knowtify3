@@ -1,7 +1,7 @@
 import Logo from "../../../assets/icon/User/Logo"
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 import { ChevronDownIcon } from '@heroicons/react/20/solid'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import {ButtonMain} from "../../../components"
 
 const Navbar = () => {
@@ -9,7 +9,7 @@ const Navbar = () => {
     function classNames(...classes) {
         return classes.filter(Boolean).join(' ')
       }
-
+let navigate=useNavigate();
 
     return(
         <div className="h-[100px] px-[50px] py-[24px] flex justify-between items-center shadow-navbar">
@@ -196,7 +196,7 @@ const Navbar = () => {
                 <a href="" className="text-[25px] font-IRANYekanExtra text-mainColor mr-2 border-b-[2px] border-mainColor border-dashed">نسخه دمو</a>
             </div>
             <div className="flex justify-start items-center">
-                <a  href="/registration" className="w-[120px] h-[40px] ml-2"><ButtonMain color={'secondColor'}>ثبت نام</ButtonMain></a>
+                <a   className="w-[120px] h-[40px] ml-2"><ButtonMain btFunction={()=>navigate("registration")} color={'secondColor'}>ثبت نام</ButtonMain></a>
                 <div className="w-[120px] h-[40px]"><ButtonMain>ورود</ButtonMain></div>
             </div>
         </div>

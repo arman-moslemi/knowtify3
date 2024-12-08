@@ -18,7 +18,7 @@ const MentionCard = ({
     like,
     share,
     onDelete,
-    
+    isSelected, onSelect 
 }) => {
     // وضعیت لایک
     const [isLiked, setIsLiked] = useState(false);
@@ -184,6 +184,8 @@ const MentionCard = ({
                 </div>
                 <div className="flex items-center mr-4">
                 <input
+                checked={isSelected}
+                onChange={(e) => onSelect(e.target.checked)}
                     type="checkbox"
                     id="checkbox1"
                     className=" h-4 w-4 text-[#c1c1c1] border-midGray rounded focus:ring-2 focus:ring-blue-500"

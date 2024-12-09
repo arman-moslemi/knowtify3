@@ -13,6 +13,7 @@ import SetupProject from "../pages/UserPanel/SetupProject";
 import DashboardLayout from "../layout/DashboardLayout";
 import Projects from "../pages/UserPanel/Projects";
 import Mentions from "../pages/UserPanel/Mentions";
+import ProjectSetting from "../pages/UserPanel/ProjectSetting";
 export const router =createBrowserRouter([
     {
         path: "/",
@@ -114,6 +115,7 @@ export const router =createBrowserRouter([
             
             { path: 'projects', element: <Projects /> },
             { path: 'mentions', element: <Mentions /> }, 
+            { path:'projectSetting',element :<ProjectSetting/>}
         ]
     },
     {

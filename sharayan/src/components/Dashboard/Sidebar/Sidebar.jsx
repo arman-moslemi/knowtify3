@@ -31,7 +31,9 @@ const Sidebar = ({sideBarOpen, props}) => {
                     <ButtonMain text="14">
                         <div className="flex items-center justify-center">
                             <UpIcon/>
+                            <p className="text-[16px]">
                             ارتقا
+                            </p>
                         </div>
                     </ButtonMain>
                 </div>

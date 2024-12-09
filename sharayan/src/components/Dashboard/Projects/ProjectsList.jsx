@@ -1,0 +1,151 @@
+import { ProjectIcon } from "../../../assets/icon";
+import {ButtonMain,MainModal} from "../../../components";
+import { FaEye,FaTrash, FaCog } from "react-icons/fa";
+import {useState} from "react"
+const ProjectsList = ({props}) =>{
+    const [isModalOpen, setIsModalOpen] = useState(false); // مدیریت نمایش مودال
+    const [selectedRowIndex, setSelectedRowIndex] = useState(null); // ذخیره ایندکس ردیف انتخاب شده
+ 
+    const [tableData,setTableData] = useState ([
+        { listNumber: "1",
+        projectName: "دیجی‌کالا",
+        keyWord: "دیجی‌کالا،هدست،هندزفری،خرید تجهیزات هوشمند",
+        action: null
+        },
+        { listNumber: "2",
+        projectName: "انتخاب شورای شهر تهران",
+        keyWord: "انتخابات شورای شهر،کاندیدای شورای شهر",
+        action:null
+        },
+        
+    ]);
+    tableData.forEach((row, index) => {
+        row.action = (
+            <div className="flex items-center">
+                <div
+                    className="w-[40px] h-[40px] rounded-full flex items-center justify-center align-middle bg-eyeBg mx-1 hover:cursor-pointer"
+                >
+                    <FaEye fill="#27debf" fontSize={20} />
+                </div>
+                <div
+                    className="w-[40px] h-[40px] rounded-full flex items-center justify-center align-middle bg-cogBg mx-1 hover:cursor-pointer"
+                >
+                    <FaCog fill="#ffc727" fontSize={20} />
+                </div>
+                <div
+                    onClick={() => handleDeleteClick(index)}// فراخوانی تابع هنگام کلیک
+                    className="w-[40px] h-[40px] rounded-full flex items-center justify-center align-middle bg-trashBg mx-1 hover:cursor-pointer"
+                >
+                    <FaTrash fill="#ff0012" fontSize={20} />
+                </div>
+            </div>
+        );
+    });
+      // تابع باز کردن مودال
+      const handleDeleteClick = (index) => {
+        setSelectedRowIndex(index); // ذخیره ایندکس ردیف انتخاب‌شده
+        setIsModalOpen(true); // باز کردن مودال
+    };
+
+    const deleteRow = () => {
+        if (selectedRowIndex !== null) {
+            setTableData((prevData) =>
+                prevData
+                    .filter((_, index) => index !== selectedRowIndex) // حذف ردیف
+                    .map((row, index) => ({ ...row, listNumber: (index + 1).toString() })) // بازتنظیم شماره‌ها
+            );
+        }
+        closeModal(); // بستن مودال
+    };
+
+    // تابع بستن مودال
+    const closeModal = () => {
+        setIsModalOpen(false);
+        setSelectedRowIndex(null); // ریست اطلاعات ردیف انتخاب شده
+    };
+    return(
+        <>
+        <div className="flex items-center justify-between p-[20px] border-b border-b-filterGray border-dashed">
+            <div className="flex items-center">
+                <ProjectIcon width="25px" height="25px" fill="#2e3f59" />
+                <span className="pageTitle">پروژه‌ها</span>
+            </div>
+            <div className="w-[145px] h-[35px]">
+                <ButtonMain >
+                   <p className="text-[16px]">
+                   + تعریف پروژه
+                   </p>
+                </ButtonMain>
+            </div>
+            
+        </div>
+        <div className="overflow-x-auto w-[96%] mx-auto my-[20px] rounded-lg border border-[#f1f1f3]" >
+            <table className="table-auto w-full border-collapse  ">
+                
+                <thead className="">
+                    <tr>
+                        <th className="w-1/12 border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-right text-base font-IRANYekanExtra text-secondColor">ردیف</th>
+                        <th className="w-3/12 border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-right text-base font-IRANYekanExtra text-secondColor">عنوان پروژه</th>
+                        <th className="w-6/12 border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-right text-base font-IRANYekanExtra text-secondColor">کلمات کلیدی</th>
+                        <th className="w-2/12 border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-center text-base font-IRANYekanExtra text-secondColor">عملیات</th>
+                    </tr>
+                </thead>
+                {/* بدنه جدول */}
+                <tbody>
+                    {tableData.map((row, index) => (
+                        <tr
+                            key={index}
+                            className={`${
+                                index % 2 === 0 ? "bg-white" : "bg-gray-50"
+                            } last:border-b-0 border-b border-dashed border-[#f1f1f3]`}
+                        >
+                            <td className=" px-4 py-[20px]  text-right text-sm font-IRANYekanMedium">
+                                {row.listNumber}
+                            </td>
+                            <td className=" px-4 py-[20px]  text-right text-sm font-IRANYekanMedium">
+                                {row.projectName}
+                            </td>
+                            <td className=" px-4 py-[20px]  text-right text-sm font-IRANYekanMedium">
+                                {row.keyWord}
+                            </td>
+                            <td className=" px-4 py-[20px]  text-right text-sm font-IRANYekanMedium">
+                                {row.action}
+                            </td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
+            {/* مودال حذف */}
+            {isModalOpen && (
+                <MainModal w={"10%"}
+                title={"تأیید حذف"}
+                setShowModal={setIsModalOpen}
+                buttonName={null}>
+                    <div className="text-center">
+                        <p className="text-center text-black font-IRANYekanMedium my-4">
+                            آیا مطمئن هستید که می‌خواهید این ردیف را حذف کنید؟
+                        </p>
+                       
+                        <div className="flex justify-center space-x-4">
+                            <button
+                                className="bg-redBg text-white px-4 py-2 rounded-md font-IRANYekanBold mx-2"
+                                onClick={deleteRow}
+                            >
+                                حذف
+                            </button>
+                            <button
+                                className="bg-gray-300 text-black px-4 py-2 rounded-md font-IRANYekanBold mx-2"
+                                onClick={closeModal}
+                            >
+                                لغو
+                            </button>
+                        </div>
+                    </div>
+                </MainModal>
+            )}
+        </>
+    )
+}
+
+export default ProjectsList;

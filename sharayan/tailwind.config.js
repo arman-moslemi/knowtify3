@@ -64,7 +64,10 @@ module.exports = {
       tripDone:'#FFBD14',
       linkBlue: '#0889A5',
       navyBlue:"#0D296E",
-      inputBorder:'rgba(129, 150, 182, 0.39)',     
+      inputBorder:'rgba(129, 150, 182, 0.39)', 
+      eyeBg:'rgba(1, 206, 219, 0.24)',    
+      cogBg:'rgba(255, 199, 39, 0.33)',
+      trashBg:'rgba(232, 80, 91, 0.23)',
     },
     fontFamily: {
       IRANYekanExtra :["IRANYekanExtra","sans-serif"],
@@ -87,8 +90,8 @@ module.exports = {
         'bigbox': '0px 4px 10px 0px rgba(0, 0, 0, 0.16)',
         'smallyellow': '0px 3px 16px 1px rgba(255, 199, 39, 0.27)',
         'medium-shadow':'0 0 4px 0 rgba(0, 0, 0, 0.1), 0 4px 4px 0 rgba(0, 0, 0, 0.1)',
-
-
+        'button-yellow' : '0 3px 16px 1px rgba(255, 199, 39, 0.27)',
+        
 
 
         '4xl': '6px 6px 0px 0px rgba(255, 255, 255, 1)',

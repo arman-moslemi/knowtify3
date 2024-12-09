@@ -27,3 +27,4 @@ export {default as FillHeart} from "./dashboard/FillHeart";
 export {default as Comment} from "./dashboard/comment";
 export {default as Like} from "./dashboard/like";
 export {default as Share} from "./dashboard/Share";
+export {default as Keyword} from "./dashboard/Keyword";

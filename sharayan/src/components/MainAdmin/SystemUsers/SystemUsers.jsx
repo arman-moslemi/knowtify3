@@ -3,6 +3,9 @@ import {ButtonMain, TableMain} from "../../../components";
 import { useState } from 'react'
 import {  Listbox, ListboxButton, ListboxOption, ListboxOptions } from '@headlessui/react'
 import SelectBoxIcon from '../../../assets/icon/User/SelectBoxIcon'
+import {MainModal, SystemUsersEditModal} from '../../../components'
+
+
 
 
 const subscriptionType = [
@@ -48,10 +51,47 @@ const remainingSubscriptionTime = [
 
 const titleRow = ["نام و نام خانوادگی","نام شرکت","اشتراک-زمان باقی مانده","شماره تماس","آدرس ایمیل","عملیات"];
 
+const list = [
+  {
+    id: "1",
+    name: "ایمان ایمانی",
+    companyName: "توسعه هوشمند ورنا ایرانیان",
+    timeRemaining: "برنزی - 12 روز",
+    mobileNumber: "09120569369",
+    email: "info@cokatex.com",
+  },
+  {
+    id: "2",
+    name: "ایمان ایمانی",
+    companyName: "توسعه هوشمند ورنا ایرانیان",
+    timeRemaining: "برنزی - 12 روز",
+    mobileNumber: "09120569369",
+    email: "info@cokatex.com",
+  },  
+  ];
+  
+
 const SystemUsers = () =>{
 
+    const [showDetailModal, setShowDetailModal] = useState(false);
+    const [showEditModal, setShowEditModal] = useState(false);
+    const [showDeleteModal, setShowDeleteModal] = useState(false);
+    const [showWarningModal, setShowWarningModal] = useState(false);
     const [selectedSubscriptionType, setSelectedSubscriptionType] = useState("")
     const [selectedRemainingSubscriptionTime, setSelectedRemainingSubscriptionTime] = useState("")
+
+    const detailModalFunction = () => {
+      setShowDetailModal(false);
+    }
+    const editModalFunction = () => {
+      setShowEditModal(false);
+    }
+    const deleteModalFunction = () => {
+      setShowDeleteModal(false);
+    }
+    const warningModalFunction = () => {
+      setShowWarningModal(false);
+    }
 
     return(
         <div className="px-5">
@@ -144,17 +184,23 @@ const SystemUsers = () =>{
                         </Listbox>
                         </div>
                         <div className="w-[107px] h-[40px]">
-                        <ButtonMain><p className="text-[15px] font-IRANYekanExtra">پشتیبان گیری</p></ButtonMain>
+                        <ButtonMain btFunction={()=>setShowWarningModal(true)}><p className="text-[15px] font-IRANYekanExtra">پشتیبان گیری</p></ButtonMain>
                         </div>
 
                     </div>
 
                 </div>
                 <div className="pt-[20px] px-[15px] pb-[100px]">
-                    <TableMain titleRow={titleRow} chek={true}/>
+                    <TableMain tableName={'users'} titleRow={titleRow} list={list} chek={true}
+                    setShowDetailModal={setShowDetailModal} setShowEditModal={setShowEditModal} setShowDeleteModal={setShowDeleteModal}/>
                 </div>
 
             </div>
+
+            {showDetailModal ? <MainModal w={'22%'} title={'x'} buttonName={'x'} setShowModal={setShowDetailModal} modalFunction={detailModalFunction}><p>slm</p></MainModal> : null} 
+            {showEditModal ? <MainModal w={'40%'} title={'ویرایش کاربر'} buttonName={'ویرایش'} setShowModal={setShowEditModal} modalFunction={editModalFunction} ><SystemUsersEditModal/></MainModal> : null}
+            {showDeleteModal ? <MainModal title={'حذف کاربر'} buttonName={'حذف'} setShowModal={setShowDeleteModal} modalFunction={deleteModalFunction} ><div className="flex justify-center items-center pt-[20px] pb-[28px]"><p className="font-IRANYekanBold text-[15px] text-secondColor">آیا از حذف کاربر انتخاب شده مطمئن هستید؟</p></div></MainModal> : null}
+            {showWarningModal ? <MainModal title={'هشدار'} setShowModal={setShowWarningModal} modalFunction={warningModalFunction} ><div className="flex justify-center items-center pt-[20px] pb-[28px]"><p className="font-IRANYekanBold text-[15px] text-secondColor">ابتدا حداقل یک کاربر را انتخاب کنید</p></div></MainModal> : null}
         </div>
     )
 }

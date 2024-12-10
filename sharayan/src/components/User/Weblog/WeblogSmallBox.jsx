@@ -13,7 +13,7 @@ const WeblogSmallBox = (props) =>{
                     <p className="font-IRANYekanMedium text-[14px] mb-5">تاریخ پیش فرض</p>
                     <p className="font-IRANYekanExtra text-[20px] mb-5">تایتل شماره پیش فرض</p>
                 </div>
-                <Link to={'/artikel'}><div className="flex justify-end items-center">
+                <Link to={'/article'}><div className="flex justify-end items-center">
                     <p className="font-IRANYekanMedium text-[14px] ml-4">ادامه مطلب</p>
                     <ArrowLeft/>
                 </div></Link>

@@ -14,7 +14,7 @@ const WeblogBigBox = (props) =>{
                     است .
                 </p>
                 </div>
-                <Link to={'/artikel'}><div className="w-full flex justify-end items-center">
+                <Link to={'/article'}><div className="w-full flex justify-end items-center">
                     <p className="font-IRANYekanMedium text-[14px] ml-4">ادامه مطلب</p>
                     <div><ArrowLeft/></div>
                 </div></Link>

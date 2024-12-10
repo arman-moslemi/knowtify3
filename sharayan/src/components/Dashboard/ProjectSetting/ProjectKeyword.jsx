@@ -1,5 +1,5 @@
 import {Keyword} from "../../../assets/icon";
-import {ButtonMain, MainModal} from "../.."
+import {ButtonMain, MainModal} from "../../../components"
 import {useState} from "react";
 import {FaPen} from "react-icons/fa";
 import {InputWithIcon} from "../../General";
@@ -19,6 +19,7 @@ const ProjectKeyword = () => {
         setsuccessAddModal] = useState(false);
     const [successEditModal,
         setsuccessEditModal] = useState(false);
+        const [error, setError] = useState(false);
     const openAddModal = () => {
 
         setAddModalOpen(true);
@@ -42,15 +43,16 @@ const ProjectKeyword = () => {
     }
 
     const handleAddTag = () => {
-        if (newTag.trim()) {
-            setTags((prevTags) => [
-                ...prevTags,
-                newTag.trim()
-            ]); // اضافه کردن مقدار جدید
-            setNewTag(""); // پاک کردن مقدار اینپوت
-            closeAddModal(); // بستن مودال
-            setsuccessAddModal(true);
+        if (!newTag.trim()) {
+            setError(true);
+            return;
         }
+    
+        setTags((prevTags) => [...prevTags, newTag.trim()]); // اضافه کردن مقدار جدید
+        setNewTag(""); // پاک کردن مقدار اینپوت
+        setError(""); // پاک کردن پیام ارور
+        closeAddModal(); // بستن مودال
+        setsuccessAddModal(true);
     };
     const handleEditTag = () => {
         if (newTag.trim() && selectedTagIndex !== null) {
@@ -113,10 +115,16 @@ const ProjectKeyword = () => {
                 buttonName={null}>
                 <div className="text-center">
                     <InputWithIcon
-                        value={newTag}
-                        onChange={(e) => setNewTag(e.target.value)}
-                        marginBlock="10px"
-                        placeholder="کلمه کلیدی را اینجا بنویسید"/>
+                         value={newTag}
+                         onChange={(e) => {
+                             setNewTag(e.target.value);
+                             if (error) {
+                                 setError(false); // پاک کردن ارور در هنگام تایپ
+                             }
+                         }}
+                         marginBlock="10px"
+                         placeholder="کلمه کلیدی را اینجا بنویسید"
+                         error={ error ? "لطفا کلمه کلیدی خود را وارد کنید" : ""}/>
 
                     <div className="flex justify-center space-x-4 mt-6 items-center">
                         <button

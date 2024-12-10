@@ -19,6 +19,7 @@ const ProjectIncludeKeyword = () => {
         setsuccessAddModal] = useState(false);
     const [successEditModal,
         setsuccessEditModal] = useState(false);
+        const [error, setError] = useState(false);
     const openAddModal = () => {
 
         setAddModalOpen(true);
@@ -41,16 +42,18 @@ const ProjectIncludeKeyword = () => {
         setEditModalOpen(false);
     }
 
+   
     const handleAddTag = () => {
-        if (newTag.trim()) {
-            setTags((prevTags) => [
-                ...prevTags,
-                newTag.trim()
-            ]); // اضافه کردن مقدار جدید
-            setNewTag(""); // پاک کردن مقدار اینپوت
-            closeAddModal(); // بستن مودال
-            setsuccessAddModal(true);
+        if (!newTag.trim()) {
+            setError(true);
+            return;
         }
+    
+        setTags((prevTags) => [...prevTags, newTag.trim()]); // اضافه کردن مقدار جدید
+        setNewTag(""); // پاک کردن مقدار اینپوت
+        setError(""); // پاک کردن پیام ارور
+        closeAddModal(); // بستن مودال
+        setsuccessAddModal(true);
     };
     const handleEditTag = () => {
         if (newTag.trim() && selectedTagIndex !== null) {
@@ -69,7 +72,7 @@ const ProjectIncludeKeyword = () => {
                 <div className="flex items-center ">
                     <Keyword/>
                     <span className="font-IRANYekanExtra text-[15px] text-secondColor mr-2">
-                        کلمات کلیدی اصلی
+                        این کلمات را شامل شود
 
                     </span>
 
@@ -84,9 +87,7 @@ const ProjectIncludeKeyword = () => {
             </div>
             <p
                 className="font-IRANYekanMedium text-sm leading-6 text-black p-[20px] text-justify">
-                کلمات کلیدی اصلی کلمات یا عبارتی است که پروژه شما به‌طور خاص برای آن داده‌ها یا
-                اطلاعات را جمع‌آوری می‌کند. این کلمه یا عبارت معمولاً نمایانگر موضوع اصلی یا
-                محتوای خاصی است که شما می‌خواهید در طول پروژه‌تان به‌طور متمرکز روی آن کار کنید.
+                 کلمات کلیدی تکمیلی - تمامی این کلمات باید به‌طور همزمان وجود داشته باشند تا اطلاعات موردنظر جمع‌آوری شوند !
 
             </p>
             <div className="flex flex-wrap p-[20px]">
@@ -108,15 +109,22 @@ const ProjectIncludeKeyword = () => {
         addModalOpen && (
             <MainModal
                 w={"22%"}
-                title={"افزودن کلمه کلیدی"}
+                title={"این کلمات را شامل شود"}
                 setShowModal={setAddModalOpen}
                 buttonName={null}>
                 <div className="text-center">
                     <InputWithIcon
                         value={newTag}
-                        onChange={(e) => setNewTag(e.target.value)}
+                        onChange={(e) => {
+                            setNewTag(e.target.value);
+                            if (error) {
+                                setError(false); // پاک کردن ارور در هنگام تایپ
+                            }
+                        }}
                         marginBlock="10px"
-                        placeholder="کلمه کلیدی را اینجا بنویسید"/>
+                        placeholder="کلمه کلیدی را اینجا بنویسید"
+                        error={ error ? "لطفا کلمه کلیدی خود را وارد کنید" : ""}
+                     />
 
                     <div className="flex justify-center space-x-4 mt-6 items-center">
                         <button

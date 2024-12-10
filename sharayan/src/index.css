@@ -116,3 +116,19 @@ font-size: 12px;
   margin-right:10px;
   margin-left:5px;
 }
+@keyframes fadeInSlide {
+  0% {
+		transform: scale(0.5);
+	}
+
+	100% {
+		transform: scale(1);
+	}
+}
+
+
+
+.modal-success {
+  animation: fadeInSlide 2s ease 0s 1 normal forwards;
+}
+

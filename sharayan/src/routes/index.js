@@ -1,5 +1,5 @@
 import { createBrowserRouter } from "react-router-dom";
-import { Main, RegistrationPage, ServicePage, ContactUsPage, AboutUsPage, WeblogPage, ArtikelPage } from "../components";
+import { Main, RegistrationPage, ServicePage, ContactUsPage, AboutUsPage, WeblogPage, ArticlePage } from "../components";
 import { SystemAdminsPage, SystemUsersPage } from "../components";
 import Layout from "../layout/Layout";
 import MainAdminLayout from "../layout/MainAdminLayout";
@@ -14,6 +14,7 @@ import DashboardLayout from "../layout/DashboardLayout";
 import Projects from "../pages/UserPanel/Projects";
 import Mentions from "../pages/UserPanel/Mentions";
 import ProjectSetting from "../pages/UserPanel/ProjectSetting";
+import PdfReport from "../pages/UserPanel/PdfReport";
 export const router =createBrowserRouter([
     {
         path: "/",
@@ -53,8 +54,8 @@ export const router =createBrowserRouter([
              
             },
             {
-                path:'/artikel',
-                element:<ArtikelPage/>,
+                path:'/article',
+                element:<ArticlePage/>,
              
             }
 
@@ -115,7 +116,8 @@ export const router =createBrowserRouter([
             
             { path: 'projects', element: <Projects /> },
             { path: 'mentions', element: <Mentions /> }, 
-            { path:'projectSetting',element :<ProjectSetting/>}
+            { path:'projectSetting',element :<ProjectSetting/>},
+            { path:'pdfReport',element :<PdfReport/>}
         ]
     },
     {

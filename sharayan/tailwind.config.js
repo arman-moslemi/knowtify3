@@ -109,6 +109,7 @@ module.exports = {
         'price-shadow':'0px 0px 50px rgba(24, 69, 72, 0.4)',
         'login-box':' 0 2px 50px 0 rgba(0, 0, 0, 0.07)',
         'dropbox-shadow' : '0 1px 30px 5px rgba(166, 166, 166, 0.15), 0 1px 30px 5px rgba(166, 166, 166, 0.15)',
+        'grid-shadow':'0 2px 22px 0 rgba(0, 0, 0, 0.07)',
       },
       backgroundImage: {
         'ThingPic1-bg': "url('./assets/img/UserImg/ThingPic1.png')", 

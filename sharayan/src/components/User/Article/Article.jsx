@@ -1,6 +1,6 @@
 import Pic1 from "../../../assets/icon/User/MainCenterPic1";
 
-const Artikel = () =>{
+const Article = () =>{
     return(
     <div  className="pt-[74px] pb-[205px] px-[50px]">
         <div className="pt-[18px] pb-[54px] rounded-[5px] shadow-bigbox">
@@ -23,4 +23,4 @@ const Artikel = () =>{
     )
 }
 
-export default Artikel;
+export default Article;

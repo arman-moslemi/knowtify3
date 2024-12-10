@@ -1,5 +1,5 @@
 
-import { ProjectName,ProjectKeyword,ProjectIncludeKeyword } from "../../components/Dashboard";
+import { ProjectName,ProjectKeyword,ProjectIncludeKeyword,ProjectExcludeKeyword,ProjectSelectSource } from "../../components/Dashboard";
 const ProjectSetting = () =>{
 
     return(
@@ -8,6 +8,8 @@ const ProjectSetting = () =>{
             <ProjectName/>
             <ProjectKeyword/>
             <ProjectIncludeKeyword/>
+            <ProjectExcludeKeyword/>
+            <ProjectSelectSource/>
         </div>
         </>
     )

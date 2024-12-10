@@ -28,3 +28,9 @@ export {default as Comment} from "./dashboard/comment";
 export {default as Like} from "./dashboard/like";
 export {default as Share} from "./dashboard/Share";
 export {default as Keyword} from "./dashboard/Keyword";
+export {default as JenderIcon} from "./dashboard/Jender";
+export {default as GroupIcon} from "./dashboard/GroupIcon";
+export {default as HashtagIcon} from "./dashboard/HashtagIcon";
+export {default as CloudIcon} from "./dashboard/CloudIcon";
+export {default as ImgIcon} from "./dashboard/ImgIcon";
+

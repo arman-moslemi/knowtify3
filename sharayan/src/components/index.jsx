@@ -44,6 +44,7 @@ export {default as Article} from "./User/Article/Article";
 export {default as MainAdminNavbar} from "./MainAdmin/Navbar/MainAdminNavbar";
 export {default as MainAdminSidebar} from "./MainAdmin/Sidebar/MainAdminSidebar";
 export {default as SystemUsers} from "./MainAdmin/SystemUsers/SystemUsers";
+export {default as SystemUsersEditModal} from "./MainAdmin/SystemUsers/SystemUsersEditModal";
 export {default as SystemAdmins} from "./MainAdmin/SystemAdmins/SystemAdmins";
 
 // General
@@ -52,6 +53,7 @@ export {default as SmallNews} from "./General/SmallNews";
 export {default as GroupNews} from "./General/GroupNews";
 export {default as WhyNews} from "./General/WhyNews";
 export {default as TableMain} from "./General/TableMain";
+export {default as InputWithIcon} from "./General/InputWithIcon";
 
 //login
 export {default as Login} from "./User/Login/Login";

@@ -49,6 +49,10 @@ module.exports = {
       lightRed:'rgba(232, 80, 91, 0.23)',
       borderGray3:'#EDEDED',
       adminColor: '#395953',
+      bgDarkGray: 'rgba(46, 63, 89, 0.1)',
+      bgButtonYellow: 'rgba(255, 199, 39, 0.33)',
+      bgButtonRed: 'rgba(232, 80, 91, 0.23)',
+      bgDarkRed: 'rgba(255, 0, 18, 1)',
 
       mainColor2: '#184548',
       nextColor: '#BD9F3F',
@@ -105,6 +109,8 @@ module.exports = {
 
         'newsBoxShadow':'0px 2px 20px rgba(105, 105, 105, 0.28)',
         'yellowShadow':'0px 0px 8px rgba(224, 193, 93, 0.69)',
+        'greenShadow': '0px 3px 16px 1px rgba(105, 167, 156, 0.25)',
+        'redShadow': '0px 3px 16px 1px rgba(255, 0, 18, 0.56)',
         'white-shadow':'0px 2px 20px rgba(105, 105, 105, 0.28)',
         'price-shadow':'0px 0px 50px rgba(24, 69, 72, 0.4)',
         'login-box':' 0 2px 50px 0 rgba(0, 0, 0, 0.07)',

@@ -7,7 +7,7 @@ const MainModal = (props) => {
           <div
             className="justify-center items-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none"
           >
-            <div className={`relative ${props.w === '22%' ? "w-[23%]" : "w-[30%]" }  my-5 mx-auto `}>
+            <div className={`relative ${props.w === '22%' ? "w-[23%]" : props.w === '40%' ? "w-[40%]" : "w-[30%]" }  my-5 mx-auto `}>
 
               <div className="border-0 rounded-[20px] p-[25px] shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none">
                  <div className="flex justify-between items-center">
@@ -19,7 +19,11 @@ const MainModal = (props) => {
                  <div className="flex justify-center">
                     
                     <div className={` h-[33px] ${props.buttonName === 'خرید اشتراک' ? "w-[126px]" : props.buttonName === 'ثبت درخواست' ? "w-[144px]" : "w-[72px]"} `}>
+                      {props.buttonName === "حذف" ?
+                      <ButtonMain btFunction={props.modalFunction} color={'red'} text={"15px"}>{props.buttonName}</ButtonMain>
+                    :
                       <ButtonMain btFunction={props.modalFunction} text={"15px"}>{props.buttonName}</ButtonMain>
+                    }
                       </div>
                     <button onClick={() => props.setShowModal(false)} className="w-[72px] h-[33px] flex justify-center items-center"><p className="font-IRANYekanBold text-[15px]">بستن</p></button>
                     

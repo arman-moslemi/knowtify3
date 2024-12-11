@@ -67,9 +67,9 @@ const MainAdminSidebar = ({sideBarOpen, props}) => {
                 </li>
                 <li>
                 <Link
-                        to="/mainAdmin/systemUserss"
+                        to="/mainAdmin/subscriptions"
                         className="relative flex items-center my-[10px] pr-6 py-4">
-                        {isActive("/mainAdmin/systemUserss") && (
+                        {isActive("/mainAdmin/subscriptions") && (
                             <span
                                 className="absolute right-0 top-0 h-full w-[8px] bg-mainColor rounded-l-[20px]"
                                 style={{

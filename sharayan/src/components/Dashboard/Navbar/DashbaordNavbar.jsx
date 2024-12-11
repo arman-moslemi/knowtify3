@@ -79,7 +79,7 @@ const DashbaordNavbar = ({ onMenuClick }) => {
               iconColor="#ced6e3"
             />
           </div>
-          <Link to="" className="mx-4">
+          <Link to="/dashboard/userSetting" className="mx-4">
             <SettingIcon width="30px" height="30px" fill="#929292" />
           </Link>
           <div className="flex items-center relative">

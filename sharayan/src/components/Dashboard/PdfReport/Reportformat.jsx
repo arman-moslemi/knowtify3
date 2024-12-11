@@ -12,6 +12,7 @@ import {
 } from "../../../assets/icon";
 import {useState} from "react";
 import {FaCaretDown} from "react-icons/fa";
+import {ButtonMain,MainModal} from "../../../components";
 const ReportFormat = ({props}) => {
     const [isTimeDropdownOpen,
         setIsTimeDropdownOpen] = useState(false); 
@@ -26,7 +27,34 @@ const ReportFormat = ({props}) => {
     const [isCityEnabled,setIsCityEnabled] = useState(false); 
     const [isWriterEnabled,setIsWriterEnabled] = useState(false); 
     const [isHashtagEnabled,setIsHashtagEnabled] = useState(false); 
-    const [isCloudwordEnabled,setIsCloudwordEnabled] = useState(false);     
+    const [isCloudwordEnabled,setIsCloudwordEnabled] = useState(false);    
+    const [imagePreview, setImagePreview] = useState(null);
+
+    const [successModal,
+        setsuccessModal] = useState(false);
+        const [isHiding, setIsHiding] = useState(false);
+
+        const openSuccessModal = () =>{
+
+            setsuccessModal(true);
+        }
+    const handleImageUpload = (event) => {
+        const file = event.target.files[0];
+        if (file) {
+            const validFormats = ["image/jpeg", "image/png", "image/svg+xml"];
+            if (!validFormats.includes(file.type)) {
+                alert("فایل انتخابی باید فرمت jpg, png یا svg داشته باشد.");
+                return;
+            }
+
+            // خواندن فایل و ایجاد پیش‌نمایش
+            const reader = new FileReader();
+            reader.onload = () => {
+                setImagePreview(reader.result); // تنظیم لینک پیش‌نمایش
+            };
+            reader.readAsDataURL(file);
+        }
+    }; 
     const toggleTimeDropdown = () => {
         setIsTimeDropdownOpen(!isTimeDropdownOpen);
     };
@@ -65,7 +93,8 @@ const ReportFormat = ({props}) => {
     const toggleCloudword = () => {
         setIsCloudwordEnabled(!isCloudwordEnabled); 
     };
-    return ( <> <div className="bg-white rounded-xl mt-[20px]">
+    return ( <>
+     <div className="bg-white rounded-xl mt-[20px]">
         <div
             className="flex items-center justify-between px-[20px] py-[0px] border-b border-dashed border-filterGray">
             <div className="flex items-center">
@@ -102,7 +131,7 @@ const ReportFormat = ({props}) => {
 
                     {isTimeDropdownOpen && (
                         <div
-                            className="absolute left-0 mt-0 w-[125px] bg-white  rounded-md shadow-dropbox-shadow">
+                            className="absolute left-0 mt-0 w-[125px] bg-white  rounded-md shadow-dropbox-shadow z-10">
                             <ul>
                                 <li
                                     onClick={() => handleTimeRangeSelect("امروز")}
@@ -312,13 +341,86 @@ const ReportFormat = ({props}) => {
                 </label>
             </div>
         </div>
-        <div className="flex items-center justify-between">
-            <div className="flex items-center">
+        <div className="grid grid-cols-2 items-center justify-between p-[20px] gap-6 pb-[40px]">
+            <div className="flex items-center col-span-1">
                 <ImgIcon/>
-                
+                <div className="flex flex-col mr-4">
+                <span className=" font-IRANYekanExtra text-[14px] text-secondColor">
+                        بارگزاری لوگو
+                    </span>
+                    <span className="text-[12px] font-IRANYekanBold text-textGray mt-2">
+                در صورت دلخواه می‌توانید لوگو سازمان خود را جهت نمایش در گزارش پایانی بارگزاری کنید.
+                    </span>
+                </div>
+             
+            </div>
+            <div className="col-span-1">
+            <div
+            className="hover:cursor-pointer flex flex-col justify-center items-center w-[270px] h-[150px] border border-dashed border-[#c1c1c1] rounded-[5px] p-[15px] mr-auto relative"
+            onClick={() => document.getElementById("fileUpload").click()} // شبیه‌سازی کلیک روی input
+        >
+            <input
+                id="fileUpload"
+                type="file"
+                accept=".jpg,.png,.svg"
+                onChange={handleImageUpload}
+                className="hidden"
+            />
+            {imagePreview ? (
+                // نمایش پیش‌نمایش تصویر
+                <img
+                    src={imagePreview}
+                    alt="Preview"
+                    className="absolute top-0 left-0 w-full h-full object-contain rounded-[5px]"
+                />
+            ) : (
+                // نمایش محتوای اولیه
+                <>
+                    <ImgIcon />
+                    <span className="text-center text-[12px] font-IRANYekanBold text-textGray mt-5">
+                        لوگوی خود را جهت بارگزاری انتخاب کنید
+                    </span>
+                </>
+            )}
+        </div>
             </div>
         </div>
-    </div> </>
+    </div>
+    <div className="w-[140px] h-[40px] mt-[20px] mb-[40px] mr-auto">
+        <ButtonMain btFunction={openSuccessModal}>
+           <div className="flex items-center justify-center">
+            <PdfIcon fill="white" width="15px"/>
+            <p className="text-[15px] mr-[15px]">
+                ایجاد گزارش
+            </p>
+            </div>             
+        </ButtonMain>
+    </div>
+    {
+        successModal && (
+            <MainModal
+                w={"10%"}
+                title={""}
+                setShowModal={setsuccessModal}
+                buttonName={null}>
+                <div className={`modal-success ${isHiding ? "hidden" : ""} text-center`}>
+                    <p className="text-center text-black font-IRANYekanMedium my-4">
+                        ایجاد گزارش با موفقیت انجام شد !
+                    </p>
+
+                    <div className="flex justify-center space-x-4">
+                        <button
+                            onClick={()=>setsuccessModal(false)}
+                            className="bg-green text-white px-4 py-2 rounded-md font-IRANYekanBold mx-2">
+                            دانلود گزارش
+                        </button>
+
+                    </div>
+                </div>
+            </MainModal>
+        )
+    }
+     </>
     )
 }
 

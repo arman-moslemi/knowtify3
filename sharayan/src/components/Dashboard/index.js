@@ -8,3 +8,6 @@ export {default as ProjectIncludeKeyword} from "./ProjectSetting/ProjectIncludeK
 export {default as ProjectExcludeKeyword} from "./ProjectSetting/ProjectExcludeKeyword";
 export {default as ProjectSelectSource} from "./ProjectSetting/ProjectSelectSource";
 export {default as ReportFormat} from "./PdfReport/Reportformat";
+export {default as UserSettingTabs} from "./UserSetting/UserSettingTabs";
+export {default as UserDetail} from "./UserSetting/UserDetail";
+export {default as UserPayement} from "./UserSetting/UserPayments";

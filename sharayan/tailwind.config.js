@@ -52,6 +52,8 @@ module.exports = {
       bgDarkGray: 'rgba(46, 63, 89, 0.1)',
       bgButtonYellow: 'rgba(255, 199, 39, 0.33)',
       bgButtonRed: 'rgba(232, 80, 91, 0.23)',
+      bgButtonGreen: 'rgba(93, 142, 133, 0.32)',
+      bgButtonBlue: 'rgba(1, 206, 219, 0.24)',
       bgDarkRed: 'rgba(255, 0, 18, 1)',
 
       mainColor2: '#184548',

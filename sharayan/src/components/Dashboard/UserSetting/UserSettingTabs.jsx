@@ -3,16 +3,15 @@ import { FaCog } from "react-icons/fa";
 import { useState } from "react";
 import UserDetail from "./UserDetail";
 import UserPayment from "./UserPayments";
+import UserSubscription from "./UserSubscription";
 
-const SecuritySettings = () => <div>این بخش مربوط به تنظیمات امنیتی است.</div>;
-const Messages = () => <div>این بخش مربوط به پیام‌ها است.</div>;
 const UserSettingTabs = () =>{
     const [activeTab, setActiveTab] = useState(0); // حالت برای تب فعال
     
     const tabs = [
         { id: 0, label: "اطلاعات حساب کاربری", component: <UserDetail /> },
         { id: 1, label: "تاریخچه پرداخت ها", component: <UserPayment /> },
-        { id: 2, label: "اشتراک", component: <Messages /> },
+        { id: 2, label: "اشتراک", component: <UserSubscription /> },
     ];
 
     return(

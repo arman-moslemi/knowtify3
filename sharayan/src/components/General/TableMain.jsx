@@ -27,11 +27,31 @@ const TableMain = ({tableName,titleRow,chek,list,setShowDetailModal,setShowEditM
                     <th className="text-[15px] text-right font-IRANYekanExtra text-secondColor">{titleRow[0]}</th>
                     <th className="text-[15px] text-right font-IRANYekanExtra text-secondColor">{titleRow[1]}</th>
                     <th className="text-[15px] text-right font-IRANYekanExtra text-secondColor">{titleRow[2]}</th>
+                    {titleRow[3] === "عملیات" ? 
+                    <th className="rounded-l-[15px] text-center pl-[17px] text-[15px] font-IRANYekanExtra text-secondColor">عملیات</th>
+                    :
+                    titleRow[4] === "عملیات" ?
+                    <>
+                    <th className="text-[15px] text-right font-IRANYekanExtra text-secondColor">{titleRow[3]}</th>
+                    <th className="rounded-l-[15px] text-center pl-[17px] text-[15px] font-IRANYekanExtra text-secondColor">عملیات</th>
+                    </>
+                    :
+                    titleRow[5] === "عملیات" ?
+                    <>
                     <th className="text-[15px] text-right font-IRANYekanExtra text-secondColor">{titleRow[3]}</th>
                     <th className="text-[15px] text-right font-IRANYekanExtra text-secondColor">{titleRow[4]}</th>
-                    {titleRow[3] === "عملیات" || titleRow[4] === "عملیات" || titleRow[5] === "عملیات" ? 
                     <th className="rounded-l-[15px] text-center pl-[17px] text-[15px] font-IRANYekanExtra text-secondColor">عملیات</th>
-                    : null}
+                    </>
+                    :
+                    titleRow[3] !== "عملیات" && titleRow[4] !== "عملیات" && titleRow[5] !== "عملیات" ?
+                    <>
+                    <th className="text-[15px] text-right font-IRANYekanExtra text-secondColor">{titleRow[3]}</th>
+                    <th className="text-[15px] text-right font-IRANYekanExtra text-secondColor">{titleRow[4]}</th>
+                    </>
+                    :
+                    null
+                    }
+                    
                 </tr>
                 :
                 null
@@ -113,12 +133,20 @@ const TableMain = ({tableName,titleRow,chek,list,setShowDetailModal,setShowEditM
                                 <th className="text-[15px] text-right font-IRANYekanBold text-secondColor">{item?.subscriptionType}</th>
                                 <th className="text-[15px] text-right font-IRANYekanBold text-secondColor">{item?.lastModifiedDate}</th>
                                 <th className="text-[15px] text-right font-IRANYekanBold text-secondColor">{item?.numberOfUsers}</th>
+                                {item?.subscriptionType === "ویژه" ?
                                 <th><div className="flex pl-[17px] justify-center items-center">
-                                    <button className="ml-[5px] w-[26px] h-[26px] rounded-full bg-bgDarkGray flex justify-center items-center"><FaEye size={15} fill="#2E3F59" /></button>
-                                    <button onClick={() => setShowEditModal(true)} className="ml-[5px] w-[26px] h-[26px] rounded-full bg-bgButtonYellow flex justify-center items-center"><FaPen size={13} fill="#F7BA34" /></button>
-                                    <button onClick={() => setShowDeleteModal(true)} className="ml-[5px] w-[26px] h-[26px] rounded-full bg-bgButtonRed flex justify-center items-center"><FaTrash size={13} fill="#FF0012" /></button>
-                                    
+                                <button className="ml-[5px] w-[26px] h-[26px] rounded-full bg-bgDarkGray flex justify-center items-center"><FaEye size={15} fill="#2E3F59" /></button>
+                                <button onClick={() => navigate('../editSpecialSubscription')} className="ml-[5px] w-[26px] h-[26px] rounded-full bg-bgButtonYellow flex justify-center items-center"><FaPen size={13} fill="#F7BA34" /></button>
+                                <button onClick={() => setShowDeleteModal(true)} className="ml-[5px] w-[26px] h-[26px] rounded-full bg-bgButtonRed flex justify-center items-center"><FaTrash size={13} fill="#FF0012" /></button>
                                 </div></th>
+                                :
+                                <th><div className="flex pl-[17px] justify-center items-center">
+                                <button className="ml-[5px] w-[26px] h-[26px] rounded-full bg-bgDarkGray flex justify-center items-center"><FaEye size={15} fill="#2E3F59" /></button>
+                                <button onClick={() => navigate('../editSubscription',{state:{title: item?.subscriptionType}})} className="ml-[5px] w-[26px] h-[26px] rounded-full bg-bgButtonYellow flex justify-center items-center"><FaPen size={13} fill="#F7BA34" /></button>
+                                <button onClick={() => setShowDeleteModal(true)} className="ml-[5px] w-[26px] h-[26px] rounded-full bg-bgButtonRed flex justify-center items-center"><FaTrash size={13} fill="#FF0012" /></button>  
+                                </div></th>
+                                }
+                                
                                   
                               </tr>
   

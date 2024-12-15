@@ -14,6 +14,8 @@ export {default as SystemUsersPage} from "../pages/MainAdminPage/SystemUsersPage
 export {default as SystemAdminsPage} from "../pages/MainAdminPage/SystemAdminsPage";
 export {default as AdminReportPage} from "../pages/MainAdminPage/AdminReportPage";
 export {default as SubscriptionPage} from "../pages/MainAdminPage/SubscriptionPage";
+export {default as EditSubscriptionPage} from "../pages/MainAdminPage/EditSubscriptionPage";
+export {default as EditSpecialSubscriptionPage} from "../pages/MainAdminPage/EditSpecialSubscriptionPage";
 
 // ------components
 
@@ -52,6 +54,7 @@ export {default as SystemAdminsCreateOrEditModal} from "./MainAdmin/SystemAdmins
 export {default as SystemAdminsManagementModal} from "./MainAdmin/SystemAdmins/SystemAdminsManagementModal";
 export {default as AdminReport} from "./MainAdmin/AdminReport/AdminReport";
 export {default as SubscriptionsMain} from "./MainAdmin/SubscriptionsMain/SubscriptionsMain";
+export {default as EditSubscription} from "./MainAdmin/SubscriptionsMain/EditSubscription";
 
 // General
 export {default as ButtonMain} from "./General/ButtonMain";

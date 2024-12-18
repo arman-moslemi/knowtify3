@@ -9,6 +9,7 @@ const InputWithIcon = ({
     onChange,
     value,
     type = "text",
+    h,
     width = "100%",
     marginBlock = "0px",
     iconColor = "gray",
@@ -32,7 +33,7 @@ const InputWithIcon = ({
 
             {/* کانتینر اینپوت */}
             <div
-                className={`border flex align-middle rounded-md items-center py-[5px] px-[10px] bg-white h-[40px] ${
+                className={`border flex align-middle rounded-md items-center py-[5px] px-[10px] bg-white  ${h === '27'? "h-[27px]" : "h-[40px]"} ${
                     error ? "border-bronze" : "border-inputBorder"
                 }`}
             >

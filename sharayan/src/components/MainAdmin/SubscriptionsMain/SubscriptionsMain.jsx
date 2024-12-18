@@ -1,5 +1,6 @@
+import { useState } from 'react';
 import { FaUsers } from "react-icons/fa";
-import {ButtonMain, TableMain} from "../../../components";
+import {ButtonMain, TableMain, MainModal} from "../../../components";
 
 
 const titleRow = ["نوع اشتراک","تاریخ آخرین تغییر","تعداد کاربران","عملیات"];
@@ -39,6 +40,19 @@ const list = [
   ];
 
 const SubscriptionsMain = (props) => {
+
+    const [showDeleteModal, setShowDeleteModal] = useState(false);
+    const [showWarningModal, setShowWarningModal] = useState(false);
+
+    const deleteModalFunction = () => {
+      setShowDeleteModal(false);
+    }
+    const warningModalFunction = () => {
+      setShowWarningModal(false);
+    }
+
+
+
     return(
         <div className="px-5">
             <div className="bg-white rounded-[10px]">
@@ -48,17 +62,19 @@ const SubscriptionsMain = (props) => {
                        <p className="font-IRANYekanExtra text-[15px] text-adminColor mr-[10px]">اشتراک ها</p>
                     </div>
                     <div className="w-[107px] h-[40px]">
-                        <ButtonMain btFunction={Function} ><p className="text-[15px] font-IRANYekanExtra">گزارش‌گیری</p></ButtonMain>
+                        <ButtonMain btFunction={()=>setShowWarningModal(true)} ><p className="text-[15px] font-IRANYekanExtra">گزارش‌گیری</p></ButtonMain>
                     </div>
                     
 
                 </div>
                 <div className="pt-[20px] px-[15px] pb-[100px]">
-                    <TableMain tableName={'subscriptions'} titleRow={titleRow} list={list} chek={true} />
+                    <TableMain tableName={'subscriptions'} titleRow={titleRow} list={list} chek={true} 
+                    setShowDeleteModal={setShowDeleteModal} />
                 </div>
 
             </div>
-
+            {showDeleteModal ? <MainModal title={'حذف اشتراک'} buttonName={'حذف'} setShowModal={setShowDeleteModal} modalFunction={deleteModalFunction} ><div className="flex justify-center items-center pt-[20px] pb-[28px]"><p className="font-IRANYekanBold text-[15px] text-secondColor">آیا از حذف اشتراک انتخاب شده مطمئن هستید؟</p></div></MainModal> : null}
+            {showWarningModal ? <MainModal title={'هشدار'} setShowModal={setShowWarningModal} modalFunction={warningModalFunction} ><div className="flex justify-center items-center pt-[20px] pb-[28px]"><p className="font-IRANYekanBold text-[15px] text-secondColor">ابتدا حداقل یک اشتراک را انتخاب کنید</p></div></MainModal> : null}
         </div>
     )
 }

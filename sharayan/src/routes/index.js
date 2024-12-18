@@ -1,6 +1,6 @@
 import { createBrowserRouter } from "react-router-dom";
 import { Main, RegistrationPage, ServicePage, ContactUsPage, AboutUsPage, WeblogPage, ArticlePage } from "../components";
-import { SystemAdminsPage, SystemUsersPage, AdminReportPage, SubscriptionPage } from "../components";
+import { SystemAdminsPage, SystemUsersPage, AdminReportPage, SubscriptionPage, EditSubscriptionPage, EditSpecialSubscriptionPage } from "../components";
 import Layout from "../layout/Layout";
 import MainAdminLayout from "../layout/MainAdminLayout";
 import LoginLayout from "../layout/LoginLayout";
@@ -133,7 +133,9 @@ export const router =createBrowserRouter([
             { path: 'systemUsers', element: <SystemUsersPage /> },
             { path: 'systemAdmins', element: <SystemAdminsPage /> }, 
             { path: 'adminReport', element: <AdminReportPage /> },
-            { path: 'subscriptions', element: <SubscriptionPage /> }, 
+            { path: 'subscriptions', element: <SubscriptionPage /> },
+            { path: 'editSubscription', element: <EditSubscriptionPage /> },
+            { path: 'editSpecialSubscription', element: <EditSpecialSubscriptionPage /> },  
         ]
     }
     

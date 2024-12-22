@@ -132,3 +132,19 @@ font-size: 12px;
   animation: fadeInSlide 2s ease 0s 1 normal forwards;
 }
 
+.recharts-text{
+  font-family:IRANYekanNormal;
+  font-size: 10px !important;
+}
+.recharts-default-legend{
+  margin-top:15px;
+}
+.recharts-legend-wrapper{
+  bottom:-15px !important;
+}
+.recharts-legend-item-text{
+  font-family: IRANYekanBold !important;
+}
+.recharts-default-tooltip{
+  font-family: IRANYekanMedium !important;
+}

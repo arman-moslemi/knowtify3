@@ -37,7 +37,7 @@ const InputWithIcon = ({
                     error ? "border-bronze" : "border-inputBorder"
                 }`}
             >
-                {/* آیکون سمت چپ */}
+           
                 {icon && (
                     <span
                         className="ml-2"
@@ -49,7 +49,7 @@ const InputWithIcon = ({
                     </span>
                 )}
 
-                {/* اینپوت */}
+             
                 <input
                     type={inputType}
                     placeholder={placeholder}

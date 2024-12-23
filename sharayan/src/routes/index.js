@@ -16,6 +16,7 @@ import Mentions from "../pages/UserPanel/Mentions";
 import ProjectSetting from "../pages/UserPanel/ProjectSetting";
 import PdfReport from "../pages/UserPanel/PdfReport";
 import UserSetting from "../pages/UserPanel/UserSetting";
+import Analysis from "../pages/UserPanel/Analysis";
 export const router =createBrowserRouter([
     {
         path: "/",
@@ -119,7 +120,8 @@ export const router =createBrowserRouter([
             { path: 'mentions', element: <Mentions /> }, 
             { path:'projectSetting',element :<ProjectSetting/>},
             { path:'pdfReport',element :<PdfReport/>},
-            { path:'userSetting',element :<UserSetting/>}
+            { path:'userSetting',element :<UserSetting/>},
+            { path:'analysis',element :<Analysis/>}
         ]
     },
     {

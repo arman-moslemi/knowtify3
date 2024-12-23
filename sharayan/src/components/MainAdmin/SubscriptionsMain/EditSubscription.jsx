@@ -1,6 +1,15 @@
 import { FaUsers } from "react-icons/fa";
-import {ButtonMain, TableMain, RegisterRowTitles, InputWithIcon} from "../../../components";
+import { useState } from 'react';
+import {ButtonMain, TableMain, RegisterRowTitles, InputWithIcon, MainModal, EditSubscriptionEnterModal} from "../../../components";
 const EditSubscription = (props) => {
+
+    const [showEnterModal, setShowEnterModal] = useState(false);
+    
+    const enterModalFunction = () => {
+        setShowEnterModal(false);
+    }
+
+    
     return(
         <div className="px-5">
             <div className="bg-white rounded-[10px]">
@@ -33,19 +42,39 @@ const EditSubscription = (props) => {
             </div>
             <div className="w-full">
                 <div className="h-[70px] w-full mt-[20px] flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
+                {props?.title === "ویژه" ?
+                <div className="w-[110px] h-[27px]"><ButtonMain btFunction={()=>setShowEnterModal(true)} color={"yellow-none"}><p className="text-[12px] font-IRANYekanBold">وارد کردن مقادیر</p></ButtonMain></div>
+                :
                 <InputWithIcon placeholder={"تایپ کنید"} width="110px" h="27"/>
+                }
                 </div>
                 <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
+                {props?.title === "ویژه" ?
+                <div className="w-[110px] h-[27px]"><ButtonMain btFunction={()=>setShowEnterModal(true)} color={"yellow-none"}><p className="text-[12px] font-IRANYekanBold">وارد کردن مقادیر</p></ButtonMain></div>
+                :
                 <InputWithIcon placeholder={"تایپ کنید"} width="110px" h="27"/>
+                }
                 </div>
                 <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
+                {props?.title === "ویژه" ?
+                <div className="w-[110px] h-[27px]"><ButtonMain btFunction={()=>setShowEnterModal(true)} color={"yellow-none"}><p className="text-[12px] font-IRANYekanBold">وارد کردن مقادیر</p></ButtonMain></div>
+                :
                 <InputWithIcon placeholder={"تایپ کنید"} width="110px" h="27"/>
+                }
                 </div>
                 <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
+                {props?.title === "ویژه" ?
+                <div className="w-[110px] h-[27px]"><ButtonMain btFunction={()=>setShowEnterModal(true)} color={"yellow-none"}><p className="text-[12px] font-IRANYekanBold">وارد کردن مقادیر</p></ButtonMain></div>
+                :
                 <InputWithIcon placeholder={"تایپ کنید"} width="110px" h="27"/>
+                }
                 </div>
                 <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
+                {props?.title === "ویژه" ?
+                <div className="w-[110px] h-[27px]"><ButtonMain btFunction={()=>setShowEnterModal(true)} color={"yellow-none"}><p className="text-[12px] font-IRANYekanBold">وارد کردن مقادیر</p></ButtonMain></div>
+                :
                 <InputWithIcon placeholder={"تایپ کنید"} width="110px" h="27"/>
+                }
                 </div>
                 <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
                     <div className="flex items-center justify-center">
@@ -221,7 +250,7 @@ const EditSubscription = (props) => {
                 </div>
 
             </div>
-
+            {showEnterModal ? <MainModal title={'تعداد موضوعات'} buttonName={'ذخیره'} setShowModal={setShowEnterModal} modalFunction={enterModalFunction} ><EditSubscriptionEnterModal/></MainModal> : null}
         </div>
     )
 }

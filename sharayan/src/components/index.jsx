@@ -55,6 +55,7 @@ export {default as SystemAdminsManagementModal} from "./MainAdmin/SystemAdmins/S
 export {default as AdminReport} from "./MainAdmin/AdminReport/AdminReport";
 export {default as SubscriptionsMain} from "./MainAdmin/SubscriptionsMain/SubscriptionsMain";
 export {default as EditSubscription} from "./MainAdmin/SubscriptionsMain/EditSubscription";
+export {default as EditSubscriptionEnterModal} from "./MainAdmin/SubscriptionsMain/EditSubscriptionEnterModal";
 
 // General
 export {default as ButtonMain} from "./General/ButtonMain";

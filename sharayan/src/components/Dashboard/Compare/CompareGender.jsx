@@ -1,0 +1,141 @@
+import { JenderIcon } from "../../../assets/icon";
+
+
+import React, { useState } from 'react';
+import { PieChart, Pie, Sector, ResponsiveContainer } from 'recharts';
+
+const data = [
+  { name: 'زن', value: 100,fill: '#11b36d' },
+  { name: 'مرد', value: 200,fill: '#ef7414' },
+  { name: 'سازمان', value: 700,fill: '#ffc727' },
+  { name: 'نامشخص', value: 50,fill: '#794387' },
+];
+
+const renderActiveShape = (props) => {
+  const RADIAN = Math.PI / 180;
+  const { cx, cy, midAngle, innerRadius, outerRadius, startAngle, endAngle, fill, payload, percent, value } = props;
+  const sin = Math.sin(-RADIAN * midAngle);
+  const cos = Math.cos(-RADIAN * midAngle);
+  const sx = cx + (outerRadius + 10) * cos;
+  const sy = cy + (outerRadius + 10) * sin;
+  const mx = cx + (outerRadius + 30) * cos;
+  const my = cy + (outerRadius + 30) * sin;
+  const ex = mx + (cos >= 0 ? 1 : -1) * 22;
+  const ey = my;
+  const textAnchor = cos >= 0 ? 'start' : 'end';
+
+  return (
+    <g>
+      <text x={cx} y={cy} dy={8} textAnchor="middle" fill={fill} style={{ fontSize: '14px', fontWeight: 'bold' }}>
+        {payload.name}
+      </text>
+      <Sector
+        cx={cx}
+        cy={cy}
+        innerRadius={innerRadius}
+        outerRadius={outerRadius}
+        startAngle={startAngle}
+        endAngle={endAngle}
+        fill={fill}
+      />
+      <Sector
+        cx={cx}
+        cy={cy}
+        startAngle={startAngle}
+        endAngle={endAngle}
+        innerRadius={outerRadius + 6}
+        outerRadius={outerRadius + 10}
+        fill={fill}
+      />
+      <path d={`M${sx},${sy}L${mx},${my}L${ex},${ey}`} stroke={fill} fill="none" />
+      <circle cx={ex} cy={ey} r={2} fill={fill} stroke="none" />
+      <rect
+        x={ex - (cos >= 0 ? 0 : 60)} // موقعیت x مستطیل
+        // y={ey - 10} // موقعیت y مستطیل
+        y={ey - (cos >= 0 ? 20 : -5)}
+        width={90 - (cos >= 0 ? 10 : 0)} // عرض مستطیل
+        height="50" // ارتفاع مستطیل
+        fill="#f9f9f9" // رنگ پس‌زمینه
+        stroke="#ccc" // رنگ حاشیه
+        rx="5" // گوشه‌های گرد
+        ry="5"
+        style={{ boxShadow: '0 2px 5px rgba(0,0,0,0.2)',zIndex:'1000',backgroundColor:'#fff' }} 
+      />
+      <text x={ex + (cos >= 0 ? 1 : -0.5) * 52} y={ey - (cos >= 0 ? 0 : -25)} textAnchor={textAnchor} fill="#000" style={{ fontSize: '14px',fontFamily:'IRANYekanBold' }}>{` ${(percent * 100).toFixed(2)} % `}</text>
+      <text x={ex + (cos >= 0 ? 1 : -0.5) * 42} y={ey - (cos >= 0 ? 0 : -25)} dy={18} textAnchor={textAnchor} fill="#c1c1c1" style={{ fontFamily:'IRANYekanBold',fontSize: '10px' }}>
+        {` ${value} نفر `}
+      </text>
+    </g>
+  );
+};
+const CompareGender = () => {
+    const [activeIndex, setActiveIndex] = useState(2);
+
+    const onPieEnter = (_, index) => {
+      setActiveIndex(index);
+    };
+    const colors = ['#FFb921', '#00FF00', '#0000FF', '#FFFF00'];
+
+
+  return (
+    <>
+      <div className="flex justify-between items-center border-b border-dashed border-[#e6e6e6] p-[10px]">
+        <div className="flex items-center">
+          <JenderIcon fill="#c1c1c1" />
+          <span className="font-IRANYekanExtra text-[15px] text-secondColor mr-2">
+            جنسیت
+          </span>
+        </div>
+    
+      </div>
+
+      <div className="grid grid-cols-2 mt-[20px] px-[10px]">
+      
+         <div className="col-span-1 flex items-center my-1">
+          <div className="w-[13px] h-[13px] bg-[#11b36d] rounded-full ml-1">
+
+          </div>
+          <span className="font-IRANYekanBold text-[#11b36d]">زن</span>
+         </div>
+         <div className="col-span-1 flex items-center my-1">
+          <div className="w-[13px] h-[13px] bg-[#ef7414] rounded-full ml-1">
+
+          </div>
+          <span className="font-IRANYekanBold text-[#ef7414]">مرد</span>
+         </div>
+         <div className="col-span-1 flex items-center my-1">
+          <div className="w-[13px] h-[13px] bg-[#ffc727] rounded-full ml-1">
+
+          </div>
+          <span className="font-IRANYekanBold text-[#ffc727]">سازمان</span>
+         </div>
+         <div className="col-span-1 flex items-center my-1">
+          <div className="w-[13px] h-[13px] bg-[#794387] rounded-full ml-1">
+
+          </div>
+          <span className="font-IRANYekanBold text-[#794387]">نامشخص</span>
+         </div>
+        
+      </div>
+      <div style={{ height: '350px', width: '100%',fontFamily:'IRANYekan',marginTop:'-8%' }}>
+      <ResponsiveContainer>
+        <PieChart>
+          <Pie
+         activeIndex={activeIndex}
+         activeShape={renderActiveShape}
+         data={data}
+         cx="50%"
+         cy="50%"
+         innerRadius={50}
+         outerRadius={80}
+         dataKey="value"
+         onMouseEnter={onPieEnter}
+          />
+        </PieChart>
+      </ResponsiveContainer>
+    </div>
+    </>
+  );
+};
+
+export default CompareGender;

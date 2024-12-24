@@ -1,4 +1,4 @@
-import { Emotions,Mentions ,TagsBox,GenderBox,AgeBox,Countries } from "../../components/Dashboard";
+import { Emotions,Mentions ,TagsBox,GenderBox,AgeBox,Countries,City,Writer,TrendingHashtags ,WordCloudComponent} from "../../components/Dashboard";
 const Analysis = () =>{
 
     return(
@@ -26,6 +26,24 @@ const Analysis = () =>{
         <div className="col-span-1 bg-white rounded-xl">
             <Countries/>
             </div>
+            </div>
+            <div className="grid grid-cols-2 gap-5 mb-[20px]">
+                <div className="col-span-1 bg-white rounded-xl">
+                    <City/>
+                </div>
+                <div className="col-span-1 bg-white rounded-xl">
+                    <Writer/>
+                </div>
+            </div>
+            <div className="grid grid-cols-1 gap-5 mb-[20px]">
+                <div className="col-span-1 bg-white rounded-xl">
+                    <TrendingHashtags/>
+                </div>
+            </div>
+            <div className="grid grid-cols-1 gap-5 mb-[20px]">
+                <div className="col-span-1 bg-white rounded-xl">
+                    <WordCloudComponent/>
+                </div>
             </div>
         </div>
     )

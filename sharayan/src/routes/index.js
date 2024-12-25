@@ -1,6 +1,8 @@
 import { createBrowserRouter } from "react-router-dom";
 import { Main, RegistrationPage, ServicePage, ContactUsPage, AboutUsPage, WeblogPage, ArticlePage } from "../components";
-import { SystemAdminsPage, SystemUsersPage, AdminReportPage, SubscriptionPage, EditSubscriptionPage, EditSpecialSubscriptionPage, DetailSubscriptionPage, DetailSubscriptionSpecialPage, SpecialSubscriptionRequestInfoPage } from "../components";
+import { SystemAdminsPage, SystemUsersPage, AdminReportPage, SubscriptionPage, EditSubscriptionPage,
+     EditSpecialSubscriptionPage, DetailSubscriptionPage, DetailSubscriptionSpecialPage,
+      SpecialSubscriptionRequestInfoPage, AdminAboutUsPage, AdminContactUsPage } from "../components";
 import Layout from "../layout/Layout";
 import MainAdminLayout from "../layout/MainAdminLayout";
 import LoginLayout from "../layout/LoginLayout";
@@ -140,7 +142,9 @@ export const router =createBrowserRouter([
             { path: 'editSpecialSubscription', element: <EditSpecialSubscriptionPage /> },
             { path: 'detailSubscription', element: <DetailSubscriptionPage /> },
             { path: 'detailSubscriptionSpecial', element: <DetailSubscriptionSpecialPage /> },
-            { path: 'specialSubscriptionRequestInfo', element: <SpecialSubscriptionRequestInfoPage /> },  
+            { path: 'specialSubscriptionRequestInfo', element: <SpecialSubscriptionRequestInfoPage /> },
+            { path: 'aboutUs', element: <AdminAboutUsPage /> },
+            { path: 'contactUs', element: <AdminContactUsPage /> },  
         ]
     }
     

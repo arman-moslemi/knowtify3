@@ -106,9 +106,9 @@ const MainAdminSidebar = ({sideBarOpen, props}) => {
                         <ul>
                             <li>
                             <Link
-                            to="/mainAdmin/systemUsers"
+                            to="/mainAdmin/aboutUs"
                             className="relative flex items-center  pr-12 pt-4 pb-2">
-                            {isActive("/mainAdmin/systemUsers") && (
+                            {isActive("/mainAdmin/aboutUs") && (
                             <span
                                 className="absolute right-0 top-0 h-full w-[8px] bg-mainColor rounded-l-[20px]"
                                 style={{
@@ -125,9 +125,9 @@ const MainAdminSidebar = ({sideBarOpen, props}) => {
                             </li>
                             <li>
                             <Link
-                            to="/mainAdmin/systemUsers"
+                            to="/mainAdmin/contactUs"
                             className="relative flex items-center  pr-12 py-2">
-                            {isActive("/mainAdmin/systemUsers") && (
+                            {isActive("/mainAdmin/contactUs") && (
                             <span
                                 className="absolute right-0 top-0 h-full w-[8px] bg-mainColor rounded-l-[20px]"
                                 style={{
@@ -142,7 +142,7 @@ const MainAdminSidebar = ({sideBarOpen, props}) => {
                             </span>
                             </Link>
                             </li>
-                            <li>
+                            {/* <li>
                             <Link
                             to="/mainAdmin/systemUsers"
                             className="relative flex items-center  pr-12 py-2">
@@ -179,7 +179,7 @@ const MainAdminSidebar = ({sideBarOpen, props}) => {
                             خدمات 
                             </span>
                             </Link>
-                            </li>
+                            </li> */}
                         </ul>
                         :
                         null

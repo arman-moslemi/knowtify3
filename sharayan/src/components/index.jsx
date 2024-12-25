@@ -19,6 +19,8 @@ export {default as EditSpecialSubscriptionPage} from "../pages/MainAdminPage/Edi
 export {default as DetailSubscriptionPage} from "../pages/MainAdminPage/DetailSubscriptionPage";
 export {default as DetailSubscriptionSpecialPage} from "../pages/MainAdminPage/DetailSubscriptionSpecialPage";
 export {default as SpecialSubscriptionRequestInfoPage} from "../pages/MainAdminPage/SpecialSubscriptionRequestInfoPage";
+export {default as AdminAboutUsPage} from "../pages/MainAdminPage/AdminAboutUsPage";
+export {default as AdminContactUsPage} from "../pages/MainAdminPage/AdminContactUsPage";
 
 // ------components
 
@@ -63,6 +65,8 @@ export {default as DetailSubscription} from "./MainAdmin/SubscriptionsMain/Detai
 export {default as DetailSubscriptionSpecial} from "./MainAdmin/SubscriptionsMain/DetailSubscriptionSpecial";
 export {default as SpecialSubscriptionRequestInfo} from "./MainAdmin/SubscriptionsMain/SpecialSubscriptionRequestInfo";
 export {default as DetailSubscriptionEditModal} from "./MainAdmin/SubscriptionsMain/DetailSubscriptionEditModal";
+export {default as AboutUsAdmin} from "./MainAdmin/Texts/AboutUsAdmin";
+export {default as ContactUsAdmin} from "./MainAdmin/Texts/ContactUsAdmin";
 
 // General
 export {default as ButtonMain} from "./General/ButtonMain";

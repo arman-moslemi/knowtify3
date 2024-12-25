@@ -198,10 +198,10 @@ const TableMain = ({tableName,titleRow,chek,list,setShowDetailModal,setShowEditM
                                   <th className="text-[15px] h-[60px] flex text-center justify-center items-center font-IRANYekanBold text-secondColor"><div className="w-[111px] h-[24px] rounded-[50px] bg-textYellow flex items-center justify-center"><p className="font-IRANYekanExtra text-[12px] text-white">{item?.status}</p></div></th>
                                   :
                                   item?.status === "در انتظار پرداخت" ?
-                                  <th className="text-[15px] h-[60px] flex text-center justify-center items-center font-IRANYekanBold text-secondColor"><div className="w-[111px] h-[24px] rounded-[50px] bg-textYellow flex items-center justify-center"><p className="font-IRANYekanExtra text-[12px] text-white">{item?.status}</p></div></th>
+                                  <th className="text-[15px] h-[60px] flex text-center justify-center items-center font-IRANYekanBold text-secondColor"><div className="w-[111px] h-[24px] rounded-[50px] bg-statusRed flex items-center justify-center"><p className="font-IRANYekanExtra text-[12px] text-white">{item?.status}</p></div></th>
                                   :
                                   item?.status === "پرداخت شده" ?
-                                  <th className="text-[15px] h-[60px] flex text-center justify-center items-center font-IRANYekanBold text-secondColor"><div className="w-[111px] h-[24px] rounded-[50px] bg-textYellow flex items-center justify-center"><p className="font-IRANYekanExtra text-[12px] text-white">{item?.status}</p></div></th>
+                                  <th className="text-[15px] h-[60px] flex text-center justify-center items-center font-IRANYekanBold text-secondColor"><div className="w-[111px] h-[24px] rounded-[50px] bg-statusGreen flex items-center justify-center"><p className="font-IRANYekanExtra text-[12px] text-white">{item?.status}</p></div></th>
                                   :
                                   null
                                   }

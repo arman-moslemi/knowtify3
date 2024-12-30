@@ -16,6 +16,11 @@ export {default as AdminReportPage} from "../pages/MainAdminPage/AdminReportPage
 export {default as SubscriptionPage} from "../pages/MainAdminPage/SubscriptionPage";
 export {default as EditSubscriptionPage} from "../pages/MainAdminPage/EditSubscriptionPage";
 export {default as EditSpecialSubscriptionPage} from "../pages/MainAdminPage/EditSpecialSubscriptionPage";
+export {default as DetailSubscriptionPage} from "../pages/MainAdminPage/DetailSubscriptionPage";
+export {default as DetailSubscriptionSpecialPage} from "../pages/MainAdminPage/DetailSubscriptionSpecialPage";
+export {default as SpecialSubscriptionRequestInfoPage} from "../pages/MainAdminPage/SpecialSubscriptionRequestInfoPage";
+export {default as AdminAboutUsPage} from "../pages/MainAdminPage/AdminAboutUsPage";
+export {default as AdminContactUsPage} from "../pages/MainAdminPage/AdminContactUsPage";
 
 // ------components
 
@@ -55,6 +60,13 @@ export {default as SystemAdminsManagementModal} from "./MainAdmin/SystemAdmins/S
 export {default as AdminReport} from "./MainAdmin/AdminReport/AdminReport";
 export {default as SubscriptionsMain} from "./MainAdmin/SubscriptionsMain/SubscriptionsMain";
 export {default as EditSubscription} from "./MainAdmin/SubscriptionsMain/EditSubscription";
+export {default as EditSubscriptionEnterModal} from "./MainAdmin/SubscriptionsMain/EditSubscriptionEnterModal";
+export {default as DetailSubscription} from "./MainAdmin/SubscriptionsMain/DetailSubscription";
+export {default as DetailSubscriptionSpecial} from "./MainAdmin/SubscriptionsMain/DetailSubscriptionSpecial";
+export {default as SpecialSubscriptionRequestInfo} from "./MainAdmin/SubscriptionsMain/SpecialSubscriptionRequestInfo";
+export {default as DetailSubscriptionEditModal} from "./MainAdmin/SubscriptionsMain/DetailSubscriptionEditModal";
+export {default as AboutUsAdmin} from "./MainAdmin/Texts/AboutUsAdmin";
+export {default as ContactUsAdmin} from "./MainAdmin/Texts/ContactUsAdmin";
 
 // General
 export {default as ButtonMain} from "./General/ButtonMain";

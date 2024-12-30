@@ -36,10 +36,17 @@ const TableMain = ({tableName,titleRow,chek,list,setShowDetailModal,setShowEditM
                     <th className="rounded-l-[15px] text-center pl-[17px] text-[15px] font-IRANYekanExtra text-secondColor">عملیات</th>
                     </>
                     :
-                    titleRow[5] === "عملیات" ?
+                    titleRow[5] === "عملیات" && tableName != "subscriptionsDetailSpecial" ? 
                     <>
                     <th className="text-[15px] text-right font-IRANYekanExtra text-secondColor">{titleRow[3]}</th>
                     <th className="text-[15px] text-right font-IRANYekanExtra text-secondColor">{titleRow[4]}</th>
+                    <th className="rounded-l-[15px] text-center pl-[17px] text-[15px] font-IRANYekanExtra text-secondColor">عملیات</th>
+                    </>
+                    :
+                    titleRow[5] === "عملیات"  && tableName === "subscriptionsDetailSpecial" ? 
+                    <>
+                    <th className="text-[15px] text-right font-IRANYekanExtra text-secondColor">{titleRow[3]}</th>
+                    <th className="text-[15px] h-[60px] flex justify-center text-center items-center font-IRANYekanExtra text-secondColor">{titleRow[4]}</th>
                     <th className="rounded-l-[15px] text-center pl-[17px] text-[15px] font-IRANYekanExtra text-secondColor">عملیات</th>
                     </>
                     :
@@ -135,18 +142,73 @@ const TableMain = ({tableName,titleRow,chek,list,setShowDetailModal,setShowEditM
                                 <th className="text-[15px] text-right font-IRANYekanBold text-secondColor">{item?.numberOfUsers}</th>
                                 {item?.subscriptionType === "ویژه" ?
                                 <th><div className="flex pl-[17px] justify-center items-center">
-                                <button className="ml-[5px] w-[26px] h-[26px] rounded-full bg-bgDarkGray flex justify-center items-center"><FaEye size={15} fill="#2E3F59" /></button>
+                                <button onClick={() => navigate('../detailSubscriptionSpecial')} className="ml-[5px] w-[26px] h-[26px] rounded-full bg-bgDarkGray flex justify-center items-center"><FaEye size={15} fill="#2E3F59" /></button>
                                 <button onClick={() => navigate('../editSpecialSubscription')} className="ml-[5px] w-[26px] h-[26px] rounded-full bg-bgButtonYellow flex justify-center items-center"><FaPen size={13} fill="#F7BA34" /></button>
                                 <button onClick={() => setShowDeleteModal(true)} className="ml-[5px] w-[26px] h-[26px] rounded-full bg-bgButtonRed flex justify-center items-center"><FaTrash size={13} fill="#FF0012" /></button>
                                 </div></th>
                                 :
                                 <th><div className="flex pl-[17px] justify-center items-center">
-                                <button className="ml-[5px] w-[26px] h-[26px] rounded-full bg-bgDarkGray flex justify-center items-center"><FaEye size={15} fill="#2E3F59" /></button>
+                                <button onClick={() => navigate('../detailSubscription',{state:{title: item?.subscriptionType}})} className="ml-[5px] w-[26px] h-[26px] rounded-full bg-bgDarkGray flex justify-center items-center"><FaEye size={15} fill="#2E3F59" /></button>
                                 <button onClick={() => navigate('../editSubscription',{state:{title: item?.subscriptionType}})} className="ml-[5px] w-[26px] h-[26px] rounded-full bg-bgButtonYellow flex justify-center items-center"><FaPen size={13} fill="#F7BA34" /></button>
                                 <button onClick={() => setShowDeleteModal(true)} className="ml-[5px] w-[26px] h-[26px] rounded-full bg-bgButtonRed flex justify-center items-center"><FaTrash size={13} fill="#FF0012" /></button>  
                                 </div></th>
                                 }
                                 
+                                  
+                              </tr>
+  
+                              )
+                            })
+                            :
+                            list?.length > 0 && tableName === "subscriptionsDetail" ?
+                          list?.map((item) => {
+                              return (   
+                                  <tr className="h-[56px] w-full border-b-[0.5px] border-filterGray">
+                                    <th className="text-right w-[50px] pr-[17px] text-[15px] font-IRANYekanExtra text-secondColor pt-2">
+                                     <input className="w-[14px] h-[14px]" type="checkbox" id="title" name="title" value="title1"/>
+                                  </th>
+                                  <th className="text-[15px] text-right font-IRANYekanBold text-secondColor">{item?.id}</th>
+                                  <th className="text-[15px] text-right font-IRANYekanBold text-secondColor">{item?.name}</th>
+                                  <th className="text-[15px] text-right font-IRANYekanBold text-secondColor">{item?.subscriptionPurchaseDate}</th>
+                                  <th className="text-[15px] text-right font-IRANYekanBold text-secondColor">{item?.SubscriptionPeriod}</th>
+                                  <th className="text-[15px] text-right font-IRANYekanBold text-secondColor">{item?.remainingTime}</th>
+                                  <th><div className="flex pl-[17px] justify-center items-center">
+                                <button onClick={() => setShowEditModal(true)} className="ml-[5px] w-[26px] h-[26px] rounded-full bg-bgButtonYellow flex justify-center items-center"><FaPen size={13} fill="#F7BA34" /></button>
+                                <button onClick={() => setShowDeleteModal(true)} className="ml-[5px] w-[26px] h-[26px] rounded-full bg-bgButtonRed flex justify-center items-center"><FaTrash size={13} fill="#FF0012" /></button>
+                                </div></th>
+                                  
+                              </tr>
+  
+                              )
+                            })
+                            :
+                            list?.length > 0 && tableName === "subscriptionsDetailSpecial" ?
+                          list?.map((item) => {
+                              return (   
+                                  <tr className="h-[56px] w-full border-b-[0.5px] border-filterGray">
+                                    <th className="text-right w-[50px] pr-[17px] text-[15px] font-IRANYekanExtra text-secondColor pt-2">
+                                     <input className="w-[14px] h-[14px]" type="checkbox" id="title" name="title" value="title1"/>
+                                  </th>
+                                  <th className="text-[15px] text-right font-IRANYekanBold text-secondColor">{item?.id}</th>
+                                  <th className="text-[15px] text-right font-IRANYekanBold text-secondColor">{item?.name}</th>
+                                  <th className="text-[15px] text-right font-IRANYekanBold text-secondColor">{item?.Date}</th>
+                                  <th className="text-[15px] text-right font-IRANYekanBold text-secondColor">{item?.mobileNumber}</th>
+                                  <th className="text-[15px] text-right font-IRANYekanBold text-secondColor">{item?.email}</th>
+                                  {item?.status === "جدید" ?
+                                  <th className="text-[15px] h-[60px] flex text-center justify-center items-center font-IRANYekanBold text-secondColor"><div className="w-[111px] h-[24px] rounded-[50px] bg-textYellow flex items-center justify-center"><p className="font-IRANYekanExtra text-[12px] text-white">{item?.status}</p></div></th>
+                                  :
+                                  item?.status === "در انتظار پرداخت" ?
+                                  <th className="text-[15px] h-[60px] flex text-center justify-center items-center font-IRANYekanBold text-secondColor"><div className="w-[111px] h-[24px] rounded-[50px] bg-statusRed flex items-center justify-center"><p className="font-IRANYekanExtra text-[12px] text-white">{item?.status}</p></div></th>
+                                  :
+                                  item?.status === "پرداخت شده" ?
+                                  <th className="text-[15px] h-[60px] flex text-center justify-center items-center font-IRANYekanBold text-secondColor"><div className="w-[111px] h-[24px] rounded-[50px] bg-statusGreen flex items-center justify-center"><p className="font-IRANYekanExtra text-[12px] text-white">{item?.status}</p></div></th>
+                                  :
+                                  null
+                                  }
+                                  <th><div className="flex pl-[17px] justify-center items-center">
+                                  <button onClick={() => navigate('../specialSubscriptionRequestInfo')} className="ml-[5px] w-[26px] h-[26px] rounded-full bg-bgDarkGray flex justify-center items-center"><FaEye size={15} fill="#2E3F59" /></button>
+                                <button onClick={() => setShowDeleteModal(true)} className="ml-[5px] w-[26px] h-[26px] rounded-full bg-bgButtonRed flex justify-center items-center"><FaTrash size={13} fill="#FF0012" /></button>
+                                </div></th>
                                   
                               </tr>
   

@@ -5,10 +5,10 @@ import React, { useState } from 'react';
 import { PieChart, Pie, Sector, ResponsiveContainer } from 'recharts';
 
 const data = [
-  { name: 'تگ نشده', value: 400,fill: '#11b36d' },
-  { name: 'فایل txt', value: 300,fill: '#ffc727' },
-  { name: 'فایل img', value: 300,fill: '#ef7414' },
-  { name: 'فایل js', value: 200,fill: '#794387' },
+  { name: 'سیاسی', value: 736,fill: '#11b36d' },
+  { name: 'اقتصادی', value: 912,fill: '#ffc727' },
+  { name: 'فیلترینگ', value: 438,fill: '#ef7414' },
+
 ];
 
 const renderActiveShape = (props) => {
@@ -76,7 +76,7 @@ const TagsBox = () => {
     };
     const colors = ['#FFb921', '#00FF00', '#0000FF', '#FFFF00'];
 
-  const tags = ["تگ نشده", "فایل txt", "فایل img", "فایل js",];
+  const tags = ["سیاسی", "اقتصادی", "فیلترینگ"];
 
   const [isTimeDropdownOpen, setIsTimeDropdownOpen] = useState(false);
   const [selectedTimeRange, setSelectedTimeRange] = useState("7 روز گذشته");

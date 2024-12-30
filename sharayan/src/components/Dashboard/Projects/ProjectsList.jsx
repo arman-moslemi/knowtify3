@@ -2,19 +2,21 @@ import { ProjectIcon } from "../../../assets/icon";
 import {ButtonMain,MainModal} from "../../../components";
 import { FaEye,FaTrash, FaCog } from "react-icons/fa";
 import {useState} from "react"
+import { useNavigate } from "react-router-dom";
 const ProjectsList = ({props}) =>{
+    let navigate=useNavigate();
     const [isModalOpen, setIsModalOpen] = useState(false); // مدیریت نمایش مودال
     const [selectedRowIndex, setSelectedRowIndex] = useState(null); // ذخیره ایندکس ردیف انتخاب شده
  
     const [tableData,setTableData] = useState ([
         { listNumber: "1",
-        projectName: "دیجی‌کالا",
-        keyWord: "دیجی‌کالا،هدست،هندزفری،خرید تجهیزات هوشمند",
+        projectName: "مسعود پزشکیان",
+        keyWord: "پزشکیان،رئیس جمهور،ایران",
         action: null
         },
         { listNumber: "2",
-        projectName: "انتخاب شورای شهر تهران",
-        keyWord: "انتخابات شورای شهر،کاندیدای شورای شهر",
+        projectName: "سعید جلیلی",
+        keyWord: "انتخابات ، ایران ، جلیلی",
         action:null
         },
         
@@ -23,12 +25,12 @@ const ProjectsList = ({props}) =>{
         row.action = (
             <div className="flex items-center">
                 <div
-                    className="w-[40px] h-[40px] rounded-full flex items-center justify-center align-middle bg-eyeBg mx-1 hover:cursor-pointer"
+                    className="w-[40px] h-[40px] rounded-full flex items-center justify-center align-middle bg-eyeBg mx-1 hover:cursor-pointer" onClick={()=>navigate("../mentions")}
                 >
                     <FaEye fill="#27debf" fontSize={20} />
                 </div>
                 <div
-                    className="w-[40px] h-[40px] rounded-full flex items-center justify-center align-middle bg-cogBg mx-1 hover:cursor-pointer"
+                    className="w-[40px] h-[40px] rounded-full flex items-center justify-center align-middle bg-cogBg mx-1 hover:cursor-pointer" onClick={()=>navigate("../projectSetting")}
                 >
                     <FaCog fill="#ffc727" fontSize={20} />
                 </div>
@@ -71,7 +73,7 @@ const ProjectsList = ({props}) =>{
                 <span className="pageTitle">پروژه‌ها</span>
             </div>
             <div className="w-[145px] h-[35px]">
-                <ButtonMain >
+                <ButtonMain btFunction={()=>navigate("/setUpProject")} >
                    <p className="text-[16px]">
                    + تعریف پروژه
                    </p>

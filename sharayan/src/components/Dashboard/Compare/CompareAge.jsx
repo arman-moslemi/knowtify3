@@ -5,12 +5,12 @@ import React, { useState } from 'react';
 import { PieChart, Pie, Sector, ResponsiveContainer } from 'recharts';
 
 const data = [
-  { name: '0-10 سال', value: 200,fill: '#11b36d' },
+  { name: '0-10 سال', value: 5,fill: '#11b36d' },
   { name: '10-20 سال', value: 150,fill: '#ef7414' },
-  { name: '20-30 سال', value: 230,fill: '#ffc727' },
-  { name: '30-40 سال', value: 70,fill: '#794387' },
-  { name: '40-50 سال', value: 140,fill: '#f42332' },
-  { name: '50+ سال', value: 135,fill: '#1d93d2' },
+  { name: '20-30 سال', value: 300,fill: '#ffc727' },
+  { name: '30-40 سال', value: 400,fill: '#794387' },
+  { name: '40-50 سال', value: 320,fill: '#f42332' },
+  { name: '50+ سال', value: 75,fill: '#1d93d2' },
 ];
 
 const renderActiveShape = (props) => {
@@ -64,9 +64,9 @@ const renderActiveShape = (props) => {
         style={{ boxShadow: '0 2px 5px rgba(0,0,0,0.2)',zIndex:'1000',backgroundColor:'#fff' }} 
       />
       <text x={ex + (cos >= 0 ? 1 : -0.5) * 52} y={ey - (cos >= 0 ? 0 : -25)} textAnchor={textAnchor} fill="#000" style={{ fontSize: '14px',fontFamily:'IRANYekanBold' }}>{` ${(percent * 100).toFixed(2)} % `}</text>
-      <text x={ex + (cos >= 0 ? 1 : -0.5) * 42} y={ey - (cos >= 0 ? 0 : -25)} dy={18} textAnchor={textAnchor} fill="#c1c1c1" style={{ fontFamily:'IRANYekanBold',fontSize: '10px' }}>
+      {/* <text x={ex + (cos >= 0 ? 1 : -0.5) * 42} y={ey - (cos >= 0 ? 0 : -25)} dy={18} textAnchor={textAnchor} fill="#c1c1c1" style={{ fontFamily:'IRANYekanBold',fontSize: '10px' }}>
         {` ${value} نفر `}
-      </text>
+      </text> */}
     </g>
   );
 };

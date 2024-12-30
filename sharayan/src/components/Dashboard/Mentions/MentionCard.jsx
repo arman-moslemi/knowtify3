@@ -1,4 +1,4 @@
-import { Telegram, YoutubeIcon, Twitter,Share,Comment,Like,TagsIcon } from "../../../assets/icon";
+import { Telegram, YoutubeIcon, Twitter,Share,Comment,Like,TagsIcon,Instagram,WebIcon } from "../../../assets/icon";
 import { FaTrash,FaPlus } from "react-icons/fa";
 import { useState ,useEffect,useRef } from "react";
 import {FillHeart , EmptyHeart} from "../../../assets/icon/index"
@@ -72,6 +72,9 @@ const MentionCard = ({
                         {imageSrc === "Telegram" && <Telegram width="25px" height="25px" />}
                         {imageSrc === "Twitter" && <Twitter width="25px" height="25px" />}
                         {imageSrc === "Youtube" && <YoutubeIcon width="25px" height="25px" />}
+                        {imageSrc === "Instagram" && <Instagram width="25px" height="25px" />}
+                        {imageSrc === "WebIcon" && <WebIcon width="25px" height="25px" />}
+                   
                     </div>
                     <div className="flex flex-col">
                         <span className="font-IRANYekanExtra text-sm text-secondColor mb-2">
@@ -81,10 +84,10 @@ const MentionCard = ({
                             <span className="font-IRANYekanBold text-[12px] text-secondColor">
                                 {socialName}
                             </span>
-                            <div className="h-[3px] w-[3px] bg-mainColor rounded-full mx-2"></div>
+                            {/* <div className="h-[3px] w-[3px] bg-mainColor rounded-full mx-2"></div>
                             <span className="font-IRANYekanBold text-[12px] text-secondColor">
                                 {follower}
-                            </span>
+                            </span> */}
                             <div className="h-[3px] w-[3px] bg-mainColor rounded-full mx-2"></div>
                             <span className="font-IRANYekanBold text-[12px] text-secondColor">
                                 {influence}
@@ -127,20 +130,28 @@ const MentionCard = ({
                        {comment}
                     </span>
                 </div>
+                {like === "0" ? null 
+                : 
+                <>
                 <div className="h-[3px] w-[3px] bg-mainColor rounded-full mx-2"></div>
                  <div className="flex items-center">
                     <Like/>
+                    
                     <span className="text-sm font-IRANYekanBold text-secondColor  mr-1">
                        {like}
                     </span>
+                    
+                    
                 </div>
-                 <div className="h-[3px] w-[3px] bg-mainColor rounded-full mx-2 "></div>
+                </>
+                }
+                 {/* <div className="h-[3px] w-[3px] bg-mainColor rounded-full mx-2 "></div>
                  <div className="flex items-center">
                     <Share/>
                     <span className="text-sm font-IRANYekanBold text-secondColor  mr-1">
                        {share}
                     </span>
-                </div>
+                </div> */}
               </div>
               <div className="flex items-center ">
                 <div className="relative">
@@ -155,10 +166,10 @@ const MentionCard = ({
         <div  ref={tagBoxRef} className="w-[250px] py-2 bg-white absolute rounded-md shadow-medium-shadow z-10 top-6 left-0">
          <div className="flex flex-wrap px-1 border-b border-dashed border-b-borderGray">
          <div className="py-1 px-3 mb-2  bg-lightYellow  rounded-full flex items-center justify-center mx-1">
-                <span className="text-[10px] text-mainColor font-IRANYekanBold"> تگ مهم</span>
+                <span className="text-[10px] text-mainColor font-IRANYekanBold">سیاسی</span>
             </div>
             <div className="py-1 px-3 mb-2  bg-lightYellow  rounded-full flex items-center justify-center mx-1">
-                <span className="text-[10px] text-mainColor font-IRANYekanBold"> تگ مهم</span>
+                <span className="text-[10px] text-mainColor font-IRANYekanBold">اقتصادی </span>
             </div>
           
             </div>

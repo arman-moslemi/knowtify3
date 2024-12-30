@@ -1,12 +1,14 @@
-import Logo from "../../assets/icon/User/Logo";
+import Logo from "../../assets/img/Black.png";
 import { FaChevronLeft } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import { Setup } from "../../components";
+import { useNavigate } from "react-router-dom";
 const SetupProject = () => {
+    
     return(
         <div className="w-full h-screen bg-[#f1f1f3]">
            <div className="bg-white h-[80px] w-full p-[50px] flex items-center justify-between">
-                <Logo color={'#2E3F59'} width="80px"/>
+                <img src={Logo} className="w-[200px]"/>
                 <div className="flex items-center justify-end mt-2">
           <div className="flex items-center">
             <Link

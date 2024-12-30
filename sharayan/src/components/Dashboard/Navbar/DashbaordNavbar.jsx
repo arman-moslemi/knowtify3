@@ -87,7 +87,7 @@ const DashbaordNavbar = ({ onMenuClick }) => {
               <span className="text-sm font-IRANYekanExtra text-white">Y</span>
             </div>
             <span className="font-IRANYekanBold text-base text-secondColor ml-4">
-              یاسمن سادات طاهری صراف
+               آرمان مسلمی
             </span>
 
             <div onClick={() => setShowDetailBox(!showDetailBox)} className="hover:cursor-pointer">

@@ -43,7 +43,7 @@ let navigate=useNavigate();
 
       <MenuItems
         transition
-        className="absolute right-0 z-10 mt-2 w-56 origin-top-right rounded-sm bg-mainColor2 shadow-lg ring-1 ring-black ring-opacity-5 transition data-[closed]:scale-95 focus:outline-none data-[closed]:scale-95 data-[closed]:transform data-[closed]:opacity-0 data-[enter]:duration-100 data-[leave]:duration-75 data-[enter]:ease-out data-[leave]:ease-in"
+        className="absolute right-0 z-10 mt-2 w-56 origin-top-right rounded-sm bg-secondColor shadow-lg ring-1 ring-black ring-opacity-5 transition data-[closed]:scale-95 focus:outline-none data-[closed]:scale-95 data-[closed]:transform data-[closed]:opacity-0 data-[enter]:duration-100 data-[leave]:duration-75 data-[enter]:ease-out data-[leave]:ease-in"
       >
         <div className="py-3 flex flex-col justify-center items-start">
         <MenuItem>
@@ -53,7 +53,7 @@ let navigate=useNavigate();
                 className={classNames(focus ? 'bg-gray-100 text-gray-900' : 'text-gray-700', 'block px-4 py-2 text-white font-IRANYekanNormal text-[16px] xl:text-[10px] test')}
               >
           
-                    قیمت دلار
+                     خدمات
                
               </Link>
             )}
@@ -64,7 +64,7 @@ let navigate=useNavigate();
                 to={"/single"}
                 className={classNames(focus ? 'bg-gray-100 text-gray-900' : 'text-gray-700', 'block px-4 py-2 text-sm text-white font-IRANYekanNormal text-[16px] xl:text-[10px] test')}
               >
-                  قیمت طلا
+                   خدمات
             
             
               </Link>
@@ -76,7 +76,7 @@ let navigate=useNavigate();
                 to={"/single"}
                 className={classNames(focus ? 'bg-gray-100 text-gray-900' : 'text-gray-700', 'block px-4 py-2 text-sm text-white font-IRANYekanNormal text-[16px] xl:text-[10px] test')}
               >
-                  قیمت سکه
+                   خدمات
      
               </Link>
             )}
@@ -87,68 +87,16 @@ let navigate=useNavigate();
                 to={"/single"}
                 className={classNames(focus ? 'bg-gray-100 text-gray-900' : 'text-gray-700', 'block px-4 py-2 text-sm text-white font-IRANYekanNormal text-[16px] xl:text-[10px] test')}
               >
-                 قیمت یورو
+                 خدمات 
          
               </Link>
             )}
           </MenuItem>
-          <MenuItem>
-            {({ focus }) => (
-              <Link
-                to={"/single"}
-                className={classNames(focus ? 'bg-gray-100 text-gray-900' : 'text-gray-700', 'block px-4 py-2 text-sm text-white font-IRANYekanNormal text-[16px] xl:text-[10px] test')}
-              >
           
-                  قیمت بیت کوین
-            
-              </Link>
-            )}
-          </MenuItem>
-          <MenuItem>
-            {({ focus }) => (
-              <Link
-                to={"/single"}
-                className={classNames(focus ? 'bg-gray-100 text-gray-900' : 'text-gray-700', 'block px-4 py-2 text-sm text-white font-IRANYekanNormal text-[16px] xl:text-[10px] test')}
-              >
-                 قیمت درهم امارات
-            
-              </Link>
-            )}
-          </MenuItem>
-          <MenuItem>
-            {({ focus }) => (
-              <Link
-                to={"/single"}
-                className={classNames(focus ? 'bg-gray-100 text-gray-900' : 'text-gray-700', 'block px-4 py-2 text-sm text-white font-IRANYekanNormal text-[16px] xl:text-[10px] test')}
-              >
-     
-              قیمت لیر ترکیه
-        
-              </Link>
-            )}
-          </MenuItem>
-          <MenuItem>
-            {({ focus }) => (
-              <Link
-                to={"/single"}
-                className={classNames(focus ? 'bg-gray-100 text-gray-900' : 'text-gray-700', 'block px-4 py-2 text-sm text-white font-IRANYekanNormal text-[16px] xl:text-[10px] test')}
-              >
-            قیمت یوان چین
-            
-              </Link>
-            )}
-          </MenuItem>
-          <MenuItem>
-            {({ focus }) => (
-              <Link
-                to={"/single"}
-                className={classNames(focus ? 'bg-gray-100 text-gray-900' : 'text-gray-700', 'block px-4 py-2 text-sm text-white font-IRANYekanNormal text-[16px] xl:text-[10px] test')}
-              >
-              قیمت دینار عراق
-            
-              </Link>
-            )}
-          </MenuItem>
+          
+          
+          
+          
        
         </div>
       </MenuItems>
@@ -197,7 +145,7 @@ let navigate=useNavigate();
             </div>
             <div className="flex justify-start items-center">
                 <a   className="w-[120px] h-[40px] ml-2"><ButtonMain btFunction={()=>navigate("registration")} color={'secondColor'}>ثبت نام</ButtonMain></a>
-                <div className="w-[120px] h-[40px]"><ButtonMain>ورود</ButtonMain></div>
+                <div className="w-[120px] h-[40px]"><ButtonMain btFunction={()=>navigate("login")} >ورود</ButtonMain></div>
             </div>
         </div>
     )

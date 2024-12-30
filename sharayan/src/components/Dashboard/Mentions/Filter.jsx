@@ -19,9 +19,9 @@ const Filter = ({ onToggleFilter, props }) => {
    const [deleteTagIndex, setDeleteTagIndex] = useState(null); // ذخیره ایندکس تگی که باید حذف شود
  
   const [tags, setTags] = useState([
-    "تگ نشده",
-    "فایل txt",
-    "هشتگ مهم",
+    "سیاسی",
+    "اقتصاد",
+    "فیلترینگ",
   ]);
   const [editTagIndex, setEditTagIndex] = useState(null); // ایندکس تگ در حال ویرایش
   const [newTagText, setNewTagText] = useState(""); // متن جدید تگ در حال ویرایش

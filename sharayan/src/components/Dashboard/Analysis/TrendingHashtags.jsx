@@ -4,37 +4,16 @@ import { FaCaretDown } from "react-icons/fa";
 
 // داده های ابر کلمات
 const wordCloud = [
-    { word: '#گجت_هوشمند', size: 'text-2xl', font: 'font-IRANYekanMedium' },
-    { word: '#دیجی_کالا', size: 'text-xl', font: 'font-IRANYekanMedium' },
-    { word: '#خرید_آنلاین', size: 'text-3xl', font: 'font-IRANYekanExtra' },
-    { word: '#تکنولوژی', size: 'text-lg', font: 'font-IRANYekanMedium' },
-    { word: '#موبایل', size: 'text-4xl', font: 'font-IRANYekanBold' },
-    { word: '#لوازم_خانگی', size: 'text-xl', font: 'font-IRANYekanExtra' },
-    { word: '#گوشی', size: 'text-lg', font: 'font-IRANYekanMedium' },
-    { word: '#کامپیوتر', size: 'text-2xl', font: 'font-IRANYekanExtra' },
-    { word: '#تلویزیون', size: 'text-xl', font: 'font-IRANYekanBold' },
-    { word: '#دوربین', size: 'text-3xl', font: 'font-IRANYekanExtra' },
-    { word: '#لپ_تاپ', size: 'text-2xl', font: 'font-IRANYekanBold' },
-    { word: '#هدفون', size: 'text-4xl', font: 'font-IRANYekanExtra' },
-    { word: '#مچ_بند_هوشمند', size: 'text-lg', font: 'font-IRANYekanMedium' },
-    { word: '#گجت_سلامتی', size: 'text-2xl', font: 'font-IRANYekanExtra' },
-    { word: '#پوشیدنی_هوشمند', size: 'text-xl', font: 'font-IRANYekanBold' },
-    { word: '#تبلت', size: 'text-3xl', font: 'font-IRANYekanExtra' },
-    { word: '#خرید_گجت', size: 'text-xl', font: 'font-IRANYekanExtra' },
-    { word: '#محصولات_دیجی_کالا', size: 'text-lg', font: 'font-IRANYekanMedium' },
-    { word: '#ساعت_هوشمند', size: 'text-xl', font: 'font-IRANYekanBold' },
-    { word: '#دوربین_مداربسته', size: 'text-2xl', font: 'font-IRANYekanExtra' },
-    { word: '#دستگاه_ورزشی', size: 'text-3xl', font: 'font-IRANYekanExtra' },
-    { word: '#اسپیکر', size: 'text-4xl', font: 'font-IRANYekanBold' },
-    { word: '#لوازم_الکترونیکی', size: 'text-2xl', font: 'font-IRANYekanMedium' },
-    { word: '#گجت_جدید', size: 'text-lg', font: 'font-IRANYekanMedium' },
-    { word: '#موبایل_هوشمند', size: 'text-xl', font: 'font-IRANYekanExtra' },
-    { word: '#آی_پاد', size: 'text-3xl', font: 'font-IRANYekanExtra' },
-    { word: '#فناوری_نوین', size: 'text-2xl', font: 'font-IRANYekanBold' },
-    { word: '#دیجی_کالا_تخفیف', size: 'text-3xl', font: 'font-IRANYekanExtra' },
-    { word: '#خرید_گجت_آنلاین', size: 'text-xl', font: 'font-IRANYekanMedium' },
-    { word: '#محصولات_تکنولوژی', size: 'text-2xl', font: 'font-IRANYekanBold' },
-  ];
+    { word: '#اخبار', size: 'text-2xl', font: 'font-IRANYekanMedium' },
+    { word: '#طلا', size: 'text-xl', font: 'font-IRANYekanMedium' },
+    { word: '#خبر', size: 'text-3xl', font: 'font-IRANYekanExtra' },
+    { word: '#خبرفوری', size: 'text-lg', font: 'font-IRANYekanMedium' },
+    { word: '#پزشکیان', size: 'text-4xl', font: 'font-IRANYekanExtra' },
+   { word: '#ایران', size: 'text-4xl', font: 'font-IRANYekanExtra' },
+     { word: '#فیلترینگ', size: 'text-2xl', font: 'font-IRANYekanExtra' },
+     { word: '#رئیس_جمهور', size: 'text-4xl', font: 'font-IRANYekanExtra' },
+  
+    ];
 
 // تابع برای تصادفی کردن ترتیب کلمات
 const shuffleArray = (array) => {

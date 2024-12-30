@@ -2,6 +2,12 @@ import {CompareIcon} from "../../assets/icon"
 import {useState} from "react";
 import {FaCaretDown} from "react-icons/fa";
 import {CompareEmotions,CompareMentions,CompareGender,CompareAge,CompareWriter} from "../../components/Dashboard";
+import CompareAge2 from "../../components/Dashboard/Compare/CompareAge2";
+import CompareEmotions2 from "../../components/Dashboard/Compare/CompareEmotions2";
+import CompareMentions2 from "../../components/Dashboard/Compare/CompareMentions2";
+import CompareGender2 from "../../components/Dashboard/Compare/CompareGender2";
+
+import CompareWriter2 from "../../components/Dashboard/Compare/CompareWriter2";
 import {ButtonMain} from "../../components"
 const Compare = ({props}) => {
     const [isTimeDropdownOpen,
@@ -26,6 +32,14 @@ const Compare = ({props}) => {
                     <span className="font-IRANYekanExtra text-[15px] text-secondColor mr-2">
                         مقایسه
                     </span>
+                 
+          <span className="font-IRANYekanExtra text-mainColor text-[15px] mr-[10px]">
+          مسعود پزشکیان
+          </span>
+          <span className="font-IRANYekanExtra text-secondColor mx-2">/</span>
+          <span className="font-IRANYekanExtra text-mainColor text-[15px]">
+         سعید جلیلی
+          </span>
                 </div>
                 <div className="flex items-center ">
                     <span className="font-IRANYekanBold text-[15px] text-black mr-2">
@@ -101,27 +115,38 @@ const Compare = ({props}) => {
                             <CompareAge/>
                         </div>
                     </div>
-                    <div className="bg-white rounded-xl p-[20px] my-[10px]">
+                    {/* <div className="bg-white rounded-xl p-[20px] my-[10px]">
                         <div className="border border-midGray rounded-md">
                             <CompareWriter/>
                         </div>
-                    </div>
+                    </div> */}
                 </div>
                 <div className="col-span-1 ">
-                    <div className="bg-white rounded-xl p-[20px] my-[10px] min-h-[322px] flex flex-col justify-center items-center">
-                        <div
-                            className="rounded-md flex flex-col justify-center items-center">
-                            <span className="font-IRANYekanExtra text-secondColor text-[15px] w-[250px] text-center">
-                                برای مقایسه،نیاز است دو پروژه داشته باشیم. پروژه دوم را تعریف کنید :
-                            </span>
-
-                            <div className="w-[140px] h-[40px] mx-auto block mt-5">
-                <ButtonMain text="14" >
-                    <p className="text-[16px]">تعریف پروژه</p>
-                </ButtonMain>
-            </div>
+                    <div className="bg-white rounded-xl p-[20px] my-[10px]">
+                        <div className="border border-midGray rounded-md">
+                            <CompareEmotions2/>
                         </div>
                     </div>
+                    <div className="bg-white rounded-xl p-[20px] my-[10px]">
+                        <div className="border border-midGray rounded-md">
+                            <CompareMentions2/>
+                        </div>
+                    </div>
+                    <div className="bg-white rounded-xl p-[20px] my-[10px]">
+                        <div className="border border-midGray rounded-md">
+                            <CompareGender2/>
+                        </div>
+                    </div>
+                    <div className="bg-white rounded-xl p-[20px] my-[10px]">
+                        <div className="border border-midGray rounded-md">
+                            <CompareAge2/>
+                        </div>
+                    </div>
+                    {/* <div className="bg-white rounded-xl p-[20px] my-[10px]">
+                        <div className="border border-midGray rounded-md">
+                            <CompareWriter2/>
+                        </div>
+                    </div> */}
                 </div>
             </div>
         </div>

@@ -1,5 +1,5 @@
 import {useLocation, Link} from "react-router-dom";
-import WhiteLogo from "../../../assets/img/whiteLogo.png";
+import WhiteLogo from "../../../assets/img/white.png";
 import ButtonMain from "../../General/ButtonMain";
 import {
     UpIcon,
@@ -22,7 +22,7 @@ const Sidebar = ({sideBarOpen, props}) => {
                 <img
                     src={WhiteLogo}
                     className={`${sideBarOpen
-                    ? "w-[65px]"
+                    ? "w-[150px]"
                     : "w-[50px]"}`}/>
                 <div
                     className={`w-[85px] h-[35px] ${sideBarOpen

@@ -11,16 +11,16 @@ import {ButtonMain} from "../../../components";
 const Countries = ({props}) => {
   
     const [tableData] = useState([
-        { listNumber: "1", countryName: "ایران", flag: Flag5, mentions:"1256", positive:"123", negative:"456", neutral:"6325", writer:"698", source: <div className="bg-mainLight w-[40px] h-[40px] mx-auto flex hover:cursor-pointer rounded-full  items-center justify-center"><FaEye fill="#ffc727" fontSize={20}/></div> },
-        { listNumber: "2", countryName: "کانادا", flag: Flag1, mentions:"695", positive:"45", negative:"369", neutral:"784", writer:"9654", source: <div className="bg-mainLight w-[40px] h-[40px] mx-auto flex hover:cursor-pointer rounded-full  items-center justify-center"><FaEye fill="#ffc727" fontSize={20}/></div> },
-        { listNumber: "3", countryName: "آمریکا", flag: Flag2, mentions:"723", positive:"865", negative:"4156", neutral:"96", writer:"78", source: <div className="bg-mainLight w-[40px] h-[40px] mx-auto flex hover:cursor-pointer rounded-full  items-center justify-center"><FaEye fill="#ffc727" fontSize={20}/></div> },
-        { listNumber: "4", countryName: "چین", flag: Flag4, mentions:"456", positive:"123", negative:"879", neutral:"352", writer:"12", source: <div className="bg-mainLight w-[40px] h-[40px] mx-auto flex hover:cursor-pointer rounded-full  items-center justify-center"><FaEye fill="#ffc727" fontSize={20}/></div> },
-        { listNumber: "5", countryName: "بحرین", flag: Flag3, mentions:"723", positive:"865", negative:"4156", neutral:"96", writer:"78", source: <div className="bg-mainLight w-[40px] h-[40px] mx-auto flex hover:cursor-pointer rounded-full  items-center justify-center"><FaEye fill="#ffc727" fontSize={20}/></div> },
-        { listNumber: "6", countryName: "فرانسه", flag: Flag1, mentions:"200", positive:"56", negative:"123", neutral:"785", writer:"12", source: <div className="bg-mainLight w-[40px] h-[40px] mx-auto flex hover:cursor-pointer rounded-full  items-center justify-center"><FaEye fill="#ffc727" fontSize={20}/></div> },
-        { listNumber: "7", countryName: "آلمان", flag: Flag2, mentions:"300", positive:"120", negative:"60", neutral:"100", writer:"15", source: <div className="bg-mainLight w-[40px] h-[40px] mx-auto flex hover:cursor-pointer rounded-full  items-center justify-center"><FaEye fill="#ffc727" fontSize={20}/></div> },
-        { listNumber: "8", countryName: "ایتالیا", flag: Flag3, mentions:"500", positive:"210", negative:"180", neutral:"110", writer:"25", source: <div className="bg-mainLight w-[40px] h-[40px] mx-auto flex hover:cursor-pointer rounded-full  items-center justify-center"><FaEye fill="#ffc727" fontSize={20}/></div> },
-        { listNumber: "9", countryName: "ژاپن", flag: Flag4, mentions:"250", positive:"130", negative:"80", neutral:"40", writer:"20", source: <div className="bg-mainLight w-[40px] h-[40px] mx-auto flex hover:cursor-pointer rounded-full  items-center justify-center"><FaEye fill="#ffc727" fontSize={20}/></div> },
-        { listNumber: "10", countryName: "بریتانیا", flag: Flag5, mentions:"400", positive:"200", negative:"100", neutral:"100", writer:"30", source: <div className="bg-mainLight w-[40px] h-[40px] mx-auto flex hover:cursor-pointer rounded-full  items-center justify-center"><FaEye fill="#ffc727" fontSize={20}/></div> },
+        { listNumber: "1", countryName: "ایران", flag: Flag5, mentions:"1734", positive:"842", negative:"526", neutral:"366", writer:"385" },
+        { listNumber: "2", countryName: "کانادا", flag: Flag1, mentions:"8", positive:"1", negative:"5", neutral:"2", writer:"2",},
+        { listNumber: "3", countryName: "آمریکا", flag: Flag2, mentions:"241", positive:"51", negative:"170", neutral:"20", writer:"78" },
+        { listNumber: "4", countryName: "روسیه", flag: Flag4, mentions:"10", positive:"4", negative:"5", neutral:"1", writer:"5"  },
+        // { listNumber: "5", countryName: "بحرین", flag: Flag3, mentions:"723", positive:"865", negative:"4156", neutral:"96", writer:"78", source: <div className="bg-mainLight w-[40px] h-[40px] mx-auto flex hover:cursor-pointer rounded-full  items-center justify-center"><FaEye fill="#ffc727" fontSize={20}/></div> },
+        // { listNumber: "6", countryName: "فرانسه", flag: Flag1, mentions:"200", positive:"56", negative:"123", neutral:"785", writer:"12", source: <div className="bg-mainLight w-[40px] h-[40px] mx-auto flex hover:cursor-pointer rounded-full  items-center justify-center"><FaEye fill="#ffc727" fontSize={20}/></div> },
+        // { listNumber: "7", countryName: "آلمان", flag: Flag2, mentions:"300", positive:"120", negative:"60", neutral:"100", writer:"15", source: <div className="bg-mainLight w-[40px] h-[40px] mx-auto flex hover:cursor-pointer rounded-full  items-center justify-center"><FaEye fill="#ffc727" fontSize={20}/></div> },
+        // { listNumber: "8", countryName: "ایتالیا", flag: Flag3, mentions:"500", positive:"210", negative:"180", neutral:"110", writer:"25", source: <div className="bg-mainLight w-[40px] h-[40px] mx-auto flex hover:cursor-pointer rounded-full  items-center justify-center"><FaEye fill="#ffc727" fontSize={20}/></div> },
+        // { listNumber: "9", countryName: "ژاپن", flag: Flag4, mentions:"250", positive:"130", negative:"80", neutral:"40", writer:"20", source: <div className="bg-mainLight w-[40px] h-[40px] mx-auto flex hover:cursor-pointer rounded-full  items-center justify-center"><FaEye fill="#ffc727" fontSize={20}/></div> },
+        { listNumber: "5", countryName: "بریتانیا", flag: Flag5, mentions:"93", positive:"24", negative:"52", neutral:"17", writer:"33"  },
         
     ]);
 
@@ -87,7 +87,7 @@ const Countries = ({props}) => {
                             <th className="w-3/12 border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-center text-base font-IRANYekanExtra text-secondColor">تعداد منشن‌ها</th>
                             <th className="w-3/12 border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-center text-base font-IRANYekanExtra text-secondColor">احساسات</th>
                             <th className="w-2/12 border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-center text-base font-IRANYekanExtra text-secondColor">تعداد نویسنده</th>
-                            <th className="w-1/12 border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-center text-base font-IRANYekanExtra text-secondColor">منابع</th>
+                            {/* <th className="w-1/12 border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-center text-base font-IRANYekanExtra text-secondColor">منابع</th> */}
                         </tr>
                     </thead>
                     <tbody>
@@ -95,7 +95,7 @@ const Countries = ({props}) => {
                             <tr key={index} className={`${index % 2 === 0 ? "bg-white" : "bg-gray-50"} last:border-b-0 border-b border-dashed border-[#f1f1f3]`}>
                                 <td className=" px-4 py-[20px] text-right text-sm font-IRANYekanMedium">{row.listNumber}</td>
                                 <td className=" px-4 py-[20px] text-right flex items-center text-base font-IRANYekanMedium">
-                                    <img src={row.flag} className="w-[25px] h-[25px] rounded-full ml-3"/>
+                                    {/* <img src={row.flag} className="w-[25px] h-[25px] rounded-full ml-3"/> */}
                                     <span>{row.countryName}</span>
                                 </td>
                                 <td className=" px-4 py-[20px] text-center text-base font-IRANYekanMedium">{row.mentions}</td>
@@ -105,7 +105,7 @@ const Countries = ({props}) => {
                                     <div className="col-span-1"><span className="text-[#ff0012]">{row.negative}</span></div>
                                 </td>
                                 <td className=" px-4 py-[20px] text-center text-base font-IRANYekanMedium">{row.writer} نفر</td>
-                                <td className=" px-4 py-[20px] text-center text-base font-IRANYekanMedium">{row.source}</td>
+                                {/* <td className=" px-4 py-[20px] text-center text-base font-IRANYekanMedium">{row.source}</td> */}
                             </tr>
                         ))}
                     </tbody>

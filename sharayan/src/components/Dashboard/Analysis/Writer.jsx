@@ -17,75 +17,75 @@ const Writer = ({props}) => {
         setTableData] = useState([
         {
             listNumber: "1",
-            writerName: "علی طالبزاده",
-            socialIcon: <Telegram/>,
-            gender: "مرد",
-            mention: "5263",
-            influence: "87"
+            writerName: "خبرگزاری تسنیم",
+            socialIcon: <WebIcon/>,
+            gender: "سازمان",
+            mention: "91",
+            influence: "5.7"
         }, {
             listNumber: "2",
-            writerName: "HomaA",
-            socialIcon: <Instagram/>,
-            gender: "زن",
-            mention: "635",
-            influence: "53"
+            writerName: "مشرق نیوز",
+            socialIcon: <WebIcon/>,
+            gender: "سازمان",
+            mention: "76",
+            influence: "5.1"
         }, {
             listNumber: "3",
-            writerName: "A.Alireza",
-            socialIcon: <YoutubeIcon/>,
-            gender: "مرد",
-            mention: "7894",
-            influence: "632"
+            writerName: "حسنا رفیعی",
+            socialIcon: <Twitter/>,
+            gender: "زن",
+            mention: "36",
+            influence: "3.6"
         }, {
             listNumber: "4",
-            writerName: "Yasaman9776",
-            socialIcon: <WebIcon/>,
-            gender: "زن",
-            mention: "432",
-            influence: "12"
+            writerName: "milad.Alavi",
+            socialIcon: <Instagram/>,
+            gender: "مرد",
+            mention: "14",
+            influence: "2.9"
         }, {
             listNumber: "5",
-            writerName: "AtaTa",
+            writerName: "روزبه قادری",
             socialIcon: <Twitter/>,
             gender: "مرد",
-            mention: "947",
-            influence: "65"
+            mention: "5",
+            influence: "2.9"
         },
         {
             listNumber: "6",
             writerName: "علی طالبزاده",
             socialIcon: <Telegram/>,
             gender: "مرد",
-            mention: "5263",
-            influence: "87"
+            mention: "14",
+            influence: "8.7"
         }, {
             listNumber: "7",
             writerName: "HomaA",
             socialIcon: <Instagram/>,
             gender: "زن",
-            mention: "635",
-            influence: "53"
+            mention: "21",
+            influence: "5.3"
         }, {
             listNumber: "8",
             writerName: "A.Alireza",
             socialIcon: <YoutubeIcon/>,
             gender: "مرد",
-            mention: "7894",
-            influence: "632"
+            mention: "14",
+            influence: "6.2"
         }, {
             listNumber: "9",
             writerName: "Yasaman9776",
             socialIcon: <WebIcon/>,
             gender: "زن",
-            mention: "432",
-            influence: "12"
+            mention: "2",
+            influence: "1.2"
         }, {
             listNumber: "10",
             writerName: "AtaTa",
             socialIcon: <Twitter/>,
             gender: "مرد",
-            mention: "947",
-            influence: "65"
+            mention: "1",
+            influence: "6.5"
         }
     ]);
 

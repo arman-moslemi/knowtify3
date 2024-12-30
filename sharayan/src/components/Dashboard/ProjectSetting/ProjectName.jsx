@@ -4,7 +4,7 @@ import { InputWithIcon } from "../../General";
 import {MainModal} from "../../../components";
 import { useState } from "react";
 const ProjectName = () => {
-    const [projectName, setProjectName] = useState("دیجی کالا");
+    const [projectName, setProjectName] = useState("مسعود پزشکیان");
     const [inputValue, setInputValue] = useState(""); // ذخیره مقدار اینپوت
     const [confirmNameModal,setConfirmNameModal] = useState(false);
     const [successModal,setSuccessModal] = useState(false);

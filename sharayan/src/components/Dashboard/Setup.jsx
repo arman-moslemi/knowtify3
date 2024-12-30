@@ -3,7 +3,7 @@ import { InputWithIcon } from "../General";
 import { useState } from "react";
 import ButtonMain from "../General/ButtonMain";
 import { ImSpinner8 } from "react-icons/im"; // آیکون اسپینر
-
+import { useNavigate } from "react-router-dom";
 const Setup = () => {
   const [name, setName] = useState("");
   const [keywordInput, setKeywordInput] = useState("");
@@ -13,7 +13,7 @@ const Setup = () => {
     name: "",
     keyword: "",
   });
-
+  let navigate=useNavigate();
   const handleNameChange = (e) => {
     const value = e.target.value;
     setName(value);
@@ -111,7 +111,7 @@ const Setup = () => {
                 {keywords.map((keyword, index) => (
                   <div
                     key={index}
-                    className="bg-[#f4f4f4] mx-1 text-black font-IRANYekanNormal text-sm px-2 py-1 rounded-full flex items-center "
+                    className="bg-[#f4f4f4] mx-1 text-black font-IRANYekanNormal min-w-fit text-sm px-2 py-1 rounded-full flex items-center "
                   >
                     {keyword}
                     <button
@@ -144,7 +144,7 @@ const Setup = () => {
             </div>
 
             <div className="w-[120px] h-[35px] mt-4">
-              <ButtonMain type="submit" disabled={loading} text={"15px"}>
+              <ButtonMain type="submit" disabled={loading} text={"15px"} btFunction={()=>navigate("../dashboard/projects")}>
                 {loading ? (
                   <ImSpinner8 className="animate-spin" size={16} />
                 ) : (

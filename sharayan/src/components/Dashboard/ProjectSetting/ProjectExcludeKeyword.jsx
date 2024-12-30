@@ -5,7 +5,7 @@ import {FaPen} from "react-icons/fa";
 import {InputWithIcon} from "../../General";
 const ProjectExcludeKeyword = () => {
     const [tags,
-        setTags] = useState(["دیجی کالا", "هدست", "هندزفری"]);
+        setTags] = useState([ "متخصص"]);
     const [newTag,
         setNewTag] = useState(""); // مقدار جدید برای اضافه کردن
 

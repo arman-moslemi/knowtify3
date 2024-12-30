@@ -1,10 +1,16 @@
 import { useState } from 'react';
 import { FaUsers } from "react-icons/fa";
 import {ButtonMain } from "../../../components";
-
+import {CKEditor} from 'ckeditor4-react';
+import './CkEditorStyle/ccc.css';
 
 const ContactUsAdmin = (props) => {
+    
+    const [data, setData] = useState('');
 
+    const handleEditorChange = (event) => {
+        setData(event.editor.getData());
+    };
 
     return(
         <div className="px-5">
@@ -20,8 +26,23 @@ const ContactUsAdmin = (props) => {
                     
 
                 </div>
-                <div className="pt-[20px] px-[15px] pb-[100px]">
+                <div className="pt-[20px] mx-[53px]  h-[1266px] ">
+                    <CKEditor
                     
+                                    data={data}
+                                    onChange={handleEditorChange}
+                                    config={{
+                                        language: 'fa',
+                                        toolbar: [
+                                            { name: 'basicstyles', items: ['Bold', 'Italic'] },
+                                            { name: 'paragraph', items: ['NumberedList', 'BulletedList'] },
+                                            { name: 'styles', items: ['FontSize', 'FontFamily', 'FontColor', 'FontBackgroundColor'] },
+                                            { name: 'editing', items: ['Undo', 'Redo'] },
+                                            { name: 'insert', items: ['Image'] } 
+                                        ]
+                                    }}
+                                      className="ck-editor__editable"
+                                />
                 </div>
 
             </div>

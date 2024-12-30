@@ -1,4 +1,4 @@
-
+/* 
 .ck-toolbar {
     border-bottom: 2px solid #F1F5FF !important;
 }
@@ -24,4 +24,16 @@
 
 .ck.ck-editor__editable.ck-focused:not(.ck-editor__nested-editable) {
     box-shadow: none !important;
+} */
+
+
+.cke_contents.cke_reset  {
+    min-height: 1000px !important; /* تنظیم ارتفاع حداقل */
+    height: 1000px !important; /* تنظیم ارتفاع ثابت */
+    max-height: 1000px !important; /* تنظیم ارتفاع حداکثر */
 }
+
+.cke_notification.cke_notification_warning {
+    display: none !important;
+}
+

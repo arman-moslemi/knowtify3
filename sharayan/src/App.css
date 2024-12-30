@@ -36,3 +36,18 @@
     transform: rotate(360deg);
   }
 }
+.editor-container {
+  
+  margin-bottom: 80px;
+  margin-left: 53px;
+  margin-right: 53px;
+  border: 2px solid #d3d3d3; /* Replace with your border color */
+  border-radius: 15px;
+  height: 1266px;
+  padding-top: 15px;
+  padding-bottom: 15px;
+}
+
+.editor {
+  height: 100%;
+}

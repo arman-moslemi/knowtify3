@@ -1,46 +1,18 @@
 import { useState } from 'react';
 import { FaUsers } from "react-icons/fa";
 import {ButtonMain } from "../../../components";
-import { ClassicEditor, Essentials, Bold, Italic, Font, Paragraph } from 'ckeditor5';
-import 'ckeditor5/ckeditor5.css';
-import "./CkEditorStyle/ccc.css";
- 
+import {CKEditor} from 'ckeditor4-react';
+import './CkEditorStyle/ccc.css';
+
 
 
 const AboutUsAdmin = (props) => {
+    const [data, setData] = useState('');
 
-    const [ck, setCk] = useState(false);
+    const handleEditorChange = (event) => {
+        setData(event.editor.getData());
+    };
 
-    var waitCKEDITOR = setInterval(function() {
-
-        clearInterval(waitCKEDITOR);
-        if(!ck) {
-            setCk(true)
-        ClassicEditor
-        .create( document.querySelector( '#editor' ), {
-            
-         language: {
-             // The UI will be English.
-             ui: 'fa',
-             // But the content will be edited in Arabic.
-             content: 'fa'
-         },
-            plugins: [ Essentials, Bold, Italic, Font, Paragraph ],
-            toolbar: {
-                items: [
-                    'undo', 'redo', '|', 'bold', 'italic', '|',
-                    'fontSize', 'fontFamily', 'fontColor', 'fontBackgroundColor'
-                ]
-            }
-        } )
-
-        
-        .then( 
-            setCk(true)
-    )
-        .catch( /* ... */) }
-
- }, 100/*milli*/);
 
 
     return(
@@ -57,15 +29,32 @@ const AboutUsAdmin = (props) => {
                     
 
                 </div>
-                <div className="mt-[20px] mb-[80px] mx-[53px] border-[2px] rounded-[15px] border-borderGray h-[1266px] py-3">
-                <div id="editor">
-                <p>متن را اینجا بنویسید</p>
-                </div>
+                <div className="mt-[20px] mb-[80px] mx-[53px] rounded-[15px]  h-[1266px] ">
+                
+        
+
+ <CKEditor
+
+                data={data}
+                onChange={handleEditorChange}
+                config={{
+                    language: 'fa',
+                    toolbar: [
+                        { name: 'basicstyles', items: ['Bold', 'Italic'] },
+                        { name: 'paragraph', items: ['NumberedList', 'BulletedList'] },
+                        { name: 'styles', items: ['FontSize', 'FontFamily', 'FontColor', 'FontBackgroundColor'] },
+                        { name: 'editing', items: ['Undo', 'Redo'] },
+                        { name: 'insert', items: ['Image'] } 
+                    ]
+                }}
+                  className="ck-editor__editable"
+            />
+            </div>
             </div>
 
             </div>
             
-        </div>
+        
     )
 }
 

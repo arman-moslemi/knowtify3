@@ -44,9 +44,13 @@ const AboutUsAdmin = (props) => {
                         { name: 'paragraph', items: ['NumberedList', 'BulletedList'] },
                         { name: 'styles', items: ['FontSize', 'FontFamily', 'FontColor', 'FontBackgroundColor'] },
                         { name: 'editing', items: ['Undo', 'Redo'] },
-                        { name: 'insert', items: ['Image'] } 
-                    ]
-                }}
+                        { name: 'insert', items: ['Image'] } ,
+                        {name:'up'}
+                    ],
+                    filebrowserUploadUrl: 'C:/Users/Pictures/Screenshots/', // مسیر آپلود تصویر
+                    filebrowserImageUploadUrl: 'C:/Users/Pictures/Screenshots/?type=Images' // مسیر آپلود تصویر
+                              }}
+                
                   className="ck-editor__editable"
             />
             </div>

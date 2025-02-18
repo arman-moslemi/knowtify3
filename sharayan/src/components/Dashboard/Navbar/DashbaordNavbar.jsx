@@ -49,7 +49,7 @@ const DashbaordNavbar = ({ onMenuClick }) => {
     <>
       <div
         className="bg-white h-[70px] w-full py-[20px] pl-[50px] flex items-center justify-between"
-        style={{ paddingRight: isMenuOpen ? "120px" : "300px" }} // اعمال padding-right داینامیک
+        style={{ paddingRight: isMenuOpen ? "120px" : "300px" }}
       >
         <div className="flex items-center">
           <div className="ml-4 hover:cursor-pointer" onClick={handleMenuClick}>

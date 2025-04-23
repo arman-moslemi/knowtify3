@@ -126,20 +126,30 @@ const ForgetPassword = () => {
     return (
         <div className="flex justify-between items-center">
             {/* فرم ورود */}
-            <form onSubmit={handleSubmit} className="w-[50%]">
-                <h1 className="font-IRANYekanExtra text-xl text-secondColor mb-6">
+            <form onSubmit={handleSubmit} className="w-[40%] ml-[10%] xl:w-[100%]">
+                <div className="flex justify-between items-start">
+                <h1 className="font-IRANYekanExtra text-xl z940:text-lg text-secondColor mb-6">
                     فراموشی رمز عبور
                 </h1>
+                <div className="hidden xl:flex items-center mt-1">
+                        <Link
+                            to="/"
+                            className="text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor">
+                            بازگشت به سایت
+                        </Link>
+                        <MinimalLeftIcon/>
+                    </div>
+                </div>
 
                 {/* فیلد موبایل */}
-                <InputWithIcon label="شماره موبایل" icon={< FaMobileAlt />} placeholder="شماره موبایل خود را وارد کنید" type="number" value={phoneNumber} onChange={handlePhoneNumberChange} width="300px" marginBlock="20px" iconColor="#ced6e3" errorIcon="#dc313d" error={errors.phoneNumber} // نمایش پیام خطا
+                <InputWithIcon label="شماره موبایل" icon={< FaMobileAlt />} placeholder="شماره موبایل خود را وارد کنید" type="number" value={phoneNumber} onChange={handlePhoneNumberChange} width="100%" marginBlock="20px" iconColor="#ced6e3" errorIcon="#dc313d" error={errors.phoneNumber} // نمایش پیام خطا
                 /> {/* کد امنیتی */}
-                <div className="flex items-center">
+                <div className="flex items-center w-[100%]">
                     {/* فیلد وارد کردن کد */}
-                    <InputWithIcon label="کد امنیتی" icon={< FaLock />} placeholder="کد امنیتی" type="text" value={securityCode} onChange={handleSecurityCodeChange} maxLength={6} width="160px" marginBlock="0px" iconColor="#ced6e3" errorIcon="#dc313d" error={errors.securityCode} // نمایش پیام خطا
+                    <InputWithIcon label="کد امنیتی" icon={< FaLock />} placeholder="کد امنیتی" type="text" value={securityCode} onChange={handleSecurityCodeChange} maxLength={6} width="50%" marginBlock="0px" iconColor="#ced6e3" errorIcon="#dc313d" error={errors.securityCode} // نمایش پیام خطا
                     /> {/* نمایش کد تولید شده */}
                     <div
-                        className={`text-sm font-extrabold text-gray-500 bg-verifyBg h-[40px] w-[80px] rounded-md flex justify-center items-center ${errors.securityCode
+                        className={`text-sm font-extrabold text-gray-500 bg-verifyBg h-[40px] w-[30%] rounded-md flex justify-center items-center ${errors.securityCode
                         ? "mt-[10px]"
                         : "mt-[28px]"} mr-4`}>
                         {generatedCode}
@@ -157,8 +167,21 @@ const ForgetPassword = () => {
                 </div>
 
                 {/* چک‌باکس "مرا به خاطر بسپار" */}
+                <div className="hidden xl:flex items-center justify-start mt-4 mb-[-10px]">
+                    <p className="text-xs font-IRANYekanMedium ml-2">
+                        حساب کاربری دارید ؟
+                    </p>
+                    <div className="flex items-center">
+                        <Link
+                            to="/login"
+                            className="text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor">
+                            وارد شوید
+                        </Link>
+                        <MinimalLeftIcon/>
+                    </div>
+                </div>
 
-                <div className="w-[300px] h-[40px] mt-6">
+                <div className="w-[100%] h-[40px] mt-6">
                     <ButtonMain type="submit" disabled={loading}>
                         {loading
                             ? <ImSpinner8 className="animate-spin" size={16}/>
@@ -169,7 +192,7 @@ const ForgetPassword = () => {
             </form>
 
             {/* تصویر سمت چپ */}
-            <div className="w-[50%]">
+            <div className="w-[50%] xl:hidden">
                 <div className="flex items-center justify-end mb-2">
                     <p className="text-xs font-IRANYekanMedium ml-2">
                         حساب کاربری دارید ؟

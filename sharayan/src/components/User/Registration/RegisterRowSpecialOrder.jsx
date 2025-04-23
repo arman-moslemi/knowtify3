@@ -105,8 +105,8 @@ const RegisterRowSpecialOrder = (props) => {
     
     return(
         <div className="w-full h-[1080px] rounded-[10px] bg-white shadow-row flex flex-col items-center">
-            <div className=" w-[154px] relative h-[89px] rounded-[10px] flex justify-center items-center -mt-[18px] bg-gradient-to-l from-speciale to-specials ">
-                <p className="text-[30px] font-IRANYekanExtra text-white">ویژه</p>
+            <div className=" w-[154px] xs:w-[110px] relative h-[89px] rounded-[10px] flex justify-center items-center -mt-[18px] bg-gradient-to-l from-speciale to-specials ">
+                <p className="text-[30px] xs:text-[20px] font-IRANYekanExtra text-white">ویژه</p>
                 <div className=" w-4 h-4 bg-transparent right-0 -mb-[40.5px] shadow-4xl  absolute rounded-br-[12px]"></div>
                 <div className=" w-4 h-4 bg-transparent left-0 -mb-[40.5px] shadow-4xl2  absolute rounded-bl-[12px]"></div>
                 <div className="absolute bg-white w-[78px] h-[18px] -mb-[7px] bottom-0 right-0 -skew-y-12 "></div>
@@ -315,7 +315,7 @@ const RegisterRowSpecialOrder = (props) => {
                 </div>
                 <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
                     <div className="flex items-center justify-center">
-                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px]">
+                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px] xs:ml-[8px]">
                     <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="IsMa" value="true" />
                     بله
                     </label> 
@@ -327,7 +327,7 @@ const RegisterRowSpecialOrder = (props) => {
                 </div>
                 <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
                 <div className="flex items-center justify-center">
-                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px]">
+                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px] xs:ml-[8px]">
                     <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="IsM" value="true" />
                     بله
                     </label> 
@@ -339,7 +339,7 @@ const RegisterRowSpecialOrder = (props) => {
                 </div>
                 <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
                 <div className="flex items-center justify-center">
-                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px]">
+                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px] xs:ml-[8px]">
                     <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Isj" value="true" />
                     بله
                     </label> 
@@ -351,7 +351,7 @@ const RegisterRowSpecialOrder = (props) => {
                 </div>
                 <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
                 <div className="flex items-center justify-center">
-                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px]">
+                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px] xs:ml-[8px]">
                     <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Isi" value="true" />
                     بله
                     </label> 
@@ -363,7 +363,7 @@ const RegisterRowSpecialOrder = (props) => {
                 </div>
                 <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
                 <div className="flex items-center justify-center">
-                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px]">
+                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px] xs:ml-[8px]">
                     <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Ish" value="true" />
                     بله
                     </label> 
@@ -375,7 +375,7 @@ const RegisterRowSpecialOrder = (props) => {
                 </div>
                 <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
                 <div className="flex items-center justify-center">
-                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px]">
+                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px] xs:ml-[8px]">
                     <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Isg" value="true" />
                     بله
                     </label> 
@@ -387,7 +387,7 @@ const RegisterRowSpecialOrder = (props) => {
                 </div>
                 <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
                 <div className="flex items-center justify-center">
-                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px]">
+                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px] xs:ml-[8px]">
                     <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Isf" value="true" />
                     بله
                     </label> 
@@ -399,7 +399,7 @@ const RegisterRowSpecialOrder = (props) => {
                 </div>
                 <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
                 <div className="flex items-center justify-center">
-                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px]">
+                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px] xs:ml-[8px]">
                     <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Ise" value="true" />
                     بله
                     </label> 
@@ -411,7 +411,7 @@ const RegisterRowSpecialOrder = (props) => {
                 </div>
                 <div className="h-[70px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
                 <div className="flex items-center justify-center">
-                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px]">
+                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px] xs:ml-[8px]">
                     <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Isd" value="true" />
                     بله
                     </label> 
@@ -423,7 +423,7 @@ const RegisterRowSpecialOrder = (props) => {
                 </div>
                 <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
                 <div className="flex items-center justify-center">
-                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px]">
+                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px] xs:ml-[8px]">
                     <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Isc" value="true" />
                     بله
                     </label> 
@@ -435,7 +435,7 @@ const RegisterRowSpecialOrder = (props) => {
                 </div>
                 <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
                 <div className="flex items-center justify-center">
-                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px]">
+                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px] xs:ml-[8px]">
                     <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Isb" value="true" />
                     بله
                     </label> 
@@ -447,7 +447,7 @@ const RegisterRowSpecialOrder = (props) => {
                 </div>
                 <div className="h-[53px] w-full mb-5 flex justify-center items-center ">
                 <div className="flex items-center justify-center">
-                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px]">
+                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px] xs:ml-[8px]">
                     <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Isa" value="true" />
                     بله
                     </label> 
@@ -458,13 +458,13 @@ const RegisterRowSpecialOrder = (props) => {
                     </div>
                 </div>
             </div>
-            <button onClick={() => props.setShowModal(true)} className="w-[154px] h-[87px] rounded-[10px] -mb-14 flex flex-col justify-center px-[5px]  bg-gradient-to-l from-speciale to-specials">
+            <button onClick={() => props.setShowModal(true)} className="w-[154px] xs:w-[110px] h-[87px] rounded-[10px] -mb-14 flex flex-col justify-center px-[5px]  bg-gradient-to-l from-speciale to-specials">
                 <div className="flex w-full items-center justify-between mb-2">
-                    <p className="text-[20px] font-IRANYekanExtra text-white">ماهیانه</p>
-                    <p className="text-[12px] font-IRANYekanMedium text-white border-b-[1px] border-dashed pb-[1px]">شخصی سازی</p>
+                    <p className="text-[20px] xs:text-[12px] font-IRANYekanExtra text-white">ماهیانه</p>
+                    <p className="text-[12px] xs:text-[10px] font-IRANYekanMedium text-white border-b-[1px] border-dashed pb-[1px]">شخصی سازی</p>
                 </div>
                 <div>
-                    <p className="text-[20px] font-IRANYekanExtra text-white">125000 تومان</p>
+                    <p className="text-[20px] xs:text-[13px] font-IRANYekanExtra text-white">125000 تومان</p>
                 </div>
             </button>
         </div>

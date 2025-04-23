@@ -198,12 +198,23 @@ const SignUpForm = () => {
 
   return (
     <div className="flex justify-between items-center">
-      <form onSubmit={handleSubmit} className="w-[60%]">
-        <h1 className="font-IRANYekanExtra text-xl text-secondColor mb-6">
+      <form onSubmit={handleSubmit} className="w-[60%] xl:w-[100%]">
+        <div className="w-[100%] flex justify-between items-start">
+        <h1 className="font-IRANYekanExtra text-xl text-secondColor mb-3">
           ثبت نام در سامانه
         </h1>
+        <div className="hidden xl:flex items-center mb-3 mt-1">
+            <Link
+              to="/"
+              className="text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor"
+            >
+              بازگشت به سایت
+            </Link>
+            <MinimalLeftIcon />
+          </div>
+        </div>
       <div className="flex flex-wrap justify-between">
-        
+       <div className="w-[49%] z940:w-[100%]">
       <InputWithIcon
           label={
             <>
@@ -215,13 +226,13 @@ const SignUpForm = () => {
           type="text"
           value={name}
           onChange={handleNameChange}
-          width="250px"
+          width="100%"
           marginBlock="10px"
           iconColor="#ced6e3"
           errorIcon="#dc313d"
           error={errors.name}
-        />
-
+        /></div>  
+        <div className="w-[49%] z940:w-[100%]">
         <InputWithIcon
            label={
             <>
@@ -233,15 +244,15 @@ const SignUpForm = () => {
           type="number"
           value={phoneNumber}
           onChange={handlePhoneNumberChange}
-          width="250px"
+          width="100%"
           marginBlock="10px"
           iconColor="#ced6e3"
           errorIcon="#dc313d"
           error={errors.phoneNumber}
-        />
+        /></div>
       </div>
       <div className="flex flex-wrap justify-between">
-        
+        <div className="w-[49%] z940:w-[100%]">
         <InputWithIcon
               label={
                 <>
@@ -253,13 +264,13 @@ const SignUpForm = () => {
             type="email"
             value={email}
             onChange={handleEmailChange}
-            width="250px"
+            width="100%"
             marginBlock="10px"
             iconColor="#ced6e3"
             errorIcon="#dc313d"
             error={errors.email}
-          />
-  
+          /></div>
+          <div className="w-[49%] z940:w-[100%]">
           <InputWithIcon
             label="نام شرکت"
             icon={<FaLock />}
@@ -267,15 +278,15 @@ const SignUpForm = () => {
             type="text"
             value={companyName}
             onChange={handleCompanyNameChange}
-            width="250px"
+            width="100%"
             marginBlock="10px"
             iconColor="#ced6e3"
             errorIcon="#dc313d"
             error={errors.companyName}
-          />
+          /></div>
         </div>
         <div className="flex flex-wrap justify-between">
-        
+        <div className="w-[49%] z940:w-[100%]">
         <InputWithIcon
               label={
                 <>
@@ -287,13 +298,13 @@ const SignUpForm = () => {
             type="password"
             value={password}
             onChange={handlePasswordChange}
-            width="250px"
+            width="100%"
             marginBlock="10px"
             iconColor="#ced6e3"
             errorIcon="#dc313d"
             error={errors.password}
-          />
-  
+          /></div>
+          <div className="w-[49%] z940:w-[100%]">
           <InputWithIcon
               label={
                 <>
@@ -305,15 +316,15 @@ const SignUpForm = () => {
             type="password"
             value={checkPassword}
             onChange={handleCheckPasswordChange}
-            width="250px"
+            width="100%"
             marginBlock="10px"
             iconColor="#ced6e3"
             errorIcon="#dc313d"
             error={errors.checkPassword}
-          />
+          /></div>
         </div>
-        <div className="flex flex-col justify-center items-center">
-        <div className="flex items-center mr-3">
+        <div className="flex w-[100%] flex-col justify-center items-center">
+        <div className="flex w-[60%] xl:w-[80%] xl:z940:w-[100%] items-center ">
           <InputWithIcon
             label="کد امنیتی"
             icon={<FaLock />}
@@ -322,14 +333,14 @@ const SignUpForm = () => {
             value={securityCode}
             onChange={handleSecurityCodeChange}
             maxLength={6}
-            width="160px"
+            width="50%"
             marginBlock="10px"
             iconColor="#ced6e3"
             errorIcon="#dc313d"
             error={errors.securityCode}
           />
 
-          <div className={`text-sm font-extrabold text-gray-500 bg-verifyBg h-[40px] w-[80px] rounded-md flex justify-center items-center ${
+          <div className={`text-sm font-extrabold text-gray-500 bg-verifyBg h-[40px] w-[30%] rounded-md flex justify-center items-center ${
                 errors.securityCode ? "mt-[10px]" : "mt-[28px]"
               } mr-4`}>
             {generatedCode}
@@ -344,7 +355,23 @@ const SignUpForm = () => {
           </button>
         </div>
 
-        <div className="w-[300px] h-[40px] mt-4">
+        <div className="hidden xl:flex w-[60%] xl:w-[80%] xl:z940:w-[100%] items-center justify-start mb-1 mt-2">
+          <p className="text-xs font-IRANYekanMedium ml-2">
+            حساب کاربری دارید ؟
+          </p>
+          <div className="flex items-center">
+            <Link
+              to="/login"
+              className="text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor"
+            >
+              وارد شوید
+              
+            </Link>
+            <MinimalLeftIcon />
+          </div>
+        </div>
+
+        <div className="w-[60%] xl:w-[80%] xl:z940:w-[100%] h-[40px] mt-4">
           <ButtonMain type="submit" disabled={loading}>
             {loading ? <ImSpinner8 className="animate-spin" size={16} /> : "ثبت نام"}
           </ButtonMain>
@@ -352,7 +379,7 @@ const SignUpForm = () => {
         </div>
       </form>
 
-      <div className="w-[40%]">
+      <div className="w-[40%] xl:hidden">
         <div className="flex items-center justify-end mb-2">
           <p className="text-xs font-IRANYekanMedium ml-2">
             حساب کاربری دارید ؟

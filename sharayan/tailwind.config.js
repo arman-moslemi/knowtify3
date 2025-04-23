@@ -131,6 +131,28 @@ module.exports = {
         'contact-background':"url('./assets/img/contactBanner.jpg')",
     
       },
+      screens:{
+        'totop': {'min': '1590px', 'max': '1710px'},
+        'd1690': {'max':'1690px'},
+        '2xl': {'max':'1536px'},
+        'a1475': {'max':'1475px'},
+        'e1440': {'max':'1440px'},
+        'minxl':{'max':'1336px'},
+        'xl': {'max': '1280px'},
+        'b1115': {'max':'1115px'},
+        'lg': {'max': '1024px'},
+        'z940' : {'max': '940px'},
+        'h800' : {'max': '800px'},
+        'md':{'max' : '768px'},
+        'sm':{'max':'640px'},
+        'c550': {'max':'550px'},
+        'xs':{'max':'480px'},
+        'y408':{'max':'408px'},
+        'k395':{'max':'395px'},
+        'u390':{'max':'390px'},
+        'q339':{'max':'339px'},
+    
+      }
     },
   },
   plugins: [],

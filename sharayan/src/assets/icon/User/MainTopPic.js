@@ -1,8 +1,8 @@
 import * as React from "react";
 const MainTopPic = (props) => (
   <svg
-    width={438}
-    height={438}
+    width={props.size}
+    height={props.size}
     viewBox="0 0 438 438"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"

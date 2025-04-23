@@ -1,8 +1,8 @@
 import * as React from "react";
 const MainCenterPic1 = (props) => (
   <svg
-    width={582}
-    height={565}
+    width={props.width}
+    height={props.height}
     viewBox="0 0 582 565"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"

@@ -106,10 +106,22 @@ const Login = () => {
 
   return (
     <div className="flex justify-between items-center">
-      <form onSubmit={handleSubmit} className="w-[50%]">
-        <h1 className="font-IRANYekanExtra text-xl text-secondColor mb-6">
+      <form onSubmit={handleSubmit} className="w-[40%] ml-[10%] xl:w-[100%] xl:ml-0">
+        <div className="w-full flex justify-between items-start">
+        <h1 className="font-IRANYekanExtra text-xl text-secondColor mb-3">
           ورود به سامانه
         </h1>
+        <div className="hidden xl:flex items-center mb-3 mt-1">
+            <Link
+              to="/"
+              className="text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor"
+            >
+              بازگشت به سایت
+            </Link>
+            <MinimalLeftIcon />
+          </div>
+        
+        </div>
 
         <InputWithIcon
           label="ایمیل"
@@ -118,7 +130,7 @@ const Login = () => {
           type="email"
           value={email}
           onChange={handleEmailChange}
-          width="300px"
+          width="100%"
           marginBlock="20px"
           iconColor="#ced6e3"
           errorIcon="#dc313d"
@@ -132,14 +144,14 @@ const Login = () => {
           type="password"
           value={password}
           onChange={handlePasswordChange}
-          width="300px"
+          width="100%"
           marginBlock="20px"
           iconColor="#ced6e3"
           errorIcon="#dc313d"
           error={errors.password}
         />
 
-        <div className="flex items-center">
+        <div className="flex items-center w-[100%] justify-between">
           <InputWithIcon
             label="کد امنیتی"
             icon={<FaLock />}
@@ -148,14 +160,14 @@ const Login = () => {
             value={securityCode}
             onChange={handleSecurityCodeChange}
             maxLength={6}
-            width="160px"
+            width="50%"
             marginBlock="0px"
             iconColor="#ced6e3"
             errorIcon="#dc313d"
             error={errors.securityCode}
           />
 
-          <div className={`text-sm font-extrabold text-gray-500 bg-verifyBg h-[40px] w-[80px] rounded-md flex justify-center items-center ${
+          <div className={`text-sm font-extrabold text-gray-500 bg-verifyBg h-[40px] w-[30%] rounded-md flex justify-center items-center ${
                 errors.securityCode ? "mt-[10px]" : "mt-[28px]"
               } mr-4`}>
             {generatedCode}
@@ -185,7 +197,7 @@ const Login = () => {
           </label>
         </div>
 
-        <div className="w-[300px] h-[40px] mt-4">
+        <div className="w-[100%] h-[40px] mt-4">
           <ButtonMain type="submit" disabled={loading}>
             {loading ? <ImSpinner8 className="animate-spin" size={16} /> : "ورود"}
           </ButtonMain>
@@ -201,11 +213,7 @@ const Login = () => {
            <MinimalLeftIcon/>
           </div>
           </div>
-
-      </form>
-
-      <div className="w-[50%]">
-        <div className="flex items-center justify-end mb-2">
+          <div className="hidden xl:flex items-center justify-start mt-2">
           <p className="text-xs font-IRANYekanMedium ml-2">
             حساب کاربری ندارید ؟
           </p>
@@ -220,6 +228,24 @@ const Login = () => {
           </div>
         </div>
 
+      </form>
+
+      <div className="w-[50%] xl:hidden">
+        <div className="flex items-center justify-end mb-2">
+          <p className="text-xs font-IRANYekanMedium ml-2">
+            حساب کاربری ندارید ؟
+          </p>
+          <div className="flex items-center">
+            <Link
+              to="/signup"
+              className="text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor"
+            >
+              ثبت نام کنید
+            </Link>
+            <MinimalLeftIcon />
+          </div>
+        </div>
+        
         <LoginImg />
         <div className="flex items-center justify-end mt-2">
           <div className="flex items-center">

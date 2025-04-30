@@ -176,7 +176,7 @@ const ProjectIncludeKeyword = () => {
     {
         successAddModal && (
             <MainModal
-                w={"10%"}
+                w={"22%"}
                 title={""}
                 setShowModal={setsuccessAddModal}
                 buttonName={null}>
@@ -201,7 +201,7 @@ const ProjectIncludeKeyword = () => {
     {
         successEditModal && (
             <MainModal
-                w={"10%"}
+                w={"22%"}
                 title={""}
                 setShowModal={setsuccessEditModal}
                 buttonName={null}>

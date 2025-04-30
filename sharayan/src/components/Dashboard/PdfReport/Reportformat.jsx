@@ -96,7 +96,7 @@ const ReportFormat = ({props}) => {
     return ( <>
      <div className="bg-white rounded-xl mt-[20px]">
         <div
-            className="flex items-center justify-between px-[20px] py-[0px] border-b border-dashed border-filterGray">
+            className="flex items-center justify-between sm:flex-col sm:items-start sm:pt-5 px-[20px] py-[0px] border-b border-dashed border-filterGray">
             <div className="flex items-center">
                 <PdfIcon fill="#c1c1c1" height="25px" width="20px"/>
                 <div className="flex flex-col mr-3">
@@ -169,7 +169,7 @@ const ReportFormat = ({props}) => {
                 </div>
             </div>
         </div>
-        <div className="p-[20px] grid grid-cols-2 gap-6 border-b border-dashed border-filterGray">
+        <div className="p-[20px] grid grid-cols-2 sm:grid-cols-1 gap-6 border-b border-dashed border-filterGray">
             <div
                 className="col-span-1 shadow-grid-shadow p-[15px] rounded-[8px] flex justify-between">
                 <div className="flex items-center">
@@ -341,7 +341,7 @@ const ReportFormat = ({props}) => {
                 </label>
             </div>
         </div>
-        <div className="grid grid-cols-2 items-center justify-between p-[20px] gap-6 pb-[40px]">
+        <div className="grid grid-cols-2 sm:grid-cols-1 items-center justify-between p-[20px] gap-6 pb-[40px]">
             <div className="flex items-center col-span-1">
                 <ImgIcon/>
                 <div className="flex flex-col mr-4">
@@ -356,7 +356,7 @@ const ReportFormat = ({props}) => {
             </div>
             <div className="col-span-1">
             <div
-            className="hover:cursor-pointer flex flex-col justify-center items-center w-[270px] h-[150px] border border-dashed border-[#c1c1c1] rounded-[5px] p-[15px] mr-auto relative"
+            className="hover:cursor-pointer flex sm:w-full flex-col justify-center items-center w-[270px] h-[150px] border border-dashed border-[#c1c1c1] rounded-[5px] p-[15px] mr-auto relative"
             onClick={() => document.getElementById("fileUpload").click()} // شبیه‌سازی کلیک روی input
         >
             <input
@@ -386,7 +386,7 @@ const ReportFormat = ({props}) => {
             </div>
         </div>
     </div>
-    <div className="w-[140px] h-[40px] mt-[20px] mb-[40px] mr-auto">
+    <div className="w-[140px] sm:w-full h-[40px] sm:h-[46px] mt-[20px] mb-[40px] mr-auto">
         <ButtonMain btFunction={openSuccessModal}>
            <div className="flex items-center justify-center">
             <PdfIcon fill="white" width="15px"/>
@@ -399,7 +399,7 @@ const ReportFormat = ({props}) => {
     {
         successModal && (
             <MainModal
-                w={"10%"}
+                w={"22%"}
                 title={""}
                 setShowModal={setsuccessModal}
                 buttonName={null}>

@@ -11,7 +11,7 @@ const EditSubscription = (props) => {
 
     
     return(
-        <div className="px-5">
+        <div className="px-5 c550:px-0">
             <div className="bg-white rounded-[10px]">
                 <div className="px-[15px] py-[13px] w-full flex justify-between items-center border-b-[0.5px] border-filterGray">
                     <div className="flex items-center">
@@ -24,11 +24,11 @@ const EditSubscription = (props) => {
                     
 
                 </div>
-                <div className="pt-[40px] px-[45px] pb-[60px] flex ">
+                <div className="pt-[40px] px-[45px] sm:px-[5px] pb-[60px] flex b1115:flex-col">
                     <div className="flex ">
-                    <div className="mt-[105px] w-[330px] ml-[35px]"><RegisterRowTitles/></div>
+                    <div className="mt-[105px] w-[330px] ml-[35px] c550:ml-2"><RegisterRowTitles/></div>
                     <div>
-                    <div className="w-[190px] h-[1060px] rounded-[10px] bg-white shadow-row flex flex-col items-center">
+                    <div className="w-[190px] c550:w-[150px] h-[1060px] rounded-[10px] bg-white shadow-row flex flex-col items-center">
             <div className={` w-[154px] relative h-[89px] rounded-[10px] flex justify-center items-center -mt-[18px] ${props?.title === 'برنزی' ? "bg-gradient-to-l from-bronze to-bronzs" : 
                 props?.title === 'نقره ای' ? "bg-gradient-to-l from-silvere to-silvers" : 
                 props?.title === 'طلایی' ? "bg-gradient-to-l from-golde to-golds" : 
@@ -224,7 +224,7 @@ const EditSubscription = (props) => {
         </div>
                     </div>
                     </div>
-                    <div className="mr-[70px] mt-[95px]">
+                    <div className="mr-[70px] b1115:mr-0 b1115:mt-[40px] mt-[95px]">
                         <div className="flex items-center mb-[32px]">
                             <p className="font-IRANYekanExtra text-[17px] w-[226px] ml-2">هزینه خرید اشتراک یک ماهه </p>
                             <div><InputWithIcon placeholder={"اینجا بنویسید"} /></div>

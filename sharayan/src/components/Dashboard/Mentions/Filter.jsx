@@ -109,10 +109,12 @@ const toggleLocationDropDown = () =>{
     setDeleteTagIndex(null); // پاک کردن ایندکس حذف
   };
   return (
-    <div className="py-5 px-3">
-      <div className={`flex items-center ${isTextVisible ? "justify-between" : "justify-center"} border-b border-b-filterGray pb-3 relative`}>
+    <div className="py-5 b1115:py-3 px-3 b1115:flex b1115:flex-wrap">
+      <div className={`flex b1115:w-full items-center ${isTextVisible ? "justify-between" : "justify-center"} border-b border-b-filterGray pb-3 relative`}>
         <div className="flex items-center">
+          
           <FilterIcon fill={isTextVisible ? "#c1c1c1" : "#FFC727"} />
+          
           {/* نمایش یا مخفی کردن متن "فیلترها" */}
           {isTextVisible && (
             <span className="font-IRANYekanExtra text-base text-secondColor mr-[8px]">
@@ -121,7 +123,7 @@ const toggleLocationDropDown = () =>{
           )}
         </div>
         {isTextVisible ? (
-          <div className="bg-white" onClick={toggleTextVisibility}>
+          <div className="bg-white b1115:hidden"  onClick={toggleTextVisibility}>
             <div className="hover:cursor-pointer">
               <FaChevronLeft fill="#ffc727" />
             </div>
@@ -134,8 +136,8 @@ const toggleLocationDropDown = () =>{
       </div>
 
       {/* بازه زمانی */}
-      <div className={`flex items-center ${isTextVisible ? "justify-between" : "justify-center"} my-5`}>
-        <div className="flex items-center">
+      <div className={`flex items-center b1115:justify-start b1115:ml-8 ${isTextVisible ? "justify-between" : "justify-center"} my-5 b1115:my-3`}>
+        <div className="flex items-center b1115:ml-4 ml-2">
           <TimeIcon fill={isTextVisible ? "#c1c1c1" : "#FFC727"} />
           {isTextVisible && (
             <span className="font-IRANYekanBold text-base text-black mr-2">
@@ -201,7 +203,8 @@ const toggleLocationDropDown = () =>{
       </div>
 
       {/* سایر فیلترها */}
-      <div className={`flex items-center ${isTextVisible ? "justify-between" : "justify-center"} my-5`}>
+      <div className="b1115:flex b1115:justify-start b1115:items-center">
+      <div className={`flex items-center b1115:justify-start ${isTextVisible ? "justify-between" : "justify-center"} my-5 b1115:my-3`}>
         <div className="flex items-center">
           <SourceIcon fill={isTextVisible ? "#c1c1c1" : "#FFC727"} />
           {isTextVisible && (
@@ -215,7 +218,9 @@ const toggleLocationDropDown = () =>{
      {isTextVisible &&(
         <SourcBox/>
      )}
-      <div className={`flex items-center ${isTextVisible ? "justify-between" : "justify-center"}  ${isTextVisible ? "mt-12" : "my-5"} mb-5`}>
+     </div>
+     <div className="b1115:flex b1115:justify-start b1115:items-center">
+      <div className={`flex items-center b1115:ml-4 b1115:justify-start${isTextVisible ? "justify-between" : "justify-center"}  ${isTextVisible ? "mt-12" : "my-5"} mb-5 b1115:my-3`}>
         <div className="flex items-center">
           <EmotionIcon fill={isTextVisible ? "#c1c1c1" : "#FFC727"} />
           {isTextVisible && (
@@ -228,11 +233,13 @@ const toggleLocationDropDown = () =>{
       {isTextVisible &&(
         <EmotionBox/>
      )}
-      <div className={`flex items-center ${isTextVisible ? "justify-between" : "justify-center"} ${isTextVisible ? "mt-12" : "my-5"} mb-5`}>
-        <div className="flex items-center">
+     </div>
+     <div className="b1115:flex b1115:justify-start b1115:items-center b1115:min-w-[370px] b1115:md:min-w-[310px] md:flex-col md:items-start ">
+      <div className={`flex items-center b1115:ml-4 b1115:justify-start md:w-full  ${isTextVisible ? "justify-between" : "justify-center"} ${isTextVisible ? "mt-12" : "my-5"} mb-5 b1115:my-3`}>
+        <div className="flex items-center md:w-full md:justify-start">
           <InfluenceIcon fill={isTextVisible ? "#c1c1c1" : "#FFC727"} />
           {isTextVisible && (
-            <span className="font-IRANYekanBold text-base text-black mr-2">
+            <span className="font-IRANYekanBold text-base b1115:min-w-[74px] text-black mr-2">
               میزان نفوذ
             </span>
           )}
@@ -241,7 +248,9 @@ const toggleLocationDropDown = () =>{
       {isTextVisible &&(
         <InfluenceBox/>
      )}
-      <div className={`flex items-center ${isTextVisible ? "justify-between" : "justify-center"} ${isTextVisible ? "mt-12" : "my-5"} mb-5`}>
+     </div>
+     <div className="b1115:flex b1115:justify-start b1115:items-center b1115:min-w-[248.5px] b1115:ml-8">
+      <div className={`flex items-center b1115:ml-4 b1115:justify-start ${isTextVisible ? "justify-between" : "justify-center"} ${isTextVisible ? "mt-12" : "my-5"} mb-5 b1115:my-3`}>
         <div className="flex items-center">
           <LocationIcon fill={isTextVisible ? "#c1c1c1" : "#FFC727"} />
           {isTextVisible && (
@@ -253,7 +262,7 @@ const toggleLocationDropDown = () =>{
       </div>
       {isTextVisible && ( <div className="relative">
           <div
-            className="border border-midGray rounded-[5px] w-full h-[35px] font-IRANYekanMedium text-midGray px-[10px] flex items-center justify-between cursor-pointer"
+            className="border border-midGray rounded-[5px] w-full h-[35px]  font-IRANYekanMedium text-midGray px-[10px] flex items-center justify-between cursor-pointer"
             onClick={toggleLocationDropDown}
           >
             <span className="text-midGray">{selectedLocation}</span>
@@ -304,9 +313,11 @@ const toggleLocationDropDown = () =>{
             </div>
           )}
         </div>)}
-        <div className={`flex items-center ${isTextVisible ? "justify-between" : "justify-center"} ${isTextVisible ? "mt-12" : "my-5"} mb-5`}>
+        </div>
+        <div className="b1115:flex b1115:justify-start b1115:items-center b1115:mt-2">
+        <div className={`flex items-center b1115:ml-3 b1115:justify-start ${isTextVisible ? "justify-between" : "justify-center"} ${isTextVisible ? "mt-12" : "my-5"} mb-5 b1115:my-3`}>
         <div className={`flex items-center ${isTextVisible ? "justify-between" : "justify-center"} w-full`}>
-          <div className="flex">
+          <div className="flex b1115:ml-3">
             <TagsIcon fill={isTextVisible ? "#c1c1c1" : "#FFC727"} />
             {isTextVisible && (
               <span className="font-IRANYekanBold text-base text-black mr-2">
@@ -326,7 +337,7 @@ const toggleLocationDropDown = () =>{
       {isTextVisible && (
         <div className="flex flex-wrap">
           {tags.map((tag, index) => (
-            <div key={index} className="flex ml-2 items-center justify-between py-1 px-2 mb-2 min-w-[100px] bg-lightYellow h-[30px] rounded-full">
+            <div key={index} className="flex ml-2 items-center justify-between py-1 px-2 mb-2 b1115:mb-1 min-w-[100px] bg-lightYellow h-[30px] rounded-full">
               <span className="text-mainColor font-IRANYekanMedium text-[12px]">{tag}</span>
               <div onClick={() => handleRemove(index)} className="hover:cursor-pointer h-[20px] w-[20px] mr-2 rounded-full bg-mainColor flex items-center justify-center">
                 <FaTimes className="text-white" fontSize={12} />
@@ -335,10 +346,11 @@ const toggleLocationDropDown = () =>{
           ))}
         </div>
       )}
+      </div>
 
       {/* نمایش مدال */}
       {showTagModal && (
-         <MainModal w={"30%"} title={"مدیریت تگ‌ها"} buttonName={"ذخیره"} setShowModal={setShowTagModal}>
+         <MainModal w={"40%"} title={"مدیریت تگ‌ها"} buttonName={"ذخیره"} setShowModal={setShowTagModal}>
          <InputWithIcon
            marginBlock="10px"
            placeholder="جستجو کنید ..."

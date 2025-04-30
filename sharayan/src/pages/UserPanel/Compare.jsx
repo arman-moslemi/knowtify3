@@ -25,9 +25,9 @@ const Compare = ({props}) => {
     };
     return (
 
-        <div className="py-[20px] px-[40px]">
-            <div className="flex justify-between items-center mb-2">
-                <div className="flex items-center">
+        <div className="py-[20px] px-[40px] sm:px-[8px]">
+            <div className="flex md:flex-col md:items-start justify-between items-center mb-2">
+                <div className="flex md:mb-6 items-center">
                     <CompareIcon fill="#2E3F59" width="30px" height="30px"/>
                     <span className="font-IRANYekanExtra text-[15px] text-secondColor mr-2">
                         مقایسه
@@ -93,15 +93,15 @@ const Compare = ({props}) => {
                     </div>
                 </div>
             </div>
-            <div className="grid grid-cols-2 gap-5">
+            <div className="grid grid-cols-2 lg:grid-cols-1 gap-5">
                 <div className="col-span-1 ">
-                    <div className="bg-white rounded-xl p-[20px] my-[10px]">
-                        <div className="border border-midGray rounded-md">
+                    <div className="bg-white rounded-xl p-[20px] xs:px-0 my-[10px]">
+                        <div className="border xs:border-0 border-midGray rounded-md">
                             <CompareEmotions/>
                         </div>
                     </div>
-                    <div className="bg-white rounded-xl p-[20px] my-[10px]">
-                        <div className="border border-midGray rounded-md">
+                    <div className="bg-white rounded-xl p-[20px] xs:px-0 my-[10px]">
+                        <div className="border border-midGray xs:border-0 rounded-md">
                             <CompareMentions/>
                         </div>
                     </div>
@@ -122,13 +122,13 @@ const Compare = ({props}) => {
                     </div> */}
                 </div>
                 <div className="col-span-1 ">
-                    <div className="bg-white rounded-xl p-[20px] my-[10px]">
-                        <div className="border border-midGray rounded-md">
+                    <div className="bg-white rounded-xl p-[20px] xs:px-0 my-[10px]">
+                        <div className="border border-midGray xs:border-0 rounded-md">
                             <CompareEmotions2/>
                         </div>
                     </div>
-                    <div className="bg-white rounded-xl p-[20px] my-[10px]">
-                        <div className="border border-midGray rounded-md">
+                    <div className="bg-white rounded-xl p-[20px] xs:px-0 my-[10px]">
+                        <div className="border border-midGray xs:border-0 rounded-md">
                             <CompareMentions2/>
                         </div>
                     </div>

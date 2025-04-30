@@ -101,7 +101,7 @@ const AgeBox = () => {
           </span>
         </div>
         <div className="flex items-center">
-          <span className="font-IRANYekanBold text-[15px] text-black mr-2">
+          <span className="font-IRANYekanBold xs:hidden text-[15px] text-black mr-2">
             انتخاب بازه زمانی
           </span>
           <div className="relative mr-2">

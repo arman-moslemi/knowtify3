@@ -211,9 +211,9 @@ mentionsData.every((mention) => selectedMentions[mention.id]);
 
   return (
     <>
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between md:flex-col md:items-start">
         {/* بخش عنوان */}
-        <div className="flex items-center">
+        <div className="flex items-center md:mb-4">
           <MentionsIcon width="25px" height="25px" fill="#2e3f59" />
           <span className="pageTitle">منشن‌ها</span>
           <span className="font-IRANYekanExtra text-secondColor ml-2">/</span>
@@ -226,7 +226,7 @@ mentionsData.every((mention) => selectedMentions[mention.id]);
         <div className="flex items-center gap-1">
           {/* باکس مرتب‌سازی */}
           <div className="flex items-center relative">
-            <span className="font-IRANYekanExtra text-secondColor ml-2">
+            <span className="font-IRANYekanExtra text-secondColor md:text-sm ml-2">
               مرتب سازی:
             </span>
          <div className="relative">
@@ -315,7 +315,7 @@ mentionsData.every((mention) => selectedMentions[mention.id]);
       ))}
       <div className="shadow-medium-shadow py-2 px-3 rounded-md flex justify-between items-center">
         <div className="flex item-center">
-        <span className="text-secondColor mr-1 font-IRANYekanBold text-sm">
+        <span className="text-secondColor mr-1 font-IRANYekanBold text-sm md:text-xs">
                        تعداد نمایش در هر صفحه : 
                     </span>
                     <div
@@ -363,7 +363,7 @@ mentionsData.every((mention) => selectedMentions[mention.id]);
                 />
                 <label htmlFor="checkbox1" className="flex items-center">
                     
-                    <span className="text-secondColor mr-1 font-IRANYekanBold text-sm">
+                    <span className="text-secondColor mr-1 md:mr-2 font-IRANYekanBold text-sm md:text-xs">
                        انتخاب همه
                     </span>
                 </label>

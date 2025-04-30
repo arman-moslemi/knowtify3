@@ -13,7 +13,7 @@ const SpecialSubscriptionRequestInfo = (props) => {
 
     
     return(
-        <div className="px-5">
+        <div className="px-5 xs:px-2">
             <div className="bg-white rounded-[10px]">
                 <div className="px-[15px] py-[13px] w-full flex justify-between items-center border-b-[0.5px] border-filterGray">
                     <div className="flex items-center">
@@ -26,11 +26,11 @@ const SpecialSubscriptionRequestInfo = (props) => {
                     
 
                 </div>
-                <div className="pt-[40px] px-[45px] pb-[60px] flex ">
+                <div className="pt-[40px] b1115:flex-col px-[45px] sm:px-[5px] pb-[60px] flex ">
                     <div className="flex ">
-                    <div className="mt-[105px] w-[330px] ml-[35px]"><RegisterRowTitles/></div>
+                    <div className="mt-[105px] w-[330px] ml-[35px] sm:ml-2"><RegisterRowTitles/></div>
                     <div>
-                    <div className="w-[190px] h-[1060px] rounded-[10px] bg-white shadow-row flex flex-col items-center">
+                    <div className="w-[190px] xs:w-[150px] xs:y408:w-[135px] h-[1060px] rounded-[10px] bg-white shadow-row flex flex-col items-center">
             <div className={` w-[154px] relative h-[89px] rounded-[10px] flex justify-center items-center -mt-[18px] bg-gradient-to-l from-speciale to-specials`}>
                 <p className="text-[30px] font-IRANYekanExtra text-white">ویژه</p>
                 <div className=" w-4 h-4 bg-transparent right-0 -mb-[40.5px] shadow-4xl  absolute rounded-br-[12px]"></div>
@@ -130,7 +130,7 @@ const SpecialSubscriptionRequestInfo = (props) => {
         </div>
                     </div>
                     </div>
-                    <div className="mr-[70px] mt-[95px]">
+                    <div className="mr-[70px] b1115:mr-0 mt-[95px] b1115:mt-[40px]">
                         <div className="flex items-center mb-[32px]">
                             <p className="font-IRANYekanExtra text-[17px] w-[226px] ml-2">هزینه خرید اشتراک یک ماهه </p>
                             <div><InputWithIcon placeholder={"اینجا بنویسید"} /></div>

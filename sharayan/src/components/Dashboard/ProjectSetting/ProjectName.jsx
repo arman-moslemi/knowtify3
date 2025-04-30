@@ -57,7 +57,7 @@ const ProjectName = () => {
                     </span>
                 </div>
             </div>
-            <div className="py-[30px] grid grid-cols-7 gap-5 px-[20px] items-end">
+            <div className="py-[30px] grid grid-cols-7 md:grid-cols-4 gap-5 px-[20px] items-end">
                 <div className="col-span-4">
                     <InputWithIcon
                         placeholder={projectName}
@@ -67,7 +67,7 @@ const ProjectName = () => {
                         
                         />
                 </div>
-                <div className="col-span-2">
+                <div className="col-span-2 md:col-span-3">
                     <span className="mb-2 text-sm font-medium text-black font-IRANYekanExtra">
                         انتخاب زبان<span className="text-red">*</span>
                     </span>
@@ -112,7 +112,7 @@ const ProjectName = () => {
                 </div>
             </div>
             {confirmNameModal && (
-                <MainModal w={"10%"}
+                <MainModal w={"22%"}
                 title={"ذخیره تغییرات"}
                 setShowModal={setConfirmNameModal}
                 buttonName={null}>
@@ -140,7 +140,7 @@ const ProjectName = () => {
                 </MainModal>
             )}
              {successModal && (
-                <MainModal w={"10%"}
+                <MainModal w={"22%"}
                 title={""}
                 setShowModal={setConfirmNameModal}
                 buttonName={null}>

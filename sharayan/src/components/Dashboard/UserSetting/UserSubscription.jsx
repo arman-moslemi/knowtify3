@@ -3,7 +3,7 @@ import {ButtonMain} from "../../../components"
  const UserSubscription =() =>{
     return(
         <>
-        <div className="flex  items-center justify-between">
+        <div className="flex xs:flex-col  items-center justify-between">
             <div className="flex items-center">
                 <img src={StarImg} className="w-[60px]"/>
                 <div className="flex flex-col mr-[10px]">
@@ -15,7 +15,7 @@ import {ButtonMain} from "../../../components"
                     </span>
                 </div>
             </div>
-            <div className="w-[135px] h-[40px] mr-auto  mt-5">
+            <div className="w-[135px] xs:w-full h-[40px] mr-auto  mt-5 xs:mt-10">
                 <ButtonMain >
                    تمدید اشتراک
                 </ButtonMain>

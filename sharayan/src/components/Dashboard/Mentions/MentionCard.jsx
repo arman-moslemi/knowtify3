@@ -80,7 +80,7 @@ const MentionCard = ({
                         <span className="font-IRANYekanExtra text-sm text-secondColor mb-2">
                             {title}
                         </span>
-                        <div className="flex items-center">
+                        <div className="flex items-center md:flex-wrap">
                             <span className="font-IRANYekanBold text-[12px] text-secondColor">
                                 {socialName}
                             </span>
@@ -119,10 +119,10 @@ const MentionCard = ({
                     </div>
                 </div>
             </div>
-            <div className="p-4 border-dashed border-b border-[#e6e6e6]">
+            <div className="p-4 md:p-3 border-dashed border-b border-[#e6e6e6]">
                 <p className="font-IRANYekanMedium text-black text-justify text-sm leading-6">{text}</p>
             </div>
-            <div className="flex items-center justify-between p-4">
+            <div className="flex items-center justify-between p-4 md:p-2">
               <div className="flex items-center">
               <div className="flex items-center">
                     <Comment/>
@@ -155,7 +155,7 @@ const MentionCard = ({
               </div>
               <div className="flex items-center ">
                 <div className="relative">
-                <div className="flex items-center hover:cursor-pointer ml-2" onClick={toggleTagBox}>
+                <div className="flex items-center hover:cursor-pointer ml-2 md:ml-0" onClick={toggleTagBox}>
                     <TagsIcon fill="#ffc727" width="15px" height="15px"/>
                     <span className="font-IRANYekanBold text-mainColor mr-1 text-sm">
                         تگ ها
@@ -163,7 +163,7 @@ const MentionCard = ({
                     
                 </div>
                 {isTagBoxVisible && (
-        <div  ref={tagBoxRef} className="w-[250px] py-2 bg-white absolute rounded-md shadow-medium-shadow z-10 top-6 left-0">
+        <div  ref={tagBoxRef} className="w-[250px] py-2 bg-white absolute rounded-md shadow-medium-shadow z-10 top-6 left-0 xs:left-[-90px]">
          <div className="flex flex-wrap px-1 border-b border-dashed border-b-borderGray">
          <div className="py-1 px-3 mb-2  bg-lightYellow  rounded-full flex items-center justify-center mx-1">
                 <span className="text-[10px] text-mainColor font-IRANYekanBold">سیاسی</span>
@@ -186,14 +186,14 @@ const MentionCard = ({
         </div>
       )}
                 </div>
-                <div className="flex items-center hover:cursor-pointer mr-4" onClick={openModal}>
+                <div className="flex items-center hover:cursor-pointer mr-4 md:mr-3" onClick={openModal}>
                     <FaTrash fill="red" fontSize={"15px"}/>
                     <span className="font-IRANYekanBold text-red mr-1 text-sm">
                         حذف
                         </span>            
                     
                 </div>
-                <div className="flex items-center mr-4">
+                <div className="flex items-center mr-4 md:mr-3">
                 <input
                 checked={isSelected}
                 onChange={(e) => onSelect(e.target.checked)}
@@ -214,7 +214,7 @@ const MentionCard = ({
             {isModalOpen && (
                   <MainModal
         
-                  w={"10%"}
+                  w={"22%"}
                   title={"تأیید حذف"}
                   
                   buttonName={null}

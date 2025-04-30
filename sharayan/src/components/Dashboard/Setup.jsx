@@ -86,8 +86,8 @@ const Setup = () => {
 
   return (
     <>
-      <div className="bg-white rounded-md w-[60%] mx-auto p-[40px] mt-[40px] flex items-center justify-between">
-        <div className="w-1/2">
+      <div className="bg-white rounded-md w-[60%] xl:w-[95%] mx-auto p-[40px] xs:p-[20px] xs:pt-0 mt-[40px] flex items-center justify-between">
+        <div className="w-1/2 md:w-full">
           <form onSubmit={handleSubmit}>
             <InputWithIcon
               label="نام پروژه"
@@ -95,7 +95,7 @@ const Setup = () => {
               type="text"
               value={name}
               onChange={handleNameChange}
-              width="400px"
+              width="100%"
               marginBlock="30px"
               error={errors.name} // پیام خطا
             />
@@ -104,14 +104,14 @@ const Setup = () => {
                 کلمات کلیدی خود را بنویسید
               </label>
               <div
-                className="scrollable  flex overflow-y-hidden overflow-x-auto  items-center border rounded-md px-2 py-1 w-[400px] h-auto
+                className="scrollable  flex overflow-y-hidden overflow-x-auto  items-center border rounded-md px-2 py-1  w-[100%] h-auto
                   border-inputBorder"
                 style={{ minHeight: "40px" }}
               >
                 {keywords.map((keyword, index) => (
                   <div
                     key={index}
-                    className="bg-[#f4f4f4] mx-1 text-black font-IRANYekanNormal min-w-fit text-sm px-2 py-1 rounded-full flex items-center "
+                    className="bg-[#f4f4f4] mx-1 text-black font-IRANYekanNormal w-[100%] text-sm px-2 py-1 rounded-full flex items-center "
                   >
                     {keyword}
                     <button
@@ -130,7 +130,7 @@ const Setup = () => {
   onKeyDown={handleKeywordKeyDown} // اتصال تابع برای Backspace
   placeholder={keywords.length === 0 ? "کلمه کلیدی را تایپ کنید" : ""}
   className="outline-none border-none flex-grow font-IRANYekanNormal text-sm"
-  style={{ minWidth: "100px" }}
+  style={{ Width: "100%" }}
 />
               </div>
               {errors.keyword && (
@@ -143,7 +143,7 @@ const Setup = () => {
               </p>
             </div>
 
-            <div className="w-[120px] h-[35px] mt-4">
+            <div className="w-[120px] xs:w-[100%] xs:h-[40px] h-[35px] mt-4 xs:mt-6">
               <ButtonMain type="submit" disabled={loading} text={"15px"} btFunction={()=>navigate("../dashboard/projects")}>
                 {loading ? (
                   <ImSpinner8 className="animate-spin" size={16} />
@@ -155,7 +155,7 @@ const Setup = () => {
           </form>
         </div>
 
-        <div className="w-1/2">
+        <div className="w-1/2 md:hidden">
           <img src={Earth} style={{ width: "100%" }} />
         </div>
       </div>

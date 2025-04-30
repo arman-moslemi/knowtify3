@@ -6,6 +6,9 @@ import {
     WebIcon,
     Instagram
 } from "../../../assets/icon";
+import telegramPng from "../../../assets/icon/dashboard/social/telegram.png";
+import instagramPng from "../../../assets/icon/dashboard/social/instagram.png";
+import webPng from "../../../assets/icon/dashboard/social/web.png";
 import {ButtonMain, MainModal} from "../../../components";
 import { useState } from "react";
 const ProjectSelectSource = () => {
@@ -35,7 +38,7 @@ const openModal = () => {
                 </div>
         </div>
         <div className="p-[20px]">
-            <div className="grid grid-cols-4 gap-2">
+            <div className="grid grid-cols-4 sm:grid-cols-2 gap-2">
                 <div className="col-span-1 mt-1">
                     <div className="flex items-center">
                         <input
@@ -43,7 +46,7 @@ const openModal = () => {
                             id="checkbox1"
                             className="ml-2 h-5 w-5 text-black border-[#c1c1c1] rounded focus:ring-2 focus:ring-blue-500"/>
                         <label htmlFor="checkbox1" className="flex items-center">
-                            <Telegram width="25px" height="25px"/>
+                            <img className="w-6 h-6" src={telegramPng} alt="" />
                             <span className="text-black mr-2 font-IRANYekanMedium text-sm">
                                 تلگرام
                             </span>
@@ -57,7 +60,7 @@ const openModal = () => {
                             id="checkbox1"
                             className="ml-2 h-5 w-5 text-black border-[#c1c1c1] rounded focus:ring-2 focus:ring-blue-500"/>
                         <label htmlFor="checkbox1" className="flex items-center">
-                            <Instagram width="25px" height="25px"/>
+                        <img className="w-6 h-6" src={instagramPng} alt="" />
                             <span className="text-black mr-2 font-IRANYekanMedium text-sm">
                                 اینستاگرام
                             </span>
@@ -78,7 +81,7 @@ const openModal = () => {
                         </label>
                     </div>
                 </div>
-                <div className="col-span-1 mt-1">
+                <div className="col-span-1  mt-1">
                     <div className="flex items-center">
                         <input
                             type="checkbox"
@@ -99,7 +102,7 @@ const openModal = () => {
                             id="checkbox1"
                             className="ml-2 h-5 w-5 text-black border-[#c1c1c1] rounded focus:ring-2 focus:ring-blue-500"/>
                         <label htmlFor="checkbox1" className="flex items-center">
-                            <WebIcon width="25px" height="25px"/>
+                        <img className="w-6 h-6" src={webPng} alt="" />
                             <span className="text-black mr-2 font-IRANYekanMedium text-sm">
                                 وب سایت‌های خبری
                             </span>
@@ -112,7 +115,7 @@ const openModal = () => {
     {
         showModal && (
             <MainModal
-                w={"10%"}
+                w={"22%"}
                 title={""}
                 setShowModal={setShowModal}
                 buttonName={null}>

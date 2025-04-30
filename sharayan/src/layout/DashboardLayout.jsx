@@ -18,7 +18,7 @@ const DashboardLayout = () => {
 
       {/* Layout */}
       <div
-        className="relative h-screen bg-[#f1f1f3] grid"
+        className="relative xl:hidden h-screen bg-[#f1f1f3] grid"
         style={{
           gridTemplateColumns: `${isSidebarOpen ? "280px" : "100px"} 1fr`, // دو ستون: اول سایدبار، دوم محتوا
         }}
@@ -40,6 +40,25 @@ const DashboardLayout = () => {
           <Outlet />
         </div>
       </div>
+      <div
+        className="relative hidden h-screen bg-[#f1f1f3] xl:grid"
+        
+      >
+        {/* Sidebar */}
+        <div
+          className="bg-secondColor xl:hidden h-full fixed top-0 right-0 z-20"
+          
+        >
+          <Sidebar sideBarOpen={isSidebarOpen} />
+        </div>
+
+        {/* Main Content */}
+        <div className="bg-[#f1f1f3] h-full w-full  py-5">
+        
+          <Outlet />
+        </div>
+      </div>
+      
     </>
   );
 };

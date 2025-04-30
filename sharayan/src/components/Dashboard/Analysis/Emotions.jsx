@@ -75,7 +75,7 @@ const Emotions = () => {
                 </span>
             </div>
             <div className="flex items-center">
-            <span className="font-IRANYekanBold text-[15px] text-black mr-2">
+            <span className="font-IRANYekanBold xs:hidden text-[15px] text-black mr-2">
                     انتخاب بازه زمانی
                 </span>
                 <div className="relative mr-2">
@@ -126,7 +126,7 @@ const Emotions = () => {
                 </div>
             </div>
         </div>
-        <div className="p-[10px] my-[30px]" style={{ width: "100%", height: "300px" }}>
+        <div className="p-[10px] xs:p-0 my-[30px]" style={{ width: "100%", height: "300px" }}>
           <ResponsiveContainer width="100%" height="100%">
             <LineChart
               data={data}

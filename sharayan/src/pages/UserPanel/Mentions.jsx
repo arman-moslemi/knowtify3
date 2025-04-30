@@ -10,8 +10,9 @@ const Mentions = () => {
   };
 
   return (
+    <>
     <div
-      className={`px-[20px] mt-4 grid ${filterOpen ? "grid-cols-7" : "grid-cols-12"} gap-4`} // تنظیم گرید
+      className={`px-[20px] md:px-3 mt-4 grid ${filterOpen ? "grid-cols-7" : "grid-cols-12"} gap-4 b1115:flex b1115:flex-col-reverse`} // تنظیم گرید
     >
       <div
         className={` bg-white rounded-xl transition-all duration-300 p-[20px]  ${
@@ -29,6 +30,8 @@ const Mentions = () => {
         <Filter onToggleFilter={toggleFilter} />
       </div>
     </div>
+    
+    </>
   );
 };
 

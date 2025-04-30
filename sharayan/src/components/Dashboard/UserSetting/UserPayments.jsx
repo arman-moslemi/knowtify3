@@ -22,25 +22,26 @@ const UserPayement = ({props}) =>{
     return(
         <>
      
-        <div className="overflow-x-auto w-[96%] mx-auto my-[20px] rounded-lg border border-[#f1f1f3]" >
-            <table className="table-auto w-full border-collapse  ">
+        <div className=" w-[96%] my-[20px] rounded-lg border border-[#f1f1f3]" >
+            <div className="overflow-x-auto">
+            <table className=" min-w-[700px] w-full ">
                 
-                <thead className="">
-                    <tr>
-                        <th className="w-2/12 border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-right text-base font-IRANYekanExtra text-secondColor">شماره فاکتور</th>
-                        <th className="w-4/12 border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-right text-base font-IRANYekanExtra text-secondColor">عنوان</th>
-                        <th className="w-3/12 border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-center text-base font-IRANYekanExtra text-secondColor">تاریخ پرداخت</th>
-                        <th className="w-3/12 border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-center text-base font-IRANYekanExtra text-secondColor">مبلغ پرداخت شده</th>
+                
+                    <tr className="w-full">
+                        <th className=" border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-right text-base font-IRANYekanExtra text-secondColor">شماره فاکتور</th>
+                        <th className=" border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-right text-base font-IRANYekanExtra text-secondColor">عنوان</th>
+                        <th className=" border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-center text-base font-IRANYekanExtra text-secondColor">تاریخ پرداخت</th>
+                        <th className=" border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-center text-base font-IRANYekanExtra text-secondColor">مبلغ پرداخت شده</th>
                     </tr>
-                </thead>
+                
            
-                <tbody>
+                
                     {tableData.map((row, index) => (
                         <tr
                             key={index}
                             className={`${
                                 index % 2 === 0 ? "bg-white" : "bg-gray-50"
-                            } last:border-b-0 border-b border-dashed border-[#f1f1f3]`}
+                            } last:border-b-0 border-b border-dashed border-[#f1f1f3] w-full`}
                         >
                             <td className=" px-4 py-[20px]  text-right text-sm font-IRANYekanMedium">
                                 {row.listNumber}
@@ -56,8 +57,9 @@ const UserPayement = ({props}) =>{
                             </td>
                         </tr>
                     ))}
-                </tbody>
+                
             </table>
+            </div>
         </div>
          
         </>

@@ -51,7 +51,7 @@ const Countries = ({props}) => {
                     </span>
                 </div>
                 <div className="flex items-center">
-                    <span className="font-IRANYekanBold text-[15px] text-black mr-2">
+                    <span className="font-IRANYekanBold xs:hidden text-[15px] text-black mr-2">
                         انتخاب بازه زمانی
                     </span>
                     <div className="relative mr-2">
@@ -79,7 +79,7 @@ const Countries = ({props}) => {
                 </div>
             </div>
             <div className="overflow-x-auto w-[96%] mx-auto my-[20px] rounded-lg border border-[#f1f1f3]">
-                <table className="table-auto w-full border-collapse">
+                <table className="table-auto w-full min-w-[640px] border-collapse">
                     <thead>
                         <tr>
                             <th className="w-1/12 border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-right text-base font-IRANYekanExtra text-secondColor">ردیف</th>
@@ -111,7 +111,7 @@ const Countries = ({props}) => {
                     </tbody>
                 </table>
             </div>
-            <div className="w-[140px] h-[40px] mx-auto block mb-5">
+            <div className="w-[140px] xs:w-[94%] h-[40px] mx-auto  block mb-5">
                 <ButtonMain text="14" btFunction={loadMoreRows}>
                     <p className="text-[16px]">مشاهده بیشتر</p>
                 </ButtonMain>

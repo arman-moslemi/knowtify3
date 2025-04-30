@@ -4,7 +4,7 @@ const ProjectSetting = () =>{
 
     return(
         <>
-        <div className="w-[60%] mx-auto">
+        <div className="w-[60%] xl:w-[98%] mx-auto">
             <ProjectName/>
             <ProjectKeyword/>
             <ProjectIncludeKeyword/>

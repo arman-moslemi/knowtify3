@@ -185,7 +185,7 @@ const ProjectExcludeKeyword = () => {
     {
         successAddModal && (
             <MainModal
-                w={"10%"}
+                w={"22%"}
                 title={""}
                 setShowModal={setsuccessAddModal}
                 buttonName={null}>
@@ -210,7 +210,7 @@ const ProjectExcludeKeyword = () => {
     {
         successEditModal && (
             <MainModal
-                w={"10%"}
+                w={"22%"}
                 title={""}
                 setShowModal={setsuccessEditModal}
                 buttonName={null}>

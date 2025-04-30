@@ -4,7 +4,7 @@ const EmotionBox = () =>{
 
     return(
         <>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-3 gap-3 b1115:ml-8 md:flex md:flex-wrap md:mt-5">
             <div className="col-span-1 flex items-center">
             <div className="flex items-center space-x-2">
                 <input

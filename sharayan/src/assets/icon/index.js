@@ -17,7 +17,7 @@ export {default as EmotionIcon} from "./dashboard/EmotionsIcon";
 export {default as InfluenceIcon} from "./dashboard/InfluenceIcon";
 export {default as LocationIcon} from "./dashboard/LocationIcon";
 export {default as TagsIcon} from "./dashboard/TagsIcon";
-export {default as Telegram} from "./dashboard/TelegramIcon";
+export {default as Telegram} from "./dashboard/TelegramSvg";
 export {default as Instagram} from "./dashboard/Instagram";
 export {default as YoutubeIcon} from "./dashboard/Youtube";
 export {default as Twitter} from "./dashboard/Twitter";

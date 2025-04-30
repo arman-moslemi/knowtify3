@@ -73,8 +73,8 @@ const SubscriptionsMain = (props) => {
                 </div>
 
             </div>
-            {showDeleteModal ? <MainModal title={'حذف اشتراک'} buttonName={'حذف'} setShowModal={setShowDeleteModal} modalFunction={deleteModalFunction} ><div className="flex justify-center items-center pt-[20px] pb-[28px]"><p className="font-IRANYekanBold text-[15px] text-secondColor">آیا از حذف اشتراک انتخاب شده مطمئن هستید؟</p></div></MainModal> : null}
-            {showWarningModal ? <MainModal title={'هشدار'} setShowModal={setShowWarningModal} modalFunction={warningModalFunction} ><div className="flex justify-center items-center pt-[20px] pb-[28px]"><p className="font-IRANYekanBold text-[15px] text-secondColor">ابتدا حداقل یک اشتراک را انتخاب کنید</p></div></MainModal> : null}
+            {showDeleteModal ? <MainModal w={'22%'} title={'حذف اشتراک'} buttonName={'حذف'} setShowModal={setShowDeleteModal} modalFunction={deleteModalFunction} ><div className="flex justify-center items-center pt-[20px] pb-[28px]"><p className="font-IRANYekanBold text-[15px] text-secondColor">آیا از حذف اشتراک انتخاب شده مطمئن هستید؟</p></div></MainModal> : null}
+            {showWarningModal ? <MainModal w={'22%'} title={'هشدار'} setShowModal={setShowWarningModal} modalFunction={warningModalFunction} ><div className="flex justify-center items-center pt-[20px] pb-[28px]"><p className="font-IRANYekanBold text-[15px] text-secondColor">ابتدا حداقل یک اشتراک را انتخاب کنید</p></div></MainModal> : null}
         </div>
     )
 }

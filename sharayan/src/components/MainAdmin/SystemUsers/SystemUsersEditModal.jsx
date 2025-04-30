@@ -35,15 +35,15 @@ const SystemUsersEditModal = (props) => {
 
     return(
         <div className="pt-[24px] pb-[30px] flex flex-wrap">
-            <div className="w-[49%] ml-[2%] mb-4">
+            <div className="w-[49%] c550:w-[100%] c550:ml-0 ml-[2%] mb-4">
                 <p className="font-IRANYekanBold text-[15px] text-secondColor mb-1">نام و نام خانوادگی</p>
                 <InputWithIcon placeholder={"ایمان ایمانی"}/>
             </div>
-            <div className="w-[49%] mb-4">
+            <div className="w-[49%] c550:w-[100%] mb-4">
                 <p className="font-IRANYekanBold text-[15px] text-secondColor mb-1">نام شرکت</p>
                 <InputWithIcon placeholder={"توسعه هوشمند ورنا ایرانیان"}/>
             </div>
-            <div className="w-[49%] ml-[2%] mb-4">
+            <div className="w-[49%] c550:w-[100%] c550:ml-0 ml-[2%] mb-4">
                 <p className="font-IRANYekanBold text-[15px] text-secondColor mb-1">نوع اشتراک</p>
                 <Listbox value={selectedSubscriptionType} onChange={setSelectedSubscriptionType}>
                     {/* <Label className="block text-sm/6 font-medium text-gray-900">Assigned to</Label> */}
@@ -84,15 +84,15 @@ const SystemUsersEditModal = (props) => {
                     </div>
                 </Listbox>
             </div>
-            <div className="w-[49%] mb-4">
+            <div className="w-[49%] c550:w-[100%] mb-4">
                 <p className="font-IRANYekanBold text-[15px] text-secondColor mb-1">مدت زمان باقی‌مانده از اشتراک</p>
                 <InputWithIcon placeholder={"12 روز"}/>
             </div>
-            <div className="w-[49%] ml-[2%] mb-4">
+            <div className="w-[49%] c550:w-[100%] c550:ml-0 ml-[2%] mb-4">
                 <p className="font-IRANYekanBold text-[15px] text-secondColor mb-1">شماره تماس</p>
                 <InputWithIcon placeholder={"09120760326"}/>
             </div>
-            <div className="w-[49%] mb-4">
+            <div className="w-[49%] c550:w-[100%]  mb-4">
                 <p className="font-IRANYekanBold text-[15px] text-secondColor mb-1">آدرس ایمیل</p>
                 <InputWithIcon placeholder={"yasaman.taheri76@yahoo.com"}/>
             </div>

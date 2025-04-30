@@ -7,9 +7,9 @@ const SetupProject = () => {
     
     return(
         <div className="w-full h-screen bg-[#f1f1f3]">
-           <div className="bg-white h-[80px] w-full p-[50px] flex items-center justify-between">
+           <div className="bg-white h-[80px] c550:h-36 w-full p-[50px] c550:p-3 flex c550:flex-col items-center c550:items-start u390:items-center justify-between">
                 <img src={Logo} className="w-[200px]"/>
-                <div className="flex items-center justify-end mt-2">
+                <div className="flex c550:w-[100%] items-center u390:justify-center justify-end mt-2">
           <div className="flex items-center">
             <Link
               to="/"

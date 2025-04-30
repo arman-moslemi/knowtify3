@@ -2,8 +2,8 @@ import { Emotions,Mentions ,TagsBox,GenderBox,AgeBox,Countries,City,Writer,Trend
 const Analysis = () =>{
 
     return(
-        <div className="p-[20px]">
-        <div className="grid grid-cols-2 gap-5 mb-[20px]">
+        <div className="p-[20px] xs:p-[8px]">
+        <div className="grid grid-cols-2 lg:grid-cols-1 gap-5 mb-[20px]">
         <div className="col-span-1 bg-white rounded-xl ">
             <Emotions/>
         </div>
@@ -11,7 +11,7 @@ const Analysis = () =>{
             <Mentions/>
         </div>
         </div>
-        <div className="grid grid-cols-3 gap-5 mb-[20px]">
+        <div className="grid grid-cols-3 e1440:grid-cols-1 gap-5 mb-[20px]">
         <div className="col-span-1 bg-white rounded-xl">
             <TagsBox/>
         </div>

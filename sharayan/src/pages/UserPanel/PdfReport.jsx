@@ -4,7 +4,7 @@ const PdfReport = () =>{
 
     return(
         <>
-            <div className="w-[60%] mx-auto">
+            <div className="w-[60%] lg:w-[98%] mx-auto">
                 <ReportFormat/>
             </div>
         </>

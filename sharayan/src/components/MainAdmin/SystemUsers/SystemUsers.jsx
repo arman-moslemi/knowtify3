@@ -94,16 +94,16 @@ const SystemUsers = () =>{
     }
 
     return(
-        <div className="px-5">
+        <div className="px-5 ">
             <div className="bg-white rounded-[10px]">
-                <div className="px-[15px] py-[13px] w-full flex justify-between items-center border-b-[0.5px] border-filterGray">
-                    <div className="flex items-center">
+                <div className="px-[15px] py-[13px] w-full flex h800:flex-col h800:items-start justify-between items-center border-b-[0.5px] border-filterGray">
+                    <div className="flex items-center h800:mb-2">
                        <FaUsers fill="#395953" size={'24'}/>
                        <p className="font-IRANYekanExtra text-[15px] text-adminColor mr-[10px]">کاربران سامانه</p>
                     </div>
-                    <div className="flex items-center">
-                        <p className="font-IRANYekanBold text-[13px] ml-3">مرتب سازی بر اساس :</p>
-                        <div className="ml-[10px]">
+                    <div className="flex items-center h800:flex-wrap">
+                        <p className="font-IRANYekanBold mb-2 text-[13px] ml-3">مرتب سازی بر اساس :</p>
+                        <div className="ml-[10px] mb-2">
                         <Listbox value={selectedSubscriptionType} onChange={setSelectedSubscriptionType}>
                     {/* <Label className="block text-sm/6 font-medium text-gray-900">Assigned to</Label> */}
                     <div className="relative">
@@ -143,7 +143,7 @@ const SystemUsers = () =>{
                     </div>
                         </Listbox>
                         </div>
-                        <div className="ml-3">
+                        <div className="ml-3 mb-2">
                         <Listbox value={selectedRemainingSubscriptionTime} onChange={setSelectedRemainingSubscriptionTime}>
                     {/* <Label className="block text-sm/6 font-medium text-gray-900">Assigned to</Label> */}
                     <div className="relative">
@@ -183,8 +183,8 @@ const SystemUsers = () =>{
                     </div>
                         </Listbox>
                         </div>
-                        <div className="w-[107px] h-[40px]">
-                        <ButtonMain btFunction={()=>setShowWarningModal(true)}><p className="text-[15px] font-IRANYekanExtra">پشتیبان گیری</p></ButtonMain>
+                        <div className="w-[107px] h-[40px] h800:h-[30px] mb-2">
+                        <ButtonMain btFunction={()=>setShowWarningModal(true)}><p className="text-[15px] h800:text-[13px] font-IRANYekanExtra">پشتیبان گیری</p></ButtonMain>
                         </div>
 
                     </div>
@@ -199,8 +199,8 @@ const SystemUsers = () =>{
 
             {showDetailModal ? <MainModal w={'22%'} title={'x'} buttonName={'x'} setShowModal={setShowDetailModal} modalFunction={detailModalFunction}><p>slm</p></MainModal> : null} 
             {showEditModal ? <MainModal w={'40%'} title={'ویرایش کاربر'} buttonName={'ویرایش'} setShowModal={setShowEditModal} modalFunction={editModalFunction} ><SystemUsersEditModal/></MainModal> : null}
-            {showDeleteModal ? <MainModal title={'حذف کاربر'} buttonName={'حذف'} setShowModal={setShowDeleteModal} modalFunction={deleteModalFunction} ><div className="flex justify-center items-center pt-[20px] pb-[28px]"><p className="font-IRANYekanBold text-[15px] text-secondColor">آیا از حذف کاربر انتخاب شده مطمئن هستید؟</p></div></MainModal> : null}
-            {showWarningModal ? <MainModal title={'هشدار'} setShowModal={setShowWarningModal} modalFunction={warningModalFunction} ><div className="flex justify-center items-center pt-[20px] pb-[28px]"><p className="font-IRANYekanBold text-[15px] text-secondColor">ابتدا حداقل یک کاربر را انتخاب کنید</p></div></MainModal> : null}
+            {showDeleteModal ? <MainModal w={'22%'}  title={'حذف کاربر'} buttonName={'حذف'} setShowModal={setShowDeleteModal} modalFunction={deleteModalFunction} ><div className="flex justify-center items-center pt-[20px] pb-[28px]"><p className="font-IRANYekanBold text-[15px] text-secondColor">آیا از حذف کاربر انتخاب شده مطمئن هستید؟</p></div></MainModal> : null}
+            {showWarningModal ? <MainModal w={'22%'} title={'هشدار'} setShowModal={setShowWarningModal} modalFunction={warningModalFunction} ><div className="flex justify-center items-center pt-[20px] pb-[28px]"><p className="font-IRANYekanBold text-[15px] text-secondColor">ابتدا حداقل یک کاربر را انتخاب کنید</p></div></MainModal> : null}
         </div>
     )
 }

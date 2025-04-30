@@ -115,7 +115,7 @@ const Writer = ({props}) => {
             </span>
         </div>
         <div className="flex items-center">
-            <span className="font-IRANYekanBold text-[15px] text-black mr-2">
+            <span className="font-IRANYekanBold xs:hidden text-[15px] text-black mr-2">
                 انتخاب بازه زمانی
             </span>
             <div className="relative mr-2">
@@ -165,7 +165,7 @@ const Writer = ({props}) => {
                 )}
             </div>
         </div>
-    </div> < div className = "overflow-x-auto w-[96%] mx-auto my-[20px] rounded-lg border border-[#f1f1f3]" > <table className="table-auto w-full border-collapse  ">
+    </div> < div className = "overflow-x-auto w-[96%] mx-auto my-[20px] rounded-lg border border-[#f1f1f3]" > <table className="table-auto w-full min-w-[500px] border-collapse  ">
 
         <thead className="">
             <tr>
@@ -217,7 +217,7 @@ const Writer = ({props}) => {
 
         </tbody>
     </table> </div>
-    <div className="w-[140px] h-[40px] mx-auto block mb-5">
+    <div className="w-[140px] xs:w-[94%] h-[40px] mx-auto block mb-5">
                 <ButtonMain text="14" btFunction={loadMoreRows}>
                     <p className="text-[16px]">
                         مشاهده بیشتر

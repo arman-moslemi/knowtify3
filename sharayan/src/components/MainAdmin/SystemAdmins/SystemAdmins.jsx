@@ -53,13 +53,13 @@ const SystemAdmins = () =>{
     return(
         <div className="px-5">
             <div className="bg-white rounded-[10px]">
-                <div className="px-[15px] py-[13px] w-full flex justify-between items-center border-b-[0.5px] border-filterGray">
-                    <div className="flex items-center">
+                <div className="px-[15px] py-[13px] w-full flex h800:flex-col h800:items-start justify-between items-center border-b-[0.5px] border-filterGray">
+                    <div className="flex items-center h800:mb-2">
                        <FaUsers fill="#395953" size={'24'}/>
                        <p className="font-IRANYekanExtra text-[15px] text-adminColor mr-[10px]">ادمین‌های سامانه</p>
                     </div>
-                    <div className="flex justify-start items-center">
-                    <div className="w-[175px] h-[40px] ml-4">
+                    <div className="flex h800:flex-wrap justify-start items-center">
+                    <div className="w-[175px] h800:mb-2 h-[40px] ml-4">
                         <ButtonMain btFunction={()=>setShowCreateModal(true)} ><p className="text-[15px] font-IRANYekanExtra">+ تعریف ادمین جدید</p></ButtonMain>
                     </div>
                     <div className="w-[107px] h-[40px]">
@@ -75,10 +75,10 @@ const SystemAdmins = () =>{
 
             </div>
 
-            {showManagementModal ? <MainModal title={'مدیریت دسترسی ادمین'} buttonName={'ذخیره'} setShowModal={setShowManagementModal} modalFunction={managementModalFunction}><SystemAdminsManagementModal/></MainModal> : null} 
+            {showManagementModal ? <MainModal w={'40%'} title={'مدیریت دسترسی ادمین'} buttonName={'ذخیره'} setShowModal={setShowManagementModal} modalFunction={managementModalFunction}><SystemAdminsManagementModal/></MainModal> : null} 
             {showEditModal ? <MainModal w={'40%'} title={'ویرایش ادمین'} buttonName={'ویرایش'} setShowModal={setShowEditModal} modalFunction={editModalFunction} ><SystemAdminsCreateOrEditModal/></MainModal> : null}
-            {showDeleteModal ? <MainModal title={'حذف ادمین'} buttonName={'حذف'} setShowModal={setShowDeleteModal} modalFunction={deleteModalFunction} ><div className="flex justify-center items-center pt-[20px] pb-[28px]"><p className="font-IRANYekanBold text-[15px] text-secondColor">آیا از حذف ادمین انتخاب شده مطمئن هستید؟</p></div></MainModal> : null}
-            {showWarningModal ? <MainModal title={'هشدار'} setShowModal={setShowWarningModal} modalFunction={warningModalFunction} ><div className="flex justify-center items-center pt-[20px] pb-[28px]"><p className="font-IRANYekanBold text-[15px] text-secondColor">ابتدا حداقل یک ادمین را انتخاب کنید</p></div></MainModal> : null}
+            {showDeleteModal ? <MainModal w={'22%'} title={'حذف ادمین'} buttonName={'حذف'} setShowModal={setShowDeleteModal} modalFunction={deleteModalFunction} ><div className="flex justify-center items-center pt-[20px] pb-[28px]"><p className="font-IRANYekanBold text-[15px] text-secondColor">آیا از حذف ادمین انتخاب شده مطمئن هستید؟</p></div></MainModal> : null}
+            {showWarningModal ? <MainModal w={'22%'} title={'هشدار'} setShowModal={setShowWarningModal} modalFunction={warningModalFunction} ><div className="flex justify-center items-center pt-[20px] pb-[28px]"><p className="font-IRANYekanBold text-[15px] text-secondColor">ابتدا حداقل یک ادمین را انتخاب کنید</p></div></MainModal> : null}
             {showCreateModal ? <MainModal w={'40%'} title={'تعریف ادمین'} buttonName={'ایجاد'} setShowModal={setShowCreateModal} modalFunction={createModalFunction} ><SystemAdminsCreateOrEditModal/></MainModal> : null}
 
         </div>

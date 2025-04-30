@@ -5,7 +5,7 @@ const UserSetting = () =>{
     return (
 
         <>
-         <div className="w-[70%] mx-auto">
+         <div className="w-[70%] z940:w-[98%] mx-auto">
 
             <UserSettingTabs/>
          </div>

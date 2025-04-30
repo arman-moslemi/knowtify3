@@ -12,7 +12,7 @@ const InfluenceBox = () => {
     const steps = Array.from({ length: (max - min) / step + 1 }, (_, i) => min + i * step);
   
     return (
-      <div className="w-full max-w-lg mx-auto">
+      <div className="w-full b1115:pt-[14px] b1115:pl-8 max-w-lg mx-auto md:mb-3">
         <RangeSlider
           onInput={(newRange) => setRange(newRange)}
           min={min}

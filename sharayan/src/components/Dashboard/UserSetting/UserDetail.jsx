@@ -11,7 +11,7 @@ const UserDetail = () =>{
     return (
 
         <>
-         <div className="grid grid-cols-3 gap-4">
+         <div className="grid grid-cols-3 sm:grid-cols-1 gap-4">
             <div className="col-span-1 mt-2">
                 <InputWithIcon
                     label="تغییر آدرس ایمیل"
@@ -63,7 +63,7 @@ const UserDetail = () =>{
                 />
             </div>
          </div>
-         <div className="w-[135px] h-[40px] mr-auto  mt-5">
+         <div className="w-[135px] sm:w-full h-[40px] mr-auto  mt-5 sm:mt-9">
                 <ButtonMain btFunction={openModal}>
                     ذخیره
                 </ButtonMain>
@@ -71,7 +71,7 @@ const UserDetail = () =>{
             {
         showModal && (
             <MainModal
-                w={"10%"}
+                w={"22%"}
                 title={""}
                 setShowModal={setShowModal}
                 buttonName={null}>

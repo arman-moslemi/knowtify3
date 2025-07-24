@@ -12,7 +12,7 @@ const SetupProject = () => {
                 <div className="flex c550:w-[100%] items-center u390:justify-center justify-end mt-2">
           <div className="flex items-center">
             <Link
-              to="/"
+              to="/dashboard/projects"
               className="text-base font-IRANYekanExtra ml-2 pb-1 text-[#2E3F59] "
             >
               بازگشت به داشبورد

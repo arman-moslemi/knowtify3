@@ -182,11 +182,13 @@ const ForgetPassword = () => {
                 </div>
 
                 <div className="w-[100%] h-[40px] mt-6">
+                    <Link to="/verify">
                     <ButtonMain type="submit" disabled={loading}>
                         {loading
                             ? <ImSpinner8 className="animate-spin" size={16}/>
                             : "ارسال کد تایید"}
                     </ButtonMain>
+                    </Link>
                 </div>
 
             </form>

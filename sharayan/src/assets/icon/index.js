@@ -33,4 +33,5 @@ export {default as GroupIcon} from "./dashboard/GroupIcon";
 export {default as HashtagIcon} from "./dashboard/HashtagIcon";
 export {default as CloudIcon} from "./dashboard/CloudIcon";
 export {default as ImgIcon} from "./dashboard/ImgIcon";
+export {default as ChatbotIcon} from "./dashboard/ChatbotIcon";
 

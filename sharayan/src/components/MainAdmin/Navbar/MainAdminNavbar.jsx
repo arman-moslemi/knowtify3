@@ -5,6 +5,12 @@ import { FaSearch, FaCaretDown } from "react-icons/fa";
 import StarImg from "../../../assets/img/StarImg.png";
 import { Link } from "react-router-dom";
 import MainAdminSidebarSmall from "../Sidebar/MainAdminSidebarSmall";
+import Cookies from 'universal-cookie';
+
+
+
+
+
 
 const MainAdminNavbar = ({ onMenuClick }) => {
   const [currentTime, setCurrentTime] = useState("");
@@ -12,7 +18,8 @@ const MainAdminNavbar = ({ onMenuClick }) => {
   const [openMenu, setOpenMenu] = useState(false);
   const [showDetailBox, setShowDetailBox] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false); // State برای کنترل باز یا بسته بودن منو
-
+  const cookies = new Cookies();
+  const fullName = cookies.get('name'); 
   useEffect(() => {
     // تابع برای گرفتن زمان و تاریخ
     const updateTime = () => {
@@ -76,11 +83,11 @@ const MainAdminNavbar = ({ onMenuClick }) => {
         </div>
         <div className="flex items-center">
           <div className="flex items-center relative">
-            <div className="bg-adminColor w-[30px] h-[30px] min-h-[30px] min-w-[30px] rounded-full flex items-center justify-center ml-3">
-              <span className="text-sm font-IRANYekanExtra text-white">A</span>
+            <div className="bg-adminColor w-[86px] h-[30px] min-h-[30px] min-w-[30px] rounded-full flex items-center justify-center ml-3">
+              <span className="text-sm font-IRANYekanExtra text-white">ادمین اصلی</span>
             </div>
             <span className="font-IRANYekanBold text-base text-adminColor ml-4">
-            ادمین اصلی
+            {fullName} 
             </span>
 
             <div onClick={() => setShowDetailBox(!showDetailBox)} className="hover:cursor-pointer">
@@ -88,17 +95,9 @@ const MainAdminNavbar = ({ onMenuClick }) => {
             </div>
           </div>
           {showDetailBox ? (
-            <div className="bg-white w-[260px] h-[120px] absolute left-[50px] top-[55px] rounded-xl" id="detailBox">
-              <div className="px-[10px] pt-[20px] pb-[10px] border-b border-b-[#e6e6e6] flex items-center justify-between">
-                <div className="flex flex-col">
-                  <span className="font-IRANYekanBold text-sm text-black">
-                    روزهای باقی‌مانده از اشتراک
-                  </span>
-                  <span className="font-IRANYekanMedium text-[10px] text-black">12 روز</span>
-                </div>
-                <img src={StarImg} className="w-[32px]" />
-              </div>
-              <Link to="" className="px-[10px] pt-[10px] pb-[10px] flex items-center justify-start">
+            <div className="bg-white w-[200px] h-[58px] absolute flex justify-center items-center left-[50px] top-[55px] rounded-xl" id="detailBox">
+              
+              <Link to="/loginAdmin" className="px-[10px] flex items-center justify-start">
                 <ExitIcon />
                 <span className="font-IRANYekanBold text-sm text-black mr-2">خروج از حساب کاربری</span>
               </Link>

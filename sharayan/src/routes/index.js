@@ -2,7 +2,7 @@ import { createBrowserRouter } from "react-router-dom";
 import { Main, RegistrationPage, ServicePage, ContactUsPage, AboutUsPage, WeblogPage, ArticlePage } from "../components";
 import { SystemAdminsPage, SystemUsersPage, AdminReportPage, SubscriptionPage, EditSubscriptionPage,
      EditSpecialSubscriptionPage, DetailSubscriptionPage, DetailSubscriptionSpecialPage,
-      SpecialSubscriptionRequestInfoPage, AdminAboutUsPage, AdminContactUsPage } from "../components";
+      SpecialSubscriptionRequestInfoPage, AdminAboutUsPage, AdminContactUsPage, LoginAdminPage } from "../components";
 import Layout from "../layout/Layout";
 import MainAdminLayout from "../layout/MainAdminLayout";
 import LoginLayout from "../layout/LoginLayout";
@@ -20,6 +20,7 @@ import PdfReport from "../pages/UserPanel/PdfReport";
 import UserSetting from "../pages/UserPanel/UserSetting";
 import Analysis from "../pages/UserPanel/Analysis";
 import Compare from "../pages/UserPanel/Compare";
+import ChatBot from "../pages/UserPanel/ChatBot";
 export const router =createBrowserRouter([
     {
         path: "/",
@@ -31,7 +32,7 @@ export const router =createBrowserRouter([
             {
                 path:'/',
                 element:<Main/>,
-             
+            
             },
             {
                 path:'/registration',
@@ -80,6 +81,11 @@ export const router =createBrowserRouter([
              
             },
             {
+                path:'/loginAdmin',
+                element:<LoginAdminPage/>,
+
+            },
+            {
                 path:'/forgetPassword',
                 element:<ForgetPasswordPage/>,
              
@@ -125,7 +131,8 @@ export const router =createBrowserRouter([
             { path:'pdfReport',element :<PdfReport/>},
             { path:'userSetting',element :<UserSetting/>},
             { path:'analysis',element :<Analysis/>},
-            { path:'compare',element :<Compare/>}
+            { path:'compare',element :<Compare/>},
+            { path:'chatBot',element :<ChatBot/>},
         ]
     },
     {

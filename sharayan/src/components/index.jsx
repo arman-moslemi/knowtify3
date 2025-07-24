@@ -8,6 +8,7 @@ export {default as AboutUsPage} from "../pages/UserPage/AboutUsPage";
 export {default as ContactUsPage} from "../pages/UserPage/ContactUsPage";
 export {default as WeblogPage} from "../pages/UserPage/WeblogPage";
 export {default as ArticlePage} from "../pages/UserPage/ArticlePage";
+export {default as LoginAdminPage} from "../pages/Login/LoginAdminPage";
 
 // admin
 export {default as SystemUsersPage} from "../pages/MainAdminPage/SystemUsersPage";
@@ -67,6 +68,7 @@ export {default as SpecialSubscriptionRequestInfo} from "./MainAdmin/Subscriptio
 export {default as DetailSubscriptionEditModal} from "./MainAdmin/SubscriptionsMain/DetailSubscriptionEditModal";
 export {default as AboutUsAdmin} from "./MainAdmin/Texts/AboutUsAdmin";
 export {default as ContactUsAdmin} from "./MainAdmin/Texts/ContactUsAdmin";
+export {default as LoginAdmin} from "./MainAdmin/AdminLogin/LoginAdmin";
 
 // General
 export {default as ButtonMain} from "./General/ButtonMain";
@@ -77,7 +79,7 @@ export {default as TableMain} from "./General/TableMain";
 export {default as InputWithIcon} from "./General/InputWithIcon";
 
 //login
-export {default as Login} from "./User/Login/Login";
+export {default as LoginUser} from "./User/Login/LoginUser";
 export {default as ForgetPassword} from "./User/Login/ForgetPassword";
 export {default as VerifyForm} from "./User/Login/VerifyForm";
 export {default as SetPasswordForm} from "./User/Login/SetPasswordForm";

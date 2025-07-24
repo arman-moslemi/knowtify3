@@ -1,21 +1,28 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
+import { Link, useNavigate } from 'react-router-dom';
 import { FaUser, FaLock, FaRedo } from "react-icons/fa";
 import { ImSpinner8 } from "react-icons/im"; // آیکون اسپینر
 import LoginImg from "../../../assets/icon/login/loginImg";
 import { InputWithIcon } from "../../General";
 import ButtonMain from "../../General/ButtonMain";
-import { Link } from "react-router-dom";
 import MinimalLeftIcon from "../../../assets/icon/login/minimalLeft";
+import Cookies from 'universal-cookie';
+import { apiUrl } from "../../../commons/inFormTypes";
+import axios from "axios";
 
 const generateSecurityCode = () => Math.floor(100000 + Math.random() * 900000);
 
-const Login = () => {
+const LoginUser = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [securityCode, setSecurityCode] = useState("");
+  const captchaRef = useRef();
   const [generatedCode, setGeneratedCode] = useState(generateSecurityCode());
   const [loading, setLoading] = useState(false);
-  const [rememberMe, setRememberMe] = useState(false); // 
+  const [rememberMe, setRememberMe] = useState(false); //
+  const [snipper, setSnipper] = useState(false);
+
+  let navigate = useNavigate();
   const [errors, setErrors] = useState({
     email: "",
     password: "",
@@ -93,16 +100,44 @@ const Login = () => {
     return !Object.values(newErrors).some((error) => error);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit =async (e) => {
     e.preventDefault();
     if (validateForm()) {
       setLoading(true);
-      setTimeout(() => {
+    await  setTimeout(() => {
         console.log("فرم با موفقیت ارسال شد:", { email, password, securityCode });
+        axios.post(apiUrl + "sign-in", {
+                        email: email.replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)),
+                        password: password.replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+                    })
+                    .then(function (response) {
+                        console.log(123456)
+                        console.log(response)
+
+                        if (response.request.status == 200) {
+                            const cookies = new Cookies();
+                            cookies.set('token', response.headers.authorization, { path: '/' })
+
+                            setSnipper(false)
+                            navigate("/setUpProject");
+                            
+                        }
+                        else {
+                            setSnipper(false)
+                        }
+                    })
+                    .catch(function (error) {
+                        console.log(error);
+                        setSnipper(false)
+
+                    });
         setLoading(false);
       }, 2000);
     }
   };
+
+  // -----------------------------------------------
+
 
   return (
     <div className="flex justify-between items-center">
@@ -264,4 +299,4 @@ const Login = () => {
   );
 };
 
-export default Login;
+export default LoginUser;

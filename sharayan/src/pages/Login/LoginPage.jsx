@@ -1,9 +1,9 @@
-import { Login } from "../../components";
+import { LoginUser } from "../../components";
 
 const LoginPage = () => {
     return(
         <div >
-            <Login/>
+            <LoginUser/>
         </div>
     )
 }

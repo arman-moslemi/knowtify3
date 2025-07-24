@@ -190,9 +190,11 @@ const VerifyForm = () => {
         </div>
 
         <div className="w-[100%] h-[40px] mt-4">
+          <Link to="/setPassword">
           <ButtonMain type="submit" disabled={loading}>
             {loading ? <ImSpinner8 className="animate-spin" size={16} /> : "ورود"}
           </ButtonMain>
+          </Link>
         </div>
       </form>
 

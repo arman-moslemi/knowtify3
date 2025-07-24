@@ -8,7 +8,8 @@ import {
     AnalysisIcon,
     CompareIcon,
     PdfIcon,
-    ExcelIcon
+    ExcelIcon,
+    ChatbotIcon
 } from "../../../assets/icon";
 
 const Sidebar = ({sideBarOpen, props}) => {
@@ -117,6 +118,20 @@ const Sidebar = ({sideBarOpen, props}) => {
                             ? "block"
                             : "hidden"}`}>
                             مقایسه
+                        </span>
+                    </Link>
+                </li>
+                <li>
+                <Link
+                        to="https://www.portal.knowtify.ir/"
+                        className="relative flex items-center my-[10px] pr-6 py-4">
+                        
+                        <ChatbotIcon fill="#fff" width="21px" height="21px"/>
+                        <span
+                            className={`text-white font-IRANYekanMedium mr-4 ${sideBarOpen
+                            ? "block"
+                            : "hidden"}`}>
+                            چت بات
                         </span>
                     </Link>
                 </li>

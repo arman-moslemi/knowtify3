@@ -2,6 +2,8 @@ import {InputWithIcon} from "../../../components"
 import { useState } from 'react'
 import {  Listbox, ListboxButton, ListboxOption, ListboxOptions } from '@headlessui/react'
 import SelectBoxIcon from '../../../assets/icon/User/SelectBoxIcon'
+import { useDispatch } from "react-redux"
+
 
 
 const subscriptionType = [
@@ -28,25 +30,25 @@ const subscriptionType = [
 ]
 
 
-const SystemUsersEditModal = (props) => {
+const SystemUsersEditModal = ({initialValues,setInitialValues}) => {
 
-    const [selectedSubscriptionType, setSelectedSubscriptionType] = useState("")
+
 
 
     return(
         <div className="pt-[24px] pb-[30px] flex flex-wrap">
             <div className="w-[49%] c550:w-[100%] c550:ml-0 ml-[2%] mb-4">
                 <p className="font-IRANYekanBold text-[15px] text-secondColor mb-1">نام و نام خانوادگی</p>
-                <InputWithIcon placeholder={"ایمان ایمانی"}/>
+                <InputWithIcon value={initialValues.fullName} onChange={(e)=>setInitialValues({...initialValues,fullName:e.target.value})} />
             </div>
             <div className="w-[49%] c550:w-[100%] mb-4">
                 <p className="font-IRANYekanBold text-[15px] text-secondColor mb-1">نام شرکت</p>
-                <InputWithIcon placeholder={"توسعه هوشمند ورنا ایرانیان"}/>
+                <InputWithIcon value={initialValues.company} onChange={(e)=>setInitialValues({...initialValues,company:e.target.value})} />
             </div>
-            <div className="w-[49%] c550:w-[100%] c550:ml-0 ml-[2%] mb-4">
+            {/* <div className="w-[49%] c550:w-[100%] c550:ml-0 ml-[2%] mb-4">
                 <p className="font-IRANYekanBold text-[15px] text-secondColor mb-1">نوع اشتراک</p>
                 <Listbox value={selectedSubscriptionType} onChange={setSelectedSubscriptionType}>
-                    {/* <Label className="block text-sm/6 font-medium text-gray-900">Assigned to</Label> */}
+                    
                     <div className="relative">
                     <ListboxButton className="relative w-[100%] h-[40px] cursor-default rounded-md bg-white py-1 pl-3 pr-2 text-right  ring-[1px] ring-inset ring-inputBorder  sm:text-sm/6">
                         <span className="flex items-center">
@@ -87,14 +89,14 @@ const SystemUsersEditModal = (props) => {
             <div className="w-[49%] c550:w-[100%] mb-4">
                 <p className="font-IRANYekanBold text-[15px] text-secondColor mb-1">مدت زمان باقی‌مانده از اشتراک</p>
                 <InputWithIcon placeholder={"12 روز"}/>
-            </div>
+            </div> */}
             <div className="w-[49%] c550:w-[100%] c550:ml-0 ml-[2%] mb-4">
                 <p className="font-IRANYekanBold text-[15px] text-secondColor mb-1">شماره تماس</p>
-                <InputWithIcon placeholder={"09120760326"}/>
+                <InputWithIcon value={initialValues.phoneNumber} onChange={(e)=>setInitialValues({...initialValues,phoneNumber:e.target.value})}/>
             </div>
             <div className="w-[49%] c550:w-[100%]  mb-4">
                 <p className="font-IRANYekanBold text-[15px] text-secondColor mb-1">آدرس ایمیل</p>
-                <InputWithIcon placeholder={"yasaman.taheri76@yahoo.com"}/>
+                <InputWithIcon value={initialValues.email} onChange={(e)=>setInitialValues({...initialValues,email:e.target.value})}/>
             </div>
             
         </div>

@@ -1,5 +1,6 @@
 import { FaUsers } from "react-icons/fa";
 import { useState } from 'react';
+import { Link } from "react-router-dom";
 import {ButtonMain, TableMain, RegisterRowTitles, InputWithIcon, MainModal, EditSubscriptionEnterModal} from "../../../components";
 const EditSubscription = (props) => {
 
@@ -18,9 +19,11 @@ const EditSubscription = (props) => {
                        <FaUsers fill="#395953" size={'24'}/>
                        <p className="font-IRANYekanExtra text-[15px] text-adminColor mr-[10px]">ویرایش اشتراک</p>
                     </div>
+                    <Link to="/mainAdmin/subscriptions">
                     <div className="w-[107px] h-[40px]">
-                        <ButtonMain btFunction={Function} ><p className="text-[15px] font-IRANYekanExtra">ذخیره</p></ButtonMain>
+                        <ButtonMain  ><p className="text-[15px] font-IRANYekanExtra">ذخیره</p></ButtonMain>
                     </div>
+                    </Link>
                     
 
                 </div>

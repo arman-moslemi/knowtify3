@@ -6,6 +6,7 @@ import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 import { ChevronDownIcon } from '@heroicons/react/20/solid'
 import { Link, useNavigate } from 'react-router-dom'
 import {ButtonMain} from "../../../components"
+import WhiteLogo from "../../../assets/img/logo.jpeg";
 
 const Navbar = () => {
 
@@ -21,7 +22,12 @@ let navigate=useNavigate();
       <>
         <div className="h-[100px] px-[50px]  py-[24px] flex lg:hidden justify-between items-center shadow-navbar">
             <div className="flex justify-start items-center">
-                <Link to={"/"}><Logo color={'#2E3F59'}  width="80px" /></Link>
+                <Link to={"/"}>
+                    <img
+                                    src={WhiteLogo}
+                                  width="100px" />
+                {/* <Logo color={'#2E3F59'}  width="80px" /> */}
+                </Link>
                 <div className="flex justify-start items-center mr-10">
             <Menu as="div" className="relative inline-block text-left ml-11 xl:ml-8">
       <div>

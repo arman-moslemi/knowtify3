@@ -1,5 +1,5 @@
 import {useLocation, Link} from "react-router-dom";
-import WhiteLogo from "../../../assets/img/white.png";
+import WhiteLogo from "../../../assets/img/logo.jpeg";
 import ButtonMain from "../../General/ButtonMain";
 import {
     UpIcon,
@@ -11,12 +11,16 @@ import {
     ExcelIcon,
     ChatbotIcon
 } from "../../../assets/icon";
+import Cookies from 'universal-cookie';
 
 const Sidebar = ({sideBarOpen, props}) => {
     const location = useLocation(); // دریافت مسیر فعلی
 
     const isActive = (path) => location.pathname === path; // بررسی لینک فعال
-
+    const cookies = new Cookies();
+const navto=()=>{
+return "http://portal.knowtify.ir/"+cookies.get('email')
+}
     return (
         <div className="">
             <div className="flex items-center justify-between p-4">
@@ -123,7 +127,7 @@ const Sidebar = ({sideBarOpen, props}) => {
                 </li>
                 <li>
                 <Link
-                        to="https://www.portal.knowtify.ir/"
+                        to={"http://portal.knowtify.ir/"+cookies.get('email')}
                         className="relative flex items-center my-[10px] pr-6 py-4">
                         
                         <ChatbotIcon fill="#fff" width="21px" height="21px"/>

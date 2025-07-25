@@ -117,6 +117,7 @@ const LoginUser = () => {
                         if (response.request.status == 200) {
                             const cookies = new Cookies();
                             cookies.set('token', response.headers.authorization, { path: '/' })
+                            cookies.set('email', email.replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)), { path: '/' })
 
                             setSnipper(false)
                             navigate("/setUpProject");

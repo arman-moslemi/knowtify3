@@ -1,5 +1,5 @@
 import {useLocation, Link} from "react-router-dom";
-import WhiteLogo from "../../../assets/img/white.png";
+import WhiteLogo from "../../../assets/img/logo.jpeg";
 import CloseWhite from "../../../assets/icon/User/CloseWhite";
 import ButtonMain from "../../General/ButtonMain";
 import {
@@ -124,6 +124,20 @@ const DashboardSidebarSmall = ({setShowModal, props}) => {
                             block
                             `}>
                             مقایسه
+                        </span>
+                    </Link>
+                </li>
+                  <li>
+                <Link
+                        to={"http://portal.knowtify.ir/arshia.bahar@gmail.com"}
+                        className="relative flex items-center my-[10px] pr-6 py-4">
+                      
+                        <CompareIcon fill="#fff" width="25px" height="25px"/>
+                        <span
+                            className={`text-white font-IRANYekanMedium mr-4
+                            block
+                            `}>
+                             چت بات
                         </span>
                     </Link>
                 </li>

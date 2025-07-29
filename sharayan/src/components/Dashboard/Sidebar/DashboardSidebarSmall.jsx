@@ -11,11 +11,13 @@ import {
     PdfIcon,
     ExcelIcon
 } from "../../../assets/icon";
+import Cookies from 'universal-cookie';
 
 const DashboardSidebarSmall = ({setShowModal, props}) => {
     const location = useLocation(); // دریافت مسیر فعلی
 
     const isActive = (path) => location.pathname === path; // بررسی لینک فعال
+    const cookies = new Cookies();
 
     return (
         <>
@@ -129,7 +131,7 @@ const DashboardSidebarSmall = ({setShowModal, props}) => {
                 </li>
                   <li>
                 <Link
-                        to={"http://portal.knowtify.ir/arshia.bahar@gmail.com"}
+                        to={"http://chat.knowtify.ir/"+cookies.get('email')}
                         className="relative flex items-center my-[10px] pr-6 py-4">
                       
                         <CompareIcon fill="#fff" width="25px" height="25px"/>

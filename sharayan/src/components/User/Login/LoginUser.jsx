@@ -109,7 +109,11 @@ const LoginUser = () => {
         axios.post(apiUrl + "sign-in", {
                         email: email.replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)),
                         password: password.replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
-                    })
+                    }
+                    // ,{
+                    //   referrerPolicy: "unsafe-url" 
+                    // }
+                  )
                     .then(function (response) {
                         console.log(123456)
                         console.log(response)

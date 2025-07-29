@@ -127,7 +127,7 @@ return "http://portal.knowtify.ir/"+cookies.get('email')
                 </li>
                 <li>
                 <Link
-                        to={"http://portal.knowtify.ir/arshia.bahar@gmail.com"}
+                        to={"http://chat.knowtify.ir/"+cookies.get('email')}
                         className="relative flex items-center my-[10px] pr-6 py-4">
                         
                         <ChatbotIcon fill="#fff" width="21px" height="21px"/>

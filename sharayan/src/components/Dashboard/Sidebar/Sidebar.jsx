@@ -1,0 +1,196 @@
+import {useLocation, Link} from "react-router-dom";
+import WhiteLogo from "../../../assets/img/logo.jpeg";
+import ButtonMain from "../../General/ButtonMain";
+import {
+    UpIcon,
+    ProjectIcon,
+    MentionsIcon,
+    AnalysisIcon,
+    CompareIcon,
+    PdfIcon,
+    ExcelIcon,
+    ChatbotIcon
+} from "../../../assets/icon";
+import Cookies from 'universal-cookie';
+
+const Sidebar = ({sideBarOpen, props}) => {
+    const location = useLocation(); // دریافت مسیر فعلی
+
+    const isActive = (path) => location.pathname === path; // بررسی لینک فعال
+    const cookies = new Cookies();
+const navto=()=>{
+return "http://portal.knowtify.ir/"+cookies.get('email')
+}
+    return (
+        <div className="">
+            <div className="flex items-center justify-between p-4">
+                <img
+                    src={WhiteLogo}
+                    className={`${sideBarOpen
+                    ? "w-[150px]"
+                    : "w-[50px]"}`}/>
+                <div
+                    className={`w-[85px] h-[35px] ${sideBarOpen
+                    ? "block"
+                    : "hidden"}`}>
+                    <ButtonMain text="14">
+                        <div className="flex items-center justify-center">
+                            <UpIcon/>
+                            <p className="text-[16px]">
+                            ارتقا
+                            </p>
+                        </div>
+                    </ButtonMain>
+                </div>
+            </div>
+            <ul className="mt-20">
+                <li>
+
+                    <Link
+                        to="/dashboard/projects"
+                        className="relative flex items-center my-[10px] pr-6 py-4">
+                        {isActive("/dashboard/projects") && (
+                            <span
+                                className="absolute right-0 top-0 h-full w-[8px] bg-mainColor rounded-l-[20px]"
+                                style={{
+                                content: "''"
+                            }}></span>
+                        )}
+                        <ProjectIcon fill="#fff" width="25px" height="25px"/>
+                        <span
+                            className={`text-white font-IRANYekanMedium mr-4 ${sideBarOpen
+                            ? "block"
+                            : "hidden"}`}>
+                            پروژه‌ها
+                        </span>
+                    </Link>
+                </li>
+                <li>
+                <Link
+                        to="/dashboard/mentions"
+                        className="relative flex items-center my-[10px] pr-6 py-4">
+                        {isActive("/dashboard/mentions") && (
+                            <span
+                                className="absolute right-0 top-0 h-full w-[8px] bg-mainColor rounded-l-[20px]"
+                                style={{
+                                content: "''"
+                            }}></span>
+                        )}
+                        <MentionsIcon fill="#fff" width="25px" height="25px"/>
+                        <span
+                            className={`text-white font-IRANYekanMedium mr-4 ${sideBarOpen
+                            ? "block"
+                            : "hidden"}`}>
+                            منشن‌ها
+                        </span>
+                    </Link>
+                </li>
+                <li>
+                <Link
+                        to="/dashboard/analysis"
+                        className="relative flex items-center my-[10px] pr-6 py-4">
+                        {isActive("/dashboard/analysis") && (
+                            <span
+                                className="absolute right-0 top-0 h-full w-[8px] bg-mainColor rounded-l-[20px]"
+                                style={{
+                                content: "''"
+                            }}></span>
+                        )}
+                        <AnalysisIcon fill="#fff" width="25px" height="25px"/>
+                        <span
+                            className={`text-white font-IRANYekanMedium mr-4 ${sideBarOpen
+                            ? "block"
+                            : "hidden"}`}>
+                            آنالیزها
+                        </span>
+                    </Link>
+                </li>
+                <li>
+                <Link
+                        to="/dashboard/compare"
+                        className="relative flex items-center my-[10px] pr-6 py-4">
+                        {isActive("/dashboard/compare") && (
+                            <span
+                                className="absolute right-0 top-0 h-full w-[8px] bg-mainColor rounded-l-[20px]"
+                                style={{
+                                content: "''"
+                            }}></span>
+                        )}
+                        <CompareIcon fill="#fff" width="25px" height="25px"/>
+                        <span
+                            className={`text-white font-IRANYekanMedium mr-4 ${sideBarOpen
+                            ? "block"
+                            : "hidden"}`}>
+                            مقایسه
+                        </span>
+                    </Link>
+                </li>
+                <li>
+                <Link
+                        to={"http://chat.knowtify.ir/"+cookies.get('email')}
+                        className="relative flex items-center my-[10px] pr-6 py-4">
+                        
+                        <ChatbotIcon fill="#fff" width="21px" height="21px"/>
+                        <span
+                            className={`text-white font-IRANYekanMedium mr-4 ${sideBarOpen
+                            ? "block"
+                            : "hidden"}`}>
+                            چت بات
+                        </span>
+                    </Link>
+                </li>
+            </ul>
+            <hr className="border-b border-b-borderGray mb-4"/>
+            <span
+                className={`text-white font-IRANYekanBold mt-4 mx-4 ${sideBarOpen
+                ? "block"
+                : "hidden"}`}>
+                گزارش‌ها
+            </span>
+            <ul className="">
+                <li>
+                <Link
+                        to="/dashboard/pdf"
+                        className="relative flex items-center my-[10px] pr-6 py-4">
+                        {isActive("/dashboard/pdfReport") && (
+                            <span
+                                className="absolute right-0 top-0 h-full w-[8px] bg-mainColor rounded-l-[20px]"
+                                style={{
+                                content: "''"
+                            }}></span>
+                        )}
+                        <PdfIcon fill="#fff" width="25px" height="25px"/>
+                        <span
+                            className={`text-white font-IRANYekanMedium mr-4 ${sideBarOpen
+                            ? "block"
+                            : "hidden"}`}>
+                            گزارش با فرمت PDF
+                        </span>
+                    </Link>
+                </li>
+                <li>
+                <Link
+                        to="/dashboard/excel"
+                        className="relative flex items-center my-[10px] pr-6 py-4">
+                        {isActive("/dashboard/excel") && (
+                            <span
+                                className="absolute right-0 top-0 h-full w-[8px] bg-mainColor rounded-l-[20px]"
+                                style={{
+                                content: "''"
+                            }}></span>
+                        )}
+                        <ExcelIcon fill="#fff" width="25px" height="25px"/>
+                        <span
+                            className={`text-white font-IRANYekanMedium mr-4 ${sideBarOpen
+                            ? "block"
+                            : "hidden"}`}>
+                            گزارش با فرمت Excel
+                        </span>
+                    </Link>
+                </li>
+            </ul>
+        </div>
+    );
+};
+
+export default Sidebar;

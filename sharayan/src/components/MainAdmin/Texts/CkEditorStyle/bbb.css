@@ -1,0 +1,28 @@
+
+.ck-toolbar {
+    border-bottom: 2px solid #F1F5FF !important;
+}
+.ck-sticky-panel__content {
+    border: none !important;
+}
+
+.ck-content {
+    border: none !important;
+    height: 1180px !important;
+    max-width: 924px !important;
+    padding-right: 25px !important;
+    padding-left: 25px !important;
+}
+
+.ck-toolbar__items {
+    display: flex;
+    justify-content: center;
+    padding-right: 25px !important;
+    padding-left: 25px !important;
+    padding-bottom: 3px !important;
+    padding-top: 3px !important;
+}
+
+.ck.ck-editor__editable.ck-focused:not(.ck-editor__nested-editable) {
+    box-shadow: none !important;
+}

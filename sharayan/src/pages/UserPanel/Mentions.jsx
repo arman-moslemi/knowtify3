@@ -1,9 +1,13 @@
 import { useState } from "react";
 import { Filter } from "../../components/Dashboard";
 import { AllMentions } from "../../components";
+import {useLocation, Link} from "react-router-dom";
+
 const Mentions = () => {
   const [filterOpen, setFilterOpen] = useState(true); // وضعیت برای باز و بسته کردن فیلتر
- 
+  const {state} = useLocation(); // دریافت مسیر فعلی
+  console.log(555)
+  console.log(state)
   // تابع برای تغییر وضعیت filterOpen
   const toggleFilter = () => {
     setFilterOpen((prev) => !prev);

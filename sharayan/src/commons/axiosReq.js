@@ -12,7 +12,7 @@ export const axiosReq = async (url,kind, params, type) => {
         try {
             const response = await axios.post(apiUrl + url, params, {
                 headers: {
-                    Authorization: `Bearer ${cookies.get('token')}`,
+                    Authorization: `${cookies.get('token')}`,
                     "Content-Type": type ? type : "application/json",
                     'X-Frame-Options': 'Deny',
                     'X-Content-Type-Options': "nosniff",
@@ -65,7 +65,7 @@ export const axiosReq = async (url,kind, params, type) => {
             const response = await axios.get(apiUrl + url,
                 {
                     headers: {
-                        Authorization: `Bearer ${cookies.get('token')}`,
+                        Authorization: `${cookies.get('token')}`,
                         'X-Frame-Options': 'Deny',
                         'X-Content-Type-Options': "nosniff",
                         'X-XSS-Protection': "1; mode=block",
@@ -114,7 +114,7 @@ export const axiosReq = async (url,kind, params, type) => {
         try {
             const response = await axios.delete(apiUrl + url, {
                 headers: {
-                    Authorization: `Bearer ${cookies.get('token')}`,
+                    Authorization: `${cookies.get('token')}`,
                     "Content-Type": type ? type : "application/json",
                     'X-Frame-Options': 'Deny',
                     'X-Content-Type-Options': "nosniff",
@@ -149,7 +149,7 @@ export const axiosReq = async (url,kind, params, type) => {
         try {
            const  response = await axios.put(apiUrl + url, params, {
                 headers: {
-                    Authorization: `Bearer ${cookies.get('token')}`,
+                    Authorization: `${cookies.get('token')}`,
                     "Content-Type": type ? type : "application/json",
                     'X-Frame-Options': 'Deny',
                     'X-Content-Type-Options': "nosniff",

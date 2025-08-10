@@ -13,16 +13,16 @@ const SourceBox = () =>{
             <div className="flex items-center space-x-2">
                 <input
                     type="checkbox"
-                    checked="true"
+                    checked="false"
                     id="checkbox1"
                     className="ml-2 h-5 w-5 text-black border-midGray rounded focus:ring-2 focus:ring-blue-500"
                 />
                 <label htmlFor="checkbox1" className="flex items-center">
                     
                     <img className="w-8 h-8" src={telegramPng} alt="" />
-                    {/* <span className="text-midGray mr-2 font-IRANYekanNormal text-sm">
+                     <span className="text-midGray mr-2 font-IRANYekanNormal text-sm">
                         (12)
-                    </span> */}
+                    </span>
                 </label>
             </div>
             </div>
@@ -30,15 +30,15 @@ const SourceBox = () =>{
             <div className="flex items-center space-x-2">
                 <input
                     type="checkbox"
-                     checked="true"
+                     checked="false"
                     id="checkbox1"
                     className="ml-2 h-5 w-5 text-black border-midGray rounded focus:ring-2 focus:ring-blue-500"
                 />
                 <label htmlFor="checkbox1" className="flex items-center">
                 <img className="w-8 h-8" src={instagramPng} alt="" />
-                    {/* <span className="text-midGray mr-2 font-IRANYekanNormal text-sm">
+                     <span className="text-midGray mr-2 font-IRANYekanNormal text-sm">
                         (12)
-                    </span> */}
+                    </span> 
                 </label>
             </div>
             </div>
@@ -47,14 +47,14 @@ const SourceBox = () =>{
                 <input
                     type="checkbox"
                     id="checkbox1"
-                     checked="true"
+                     checked="false"
                     className="ml-2 h-5 w-5 text-black border-midGray rounded focus:ring-2 focus:ring-blue-500"
                 />
                 <label htmlFor="checkbox1" className="flex items-center">
                     <YoutubeIcon/>
-                    {/* <span className="text-midGray mr-2 font-IRANYekanNormal text-sm">
+                    <span className="text-midGray mr-2 font-IRANYekanNormal text-sm">
                         
-                    </span>(12)*/}
+                    </span>(12)
                 </label>
             </div>
             </div>
@@ -65,14 +65,14 @@ const SourceBox = () =>{
                 <input
                     type="checkbox"
                     id="checkbox1"
-                     checked="true"
+                     checked="false"
                     className="ml-2 h-5 w-5 text-black border-[#c1c1c1] rounded focus:ring-2 focus:ring-blue-500"
                 />
                 <label htmlFor="checkbox1" className="flex items-center">
                     <Twitter/>
-                    {/* <span className="text-midGray mr-2 font-IRANYekanNormal text-sm">
+                     <span className="text-midGray mr-2 font-IRANYekanNormal text-sm">
                         (12)
-                    </span> */}
+                    </span> 
                 </label>
             </div>
             </div>
@@ -81,14 +81,14 @@ const SourceBox = () =>{
                 <input
                     type="checkbox"
                     id="checkbox1"
-                     checked="true"
+                     checked="false"
                     className="ml-2 h-5 w-5 text-black border-midGray rounded focus:ring-2 focus:ring-blue-500"
                 />
                 <label htmlFor="checkbox1" className="flex items-center">
                 <img className="w-8 h-8" src={webPng} alt="" />
-                    {/* <span className="text-midGray mr-2 font-IRANYekanNormal text-sm">
+                    <span className="text-midGray mr-2 font-IRANYekanNormal text-sm">
                         (12)
-                    </span> */}
+                    </span> 
                 </label>
             </div>
             </div>

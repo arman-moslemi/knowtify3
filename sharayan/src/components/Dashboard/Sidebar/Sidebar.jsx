@@ -1,5 +1,5 @@
 import {useLocation, Link} from "react-router-dom";
-import WhiteLogo from "../../../assets/img/logo.jpeg";
+import WhiteLogo from "../../../assets/img/knowtifyWhite.png";
 import ButtonMain from "../../General/ButtonMain";
 import {
     UpIcon,
@@ -46,8 +46,7 @@ return "http://portal.knowtify.ir/"+cookies.get('email')
             <ul className="mt-20">
                 <li>
 
-                    <Link
-                        to="/dashboard/projects"
+                    <div
                         className="relative flex items-center my-[10px] pr-6 py-4">
                         {isActive("/dashboard/projects") && (
                             <span
@@ -61,9 +60,9 @@ return "http://portal.knowtify.ir/"+cookies.get('email')
                             className={`text-white font-IRANYekanMedium mr-4 ${sideBarOpen
                             ? "block"
                             : "hidden"}`}>
-                            پروژه‌ها
+                            نام پروژه اینجا قرار بگیرد
                         </span>
-                    </Link>
+                    </div>
                 </li>
                 <li>
                 <Link

@@ -9,7 +9,7 @@ const EmotionBox = () =>{
             <div className="flex items-center space-x-2">
                 <input
                     type="checkbox"
-                     checked="true"
+                     checked="false"
                     id="checkbox1"
                     className="ml-2 h-5 w-5 text-black border-midGray rounded focus:ring-2 focus:ring-blue-500"
                 />
@@ -25,7 +25,7 @@ const EmotionBox = () =>{
             <div className="flex items-center space-x-2">
                 <input
                     type="checkbox"
-                     checked="true"
+                     checked="false"
                     id="checkbox1"
                     className="ml-2 h-5 w-5 text-black border-midGray rounded focus:ring-2 focus:ring-blue-500"
                 />
@@ -41,7 +41,7 @@ const EmotionBox = () =>{
             <div className="flex items-center space-x-2">
                 <input
                     type="checkbox"
-                     checked="true"
+                     checked="false"
                     id="checkbox1"
                     className="ml-2 h-5 w-5 text-black border-midGray rounded focus:ring-2 focus:ring-blue-500"
                 />

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Outlet } from "react-router-dom";
+import { Outlet,useLocation } from "react-router-dom";
 import { Sidebar, DashbaordNavbar } from "../components/Dashboard";
 
 const DashboardLayout = () => {
@@ -8,7 +8,8 @@ const DashboardLayout = () => {
   const toggleSidebar = () => {
     setIsSidebarOpen(!isSidebarOpen);
   };
-
+const location = useLocation();
+const shouldHideSibebar = location.pathname.includes('projects');
   return (
     <>
       {/* Navbar */}
@@ -20,19 +21,21 @@ const DashboardLayout = () => {
       <div
         className="relative xl:hidden h-screen bg-[#f1f1f3] grid"
         style={{
-          gridTemplateColumns: `${isSidebarOpen ? "280px" : "100px"} 1fr`, // دو ستون: اول سایدبار، دوم محتوا
+          gridTemplateColumns: `${!shouldHideSibebar && isSidebarOpen ? "280px" : "100px"} 1fr`, // دو ستون: اول سایدبار، دوم محتوا
         }}
       >
         {/* Sidebar */}
-        <div
-          className="bg-secondColor h-full fixed top-0 right-0 z-20"
-          style={{
-            width: isSidebarOpen ? "280px" : "100px",
-            backgroundColor: "#2C3E50",
-          }}
-        >
-          <Sidebar sideBarOpen={isSidebarOpen} />
-        </div>
+       {!shouldHideSibebar && (
+         <div
+         className="bg-secondColor h-full fixed top-0 right-0 z-20"
+         style={{
+           width: isSidebarOpen ? "280px" : "100px",
+           backgroundColor: "#2C3E50",
+         }}
+       >
+         <Sidebar sideBarOpen={isSidebarOpen} />
+       </div>
+       )}
 
         {/* Main Content */}
         <div className="bg-[#f1f1f3] h-full col-start-2 py-5">
@@ -45,12 +48,14 @@ const DashboardLayout = () => {
         
       >
         {/* Sidebar */}
-        <div
+        {!shouldHideSibebar && (
+          <div
           className="bg-secondColor xl:hidden h-full fixed top-0 right-0 z-20"
           
         >
           <Sidebar sideBarOpen={isSidebarOpen} />
         </div>
+        )}
 
         {/* Main Content */}
         <div className="bg-[#f1f1f3] h-full w-full  py-5">

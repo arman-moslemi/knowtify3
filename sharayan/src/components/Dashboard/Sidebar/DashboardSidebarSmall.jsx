@@ -1,5 +1,5 @@
 import {useLocation, Link} from "react-router-dom";
-import WhiteLogo from "../../../assets/img/logo.jpeg";
+import WhiteLogo from "../../../assets/img/knowtifyWhite.png";
 import CloseWhite from "../../../assets/icon/User/CloseWhite";
 import ButtonMain from "../../General/ButtonMain";
 import {

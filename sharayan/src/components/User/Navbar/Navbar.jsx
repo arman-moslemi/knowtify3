@@ -6,7 +6,7 @@ import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 import { ChevronDownIcon } from '@heroicons/react/20/solid'
 import { Link, useNavigate } from 'react-router-dom'
 import {ButtonMain} from "../../../components"
-import WhiteLogo from "../../../assets/img/logo.jpeg";
+import WhiteLogo from "../../../assets/img/knowtifyLogo.png";
 
 const Navbar = () => {
 
@@ -32,7 +32,7 @@ let navigate=useNavigate();
             <Menu as="div" className="relative inline-block text-left ml-11 xl:ml-8">
       <div>
         <Link   to={"/"} 
-        className="inline-flex w-full justify-center items-center test  font-IRANYekanBold text-textColor  text-[20px] xl:text-[17px] ">
+        className="inline-flex w-full justify-center items-center test  font-IRANYekanBold text-textColor  text-[16px] xl:text-[17px] ">
          
          صفحه اصلی
          
@@ -45,7 +45,7 @@ let navigate=useNavigate();
             <Menu as="div" className="relative inline-block text-left ml-11 xl:ml-8">
       <div>
         <MenuButton 
-        className="inline-flex w-full justify-center items-center test font-IRANYekanBold text-textColor text-[20px] xl:text-[17px]">
+        className="inline-flex w-full justify-center items-center test font-IRANYekanBold text-textColor text-[16px] xl:text-[17px]">
      
      خدمات 
       
@@ -117,7 +117,7 @@ let navigate=useNavigate();
             <Menu as="div" className="relative inline-block text-left ml-11 xl:ml-8">
       <div>
         <Link to={"/weblog"} 
-        className="inline-flex w-full test justify-center text-textColor  font-IRANYekanBold text-[20px] xl:text-[17px]">
+        className="inline-flex w-full test justify-center text-textColor  font-IRANYekanBold text-[16px] xl:text-[17px]">
       
       وبلاگ
    
@@ -130,7 +130,7 @@ let navigate=useNavigate();
             <Menu as="div" className="relative inline-block text-left ml-11 xl:ml-8">
       <div>
       <Link to={"/contactUs"} 
-        className="text-textColor test font-IRANYekanBold text-[20px] inline-flex w-full justify-center items-center xl:text-[17px] ">
+        className="text-textColor test font-IRANYekanBold text-[16px] inline-flex w-full justify-center items-center xl:text-[17px] ">
          تماس با ما  
    
          
@@ -142,7 +142,7 @@ let navigate=useNavigate();
             <Menu as="div" className="relative inline-block text-left ml-11 xl:ml-8">
       <div>
         <Link to={"/aboutUs"}  
-        className="text-textColor test font-IRANYekanBold text-[20px] inline-flex w-full justify-center  items-center xl:text-[17px]">
+        className="text-textColor test font-IRANYekanBold text-[16px] inline-flex w-full justify-center  items-center xl:text-[17px]">
           درباره ما 
        
          
@@ -154,7 +154,7 @@ let navigate=useNavigate();
                 
 
                 </div>
-                <a href="" className="text-[25px] xl:text-[20px] font-IRANYekanExtra text-mainColor mr-2 xl:mr-0 border-b-[2px] border-mainColor border-dashed">نسخه دمو</a>
+                <a href="" className="text-[18px] xl:text-[20px] font-IRANYekanExtra text-mainColor mr-2 xl:mr-0 border-b-[2px] border-mainColor border-dashed">نسخه دمو</a>
             </div>
             <div className="flex justify-start items-center">
                 <a   className="w-[120px] xl:w-[100px] h-[40px] ml-2"><ButtonMain btFunction={()=>navigate("registration")} color={'secondColor'}>ثبت نام</ButtonMain></a>
@@ -163,7 +163,7 @@ let navigate=useNavigate();
         </div>
         <div className="h-[100px] px-[50px] md:px-4 py-[24px] hidden lg:flex justify-between items-center shadow-navbar">
             <div className="flex justify-start items-center">
-                <Link to={"/"}><Logo color={'#2E3F59'}  width="80px" /></Link>
+                <Link to={"/"}><img src={WhiteLogo} alt="" className="w-[80px]"/></Link>
             </div>
             <div className="flex justify-start items-center">
                 <a   className="w-[120px] xl:w-[100px] xl:md:w-[70px] h-[40px] ml-2"><ButtonMain text={'15px'} btFunction={()=>navigate("registration")} color={'secondColor'}>ثبت نام</ButtonMain></a>
@@ -184,7 +184,7 @@ let navigate=useNavigate();
                         className="bg-secondColor w-[90%] h-full z-50  right-0 px-8 py-10 top-0 fixed">
                         <div className="flex justify-between items-center mb-4">
                             <div>
-                            <Link to={"/"}><Logo color={'#ffffff'}  width="80px" /></Link>
+                            <Link to={"/"}><img src={WhiteLogo} alt=""/></Link>
                             </div>
                             <div>
                                 <button className="crossBtn" onClick={() => setShowBox(!showBox)}>

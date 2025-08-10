@@ -2,6 +2,7 @@ import Earth from "../../assets/img/earth.jpg";
 import { InputWithIcon } from "../General";
 import { useState } from "react";
 import ButtonMain from "../General/ButtonMain";
+import {axiosReq} from "../../../src/commons/axiosReq"
 import { ImSpinner8 } from "react-icons/im"; // آیکون اسپینر
 import { useNavigate } from "react-router-dom";
 const Setup = () => {
@@ -73,16 +74,40 @@ const Setup = () => {
     return !Object.values(newErrors).some((error) => error);
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (validateForm()) {
-      setLoading(true); // شروع لودینگ
-      setTimeout(() => {
-        console.log("فرم با موفقیت ارسال شد", { name, keywords });
-        setLoading(false); // پایان لودینگ
-      }, 2000);
+  // const handleSubmit = (e) => {
+  //   e.preventDefault();
+  //   if (validateForm()) {
+  //     setLoading(true); // شروع لودینگ
+  //     setTimeout(() => {
+  //       console.log("فرم با موفقیت ارسال شد", { name, keywords });
+  //       setLoading(false); // پایان لودینگ
+  //     }, 2000);
+  //   }
+  // };
+  const handleSubmit = async (e) => {
+  e.preventDefault();
+  if (validateForm()) {
+    setLoading(true); // شروع لودینگ
+
+    const payload = {
+      name: name,
+      description: "",
+      "required-key-words": keywords,
+    };
+
+    const response = await axiosReq("alert", "post", payload);
+
+    setLoading(false); // پایان لودینگ
+
+    if (response?.status === 200 || response?.status === 201) {
+      console.log("پروژه با موفقیت ایجاد شد", response.data);
+      navigate("../dashboard/mentions",{state:{id: response.data["alert-id"]}});
+    } else {
+      alert("خطا در ایجاد پروژه. لطفاً دوباره تلاش کنید.");
+      console.log("API error", response);
     }
-  };
+  }
+};
 
   return (
     <>
@@ -144,7 +169,9 @@ const Setup = () => {
             </div>
 
             <div className="w-[120px] xs:w-[100%] xs:h-[40px] h-[35px] mt-4 xs:mt-6">
-              <ButtonMain type="submit" disabled={loading} text={"15px"} btFunction={()=>navigate("../dashboard/projects")}>
+              <ButtonMain type="submit" disabled={loading} text={"15px"} 
+              // btFunction={()=>navigate("../dashboard/projects")}
+              >
                 {loading ? (
                   <ImSpinner8 className="animate-spin" size={16} />
                 ) : (

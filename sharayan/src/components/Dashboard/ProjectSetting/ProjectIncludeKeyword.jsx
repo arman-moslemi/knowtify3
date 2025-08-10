@@ -1,228 +1,215 @@
-import {Keyword} from "../../../assets/icon";
-import {ButtonMain, MainModal} from "../.."
-import {useState} from "react";
-import {FaPen} from "react-icons/fa";
-import {InputWithIcon} from "../../General";
-const ProjectIncludeKeyword = () => {
-    const [tags,
-        setTags] = useState([ "ایران", "رئیس جمهور"]);
-    const [newTag,
-        setNewTag] = useState(""); // مقدار جدید برای اضافه کردن
+import { Keyword } from "../../../assets/icon";
+import { ButtonMain, MainModal } from "../..";
+import { useEffect, useState } from "react";
+import { FaPen } from "react-icons/fa";
+import { InputWithIcon } from "../../General";
 
-    const [addModalOpen,
-        setAddModalOpen] = useState(false);
-    const [editModalOpen,
-        setEditModalOpen] = useState(false);
-    const [selectedTagIndex,
-        setSelectedTagIndex] = useState(null); // شاخص تگ انتخاب‌شده
-    const [successAddModal,
-        setsuccessAddModal] = useState(false);
-    const [successEditModal,
-        setsuccessEditModal] = useState(false);
-        const [error, setError] = useState(false);
-    const openAddModal = () => {
+const ProjectIncludeKeyword = ({ alertData, onUpdateIncludedKeywords }) => {
+  const [tags, setTags] = useState([]);
+  const [newTag, setNewTag] = useState("");
+  const [addModalOpen, setAddModalOpen] = useState(false);
+  const [editModalOpen, setEditModalOpen] = useState(false);
+  const [selectedTagIndex, setSelectedTagIndex] = useState(null);
+  const [successAddModal, setSuccessAddModal] = useState(false);
+  const [successEditModal, setSuccessEditModal] = useState(false);
+  const [error, setError] = useState(false);
 
-        setAddModalOpen(true);
+  // ✅ Initialize from alertData
+  useEffect(() => {
+    if (alertData?.["included-key-words"]) {
+      setTags(alertData["included-key-words"]);
     }
+  }, [alertData]);
 
-    const closeAddModal = () => {
-
-        setAddModalOpen(false);
-        setNewTag("");
+  // ✅ Sync changes with parent
+  useEffect(() => {
+    if (onUpdateIncludedKeywords) {
+      onUpdateIncludedKeywords(tags);
     }
+  }, [tags]);
 
-    const openEditModal = (index) => {
-        setSelectedTagIndex(index); // شاخص تگ انتخاب‌شده
-        setNewTag(tags[index]); // مقدار تگ را داخل اینپوت قرار بده
-        setEditModalOpen(true);
+  const openAddModal = () => setAddModalOpen(true);
+  const closeAddModal = () => {
+    setAddModalOpen(false);
+    setNewTag("");
+  };
+
+  const openEditModal = (index) => {
+    setSelectedTagIndex(index);
+    setNewTag(tags[index]);
+    setEditModalOpen(true);
+  };
+
+  const closeEditModal = () => {
+    setNewTag("");
+    setEditModalOpen(false);
+  };
+
+  const handleAddTag = () => {
+    if (!newTag.trim()) {
+      setError(true);
+      return;
     }
+    setTags((prev) => [...prev, newTag.trim()]);
+    setNewTag("");
+    setError(false);
+    closeAddModal();
+    setSuccessAddModal(true);
+  };
 
-    const closeEditModal = () => {
-        setNewTag("");
-        setEditModalOpen(false);
+  const handleEditTag = () => {
+    if (newTag.trim() && selectedTagIndex !== null) {
+      setTags((prev) =>
+        prev.map((tag, idx) => (idx === selectedTagIndex ? newTag.trim() : tag))
+      );
+      closeEditModal();
+      setSuccessEditModal(true);
     }
+  };
 
-   
-    const handleAddTag = () => {
-        if (!newTag.trim()) {
-            setError(true);
-            return;
-        }
-    
-        setTags((prevTags) => [...prevTags, newTag.trim()]); // اضافه کردن مقدار جدید
-        setNewTag(""); // پاک کردن مقدار اینپوت
-        setError(""); // پاک کردن پیام ارور
-        closeAddModal(); // بستن مودال
-        setsuccessAddModal(true);
-    };
-    const handleEditTag = () => {
-        if (newTag.trim() && selectedTagIndex !== null) {
-            setTags((prevTags) => prevTags.map((tag, index) => index === selectedTagIndex
-                ? newTag.trim()
-                : tag // جایگزینی تگ جدید
-            ));
-            closeEditModal();
-            setsuccessEditModal(true);
-        }
-    };
-    return ( <> <div className="bg-white rounded-xl mt-[20px]">
-            <div
-                className="flex items-center justify-between p-[20px] border-b border-dashed border-filterGray">
-
-                <div className="flex items-center ">
-                    <Keyword/>
-                    <span className="font-IRANYekanExtra text-[15px] text-secondColor mr-2">
-                        این کلمات را شامل شود
-
-                    </span>
-
-                </div>
-                <div className="w-[85px] h-[40px]">
-                    <ButtonMain btFunction={openAddModal}>
-                        <p className="text-[16px]">
-                            + افزودن
-                        </p>
-                    </ButtonMain>
-                </div>
-            </div>
-            <p
-                className="font-IRANYekanMedium text-sm leading-6 text-black p-[20px] text-justify">
-                 کلمات کلیدی تکمیلی - تمامی این کلمات باید به‌طور همزمان وجود داشته باشند تا اطلاعات موردنظر جمع‌آوری شوند !
-
-            </p>
-            <div className="flex flex-wrap p-[20px]">
-                {tags.map((tag, index) => (
-                    <div
-                        key={index}
-                        className="flex ml-2 items-center justify-between py-1 px-2 mb-2 min-w-[100px] bg-lightYellow h-[30px] rounded-full">
-                        <span className="text-mainColor font-IRANYekanMedium text-[12px]">{tag}</span>
-                        <div
-                            className="hover:cursor-pointer h-[20px] w-[20px] mr-2 rounded-full bg-mainColor flex items-center justify-center"
-                            onClick={() => openEditModal(index)}>
-                            <FaPen className="text-white" fontSize={10}/>
-                        </div>
-                    </div>
-                ))}
-            </div>
+  return (
+    <>
+      <div className="bg-white rounded-xl mt-[20px]">
+        <div className="flex items-center justify-between p-[20px] border-b border-dashed border-filterGray">
+          <div className="flex items-center ">
+            <Keyword />
+            <span className="font-IRANYekanExtra text-[15px] text-secondColor mr-2">
+              این کلمات را شامل شود
+            </span>
+          </div>
+          <div className="w-[85px] h-[40px]">
+            <ButtonMain btFunction={openAddModal}>
+              <p className="text-[16px]">+ افزودن</p>
+            </ButtonMain>
+          </div>
         </div>
-        {
-        addModalOpen && (
-            <MainModal
-                w={"22%"}
-                title={"این کلمات را شامل شود"}
-                setShowModal={setAddModalOpen}
-                buttonName={null}>
-                <div className="text-center">
-                    <InputWithIcon
-                        value={newTag}
-                        onChange={(e) => {
-                            setNewTag(e.target.value);
-                            if (error) {
-                                setError(false); // پاک کردن ارور در هنگام تایپ
-                            }
-                        }}
-                        marginBlock="10px"
-                        placeholder="کلمه کلیدی را اینجا بنویسید"
-                        error={ error ? "لطفا کلمه کلیدی خود را وارد کنید" : ""}
-                     />
+        <p className="font-IRANYekanMedium text-sm leading-6 text-black p-[20px] text-justify">
+          کلمات کلیدی تکمیلی - تمامی این کلمات باید به‌طور همزمان وجود داشته باشند تا اطلاعات موردنظر جمع‌آوری شوند!
+        </p>
+        <div className="flex flex-wrap p-[20px]">
+          {tags.map((tag, index) => (
+            <div
+              key={index}
+              className="flex ml-2 items-center justify-between py-1 px-2 mb-2 min-w-[100px] bg-lightYellow h-[30px] rounded-full">
+              <span className="text-mainColor font-IRANYekanMedium text-[12px]">{tag}</span>
+              <div
+                className="hover:cursor-pointer h-[20px] w-[20px] mr-2 rounded-full bg-mainColor flex items-center justify-center"
+                onClick={() => openEditModal(index)}>
+                <FaPen className="text-white" fontSize={10} />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
 
-                    <div className="flex justify-center space-x-4 mt-6 items-center">
-                        <button
-                            onClick={handleAddTag}
-                            className="bg-mainColor text-white px-4 py-1 rounded-md font-IRANYekanBold mx-2 h-[30px] shadow-yellowShadow">
-                            افزودن
-                        </button>
-                        <button
-                            className="bg-gray-300 text-black px-4 py-1 rounded-md font-IRANYekanBold mx-2 h-[30px]"
-                            onClick={closeAddModal}>
-                            بستن
-                        </button>
-                    </div>
-                </div>
-            </MainModal>
-        )
-    }
-    {
-        editModalOpen && (
-            <MainModal
-                w={"22%"}
-                title={"ویرایش کلمه کلیدی انتخاب شده"}
-                setShowModal={setEditModalOpen}
-                buttonName={null}>
-                <div className="text-center">
-                    <InputWithIcon
-                        value={newTag}
-                        onChange={(e) => setNewTag(e.target.value)}
-                        marginBlock="10px"
-                        placeholder="کلمه کلیدی را اینجا بنویسید"/>
+      {/* Add Modal */}
+      {addModalOpen && (
+        <MainModal
+          w={"22%"}
+          title={"این کلمات را شامل شود"}
+          setShowModal={setAddModalOpen}
+          buttonName={null}>
+          <div className="text-center">
+            <InputWithIcon
+              value={newTag}
+              onChange={(e) => {
+                setNewTag(e.target.value);
+                if (error) setError(false);
+              }}
+              marginBlock="10px"
+              placeholder="کلمه کلیدی را اینجا بنویسید"
+              error={error ? "لطفا کلمه کلیدی خود را وارد کنید" : ""}
+            />
+            <div className="flex justify-center space-x-4 mt-6 items-center">
+              <button
+                onClick={handleAddTag}
+                className="bg-mainColor text-white px-4 py-1 rounded-md font-IRANYekanBold mx-2 h-[30px] shadow-yellowShadow">
+                افزودن
+              </button>
+              <button
+                className="bg-gray-300 text-black px-4 py-1 rounded-md font-IRANYekanBold mx-2 h-[30px]"
+                onClick={closeAddModal}>
+                بستن
+              </button>
+            </div>
+          </div>
+        </MainModal>
+      )}
 
-                    <div className="flex justify-center space-x-4 mt-6 items-center">
-                        <button
-                            onClick={handleEditTag}
-                            className="bg-mainColor text-white px-4 py-1 rounded-md font-IRANYekanBold mx-2 h-[30px] shadow-yellowShadow">
-                            ویرایش
-                        </button>
-                        <button
-                            className="bg-gray-300 text-black px-4 py-1 rounded-md font-IRANYekanBold mx-2 h-[30px]"
-                            onClick={closeEditModal}>
-                            بستن
-                        </button>
-                    </div>
-                </div>
-            </MainModal>
-        )
-    }
+      {/* Edit Modal */}
+      {editModalOpen && (
+        <MainModal
+          w={"22%"}
+          title={"ویرایش کلمه کلیدی انتخاب شده"}
+          setShowModal={setEditModalOpen}
+          buttonName={null}>
+          <div className="text-center">
+            <InputWithIcon
+              value={newTag}
+              onChange={(e) => setNewTag(e.target.value)}
+              marginBlock="10px"
+              placeholder="کلمه کلیدی را اینجا بنویسید"
+            />
+            <div className="flex justify-center space-x-4 mt-6 items-center">
+              <button
+                onClick={handleEditTag}
+                className="bg-mainColor text-white px-4 py-1 rounded-md font-IRANYekanBold mx-2 h-[30px] shadow-yellowShadow">
+                ویرایش
+              </button>
+              <button
+                className="bg-gray-300 text-black px-4 py-1 rounded-md font-IRANYekanBold mx-2 h-[30px]"
+                onClick={closeEditModal}>
+                بستن
+              </button>
+            </div>
+          </div>
+        </MainModal>
+      )}
 
-    {
-        successAddModal && (
-            <MainModal
-                w={"22%"}
-                title={""}
-                setShowModal={setsuccessAddModal}
-                buttonName={null}>
-                <div className="text-center">
-                    <p className="text-center text-black font-IRANYekanMedium my-4">
-                        افزودن کلمه کلیدی با موفقیت انجام شد !
-                    </p>
+      {/* Success Modals */}
+      {successAddModal && (
+        <MainModal
+          w={"22%"}
+          title={""}
+          setShowModal={setSuccessAddModal}
+          buttonName={null}>
+          <div className="text-center">
+            <p className="text-center text-black font-IRANYekanMedium my-4">
+              افزودن کلمه کلیدی با موفقیت انجام شد !
+            </p>
+            <div className="flex justify-center space-x-4">
+              <button
+                onClick={() => setSuccessAddModal(false)}
+                className="bg-green text-white px-4 py-2 rounded-md font-IRANYekanBold mx-2">
+                ادامه
+              </button>
+            </div>
+          </div>
+        </MainModal>
+      )}
 
-                    <div className="flex justify-center space-x-4">
-                        <button
-                            onClick={() => setsuccessAddModal(false)}
-                            className="bg-green text-white px-4 py-2 rounded-md font-IRANYekanBold mx-2">
-                            ادامه
-                        </button>
-
-                    </div>
-                </div>
-            </MainModal>
-        )
-    }
-
-    {
-        successEditModal && (
-            <MainModal
-                w={"22%"}
-                title={""}
-                setShowModal={setsuccessEditModal}
-                buttonName={null}>
-                <div className="text-center">
-                    <p className="text-center text-black font-IRANYekanMedium my-4">
-                        ویرایش کلمه کلیدی با موفقیت انجام شد !
-                    </p>
-
-                    <div className="flex justify-center space-x-4">
-                        <button
-                            onClick={() => setsuccessEditModal(false)}
-                            className="bg-green text-white px-4 py-2 rounded-md font-IRANYekanBold mx-2">
-                            ادامه
-                        </button>
-
-                    </div>
-                </div>
-            </MainModal>
-        )
-    } </>
-    )
-}
+      {successEditModal && (
+        <MainModal
+          w={"22%"}
+          title={""}
+          setShowModal={setSuccessEditModal}
+          buttonName={null}>
+          <div className="text-center">
+            <p className="text-center text-black font-IRANYekanMedium my-4">
+              ویرایش کلمه کلیدی با موفقیت انجام شد !
+            </p>
+            <div className="flex justify-center space-x-4">
+              <button
+                onClick={() => setSuccessEditModal(false)}
+                className="bg-green text-white px-4 py-2 rounded-md font-IRANYekanBold mx-2">
+                ادامه
+              </button>
+            </div>
+          </div>
+        </MainModal>
+      )}
+    </>
+  );
+};
 
 export default ProjectIncludeKeyword;

@@ -45,6 +45,7 @@ const AllMentions = ({ props }) => {
   ]; // مقادیر وضعیت خواندن
   const [mentionsData, setMentionsData] = useState([
     {
+      id:"1",
       imageSrc: "Instagram",
       title: "iribnews_ir2",
       socialName: "اینستاگرام",
@@ -57,6 +58,8 @@ const AllMentions = ({ props }) => {
       comment: "12",
       like: "105",
       share: "40",
+      commentLink:`/dashboard/comments/1`,
+   
     },
     {
       imageSrc: "WebIcon",
@@ -71,6 +74,7 @@ const AllMentions = ({ props }) => {
       comment: "0",
       like: "0",
       // share: "20",
+      commentLink:`/dashboard/comments/2`,
     },
     {
       imageSrc: "WebIcon",
@@ -85,6 +89,7 @@ const AllMentions = ({ props }) => {
       comment: "2",
       like: "0",
       // share: "100",
+      commentLink:`/dashboard/comments/3`,
     },
     {
       imageSrc: "Twitter",
@@ -99,6 +104,7 @@ const AllMentions = ({ props }) => {
       comment: "30",
       like: "15",
       // share: "60",
+      commentLink:`/dashboard/comments/4`,
     },
     {
       imageSrc: "Instagram",
@@ -113,6 +119,7 @@ const AllMentions = ({ props }) => {
       comment: "23",
       like: "375",
       // share: "60",
+      commentLink:`/dashboard/comments/5`,
     },
     {
       imageSrc: "Twitter",
@@ -126,6 +133,7 @@ const AllMentions = ({ props }) => {
      text:"تنها راه پیروزی بر دشمن #مقاومت و ایستادگی است. هزینه های سازش نسبت له هزینه های مقاومت به مراتب بالاتر است.",
       comment: "0",
       like: "5",
+      commentLink:`/dashboard/comments/6`,
     
     },
     {
@@ -141,6 +149,7 @@ const AllMentions = ({ props }) => {
       comment: "2",
       like: "0",
       // share: "40",
+      commentLink:`/dashboard/comments/7`,
     },
     {
       imageSrc: "Telegram",
@@ -155,6 +164,7 @@ const AllMentions = ({ props }) => {
       comment: "0",
       like: "698",
       // share: "20",
+       commentLink:`/dashboard/comments/8`,
     },
     
   ]);
@@ -293,6 +303,7 @@ mentionsData.every((mention) => selectedMentions[mention.id]);
     
  {currentData.map((mention, index) => (
         <MentionCard
+        id={mention.id}
           key={index}
           imageSrc={mention.imageSrc}
           title={mention.title}
@@ -311,6 +322,7 @@ mentionsData.every((mention) => selectedMentions[mention.id]);
           onSelect={(isChecked) =>
               handleSelectSingle(mention.id, isChecked)
           }
+          commentLink={mention.commentLink}
         />
       ))}
       <div className="shadow-medium-shadow py-2 px-3 rounded-md flex justify-between items-center">

@@ -115,11 +115,11 @@ const Compare = ({props}) => {
                             <CompareAge/>
                         </div>
                     </div>
-                    {/* <div className="bg-white rounded-xl p-[20px] my-[10px]">
+                  <div className="bg-white rounded-xl p-[20px] my-[10px]">
                         <div className="border border-midGray rounded-md">
                             <CompareWriter/>
                         </div>
-                    </div> */}
+                    </div> 
                 </div>
                 <div className="col-span-1 ">
                     <div className="bg-white rounded-xl p-[20px] xs:px-0 my-[10px]">
@@ -142,11 +142,11 @@ const Compare = ({props}) => {
                             <CompareAge2/>
                         </div>
                     </div>
-                    {/* <div className="bg-white rounded-xl p-[20px] my-[10px]">
+                    <div className="bg-white rounded-xl p-[20px] my-[10px]">
                         <div className="border border-midGray rounded-md">
                             <CompareWriter2/>
                         </div>
-                    </div> */}
+                    </div> 
                 </div>
             </div>
         </div>

@@ -136,7 +136,7 @@ const Setup = () => {
                 {keywords.map((keyword, index) => (
                   <div
                     key={index}
-                    className="bg-[#f4f4f4] mx-1 text-black font-IRANYekanNormal w-[100%] text-sm px-2 py-1 rounded-full flex items-center "
+                    className="bg-[#f4f4f4] mx-1 text-black font-IRANYekanNormal w-auto text-sm px-2 py-1 rounded-full flex items-center "
                   >
                     {keyword}
                     <button

@@ -151,7 +151,18 @@ let navigate=useNavigate();
 
    
             </Menu>
-                
+            <Menu as="div" className="relative inline-block text-left ml-11 xl:ml-8">
+      <div>
+        <Link to={"/registration"}  
+        className="text-textColor test font-IRANYekanBold text-[16px] inline-flex w-full justify-center  items-center xl:text-[17px]">
+          تعرفه‌ها
+       
+         
+        </Link>
+      </div>
+
+   
+            </Menu>
 
                 </div>
                 <a href="" className="text-[18px] xl:text-[20px] font-IRANYekanExtra text-mainColor mr-2 xl:mr-0 border-b-[2px] border-mainColor border-dashed">نسخه دمو</a>

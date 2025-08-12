@@ -9,7 +9,8 @@ import {
     AnalysisIcon,
     CompareIcon,
     PdfIcon,
-    ExcelIcon
+    ExcelIcon,
+    SettingIcon
 } from "../../../assets/icon";
 import Cookies from 'universal-cookie';
 
@@ -129,8 +130,27 @@ const DashboardSidebarSmall = ({setShowModal, props}) => {
                         </span>
                     </Link>
                 </li>
-                  <li>
+                <li>
                 <Link
+                        to="/dashboard/projectSetting"
+                        className="relative flex items-center my-[10px] pr-6 py-4">
+                        {isActive("/dashboard/projectSetting") && (
+                            <span
+                                className="absolute right-0 top-0 h-full w-[8px] bg-mainColor rounded-l-[20px]"
+                                style={{
+                                content: "''"
+                            }}></span>
+                        )}
+                        <SettingIcon fill="#fff" width="25px" height="25px"/>
+                        <span
+                            className={`text-white font-IRANYekanMedium mr-4 block
+                            `}>
+                            تنظیمات پروژه
+                        </span>
+                    </Link>
+                </li>
+                  <li>
+                {/* <Link
                         to={"http://chat.knowtify.ir/"+cookies.get('email')}
                         className="relative flex items-center my-[10px] pr-6 py-4">
                       
@@ -141,7 +161,7 @@ const DashboardSidebarSmall = ({setShowModal, props}) => {
                             `}>
                              چت بات
                         </span>
-                    </Link>
+                    </Link> */}
                 </li>
             </ul>
             <hr className="border-b border-b-borderGray mb-4"/>

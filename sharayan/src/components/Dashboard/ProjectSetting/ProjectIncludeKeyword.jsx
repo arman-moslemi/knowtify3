@@ -1,7 +1,7 @@
 import { Keyword } from "../../../assets/icon";
 import { ButtonMain, MainModal } from "../..";
 import { useEffect, useState } from "react";
-import { FaPen } from "react-icons/fa";
+import { FaPen,FaTrash } from "react-icons/fa";
 import { InputWithIcon } from "../../General";
 
 const ProjectIncludeKeyword = ({ alertData, onUpdateIncludedKeywords }) => {
@@ -13,7 +13,7 @@ const ProjectIncludeKeyword = ({ alertData, onUpdateIncludedKeywords }) => {
   const [successAddModal, setSuccessAddModal] = useState(false);
   const [successEditModal, setSuccessEditModal] = useState(false);
   const [error, setError] = useState(false);
-
+  const [deleteModalOpen, setDeleteModalOpen] = useState(false); // Modal delete state
   // ✅ Initialize from alertData
   useEffect(() => {
     if (alertData?.["included-key-words"]) {
@@ -44,7 +44,14 @@ const ProjectIncludeKeyword = ({ alertData, onUpdateIncludedKeywords }) => {
     setNewTag("");
     setEditModalOpen(false);
   };
-
+  const openDeleteModal = (index) => {
+    setSelectedTagIndex(index);
+    setDeleteModalOpen(true);
+  };
+  const closeDeleteModal = () => {
+    setDeleteModalOpen(false);
+    setSelectedTagIndex(null);
+  };
   const handleAddTag = () => {
     if (!newTag.trim()) {
       setError(true);
@@ -64,6 +71,14 @@ const ProjectIncludeKeyword = ({ alertData, onUpdateIncludedKeywords }) => {
       );
       closeEditModal();
       setSuccessEditModal(true);
+    }
+  };
+  const handleDeleteTag = () => {
+    if (selectedTagIndex !== null) {
+      setTags((prevTags) =>
+        prevTags.filter((tag, index) => index !== selectedTagIndex)
+      );
+      closeDeleteModal();
     }
   };
 
@@ -92,10 +107,19 @@ const ProjectIncludeKeyword = ({ alertData, onUpdateIncludedKeywords }) => {
               key={index}
               className="flex ml-2 items-center justify-between py-1 px-2 mb-2 min-w-[100px] bg-lightYellow h-[30px] rounded-full">
               <span className="text-mainColor font-IRANYekanMedium text-[12px]">{tag}</span>
-              <div
-                className="hover:cursor-pointer h-[20px] w-[20px] mr-2 rounded-full bg-mainColor flex items-center justify-center"
-                onClick={() => openEditModal(index)}>
-                <FaPen className="text-white" fontSize={10} />
+              <div className="flex items-center">
+                <div
+                  className="hover:cursor-pointer h-[20px] w-[20px] mr-2 rounded-full bg-mainColor flex items-center justify-center"
+                  onClick={() => openEditModal(index)}
+                >
+                  <FaPen className="text-white" fontSize={10} />
+                </div>
+                <div
+                  className="hover:cursor-pointer h-[20px] w-[20px] mr-1 rounded-full bg-buttonRed flex items-center justify-center"
+                  onClick={() => openDeleteModal(index)} // Open delete modal on click
+                >
+                  <FaTrash className="text-white" fontSize={10} />
+                </div>
               </div>
             </div>
           ))}
@@ -165,7 +189,28 @@ const ProjectIncludeKeyword = ({ alertData, onUpdateIncludedKeywords }) => {
           </div>
         </MainModal>
       )}
-
+  {/*Delete Modal*/}
+  {deleteModalOpen && (
+        <MainModal w={"22%"} title={""} setShowModal={setDeleteModalOpen}>
+          <div className="text-center">
+            <p className="text-black font-IRANYekanMedium my-4">آیا از حذف این کلمه کلیدی اطمینان دارید؟</p>
+            <div className="flex justify-center mt-6 items-center">
+              <button
+                onClick={handleDeleteTag}
+                className="bg-buttonRed text-white px-4 py-1 rounded-md font-IRANYekanBold mx-2 h-[30px] shadow-redShadow"
+              >
+                بله
+              </button>
+              <button
+                className="bg-gray-300 text-black px-4 py-1 rounded-md font-IRANYekanBold mx-2 h-[30px]"
+                onClick={closeDeleteModal}
+              >
+                خیر
+              </button>
+            </div>
+          </div>
+        </MainModal>
+      )}
       {/* Success Modals */}
       {successAddModal && (
         <MainModal

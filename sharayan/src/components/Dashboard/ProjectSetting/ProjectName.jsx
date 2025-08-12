@@ -1,112 +1,160 @@
-import { FaCog, FaCaretDown } from "react-icons/fa";
-import { InputWithIcon } from "../../General";
-import { useEffect, useState } from "react";
+import {FaCog, FaCaretDown} from "react-icons/fa";
+import {InputWithIcon} from "../../General";
+import {useEffect, useState} from "react";
 
-const ProjectName = ({ alertData, updateData, setUpdateData }) => {
-  const [inputValue, setInputValue] = useState("");
-  const [selectedLanguage, setSelectedLanguage] = useState("فارسی");
-  const [languageDropdown, setLanguageDropdown] = useState(false);
+const ProjectName = ({alertData, updateData, setUpdateData}) => {
+    const [inputValue,
+        setInputValue] = useState("");
+    const [selectedLanguage,
+        setSelectedLanguage] = useState("فارسی");
+    const [languageDropdown,
+        setLanguageDropdown] = useState(false);
+    const [description,
+        setDescription] = useState("");
+    useEffect(() => {
+        if (alertData
+            ?.name) {
+            setInputValue(alertData.name);
+            setUpdateData((prev) => ({
+                ...prev,
+                name: alertData.name
+            }));
+        }
+        if (alertData
+            ?.languages
+                ?.length) {
+            const lang = alertData
+                .languages
+                .includes("fa")
+                ? "فارسی"
+                : alertData
+                    .languages
+                    .includes("en")
+                    ? "انگلیسی"
+                    : "همه";
+            setSelectedLanguage(lang);
+            setUpdateData((prev) => ({
+                ...prev,
+                languages: alertData.languages
+            }));
+        }
+    }, [alertData]);
 
-  useEffect(() => {
-    if (alertData?.name) {
-      setInputValue(alertData.name);
-      setUpdateData((prev) => ({ ...prev, name: alertData.name }));
-    }
-    if (alertData?.languages?.length) {
-      const lang = alertData.languages.includes("fa")
-        ? "فارسی"
-        : alertData.languages.includes("en")
-        ? "انگلیسی"
-        : "همه";
-      setSelectedLanguage(lang);
-      setUpdateData((prev) => ({ ...prev, languages: alertData.languages }));
-    }
-  }, [alertData]);
+    const handleNameChange = (e) => {
+        const val = e.target.value;
+        setInputValue(val);
+        setUpdateData((prev) => ({
+            ...prev,
+            name: val
+        }));
+    };
 
-  const handleNameChange = (e) => {
-    const val = e.target.value;
-    setInputValue(val);
-    setUpdateData((prev) => ({ ...prev, name: val }));
-  };
-
-  const handleLanguageSelect = (lang) => {
-    setSelectedLanguage(lang);
-    const langCode =
-      lang === "فارسی" ? ["fa"] : lang === "انگلیسی" ? ["en"] : ["fa", "en"];
-    setUpdateData((prev) => ({ ...prev, languages: langCode }));
-    setLanguageDropdown(false);
-  };
-
-  return (
-    <div className="bg-white rounded-xl">
-      <div className="flex items-center p-[20px] border-b border-dashed border-filterGray">
-        <FaCog fill="#2e3f59" fontSize={25} />
-        <div className="flex flex-col mr-2">
-          <span className="font-IRANYekanExtra text-[15px] text-secondColor">
-            تنظیمات پروژه <span className="text-mainColor mx-1">{inputValue}</span>
-          </span>
-          <span className="text-[#929292] font-IRANYekanMedium text-xs mt-1">
-            ساخته شده در تاریخ : 1403/07/25
-          </span>
-        </div>
-      </div>
-
-      <div className="py-[30px] grid grid-cols-7 md:grid-cols-4 gap-5 px-[20px] items-end">
-        <div className="col-span-4">
-          <InputWithIcon
-            placeholder="عنوان پروژه"
-            label={
-              <>
-                عنوان پروژه <span className="text-red">*</span>
-              </>
-            }
-            value={inputValue}
-            onChange={handleNameChange}
-          />
-        </div>
-
-        <div className="col-span-2 md:col-span-3">
-          <span className="mb-2 text-sm font-medium text-black font-IRANYekanExtra">
-            انتخاب زبان<span className="text-red">*</span>
-          </span>
-          <div className="relative">
+    const handleLanguageSelect = (lang) => {
+        setSelectedLanguage(lang);
+        const langCode = lang === "فارسی"
+            ? ["fa"]
+            : lang === "انگلیسی"
+                ? ["en"]
+                : ["fa", "en"];
+        setUpdateData((prev) => ({
+            ...prev,
+            languages: langCode
+        }));
+        setLanguageDropdown(false);
+    };
+    const handleDescriptionChange = (e) => {
+        const val = e.target.value;
+        setDescription(val);
+        setUpdateData((prev) => ({
+            ...prev,
+            description: val // Update description in the state
+        }));
+    };
+    return (
+        <div className="bg-white rounded-xl">
             <div
-              onClick={() => setLanguageDropdown(!languageDropdown)}
-              className="border border-inputBorder rounded-[5px] w-full h-[40px] font-IRANYekanMedium text-midGray px-[10px] flex items-center justify-between cursor-pointer mt-1"
-            >
-              <span className="text-midGray">{selectedLanguage}</span>
-              <FaCaretDown fill="#c1c1c1" />
+                className="flex items-center p-[20px] border-b border-dashed border-filterGray">
+                <FaCog fill="#2e3f59" fontSize={25}/>
+                <div className="flex flex-col mr-2">
+                    <span className="font-IRANYekanExtra text-[15px] text-secondColor">
+                        تنظیمات پروژه
+                        <span className="text-mainColor mx-1">{inputValue}</span>
+                    </span>
+                    <span className="text-[#929292] font-IRANYekanMedium text-xs mt-1">
+                        ساخته شده در تاریخ : 1403/07/25
+                    </span>
+                </div>
             </div>
 
-            {languageDropdown && (
-              <div className="absolute left-0 mt-0 w-full bg-white rounded-md shadow-dropbox-shadow z-10">
-                <ul>
-                  <li
-                    onClick={() => handleLanguageSelect("فارسی")}
-                    className="px-3 py-2 hover:bg-gray-200 cursor-pointer font-IRANYekanMedium text-sm"
-                  >
-                    فارسی
-                  </li>
-                  <li
-                    onClick={() => handleLanguageSelect("انگلیسی")}
-                    className="px-3 py-2 hover:bg-gray-200 cursor-pointer font-IRANYekanMedium text-sm"
-                  >
-                    انگلیسی
-                  </li>
-                  <li
-                    onClick={() => handleLanguageSelect("همه")}
-                    className="px-3 py-2 hover:bg-gray-200 cursor-pointer font-IRANYekanMedium text-sm"
-                  >
-                    همه
-                  </li>
-                </ul>
-              </div>
-            )}
-          </div>
+            <div
+                className="py-[30px] grid grid-cols-7 md:grid-cols-4 gap-5 px-[20px] items-end">
+                <div className="col-span-4">
+                    <InputWithIcon
+                        placeholder="عنوان پروژه"
+                        label={<> عنوان پروژه < span className = "text-red" >*</span> </>}
+                        value={inputValue}
+                        onChange={handleNameChange}/>
+                </div>
+
+                <div className="col-span-2 md:col-span-3">
+                    <span className="mb-2 text-sm font-medium text-black font-IRANYekanExtra">
+                        انتخاب زبان<span className="text-red">*</span>
+                    </span>
+                    <div className="relative">
+                        <div
+                            onClick={() => setLanguageDropdown(!languageDropdown)}
+                            className="border border-inputBorder rounded-[5px] w-full h-[40px] font-IRANYekanMedium text-midGray px-[10px] flex items-center justify-between cursor-pointer mt-1">
+                            <span className="text-midGray">{selectedLanguage}</span>
+                            <FaCaretDown fill="#c1c1c1"/>
+                        </div>
+
+                        {languageDropdown && (
+                            <div
+                                className="absolute left-0 mt-0 w-full bg-white rounded-md shadow-dropbox-shadow z-10">
+                                <ul>
+                                    <li
+                                        onClick={() => handleLanguageSelect("فارسی")}
+                                        className="px-3 py-2 hover:bg-gray-200 cursor-pointer font-IRANYekanMedium text-sm">
+                                        فارسی
+                                    </li>
+                                    <li
+                                        onClick={() => handleLanguageSelect("انگلیسی")}
+                                        className="px-3 py-2 hover:bg-gray-200 cursor-pointer font-IRANYekanMedium text-sm">
+                                        انگلیسی
+                                    </li>
+                                    <li
+                                        onClick={() => handleLanguageSelect("همه")}
+                                        className="px-3 py-2 hover:bg-gray-200 cursor-pointer font-IRANYekanMedium text-sm">
+                                        همه
+                                    </li>
+                                </ul>
+                            </div>
+                        )}
+                    </div>
+                </div>
+                <div className="col-span-7">
+                    <div className="w-full">
+
+                        <label
+                            className="block mb-2 text-sm font-medium text-black font-IRANYekanExtra">
+                            توضیحات پروژه
+                        </label>
+
+                        <div
+                            className="border flex align-middle rounded-md items-center py-[5px] px-[10px] bg-white
+                             border-inputBorder
+                         ">
+
+                            <textarea value={description} onChange={handleDescriptionChange} // Set value and onChange handler
+                                placeholder="توضیحات پروژه" className="border-none min-h-[150px] outline-none font-IRANYekanNormal text-sm w-full"/>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
         </div>
-      </div>
-    </div>
-  );
+    );
 };
 
 export default ProjectName;

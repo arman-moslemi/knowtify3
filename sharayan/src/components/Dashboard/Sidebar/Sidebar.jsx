@@ -9,10 +9,11 @@ import {
     CompareIcon,
     PdfIcon,
     ExcelIcon,
-    ChatbotIcon
+    ChatbotIcon,
+    SettingIcon
 } from "../../../assets/icon";
 import Cookies from 'universal-cookie';
-
+import { FaChevronLeft } from "react-icons/fa";
 const Sidebar = ({sideBarOpen, props}) => {
     const location = useLocation(); // دریافت مسیر فعلی
 
@@ -28,7 +29,8 @@ return "http://portal.knowtify.ir/"+cookies.get('email')
                     src={WhiteLogo}
                     className={`${sideBarOpen
                     ? "w-[150px]"
-                    : "w-[50px]"}`}/>
+                    : "w-[50px]"}`}
+                    alt=""/>
                 <div
                     className={`w-[85px] h-[35px] ${sideBarOpen
                     ? "block"
@@ -126,6 +128,26 @@ return "http://portal.knowtify.ir/"+cookies.get('email')
                 </li>
                 <li>
                 <Link
+                        to="/dashboard/projectSetting"
+                        className="relative flex items-center my-[10px] pr-6 py-4">
+                        {isActive("/dashboard/projectSetting") && (
+                            <span
+                                className="absolute right-0 top-0 h-full w-[8px] bg-mainColor rounded-l-[20px]"
+                                style={{
+                                content: "''"
+                            }}></span>
+                        )}
+                        <SettingIcon fill="#fff" width="25px" height="25px"/>
+                        <span
+                            className={`text-white font-IRANYekanMedium mr-4 ${sideBarOpen
+                            ? "block"
+                            : "hidden"}`}>
+                            تنظیمات پروژه
+                        </span>
+                    </Link>
+                </li>
+                {/* <li>
+                <Link
                         to={"http://chat.knowtify.ir/"+cookies.get('email')}
                         className="relative flex items-center my-[10px] pr-6 py-4">
                         
@@ -137,7 +159,7 @@ return "http://portal.knowtify.ir/"+cookies.get('email')
                             چت بات
                         </span>
                     </Link>
-                </li>
+                </li> */}
             </ul>
             <hr className="border-b border-b-borderGray mb-4"/>
             <span
@@ -188,6 +210,13 @@ return "http://portal.knowtify.ir/"+cookies.get('email')
                     </Link>
                 </li>
             </ul>
+            <hr className="border-b border-b-borderGray mb-4"/>
+            <div className="flex justify-between items-center px-4">
+            <Link to={'/dashboard/projects'} className="font-IRANYekanBold  text-mainColor">
+            بازگشت به لیست پروژه ها
+            </Link>
+            <FaChevronLeft className="text-mainColor"/>
+            </div>
         </div>
     );
 };

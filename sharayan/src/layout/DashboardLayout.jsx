@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Outlet,useLocation } from "react-router-dom";
 import { Sidebar, DashbaordNavbar } from "../components/Dashboard";
-
+import ScrollToTop from "../components/General/ScrollToTop";
 const DashboardLayout = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
 
@@ -12,6 +12,7 @@ const location = useLocation();
 const shouldHideSibebar = location.pathname.includes('projects');
   return (
     <>
+    <ScrollToTop/>
       {/* Navbar */}
       <div className="relative z-10">
         <DashbaordNavbar onMenuClick={toggleSidebar} />
@@ -19,7 +20,7 @@ const shouldHideSibebar = location.pathname.includes('projects');
 
       {/* Layout */}
       <div
-        className="relative xl:hidden h-screen bg-[#f1f1f3] grid"
+        className="relative xl:hidden min-h-screen h-full bg-[#f1f1f3] grid"
         style={{
           gridTemplateColumns: `${!shouldHideSibebar && isSidebarOpen ? "280px" : "100px"} 1fr`, // دو ستون: اول سایدبار، دوم محتوا
         }}

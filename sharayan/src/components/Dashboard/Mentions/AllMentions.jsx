@@ -2,7 +2,9 @@ import { MentionsIcon } from "../../../assets/icon";
 import { FaCaretDown ,FaArrowRight,FaArrowLeft} from "react-icons/fa";
 import { useState } from "react";
 import MentionCard from "./MentionCard";
-
+import { Link } from "react-router-dom";
+import Cookies from 'universal-cookie';
+import Chatbot from "../../../assets/img/robot.gif"
 
 const AllMentions = ({ props }) => {
   const [isSortDropdownOpen, setIsSortDropdownOpen] = useState(false); // وضعیت باز و بسته شدن دراپ‌داون مرتب‌سازی
@@ -218,7 +220,7 @@ const handleSelectSingle = (id, isChecked) => {
 const areAllSelected =
 mentionsData.length > 0 &&
 mentionsData.every((mention) => selectedMentions[mention.id]);
-
+const cookies = new Cookies();
   return (
     <>
       <div className="flex items-center justify-between md:flex-col md:items-start">
@@ -233,6 +235,7 @@ mentionsData.every((mention) => selectedMentions[mention.id]);
         </div>
 
         {/* بخش مرتب‌سازی و وضعیت */}
+        <div className="flex items-center">
         <div className="flex items-center gap-1">
           {/* باکس مرتب‌سازی */}
           <div className="flex items-center relative">
@@ -297,6 +300,21 @@ mentionsData.every((mention) => selectedMentions[mention.id]);
             )}
             </div>
           </div>
+        </div>
+      
+    
+        <Link 
+        to={"http://chat.knowtify.ir/" + cookies.get('email')} 
+        className="floating-button animate-pulse"
+      >
+        <img src={Chatbot} alt="Chatbot" className="w-[60px] h-[60px]"/>
+      </Link>
+           
+            
+           
+        
+          
+     
         </div>
       </div>
     

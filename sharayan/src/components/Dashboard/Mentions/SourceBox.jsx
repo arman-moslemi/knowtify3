@@ -53,8 +53,8 @@ const SourceBox = () =>{
                 <label htmlFor="checkbox1" className="flex items-center">
                     <YoutubeIcon/>
                     <span className="text-midGray mr-2 font-IRANYekanNormal text-sm">
-                        
-                    </span>(12)
+                        (12)
+                    </span>
                 </label>
             </div>
             </div>

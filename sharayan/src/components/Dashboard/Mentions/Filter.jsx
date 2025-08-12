@@ -220,7 +220,7 @@ const toggleLocationDropDown = () =>{
      )}
      </div>
      <div className="b1115:flex b1115:justify-start b1115:items-center">
-      <div className={`flex items-center b1115:ml-4 b1115:justify-start${isTextVisible ? "justify-between" : "justify-center"}  ${isTextVisible ? "mt-12" : "my-5"} mb-5 b1115:my-3`}>
+      <div className={`flex items-center b1115:ml-4 b1115:justify-start ${isTextVisible ? "justify-between" : "justify-center"}  ${isTextVisible ? "mt-12" : "my-5"} mb-5 b1115:my-3`}>
         <div className="flex items-center">
           <EmotionIcon fill={isTextVisible ? "#c1c1c1" : "#FFC727"} />
           {isTextVisible && (

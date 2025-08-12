@@ -148,3 +148,36 @@ font-size: 12px;
 .recharts-default-tooltip{
   font-family: IRANYekanMedium !important;
 }
+.floating-button {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  width: 70px;
+  height: 70px;
+  background-color: #2e3f59; /* رنگ پس‌زمینه دکمه */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  animation: float 2s ease-in-out infinite; /* انیمیشن برای تکان دادن دکمه */
+  transition: transform 0.3s ease;
+  z-index: 1000;
+}
+
+.floating-button:hover {
+  transform: scale(1.1); /* بزرگ شدن دکمه در حالت هاور */
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px); /* حرکت بالا */
+  }
+  100% {
+    transform: translateY(0);
+  }
+}

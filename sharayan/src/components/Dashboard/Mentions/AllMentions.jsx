@@ -303,13 +303,7 @@ const cookies = new Cookies();
         </div>
       
     
-        <Link 
-        to={"http://chat.knowtify.ir/" + cookies.get('email')} 
-        className="floating-button animate-pulse"
-      >
-        <img src={Chatbot} alt="Chatbot" className="w-[60px] h-[60px]"/>
-      </Link>
-           
+   
             
            
         

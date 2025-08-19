@@ -181,3 +181,11 @@ font-size: 12px;
     transform: translateY(0);
   }
 }
+#chatBack {
+  padding: 20px;
+  background-image: url('./assets/img/chatbot/chatBack.png');
+  background-size: cover;
+  background-position: center;
+  background-color: #fff; 
+  
+}

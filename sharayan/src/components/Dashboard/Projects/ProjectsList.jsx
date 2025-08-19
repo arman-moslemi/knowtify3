@@ -1,6 +1,6 @@
 import { ProjectIcon } from "../../../assets/icon";
 import { ButtonMain, MainModal } from "../../../components";
-import { FaEye, FaTrash, FaCog } from "react-icons/fa";
+import { FaEye, FaTrash, FaCog ,FaRobot } from "react-icons/fa";
 import { useState, useEffect } from "react";
 import { axiosReq } from "../../../commons/axiosReq";
 import { useNavigate } from "react-router-dom";
@@ -43,6 +43,7 @@ const ProjectsList = () => {
               </div>
             </div>
           ),
+         
         }));
         setTableData(parsedData);
       } else {
@@ -113,6 +114,8 @@ const ProjectsList = () => {
               <th className="border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-right text-base font-IRANYekanExtra text-secondColor">عنوان پروژه</th>
               <th className="border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-right text-base font-IRANYekanExtra text-secondColor">کلمات کلیدی</th>
               <th className="border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-center text-base font-IRANYekanExtra text-secondColor">عملیات</th>
+              <th className="border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-right text-base font-IRANYekanExtra text-secondColor">دستیار هوشمند</th>
+
             </tr>
           </thead>
           <tbody>
@@ -127,6 +130,14 @@ const ProjectsList = () => {
                 <td className="px-4 py-[20px] text-right text-sm font-IRANYekanMedium">{row.projectName}</td>
                 <td className="px-4 py-[20px] text-right text-sm font-IRANYekanMedium">{row.keyWord}</td>
                 <td className="px-4 py-[20px] text-center text-sm font-IRANYekanMedium">{row.action}</td>
+                <td className="px-4 py-[20px] text-center text-sm font-IRANYekanMedium">
+                <div
+                className="w-[40px] h-[40px] rounded-full flex items-center justify-center align-middle bg-eyeBg mx-1 hover:cursor-pointer"
+                onClick={() => navigate("/dashboard/chatbotMentions")}
+              >
+                <FaRobot fill="#27debf" fontSize={20} />
+              </div>
+                </td>
               </tr>
             ))}
           </tbody>

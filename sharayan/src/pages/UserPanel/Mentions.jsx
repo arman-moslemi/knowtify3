@@ -18,12 +18,24 @@ const Mentions = () => {
     <div
       className={`px-[20px] md:px-3 mt-4 grid ${filterOpen ? "grid-cols-7" : "grid-cols-12"} gap-4 b1115:flex b1115:flex-col-reverse`} // تنظیم گرید
     >
+        
       <div
-        className={` bg-white rounded-xl transition-all duration-300 p-[20px]  ${
+        className={`  transition-all duration-300   ${
           filterOpen ? "col-span-5" : "col-span-11"
         }`}
       >
+<div className="bg-lightYellow  border-r-[5px] mb-4 border-mainColor rounded-xl w-full p-[5px] h-[50px] flex items-center">
+<p className="font-IRANYekanBold text-[14px] text-mainColor">
+ دستیار هوشمند ما اینجاست تا خلاصه پیام‌ها را راحت و سریع به شما نمایش بدهد.اگر سوال داشتید می‌توانید از دستیار هوشمند خود بپرسید!
+</p>
+</div>
+        <div className="bg-white rounded-xl p-[20px]">
+        
       <AllMentions />
+        </div>
+      
+
+
       </div>
       <div
         className={` bg-white rounded-xl transition-all duration-300 ${

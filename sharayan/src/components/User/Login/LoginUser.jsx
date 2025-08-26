@@ -109,7 +109,11 @@ const LoginUser = () => {
         axios.post(apiUrl + "sign-in", {
                         email: email.replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)),
                         password: password.replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
-                    })
+                    }
+                    // ,{
+                    //   referrerPolicy: "unsafe-url" 
+                    // }
+                  )
                     .then(function (response) {
                         console.log(123456)
                         console.log(response)
@@ -117,6 +121,7 @@ const LoginUser = () => {
                         if (response.request.status == 200) {
                             const cookies = new Cookies();
                             cookies.set('token', response.headers.authorization, { path: '/' })
+                            cookies.set('email', email.replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)), { path: '/' })
 
                             setSnipper(false)
                             navigate("/setUpProject");

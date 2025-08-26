@@ -1,5 +1,5 @@
 import { createSlice, nanoid, createAsyncThunk, current } from "@reduxjs/toolkit";
-import { getAllAdmins, createAdmin, deleteAdmin, updateAdmin } from "../../services/mainAdminServices/adminsServices";
+import { getAllAdmins, createAdmin, deleteAdmin, updateAdmin, updateAccessAdminService } from "../../services/mainAdminServices/adminsServices";
 
 const initialState = {
     admins: [],
@@ -39,7 +39,15 @@ export const deleteApiAdmin = createAsyncThunk(
 export const updateApiAdmin = createAsyncThunk(
     "/admins/updateApiAdmin",
     async (initialAdmin) => {
-        await updateAdmin(initialAdmin.id, initialAdmin);
+        await updateAdmin(initialAdmin);
+        return initialAdmin;
+    }
+);
+
+export const updateApiAccessAdmin = createAsyncThunk(
+    "/admins/updateApiAccessAdmin",
+    async (initialAdmin) => {
+        await updateAccessAdminService(initialAdmin);
         return initialAdmin;
     }
 );
@@ -101,6 +109,14 @@ const adminsSlice = createSlice({
                     const updatedAdminIndex = state.admins.findIndex((blog) => blog.id === id);
                     state.admins[updatedAdminIndex] = action.payload;
                })
+               // ✅ NEW: Update Access
+            .addCase(updateApiAccessAdmin.fulfilled, (state, action) => {
+                const { id } = action.payload;
+                const updatedAdminIndex = state.admins.findIndex((admin) => admin.id === id);
+                if (updatedAdminIndex !== -1) {
+                    state.admins[updatedAdminIndex] = action.payload;
+                }
+            })
                .addCase(addNewAdmin.fulfilled, (state, action) => {
                     state.admins = action.payload; 
                });

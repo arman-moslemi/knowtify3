@@ -1,48 +1,25 @@
-import { useState } from 'react';
 import { FaUsers } from "react-icons/fa";
 import {ButtonMain, TableMain, MainModal} from "../../../components";
+import { useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
+import { useState, useEffect } from 'react'
+import { fetchAccounts, selectAllAccounts, selectAccountById } from "../../../reducers/mainAdminReducers/accountsSlice";
+import { Link, useNavigate } from 'react-router-dom';
+import Cookies from 'universal-cookie';
 
 
-const titleRow = ["نوع اشتراک","تاریخ آخرین تغییر","تعداد کاربران","عملیات"];
+const titleRow = ["نوع اشتراک","تعداد کاربران","","عملیات"];
 
-const list = [
-  {
-    id: "1",
-    subscriptionType: "برنزی",
-    lastModifiedDate: "1403/07/25",
-    numberOfUsers: "12",
-  },
-  {
-    id: "2",
-    subscriptionType: "نقره ای",
-    lastModifiedDate: "1403/07/25",
-    numberOfUsers: "123",
-  },
-  {
-    id: "3",
-    subscriptionType: "طلایی",
-    lastModifiedDate: "1403/11/12",
-    numberOfUsers: "123",
-  },
-  {
-    id: "4",
-    subscriptionType: "الماسی",
-    lastModifiedDate: "1403/11/12",
-    numberOfUsers: "44",
-  },
-  {
-    id: "5",
-    subscriptionType: "ویژه",
-    lastModifiedDate: "1403/11/12",
-    numberOfUsers: "57",
-  },
-  
-  ];
+
 
 const SubscriptionsMain = (props) => {
 
     const [showDeleteModal, setShowDeleteModal] = useState(false);
     const [showWarningModal, setShowWarningModal] = useState(false);
+    const dispatch = useDispatch();
+    let navigate = useNavigate();
+
+    const accounts = useSelector(selectAllAccounts);
 
     const deleteModalFunction = () => {
       setShowDeleteModal(false);
@@ -51,7 +28,34 @@ const SubscriptionsMain = (props) => {
       setShowWarningModal(false);
     }
 
+    const auth = async () => {
+        const cookies = new Cookies();
+        var token = cookies.get('token');
+        if (!token) {
+           navigate("/loginAdmin"); 
+        } else {
+          dispatch(fetchAccounts());
+          
+        }
+      };
+    
+        useEffect(() => {
+         auth()
+    }, [dispatch]);
 
+       console.log('ss');
+        console.log(accounts);
+
+    const list = accounts
+    ? [
+        { subscriptionType: "برنزی", numberOfUsers: accounts["bronzeAccountCount"] },
+        { subscriptionType: "نقره ای", numberOfUsers: accounts["silverAccountCount"] },
+        { subscriptionType: "طلایی", numberOfUsers: accounts["goldAccountCount"] },
+        { subscriptionType: "ویژه", numberOfUsers: accounts["specialAccountCount"] },
+      ]
+    : [];
+        
+     
 
     return(
         <div className="px-5">

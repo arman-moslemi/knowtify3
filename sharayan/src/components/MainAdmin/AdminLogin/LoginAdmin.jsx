@@ -105,7 +105,7 @@ const LoginAdmin = () => {
       setLoading(true);
     await  setTimeout(() => {
         console.log("فرم با موفقیت ارسال شد:", { username, password, securityCode });
-        axios.post(apiUrlAsp + "api/Auth/Login", {
+        axios.post(apiUrlAsp + "Auth/Login", {
                         username: username.replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)),
                         password: password.replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
                     })

@@ -1,5 +1,7 @@
 import { FaUsers } from "react-icons/fa";
 import {ButtonMain, TableMain} from "../../../components";
+import { axiosReqAdmin } from "../../../commons/axiosReqAdmin";
+import { useState, useEffect } from "react";
 
 const titleRow = ["نام کاربری ادمین","تاریخ","ساعت","عملیات انجام شده"];
 
@@ -22,6 +24,32 @@ const list = [
 
 const AdminReport = (props) => {
 
+  const [data, setData] = useState([]);
+
+  const getLogs = async () => {
+    try {
+      const response = await axiosReqAdmin("Admins/GetLogs", "get");
+      console.log("Response from API:");
+      console.log(response);
+
+      if (response?.status === 200 || response?.status === 204) {
+        const data = response?.data || [];
+        setData(data);
+        // var prot = []
+        // setCount(response.data?.count)
+        // const rawList = response.data?.data || [];
+        // setRawUserList(rawList);
+        // setData(prot);
+      }
+
+    } catch (error) {
+      console.error("Error fetching user data:", error);
+    }
+  };
+  useEffect(() => {
+    getLogs();
+  }, []);
+
     const Function = () => {
         return(null);
       }
@@ -41,7 +69,7 @@ const AdminReport = (props) => {
 
                 </div>
                 <div className="pt-[20px] px-[15px] pb-[100px]">
-                    <TableMain tableName={'adminReport'} titleRow={titleRow} list={list} chek={false} />
+                    <TableMain tableName={'adminReport'} titleRow={titleRow} list={data} chek={false} />
                 </div>
 
             </div>

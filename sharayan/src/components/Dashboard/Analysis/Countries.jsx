@@ -95,7 +95,7 @@ const Countries = ({props}) => {
                             <tr key={index} className={`${index % 2 === 0 ? "bg-white" : "bg-gray-50"} last:border-b-0 border-b border-dashed border-[#f1f1f3]`}>
                                 <td className=" px-4 py-[20px] text-right text-sm font-IRANYekanMedium">{row.listNumber}</td>
                                 <td className=" px-4 py-[20px] text-right flex items-center text-base font-IRANYekanMedium">
-                                    {/* <img src={row.flag} className="w-[25px] h-[25px] rounded-full ml-3"/> */}
+                                    <img src={row.flag} className="w-[25px] h-[25px] rounded-full ml-3" alt=""/> 
                                     <span>{row.countryName}</span>
                                 </td>
                                 <td className=" px-4 py-[20px] text-center text-base font-IRANYekanMedium">{row.mentions}</td>
@@ -105,7 +105,7 @@ const Countries = ({props}) => {
                                     <div className="col-span-1"><span className="text-[#ff0012]">{row.negative}</span></div>
                                 </td>
                                 <td className=" px-4 py-[20px] text-center text-base font-IRANYekanMedium">{row.writer} نفر</td>
-                                {/* <td className=" px-4 py-[20px] text-center text-base font-IRANYekanMedium">{row.source}</td> */}
+                               <td className=" px-4 py-[20px] text-center text-base font-IRANYekanMedium">{row.source}</td>
                             </tr>
                         ))}
                     </tbody>

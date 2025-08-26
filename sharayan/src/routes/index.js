@@ -20,7 +20,10 @@ import PdfReport from "../pages/UserPanel/PdfReport";
 import UserSetting from "../pages/UserPanel/UserSetting";
 import Analysis from "../pages/UserPanel/Analysis";
 import Compare from "../pages/UserPanel/Compare";
-import ChatBot from "../pages/UserPanel/ChatBot";
+
+import Comments from "../pages/UserPanel/Comments";
+/********chatbot******** */
+import ChatbotMentions from "../pages/Chatbot/ChatbotMentions";
 export const router =createBrowserRouter([
     {
         path: "/",
@@ -132,7 +135,9 @@ export const router =createBrowserRouter([
             { path:'userSetting',element :<UserSetting/>},
             { path:'analysis',element :<Analysis/>},
             { path:'compare',element :<Compare/>},
-            { path:'chatBot',element :<ChatBot/>},
+      
+            { path:'comments/:id',element :<Comments/>},
+            { path:'chatbotMentions',element :<ChatbotMentions/>}
         ]
     },
     {
@@ -154,5 +159,6 @@ export const router =createBrowserRouter([
             { path: 'contactUs', element: <AdminContactUsPage /> },  
         ]
     }
+    
     
 ])

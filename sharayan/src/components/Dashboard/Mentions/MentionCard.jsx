@@ -4,6 +4,7 @@ import { useState ,useEffect,useRef } from "react";
 import {FillHeart , EmptyHeart} from "../../../assets/icon/index"
 import MainModal from "../../../components/General/MainModal"
 import { InputWithIcon } from "../../General";
+import { Link } from "react-router-dom";
 const MentionCard = ({
     imageSrc,
     title,
@@ -18,7 +19,7 @@ const MentionCard = ({
     like,
     share,
     onDelete,
-    isSelected, onSelect 
+    isSelected, onSelect ,commentLink
 }) => {
     // وضعیت لایک
     const [isLiked, setIsLiked] = useState(false);
@@ -64,6 +65,8 @@ const MentionCard = ({
             document.removeEventListener("mousedown", handleClickOutside);
         };
     }, []);
+    const isCommentable = imageSrc === "Telegram" || imageSrc === "Instagram";
+
     return (
         <div className="flex flex-col border-dashed border border-[#e6e6e6] rounded-md  w-[100%] my-4">
             <div className="flex items-center justify-between p-4 border-dashed border-b border-[#e6e6e6]">
@@ -124,16 +127,10 @@ const MentionCard = ({
             </div>
             <div className="flex items-center justify-between p-4 md:p-2">
               <div className="flex items-center">
-              <div className="flex items-center">
-                    <Comment/>
-                    <span className="text-sm font-IRANYekanBold text-secondColor mr-1">
-                       {comment}
-                    </span>
-                </div>
-                {like === "0" ? null 
+              {like === "0" ? null 
                 : 
                 <>
-                <div className="h-[3px] w-[3px] bg-mainColor rounded-full mx-2"></div>
+                
                  <div className="flex items-center">
                     <Like/>
                     
@@ -145,6 +142,29 @@ const MentionCard = ({
                 </div>
                 </>
                 }
+              <div className="flex items-center">
+              {like !== "0" && isCommentable ? (
+    <div className="h-[3px] w-[3px] bg-mainColor rounded-full mx-2"></div>
+  ) : null}
+              
+              {isCommentable && (
+    <div className="flex items-center">
+      <Comment/>
+      <span className="text-sm font-IRANYekanBold text-secondColor mr-1">{comment}</span>
+
+      {/* اگر داخلیه */}
+      <Link
+        to={commentLink || "#"}
+        className="font-IRANYekanBold text-mainColor mr-2 text-[12px] hover:cursor-pointer"
+      >
+        مشاهده کامنت‌ها
+      </Link>
+
+    
+    </div>
+  )}
+                </div>
+               
                  {/* <div className="h-[3px] w-[3px] bg-mainColor rounded-full mx-2 "></div>
                  <div className="flex items-center">
                     <Share/>

@@ -3,7 +3,7 @@ import { Menu, ClockIcon, SettingIcon, Calendar, ExitIcon } from "../../../asset
 import { InputWithIcon } from "../../General";
 import { FaSearch, FaCaretDown } from "react-icons/fa";
 import StarImg from "../../../assets/img/StarImg.png";
-import { Link } from "react-router-dom";
+import { Link,useLocation } from "react-router-dom";
 import DashboardSidebarSmall from "../Sidebar/DashboardSidebarSmall";
 
 const DashbaordNavbar = ({ onMenuClick }) => {
@@ -12,7 +12,7 @@ const DashbaordNavbar = ({ onMenuClick }) => {
   const [showDetailBox, setShowDetailBox] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false); // State برای کنترل باز یا بسته بودن منو
   const [menuOpen, setMenuOpen] = useState(false);
-
+  
   useEffect(() => {
     // تابع برای گرفتن زمان و تاریخ
     const updateTime = () => {
@@ -50,12 +50,13 @@ const DashbaordNavbar = ({ onMenuClick }) => {
   const handleMenuClickSmall = () => {
     setMenuOpen(!menuOpen); 
   };
-
+  const location = useLocation();
+  const shouldReducePadding = location.pathname.includes('projects');
   return (
     <>
       <div
-        className="bg-white h-[70px] xl:hidden w-full py-[20px] pl-[50px] flex items-center justify-between"
-        style={{ paddingRight: isMenuOpen ? "120px" : "300px" }}
+        className="bg-white h-[70px] xl:hidden w-full py-[20px] pl-[50px]  flex items-center justify-between"
+        style={{ paddingRight: shouldReducePadding ? "50px" : isMenuOpen ? "120px" : "300px" }}
       >
         <div className="flex items-center">
           <div className="ml-4 hover:cursor-pointer" onClick={handleMenuClick}>

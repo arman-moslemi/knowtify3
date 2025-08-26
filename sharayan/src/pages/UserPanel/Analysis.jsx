@@ -15,12 +15,12 @@ const Analysis = () =>{
         <div className="col-span-1 bg-white rounded-xl">
             <TagsBox/>
         </div>
-        <div className="col-span-1 bg-white rounded-xl">
+       <div className="col-span-1 bg-white rounded-xl">
             <GenderBox/>
             </div>
             <div className="col-span-1 bg-white rounded-xl">
             <AgeBox/>
-            </div>
+            </div> 
         </div>
         <div className="grid grid-cols-1 gap-5 mb-[20px]">
         <div className="col-span-1 bg-white rounded-xl">

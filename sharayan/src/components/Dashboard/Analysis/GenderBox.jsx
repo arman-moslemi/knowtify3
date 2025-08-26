@@ -62,9 +62,9 @@ const renderActiveShape = (props) => {
         style={{ boxShadow: '0 2px 5px rgba(0,0,0,0.2)',zIndex:'1000',backgroundColor:'#fff' }} 
       />
       <text x={ex + (cos >= 0 ? 1 : -0.5) * 52} y={ey - (cos >= 0 ? 0 : -25)} textAnchor={textAnchor} fill="#000" style={{ fontSize: '14px',fontFamily:'IRANYekanBold' }}>{` ${(percent * 100).toFixed(2)} % `}</text>
-      {/* <text x={ex + (cos >= 0 ? 1 : -0.5) * 42} y={ey - (cos >= 0 ? 0 : -25)} dy={18} textAnchor={textAnchor} fill="#c1c1c1" style={{ fontFamily:'IRANYekanBold',fontSize: '10px' }}>
+      <text x={ex + (cos >= 0 ? 1 : -0.5) * 42} y={ey - (cos >= 0 ? 0 : -25)} dy={18} textAnchor={textAnchor} fill="#c1c1c1" style={{ fontFamily:'IRANYekanBold',fontSize: '10px' }}>
         {` ${value} نفر `}
-      </text> */}
+      </text> 
     </g>
   );
 };

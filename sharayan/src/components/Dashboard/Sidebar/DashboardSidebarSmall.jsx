@@ -1,5 +1,5 @@
 import {useLocation, Link} from "react-router-dom";
-import WhiteLogo from "../../../assets/img/white.png";
+import WhiteLogo from "../../../assets/img/knowtifyWhite.png";
 import CloseWhite from "../../../assets/icon/User/CloseWhite";
 import ButtonMain from "../../General/ButtonMain";
 import {
@@ -9,13 +9,16 @@ import {
     AnalysisIcon,
     CompareIcon,
     PdfIcon,
-    ExcelIcon
+    ExcelIcon,
+    SettingIcon
 } from "../../../assets/icon";
+import Cookies from 'universal-cookie';
 
 const DashboardSidebarSmall = ({setShowModal, props}) => {
     const location = useLocation(); // دریافت مسیر فعلی
 
     const isActive = (path) => location.pathname === path; // بررسی لینک فعال
+    const cookies = new Cookies();
 
     return (
         <>
@@ -126,6 +129,39 @@ const DashboardSidebarSmall = ({setShowModal, props}) => {
                             مقایسه
                         </span>
                     </Link>
+                </li>
+                <li>
+                <Link
+                        to="/dashboard/projectSetting"
+                        className="relative flex items-center my-[10px] pr-6 py-4">
+                        {isActive("/dashboard/projectSetting") && (
+                            <span
+                                className="absolute right-0 top-0 h-full w-[8px] bg-mainColor rounded-l-[20px]"
+                                style={{
+                                content: "''"
+                            }}></span>
+                        )}
+                        <SettingIcon fill="#fff" width="25px" height="25px"/>
+                        <span
+                            className={`text-white font-IRANYekanMedium mr-4 block
+                            `}>
+                            تنظیمات پروژه
+                        </span>
+                    </Link>
+                </li>
+                  <li>
+                {/* <Link
+                        to={"http://chat.knowtify.ir/"+cookies.get('email')}
+                        className="relative flex items-center my-[10px] pr-6 py-4">
+                      
+                        <CompareIcon fill="#fff" width="25px" height="25px"/>
+                        <span
+                            className={`text-white font-IRANYekanMedium mr-4
+                            block
+                            `}>
+                             چت بات
+                        </span>
+                    </Link> */}
                 </li>
             </ul>
             <hr className="border-b border-b-borderGray mb-4"/>

@@ -1,4 +1,4 @@
-import Logo from "../../../assets/icon/User/Logo"
+import Logo from "../../../assets/img/knowtifyWhite.png"
 import Headphones from "../../../assets/icon/User/Headphones";
 import Email from "../../../assets/icon/User/Email";
 import Loc from "../../../assets/icon/User/Loc";
@@ -48,8 +48,8 @@ const Footer = () => {
             </div>
             <div className="mt-8">
                 <div className="flex items-center mb-3">
-                    <Logo color={'#E0E0E0'} width={'83px'} height={'52px'}/>
-                    <p className="text-[20px] text-mainWhite font-IRANYekanExtra mr-[14px]">لوگو</p>
+                    <img src={Logo} alt="" className="w-[120px]"/>
+                    
                 </div>
                 <p className="text-[18px] xs:text-[15px] text-mainWhite font-IRANYekanMedium w-[380px] c550:w-auto text-justify mb-5">لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان گرافیک است، چاپگرها و متون بلکه روزنامه </p>
                 <div className="flex">

@@ -1,17 +1,32 @@
 import { InputWithIcon } from "../../General";
-import { FaBuilding,FaEnvelope,FaMobileAlt,FaLock } from "react-icons/fa";
+import { FaBuilding,FaEnvelope,FaMobileAlt,FaLock,FaUser } from "react-icons/fa";
 import {ButtonMain,MainModal} from "../../../components"
 import { useState } from "react";
 const UserDetail = () =>{
     const [showModal,setShowModal] = useState(false);
+    const [showPasswordModal,setShowPasswordModal] = useState(false);
     const openModal =() =>{
         setShowModal(true)
+    
+    }
+    const openPasswordModal =() =>{
+        setShowPasswordModal(true)
     
     }
     return (
 
         <>
          <div className="grid grid-cols-3 sm:grid-cols-1 gap-4">
+         <div className="col-span-1 mt-2">
+                <InputWithIcon
+                    label="نام و نام خانوادگی"
+                    icon={<FaUser/>}
+                    iconColor="#ced6e3"
+                    type="text"
+                    placeholder="آرمان مسلمی"
+
+                />
+            </div>
             <div className="col-span-1 mt-2">
                 <InputWithIcon
                     label="تغییر آدرس ایمیل"
@@ -42,28 +57,60 @@ const UserDetail = () =>{
                     
                 />
             </div>
-            <div className="col-span-1 mt-2">
-                <InputWithIcon
-                    label="تغییر رمز عبور"
+          
+         </div>
+        <div className="flex items-center justify-end">
+        <div className="w-[135px] sm:w-full h-[40px]  mt-5 sm:mt-9 ml-4">
+                <ButtonMain btFunction={openPasswordModal}>
+                    تغییر رمزعبور
+                </ButtonMain>
+            </div>
+            {
+        showPasswordModal && (
+            <MainModal
+                w={"22%"}
+                title={"تغییر رمزعبور"}
+                setShowModal={setShowPasswordModal}
+                buttonName={null}>
+                <div className="border-t border-t-bgGray mt-2">
+               
+             <div className="text-right mb-2 mt-4">
+             <InputWithIcon
+                    label="رمزعبور جدید"
                     icon={<FaLock/>}
                     iconColor="#ced6e3"
                     type="password"
                     placeholder="12@Nm@09"
                     
                 />
-            </div>
-            <div className="col-span-1 mt-2">
-                <InputWithIcon
-                    label="تکرار رمز عبور"
+             </div>
+        
+           
+              <div className="text-right my-2">
+              <InputWithIcon
+                    label="تکرار رمزعبور جدید"
                     icon={<FaLock/>}
                     iconColor="#ced6e3"
                     type="password"
                     placeholder="12@NM@09"
                     
                 />
-            </div>
-         </div>
-         <div className="w-[135px] sm:w-full h-[40px] mr-auto  mt-5 sm:mt-9">
+              </div>
+           
+
+                    <div className="flex justify-center space-x-4">
+                        <button
+                            onClick={() => setShowPasswordModal(false)}
+                            className="bg-green text-white px-4 py-2 rounded-md font-IRANYekanBold mx-2">
+                            ذخیره
+                        </button>
+
+                    </div>
+                </div>
+            </MainModal>
+        )
+    }
+     <div className="w-[135px] sm:w-full h-[40px]   mt-5 sm:mt-9">
                 <ButtonMain btFunction={openModal}>
                     ذخیره
                 </ButtonMain>
@@ -92,6 +139,7 @@ const UserDetail = () =>{
             </MainModal>
         )
     }
+        </div>
         </>
     )
 }

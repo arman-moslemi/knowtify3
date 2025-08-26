@@ -114,7 +114,7 @@ const ProjectsList = () => {
               <th className="border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-right text-base font-IRANYekanExtra text-secondColor">عنوان پروژه</th>
               <th className="border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-right text-base font-IRANYekanExtra text-secondColor">کلمات کلیدی</th>
               <th className="border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-center text-base font-IRANYekanExtra text-secondColor">عملیات</th>
-              <th className="border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-right text-base font-IRANYekanExtra text-secondColor">دستیار هوشمند</th>
+              <th className="border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-center text-base font-IRANYekanExtra text-secondColor">دستیار هوشمند</th>
 
             </tr>
           </thead>
@@ -130,7 +130,7 @@ const ProjectsList = () => {
                 <td className="px-4 py-[20px] text-right text-sm font-IRANYekanMedium">{row.projectName}</td>
                 <td className="px-4 py-[20px] text-right text-sm font-IRANYekanMedium">{row.keyWord}</td>
                 <td className="px-4 py-[20px] text-center text-sm font-IRANYekanMedium">{row.action}</td>
-                <td className="px-4 py-[20px] text-center text-sm font-IRANYekanMedium">
+                <td className="px-4 py-[20px] text-center text-sm font-IRANYekanMedium flex justify-center">
                 <div
                 className="w-[40px] h-[40px] rounded-full flex items-center justify-center align-middle bg-eyeBg mx-1 hover:cursor-pointer"
                 onClick={() => navigate("/dashboard/chatbotMentions")}

@@ -131,8 +131,8 @@ const ChatbotMentions = () => {
     <div className="min-h-screen h-full flex flex-col lg:h-full items-start bg-gray-100 px-4 py-6">
       <div className="w-[80%] mx-auto lg:w-full">
         <div>
-          <div className="bg-white rounded-3xl shadow-lg p-8 w-full mx-auto" id="chatBack">
-            <div ref={listRef} className="w-full flex-1 overflow-y-auto p-4 space-y-3 h-[350px] min-h-[350px]">
+          <div className="bg-white rounded-3xl shadow-lg p-8 w-full mx-auto min-h-[500px]" id="chatBack">
+            <div ref={listRef} className="w-full flex-1 overflow-y-auto p-4 space-y-3 h-[450px] min-h-[450px]">
               {messages?.map((msg, index) => (
                 <div
                   key={index}

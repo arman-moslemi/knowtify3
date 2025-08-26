@@ -7,8 +7,6 @@ import { IoMdSettings } from "react-icons/io";
 
 const TableMain = ({setId1,tableName,titleRow,chek,list,setShowDetailModal,setShowEditModal,setShowDeleteModal,setShowManagementModal,setId2}) => {
 
-    
-
     let navigate=useNavigate();
 
     return(
@@ -118,7 +116,7 @@ const TableMain = ({setId1,tableName,titleRow,chek,list,setShowDetailModal,setSh
                                   <th className="text-[15px] pl-4 text-right font-IRANYekanBold text-secondColor">{item?.email}</th>
                                   <th><div className="flex pl-[17px] justify-center items-center">
                                       <button onClick={() => navigate('../adminReport')} className="ml-[5px] w-[26px] h-[26px] rounded-full bg-bgButtonBlue flex justify-center items-center"><FaEye size={15} fill="#1D93D2" /></button>
-                                      <button onClick={() => setShowManagementModal(true)} className="ml-[5px] w-[26px] h-[26px] rounded-full bg-bgButtonGreen flex justify-center items-center"><IoMdSettings size={17} fill="#69A79C" /></button>
+                                      <button onClick={(() => {setShowManagementModal(true); setId2(item?.id)})} className="ml-[5px] w-[26px] h-[26px] rounded-full bg-bgButtonGreen flex justify-center items-center"><IoMdSettings size={17} fill="#69A79C" /></button>
                                       <button onClick={(() => {setShowEditModal(true); setId2(item?.id)})} className="ml-[5px] w-[26px] h-[26px] rounded-full bg-bgButtonYellow flex justify-center items-center"><FaPen size={13} fill="#F7BA34" /></button>
                                       <button onClick={(() => {setShowDeleteModal(true); setId2(item?.id)})} className="ml-[5px] w-[26px] h-[26px] rounded-full bg-bgButtonRed flex justify-center items-center"><FaTrash size={13} fill="#FF0012" /></button>
                                       
@@ -129,42 +127,43 @@ const TableMain = ({setId1,tableName,titleRow,chek,list,setShowDetailModal,setSh
                             })
                             :
                             list?.length > 0 && tableName === "adminReport" ?
-                          list?.map((item) => {
+                          list?.map((item,key) => {
+                            const [date, time] = item?.dateTime?.split("T") || ["", ""];
                               return (   
                                   <tr className="h-[56px] w-full border-b-[0.5px] border-filterGray">
-                                  <th className="text-[15px] pl-4 pr-[17px] text-right font-IRANYekanBold text-secondColor">{item?.id}</th>
-                                  <th className="text-[15px] pl-4 text-right font-IRANYekanBold text-secondColor">{item?.username}</th>
-                                  <th className="text-[15px] pl-4 text-right font-IRANYekanBold text-secondColor">{item?.date}</th>
-                                  <th className="text-[15px] pl-4 text-right font-IRANYekanBold text-secondColor">{item?.time}</th>
-                                  <th className="text-[15px] pl-[17px] text-right font-IRANYekanBold text-secondColor">{item?.action}</th>
-                                  
+                                  <th className="text-[15px] pl-4 pr-[17px] text-right font-IRANYekanBold text-secondColor">{key+1}</th>
+                                  <th className="text-[15px] pl-4 text-right font-IRANYekanBold text-secondColor">{item?.admin?.username}</th>
+                                  <th className="text-[15px] pl-4 text-right font-IRANYekanBold text-secondColor">{date}</th>
+                                  <th className="text-[15px] pl-4 text-right font-IRANYekanBold text-secondColor">{time}</th>
+                                  <th className="text-[15px] pl-[17px] text-right font-IRANYekanBold text-secondColor">{item?.description}</th>
                               </tr>
   
                               )
                             })
                             :
                             list?.length > 0 && tableName === "subscriptions" ?
-                          list?.map((item) => {
+                          list?.map((item,key) => {
                               return (   
                                   <tr className="h-[56px] w-full border-b-[0.5px] border-filterGray">
                                   <th className="text-right pl-4 w-[50px] pr-[17px] text-[15px] font-IRANYekanExtra text-secondColor pt-2">
                                    <input className="w-[14px] h-[14px]" type="checkbox" id="title" name="title" value="title1"/>
                                 </th>
-                                <th className="text-[15px] pl-4 text-right font-IRANYekanBold text-secondColor">{item?.id}</th>
+                                <th className="text-[15px] pl-4 text-right font-IRANYekanBold text-secondColor">{key+1}</th>
                                 <th className="text-[15px] pl-4 text-right font-IRANYekanBold text-secondColor">{item?.subscriptionType}</th>
-                                <th className="text-[15px] pl-4 text-right font-IRANYekanBold text-secondColor">{item?.lastModifiedDate}</th>
                                 <th className="text-[15px] pl-4 text-right font-IRANYekanBold text-secondColor">{item?.numberOfUsers}</th>
+                                <th className="text-[15px] pl-4 text-right font-IRANYekanBold text-secondColor"></th>
                                 {item?.subscriptionType === "ویژه" ?
                                 <th><div className="flex pl-[17px] justify-center items-center">
-                                <button onClick={() => navigate('../detailSubscriptionSpecial')} className="ml-[5px] w-[26px] h-[26px] rounded-full bg-bgDarkGray flex justify-center items-center"><FaEye size={15} fill="#2E3F59" /></button>
-                                <button onClick={() => navigate('../editSpecialSubscription')} className="ml-[5px] w-[26px] h-[26px] rounded-full bg-bgButtonYellow flex justify-center items-center"><FaPen size={13} fill="#F7BA34" /></button>
-                                <button onClick={() => setShowDeleteModal(true)} className="ml-[5px] w-[26px] h-[26px] rounded-full bg-bgButtonRed flex justify-center items-center"><FaTrash size={13} fill="#FF0012" /></button>
+                                <button onClick={() => navigate('../detailSubscription',{state:{title: item?.subscriptionType}})} className="ml-[5px] w-[26px] h-[26px] rounded-full bg-bgDarkGray flex justify-center items-center"><FaEye size={15} fill="#2E3F59" /></button>
+                                {/* <button onClick={() => navigate('../editSpecialSubscription')} className="ml-[5px] w-[26px] h-[26px] rounded-full bg-bgButtonYellow flex justify-center items-center"><FaPen size={13} fill="#F7BA34" /></button> */}
+                                <button onClick={() => navigate('../detailSubscriptionSpecial')} className="ml-[5px] w-[26px] h-[26px] rounded-full bg-bgButtonYellow flex justify-center items-center"><FaPen size={13} fill="#F7BA34" /></button>
+                                {/* <button onClick={() => setShowDeleteModal(true)} className="ml-[5px] w-[26px] h-[26px] rounded-full bg-bgButtonRed flex justify-center items-center"><FaTrash size={13} fill="#FF0012" /></button> */}
                                 </div></th>
                                 :
                                 <th><div className="flex pl-[17px] justify-center items-center">
                                 <button onClick={() => navigate('../detailSubscription',{state:{title: item?.subscriptionType}})} className="ml-[5px] w-[26px] h-[26px] rounded-full bg-bgDarkGray flex justify-center items-center"><FaEye size={15} fill="#2E3F59" /></button>
                                 <button onClick={() => navigate('../editSubscription',{state:{title: item?.subscriptionType}})} className="ml-[5px] w-[26px] h-[26px] rounded-full bg-bgButtonYellow flex justify-center items-center"><FaPen size={13} fill="#F7BA34" /></button>
-                                <button onClick={() => setShowDeleteModal(true)} className="ml-[5px] w-[26px] h-[26px] rounded-full bg-bgButtonRed flex justify-center items-center"><FaTrash size={13} fill="#FF0012" /></button>  
+                                 
                                 </div></th>
                                 }
                                 
@@ -175,20 +174,20 @@ const TableMain = ({setId1,tableName,titleRow,chek,list,setShowDetailModal,setSh
                             })
                             :
                             list?.length > 0 && tableName === "subscriptionsDetail" ?
-                          list?.map((item) => {
+                          list?.map((item,key) => {
                               return (   
                                   <tr className="h-[56px] w-full border-b-[0.5px] border-filterGray">
                                     <th className="text-right pl-4 w-[50px] pr-[17px] text-[15px] font-IRANYekanExtra text-secondColor pt-2">
                                      <input className="w-[14px] h-[14px]" type="checkbox" id="title" name="title" value="title1"/>
                                   </th>
-                                  <th className="text-[15px] pl-4 text-right font-IRANYekanBold text-secondColor">{item?.id}</th>
-                                  <th className="text-[15px] pl-4 text-right font-IRANYekanBold text-secondColor">{item?.name}</th>
-                                  <th className="text-[15px] pl-4 text-right font-IRANYekanBold text-secondColor">{item?.subscriptionPurchaseDate}</th>
-                                  <th className="text-[15px] pl-4 text-right font-IRANYekanBold text-secondColor">{item?.SubscriptionPeriod}</th>
-                                  <th className="text-[15px] pl-4 text-right font-IRANYekanBold text-secondColor">{item?.remainingTime}</th>
+                                  <th className="text-[15px] pl-4 text-right font-IRANYekanBold text-secondColor">{key+1}</th>
+                                  <th className="text-[15px] pl-4 text-right font-IRANYekanBold text-secondColor">{item?.fullName}</th>
+                                  <th className="text-[15px] pl-4 text-right font-IRANYekanBold text-secondColor">{item?.creationTime}</th>
+                                  <th className="text-[15px] pl-4 text-right font-IRANYekanBold text-secondColor">{item?.email}</th>
+                                  <th className="text-[15px] pl-4 text-right font-IRANYekanBold text-secondColor">{item?.leftDays} روز</th>
                                   <th><div className="flex pl-[17px] justify-center items-center">
-                                <button onClick={() => setShowEditModal(true)} className="ml-[5px] w-[26px] h-[26px] rounded-full bg-bgButtonYellow flex justify-center items-center"><FaPen size={13} fill="#F7BA34" /></button>
-                                <button onClick={() => setShowDeleteModal(true)} className="ml-[5px] w-[26px] h-[26px] rounded-full bg-bgButtonRed flex justify-center items-center"><FaTrash size={13} fill="#FF0012" /></button>
+                                <button onClick={(() => {setShowEditModal(true); setId2(item?.id)})} className="ml-[5px] w-[26px] h-[26px] rounded-full bg-bgButtonYellow flex justify-center items-center"><FaPen size={13} fill="#F7BA34" /></button>
+                                <button onClick={(() => {setShowDeleteModal(true); setId2(item?.id)})} className="ml-[5px] w-[26px] h-[26px] rounded-full bg-bgButtonRed flex justify-center items-center"><FaTrash size={13} fill="#FF0012" /></button>
                                 </div></th>
                                   
                               </tr>
@@ -221,7 +220,7 @@ const TableMain = ({setId1,tableName,titleRow,chek,list,setShowDetailModal,setSh
                                   }
                                   <th><div className="flex pl-[17px] justify-center items-center">
                                   <button onClick={() => navigate('../specialSubscriptionRequestInfo')} className="ml-[5px] w-[26px] h-[26px] rounded-full bg-bgDarkGray flex justify-center items-center"><FaEye size={15} fill="#2E3F59" /></button>
-                                <button onClick={() => setShowDeleteModal(true)} className="ml-[5px] w-[26px] h-[26px] rounded-full bg-bgButtonRed flex justify-center items-center"><FaTrash size={13} fill="#FF0012" /></button>
+                                <button onClick={(() => {setShowDeleteModal(true); setId2(item?.id)})} className="ml-[5px] w-[26px] h-[26px] rounded-full bg-bgButtonRed flex justify-center items-center"><FaTrash size={13} fill="#FF0012" /></button>
                                 </div></th>
                                   
                               </tr>

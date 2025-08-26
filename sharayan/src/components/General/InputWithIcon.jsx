@@ -7,7 +7,9 @@ const InputWithIcon = ({
     icon,
     placeholder,
     onChange,
+    onBlur,  // ✅ Add
     value,
+    name,    // ✅ Add
     type = "text",
     h,
     width = "100%",
@@ -51,10 +53,12 @@ const InputWithIcon = ({
 
              
                 <input
+                    name={name}  // ✅ Add this
                     type={inputType}
                     placeholder={placeholder}
                     value={value}
                     onChange={onChange}
+                    onBlur={onBlur} // ✅ Pass blur for Formik validation
                     className="border-none outline-none font-IRANYekanNormal text-sm w-full"
                 />
 
@@ -102,6 +106,8 @@ InputWithIcon.propTypes = {
     errorIcon: PropTypes.string,
     error: PropTypes.string, // پیام خطا
     helperText: PropTypes.string, // متن کمکی
+    name: PropTypes.string, // ✅
+    onBlur: PropTypes.func, // ✅
 };
 
 export default InputWithIcon;

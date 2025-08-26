@@ -6,7 +6,10 @@ import SelectBoxIcon from '../../../assets/icon/User/SelectBoxIcon'
 import {MainModal, SystemUsersEditModal} from '../../../components'
 import { useSelector } from "react-redux";
 import { useDispatch } from "react-redux";
-import { fetchUsers, selectAllUsers, selectUserById, userDelete, userUpdate } from "../../../reducers/mainAdminReducers/usersSlice";
+import { useRef } from "react";
+import { Link, useNavigate } from 'react-router-dom';
+import Cookies from 'universal-cookie';
+import { fetchUsers, selectAllUsers, selectUserById,deleteApiUser, updateApiUser } from "../../../reducers/mainAdminReducers/usersSlice";
 
 
 
@@ -77,6 +80,8 @@ const list = [
 const SystemUsers = () =>{
 
   const [id1, setId1] = useState(0);
+  const formSubmitRef = useRef(null);
+  let navigate = useNavigate();
 
   const users = useSelector(selectAllUsers);
   const user = useSelector((state)=> selectUserById(state,id1));
@@ -119,17 +124,25 @@ const SystemUsers = () =>{
 
     const handleSubmitForm = () => {
       if (initialValues.fullName && initialValues.company && initialValues.phoneNumber && initialValues.email) {
-        dispatch(userUpdate({id: id1, fullName:initialValues.fullName,
-          company:initialValues.company,phoneNumber:initialValues.phoneNumber,email:initialValues.email}))
+        dispatch(updateApiUser({ id: id1,user: {id: id1, fullName:initialValues.fullName,
+          company:initialValues.company,phoneNumber:initialValues.phoneNumber,email:initialValues.email}}))
       }
       setShowEditModal(false);
+      dispatch(fetchUsers());
     }
     const handleDelete = () => {
       if (user) {
-        dispatch(userDelete({id: id1}))
+        dispatch(deleteApiUser(user.id))
       }
       setShowDeleteModal(false);
+      
     }
+    // const handleDelete = () => {
+    //     if (admin) {
+    //       dispatch(deleteApiAdmin(admin.id))
+    //     }
+    //     setShowDeleteModal(false);
+    //   }
 
 
 
@@ -154,8 +167,18 @@ const SystemUsers = () =>{
         });}
     }
 
+    const auth = async () => {
+    const cookies = new Cookies();
+    var token = cookies.get('token');
+    if (!token) {
+       navigate("/loginAdmin"); 
+    } else {
+      dispatch(fetchUsers(sortByTime));
+    }
+  };
+
     useEffect(() => {
-  dispatch(fetchUsers(sortByTime));
+     auth()
 }, [sortByTime, dispatch]);
 
      useEffect(() => {
@@ -191,10 +214,36 @@ const SystemUsers = () =>{
                 </div>
 
             </div>
-
+            {showDeleteModal ? <MainModal w={'22%'} title={'حذف کاربر'} buttonName={'حذف'} setShowModal={setShowDeleteModal} modalFunction={handleDelete} ><div className="flex justify-center items-center pt-[20px] pb-[28px]"><p className="font-IRANYekanBold text-[15px] text-secondColor">آیا از حذف ادمین انتخاب شده مطمئن هستید؟</p></div></MainModal> : null}
             {showDetailModal ? <MainModal w={'22%'} title={'x'} buttonName={'x'} setShowModal={setShowDetailModal} modalFunction={detailModalFunction}><p>slm</p></MainModal> : null} 
-            {showEditModal ? <MainModal w={'40%'} title={'ویرایش کاربر'} buttonName={'ویرایش'} setShowModal={setShowEditModal} modalFunction={handleSubmitForm} ><SystemUsersEditModal initialValues={initialValues} setInitialValues={setInitialValues}/></MainModal> : null}
-            {showDeleteModal ? <MainModal w={'22%'}  title={'حذف کاربر'} buttonName={'حذف'} setShowModal={setShowDeleteModal} modalFunction={handleDelete} ><div className="flex justify-center items-center pt-[20px] pb-[28px]"><p className="font-IRANYekanBold text-[15px] text-secondColor">آیا از حذف کاربر انتخاب شده مطمئن هستید؟</p></div></MainModal> : null}
+            {showEditModal ? <MainModal
+          w={"40%"}
+          title={"ویرایش کاربر"}
+          buttonName={"ویرایش"}
+          setShowModal={setShowEditModal}
+          modalFunction={() => {
+            if (formSubmitRef.current) {
+              formSubmitRef.current(); // triggers Formik handleSubmit
+            }
+          }}
+        >
+          <SystemUsersEditModal
+            initialValues={initialValues}
+            setInitialValues={setInitialValues}
+            submitRef={formSubmitRef}
+            onSubmit={(values) => {
+  dispatch(updateApiUser({ id: id1, user: { id: id1, ...values } }))
+    .unwrap()
+    .then(() => {
+      dispatch(fetchUsers());
+      setShowEditModal(false);
+    })
+    .catch((err) => {
+      console.error("Update failed:", err);
+    });
+}}
+          />
+        </MainModal> : null}
             {showWarningModal ? <MainModal w={'22%'} title={'هشدار'} setShowModal={setShowWarningModal} modalFunction={warningModalFunction} ><div className="flex justify-center items-center pt-[20px] pb-[28px]"><p className="font-IRANYekanBold text-[15px] text-secondColor">ابتدا حداقل یک کاربر را انتخاب کنید</p></div></MainModal> : null}
         </div>
     )

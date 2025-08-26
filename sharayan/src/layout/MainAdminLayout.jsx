@@ -18,7 +18,7 @@ const MainAdminLayout = () => {
 
       {/* Layout */}
       <div
-        className="relative xl:hidden h-screen bg-[#f1f1f3] grid"
+        className="relative xl:hidden h-full min-h-screen bg-[#f1f1f3] grid"
         style={{
           gridTemplateColumns: `${isSidebarOpen ? "240px" : "100px"} 1fr`, // دو ستون: اول سایدبار، دوم محتوا
         }}

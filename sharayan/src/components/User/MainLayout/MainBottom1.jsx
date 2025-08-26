@@ -11,7 +11,7 @@ const MainBottom1 = () => {
         <div className="w-full">
             <div className="flex items-end c550:flex-col w-full mb-[10px]">
                 <div className="w-full flex justify-center c550:justify-start pr-[92px] c550:pr-0 pb-[25px]">
-                    <p className="font-IRANYekanExtra text-[32px] xs:text-[28px] ">چرا پلتفرم ...</p>
+                    <p className="font-IRANYekanExtra text-[32px] xs:text-[28px] ">چرا نوتیفای؟</p>
                 </div>
                 <div className="flex">
                     <div className="w-[43px] h-[43px] ml-[6px]"><ButtonMain><div className="flex justify-center"><Right/></div></ButtonMain></div>

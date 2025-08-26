@@ -3,9 +3,12 @@ import { Main } from './components';
 
 function App() {
   return (
-    <div>
+   <>
+
+   <div>
       <Main/>
   </div>
+   </>
   );
 }
 

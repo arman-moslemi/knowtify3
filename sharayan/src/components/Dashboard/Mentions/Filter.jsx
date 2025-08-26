@@ -6,6 +6,7 @@ import { InputWithIcon } from "../../General";
 import SourcBox from "./SourceBox";
 import EmotionBox from "./EmotionBox";
 import InfluenceBox from "./InfluenceBox";
+import ButtonMain from "../../General/ButtonMain";
 const Filter = ({ onToggleFilter, props }) => {
   const [isTextVisible, setIsTextVisible] = useState(true); // وضعیت برای نمایش یا مخفی کردن متن "فیلترها"
   const [isTimeDropdownOpen, setIsTimeDropdownOpen] = useState(false); // وضعیت برای باز و بسته کردن dropdown لیست
@@ -122,6 +123,14 @@ const toggleLocationDropDown = () =>{
             </span>
           )}
         </div>
+      <div className="flex items-center">
+      <div className=" h-[40px] ml-3">
+        <ButtonMain color="white">
+          <p className="text-mainColor">
+          حذف فیلترها 
+          </p>
+        </ButtonMain>
+        </div>
         {isTextVisible ? (
           <div className="bg-white b1115:hidden"  onClick={toggleTextVisibility}>
             <div className="hover:cursor-pointer">
@@ -133,6 +142,7 @@ const toggleLocationDropDown = () =>{
             <FaChevronLeft fill="#ffc727" className="transform rotate-180" />
           </div>
         )}
+      </div>
       </div>
 
       {/* بازه زمانی */}
@@ -220,7 +230,7 @@ const toggleLocationDropDown = () =>{
      )}
      </div>
      <div className="b1115:flex b1115:justify-start b1115:items-center">
-      <div className={`flex items-center b1115:ml-4 b1115:justify-start${isTextVisible ? "justify-between" : "justify-center"}  ${isTextVisible ? "mt-12" : "my-5"} mb-5 b1115:my-3`}>
+      <div className={`flex items-center b1115:ml-4 b1115:justify-start ${isTextVisible ? "justify-between" : "justify-center"}  ${isTextVisible ? "mt-12" : "my-5"} mb-5 b1115:my-3`}>
         <div className="flex items-center">
           <EmotionIcon fill={isTextVisible ? "#c1c1c1" : "#FFC727"} />
           {isTextVisible && (

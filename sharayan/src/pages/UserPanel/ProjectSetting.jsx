@@ -1,18 +1,107 @@
+import {ProjectName, ProjectKeyword, ProjectIncludeKeyword, ProjectExcludeKeyword, ProjectSelectSource} from "../../components/Dashboard";
+import {useEffect, useState} from "react";
+import {useLocation} from "react-router-dom";
+import {axiosReq} from "../../commons/axiosReq";
+import {ButtonMain} from "../../components";
+// ✅ Inline ButtonMain component so it supports onClick
 
-import { ProjectName,ProjectKeyword,ProjectIncludeKeyword,ProjectExcludeKeyword,ProjectSelectSource } from "../../components/Dashboard";
-const ProjectSetting = () =>{
+const ProjectSetting = () => {
+    const location = useLocation();
+    const alertId = location
+        ?.state
+            ?.id;
 
-    return(
-        <>
+    const [alertData,
+        setAlertData] = useState(null);
+    const [updateData,
+        setUpdateData] = useState({
+        name: "",
+        description: "",
+        "required-key-words": [],
+        "included-key-words": [],
+        "excluded-key-words": [],
+        languages: []
+    });
+
+    const fetchAlertById = async() => {
+        try {
+            const res = await axiosReq(`alert/${alertId}`, "get");
+            if (res
+                ?.status === 200) {
+                setAlertData(res.data);
+                setUpdateData(res.data); // Initialize update data with fetched values
+            } else {
+                console.warn("Unexpected API structure:", res);
+            }
+        } catch (err) {
+            console.error("Error fetching alert by ID:", err);
+        }
+    };
+
+    const handleUpdate = async() => {
+        try {
+            const res = await axiosReq(`alert/${alertId}`, "put", updateData);
+            if (res
+                ?.status === 200) {
+                alert("با موفقیت به‌روزرسانی شد!");
+                fetchAlertById(); // refresh the data after update
+            } else {
+                console.warn("Update failed:", res);
+            }
+        } catch (err) {
+            console.error("Error updating alert:", err);
+        }
+    };
+
+    useEffect(() => {
+        if (alertId) {
+            fetchAlertById();
+        }
+    }, [alertId]);
+
+    return (
         <div className="w-[60%] xl:w-[98%] mx-auto">
-            <ProjectName/>
-            <ProjectKeyword/>
-            <ProjectIncludeKeyword/>
-            <ProjectExcludeKeyword/>
-            <ProjectSelectSource/>
+            <div className="w-[120px] mr-auto mb-4 h-[40px]">
+                <ButtonMain onClick={handleUpdate}>
+                  <div className="flex items-center justify-center">
+                    
+                  <svg
+                        width="24px"
+                        height="24px"
+                        viewBox="0 0 1024 1024"
+                        class="icon"
+                        xmlns="http://www.w3.org/2000/svg"><path
+                        fill="#fff"
+                        d="M771.776 794.88A384 384 0 01128 512h64a320 320 0 00555.712 216.448H654.72a32 32 0 110-64h149.056a32 32 0 0132 32v148.928a32 32 0 11-64 0v-50.56zM276.288 295.616h92.992a32 32 0 010 64H220.16a32 32 0 01-32-32V178.56a32 32 0 0164 0v50.56A384 384 0 01896.128 512h-64a320 320 0 00-555.776-216.384z"/></svg>
+                    <p className="mr-1">به روزرسانی</p>
+                  </div>
+                </ButtonMain>
+            </div>
+
+            {alertData && ( <> 
+            <ProjectName updateData={updateData} setUpdateData={setUpdateData}/>
+             < ProjectKeyword updateData = {
+                updateData
+            }
+            setUpdateData = {
+                setUpdateData
+            } />
+             <ProjectIncludeKeyword updateData={updateData} setUpdateData={setUpdateData}/> 
+             < ProjectExcludeKeyword updateData = {
+                updateData
+            }
+            alertData={alertData}
+            setAlertData={setAlertData}
+            setUpdateData = {
+                setUpdateData
+            } /> 
+            
+            {/* <ProjectSelectSource updateData={updateData} setUpdateData={setUpdateData}/> */}
+            
+             </>
+      )}
         </div>
-        </>
-    )
-}
+    );
+};
 
 export default ProjectSetting;

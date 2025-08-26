@@ -1,36 +1,84 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Filter } from "../../components/Dashboard";
-import { AllMentions } from "../../components";
+import { AllMentions, ButtonMain } from "../../components";
+import { useLocation, Link } from "react-router-dom";
+import Cookies from "universal-cookie";
+import Gif from "../../assets/img/robot.gif";
+
 const Mentions = () => {
-  const [filterOpen, setFilterOpen] = useState(true); // وضعیت برای باز و بسته کردن فیلتر
- 
-  // تابع برای تغییر وضعیت filterOpen
+  const [filterOpen, setFilterOpen] = useState(true);
+  const [loading, setLoading] = useState(true); // وضعیت لودینگ
+  const { state } = useLocation();
+
+  const cookies = new Cookies();
+
+  // شبیه‌سازی لود شدن دیتا
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 2500); // بعد از ۲.۵ ثانیه لودینگ تمام میشه
+    return () => clearTimeout(timer);
+  }, []);
+
   const toggleFilter = () => {
     setFilterOpen((prev) => !prev);
   };
 
+  if (loading) {
+    return (
+      <div className="w-full h-screen flex items-center justify-center bg-white">
+        <div className="text-center">
+          <p className="text-lg font-IRANYekanExtra text-secondColor mb-4">
+            ⏳ در حال استخراج اطلاعات، لطفا صبور باشید...
+          </p>
+          <p className="text-sm text-gray-500 font-IRANYekanBold">
+            پس از آماده شدن اطلاعات به شما اطلاع می‌دهیم.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <>
-    <div
-      className={`px-[20px] md:px-3 mt-4 grid ${filterOpen ? "grid-cols-7" : "grid-cols-12"} gap-4 b1115:flex b1115:flex-col-reverse`} // تنظیم گرید
-    >
       <div
-        className={` bg-white rounded-xl transition-all duration-300 p-[20px]  ${
-          filterOpen ? "col-span-5" : "col-span-11"
-        }`}
+        className={`px-[20px] md:px-3 mt-4 grid ${
+          filterOpen ? "grid-cols-7" : "grid-cols-12"
+        } gap-4 b1115:flex b1115:flex-col-reverse`}
       >
-      <AllMentions />
+        <div
+          className={`transition-all duration-300 ${
+            filterOpen ? "col-span-5" : "col-span-11"
+          }`}
+        >
+          <div className="bg-lightYellow border-r-[5px] mb-4 items-center border-mainColor rounded-xl w-full px-[15px] h-[70px] flex flex-wrap justify-between">
+            <div className="flex items-center w-[80%]">
+              <img src={Gif} alt="" className="w-[60px]" />
+              <p className="font-IRANYekanBold text-[14px] text-secondColor">
+                دستیار هوشمند ما اینجاست تا خلاصه پیام‌ها را راحت و سریع به شما
+                نمایش بدهد!
+              </p>
+            </div>
+            <div className="w-[90px] h-[40px]">
+              <ButtonMain>
+                <Link to={"/dashboard/chatbotMentions"}>شروع !</Link>
+              </ButtonMain>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-xl p-[20px]">
+            <AllMentions />
+          </div>
+        </div>
+
+        <div
+          className={`bg-white rounded-xl transition-all duration-300 ${
+            filterOpen ? "col-span-2" : "col-span-1"
+          }`}
+        >
+          <Filter onToggleFilter={toggleFilter} />
+        </div>
       </div>
-      <div
-        className={` bg-white rounded-xl transition-all duration-300 ${
-          filterOpen ? "col-span-2" : "col-span-1"
-        }`}
-      >
-        {/* فیلتر */}
-        <Filter onToggleFilter={toggleFilter} />
-      </div>
-    </div>
-    
     </>
   );
 };

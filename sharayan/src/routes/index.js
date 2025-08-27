@@ -137,7 +137,8 @@ export const router =createBrowserRouter([
             { path:'compare',element :<Compare/>},
       
             { path:'comments/:id',element :<Comments/>},
-            { path:'chatbotMentions',element :<ChatbotMentions/>}
+            { path:'chatbotMentions',element :<ChatbotMentions/>},
+            { path:'chatbotMentions/:sessionId',element :<ChatbotMentions/>}
         ]
     },
     {

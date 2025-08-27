@@ -7,6 +7,7 @@ import {
   CompareGender,
   CompareAge,
   CompareWriter,
+  SourceBox,
 } from "../../components/Dashboard";
 // import CompareAge2 from "../../components/Dashboard/Compare/CompareAge2";
 // import CompareEmotions2 from "../../components/Dashboard/Compare/CompareEmotions2";
@@ -166,14 +167,10 @@ const isSecondaryProject = typeof isSecondaryProjectProp === "boolean"
               <CompareMentions />
             </div>
           </div>
+        
           <div className="bg-white rounded-xl p-[20px] my-[10px]">
             <div className="border border-midGray rounded-md">
-              <CompareGender />
-            </div>
-          </div>
-          <div className="bg-white rounded-xl p-[20px] my-[10px]">
-            <div className="border border-midGray rounded-md">
-              <CompareAge />
+              <SourceBox />
             </div>
           </div>
           <div className="bg-white rounded-xl p-[20px] my-[10px]">
@@ -255,14 +252,10 @@ const isSecondaryProject = typeof isSecondaryProjectProp === "boolean"
       </div>
       <div className="bg-white rounded-xl p-[20px] my-[10px]">
         <div className="border border-midGray rounded-md">
-          <CompareGender />
+          <SourceBox />
         </div>
       </div>
-      <div className="bg-white rounded-xl p-[20px] my-[10px]">
-        <div className="border border-midGray rounded-md">
-          <CompareAge />
-        </div>
-      </div>
+     
       <div className="bg-white rounded-xl p-[20px] my-[10px]">
         <div className="border border-midGray rounded-md">
           <CompareWriter />

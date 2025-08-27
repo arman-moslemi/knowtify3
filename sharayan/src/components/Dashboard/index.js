@@ -14,7 +14,7 @@ export {default as UserPayement} from "./UserSetting/UserPayments";
 export {default as Emotions} from "./Analysis/Emotions";
 export {default as Mentions} from "./Analysis/Mentions";
 export {default as TagsBox} from "./Analysis/TagsBox";
-export {default as GenderBox} from "./Analysis/GenderBox";
+export {default as SourceBox} from "./Analysis/SourceBox";
 export {default as AgeBox} from "./Analysis/AgeBox";
 export {default as Countries} from "./Analysis/Countries";
 export {default as City} from "./Analysis/City";

@@ -5,10 +5,10 @@ import React, { useState } from 'react';
 import { PieChart, Pie, Sector, ResponsiveContainer } from 'recharts';
 
 const data = [
-  { name: 'زن', value: 100,fill: '#11b36d' },
-  { name: 'مرد', value: 200,fill: '#ef7414' },
-  { name: 'سازمان', value: 700,fill: '#ffc727' },
-  { name: 'نامشخص', value: 50,fill: '#794387' },
+  { name: 'تلگرام', value: 100,fill: '#00aced' },
+  { name: 'اینستاگرام', value: 200,fill: '#dd4b39' },
+  { name: 'توئیتر', value: 300,fill: '#000' },
+ 
 ];
 
 const renderActiveShape = (props) => {
@@ -68,7 +68,7 @@ const renderActiveShape = (props) => {
     </g>
   );
 };
-const GenderBox = () => {
+const SourceBox = () => {
     const [activeIndex, setActiveIndex] = useState(2);
 
     const onPieEnter = (_, index) => {
@@ -95,7 +95,7 @@ const GenderBox = () => {
         <div className="flex items-center">
           <JenderIcon fill="#c1c1c1" />
           <span className="font-IRANYekanExtra text-[15px] text-secondColor mr-2">
-            جنسیت
+            منابع
           </span>
         </div>
         <div className="flex items-center">
@@ -160,29 +160,24 @@ const GenderBox = () => {
       <div className="grid grid-cols-2 mt-[20px] px-[10px]">
       
          <div className="col-span-1 flex items-center my-1">
-          <div className="w-[13px] h-[13px] bg-[#11b36d] rounded-full ml-1">
+          <div className="w-[13px] h-[13px] bg-[#00aced] rounded-full ml-1">
 
           </div>
-          <span className="font-IRANYekanBold text-[#11b36d]">زن</span>
+          <span className="font-IRANYekanBold text-[#00aced]">تلگرام</span>
          </div>
          <div className="col-span-1 flex items-center my-1">
-          <div className="w-[13px] h-[13px] bg-[#ef7414] rounded-full ml-1">
+          <div className="w-[13px] h-[13px] bg-[#dd4b39] rounded-full ml-1">
 
           </div>
-          <span className="font-IRANYekanBold text-[#ef7414]">مرد</span>
+          <span className="font-IRANYekanBold text-[#dd4b39]">اینستاگرام</span>
          </div>
          <div className="col-span-1 flex items-center my-1">
-          <div className="w-[13px] h-[13px] bg-[#ffc727] rounded-full ml-1">
+          <div className="w-[13px] h-[13px] bg-[#000] rounded-full ml-1">
 
           </div>
-          <span className="font-IRANYekanBold text-[#ffc727]">سازمان</span>
+          <span className="font-IRANYekanBold text-[#000]">توئیتر</span>
          </div>
-         <div className="col-span-1 flex items-center my-1">
-          <div className="w-[13px] h-[13px] bg-[#794387] rounded-full ml-1">
-
-          </div>
-          <span className="font-IRANYekanBold text-[#794387]">نامشخص</span>
-         </div>
+        
         
       </div>
       <div style={{ height: '350px', width: '100%',fontFamily:'IRANYekan',marginTop:'-8%' }}>
@@ -206,4 +201,4 @@ const GenderBox = () => {
   );
 };
 
-export default GenderBox;
+export default SourceBox;

@@ -4,6 +4,7 @@ import { AllMentions, ButtonMain } from "../../components";
 import { useLocation, Link } from "react-router-dom";
 import Cookies from "universal-cookie";
 import Gif from "../../assets/img/robot.gif";
+import { axiosReq } from "../../commons/axiosReq";
 
 const Mentions = () => {
   const [filterOpen, setFilterOpen] = useState(true);
@@ -23,6 +24,57 @@ const Mentions = () => {
   const toggleFilter = () => {
     setFilterOpen((prev) => !prev);
   };
+  const [count, setCount] = useState();
+  const [page, setPage] = useState(1);
+  const [row, setRow] = useState(10);
+  const [data, setData] = useState([]);
+
+  const getMentions = async () => {
+    try {
+      console.log(state)
+      const cookies = new Cookies();
+      // const response = await axiosReq("mention/" + state?.project?.id + "/340", "get");
+      const response = await axiosReq("mention/" + state?.project?.id + "/340", "get");
+      console.log(response)
+
+      if (response?.status === 200 || response?.status === 204) {
+        var ss = [];
+        ss.push(response.data)
+        setData(ss);
+      }
+
+    } catch (error) {
+      console.error("Error fetching user data:", error);
+    }
+  };
+  useEffect(() => {
+    getMentions();
+  }, []);
+  // const getFilters = async () => {
+  //   try {
+
+
+  //     const response3 = await axiosReq("Experts/GetRequestStatuses", "get");
+
+  //     if (response3?.status === 200 || response3?.status === 204) {
+  //       var sta = []
+  //       response3.data?.map((item, index) => {
+  //         sta.push({
+  //           id: item.userInsuranceStatusId,
+  //           name: item.statusDescription,
+  //         })
+  //       })
+  //       // setStatues(sta);
+  //     }
+
+  //   } catch (error) {
+  //     console.error("Error fetching user data:", error);
+  //   }
+  // };
+  // useEffect(() => {
+  //   getFilters();
+  // }, []);
+
 
   if (loading) {
     return (
@@ -42,14 +94,12 @@ const Mentions = () => {
   return (
     <>
       <div
-        className={`px-[20px] md:px-3 mt-4 grid ${
-          filterOpen ? "grid-cols-7" : "grid-cols-12"
-        } gap-4 b1115:flex b1115:flex-col-reverse`}
+        className={`px-[20px] md:px-3 mt-4 grid ${filterOpen ? "grid-cols-7" : "grid-cols-12"
+          } gap-4 b1115:flex b1115:flex-col-reverse`}
       >
         <div
-          className={`transition-all duration-300 ${
-            filterOpen ? "col-span-5" : "col-span-11"
-          }`}
+          className={`transition-all duration-300 ${filterOpen ? "col-span-5" : "col-span-11"
+            }`}
         >
           <div className="bg-lightYellow border-r-[5px] mb-4 items-center border-mainColor rounded-xl w-full px-[15px] h-[70px] flex flex-wrap justify-between">
             <div className="flex items-center w-[80%]">
@@ -67,14 +117,13 @@ const Mentions = () => {
           </div>
 
           <div className="bg-white rounded-xl p-[20px]">
-            <AllMentions />
+            <AllMentions data={data} />
           </div>
         </div>
 
         <div
-          className={`bg-white rounded-xl transition-all duration-300 ${
-            filterOpen ? "col-span-2" : "col-span-1"
-          }`}
+          className={`bg-white rounded-xl transition-all duration-300 ${filterOpen ? "col-span-2" : "col-span-1"
+            }`}
         >
           <Filter onToggleFilter={toggleFilter} />
         </div>

@@ -48,24 +48,6 @@ const SourceBox = () =>{
                     type="checkbox"
                     id="checkbox1"
                      checked="false"
-                    className="ml-2 h-5 w-5 text-black border-midGray rounded focus:ring-2 focus:ring-blue-500"
-                />
-                <label htmlFor="checkbox1" className="flex items-center">
-                    <YoutubeIcon/>
-                    <span className="text-midGray mr-2 font-IRANYekanNormal text-sm">
-                        (12)
-                    </span>
-                </label>
-            </div>
-            </div>
-        </div>
-        <div className="grid grid-cols-2 gap-3 mt-4 b1115:mt-0 b1115:mb-1">
-            <div className="col-span-1 flex items-center">
-            <div className="flex items-center space-x-2">
-                <input
-                    type="checkbox"
-                    id="checkbox1"
-                     checked="false"
                     className="ml-2 h-5 w-5 text-black border-[#c1c1c1] rounded focus:ring-2 focus:ring-blue-500"
                 />
                 <label htmlFor="checkbox1" className="flex items-center">
@@ -76,7 +58,26 @@ const SourceBox = () =>{
                 </label>
             </div>
             </div>
-            <div className="col-span-1 flex items-center">
+            {/* <div className="col-span-1 flex items-center">
+            <div className="flex items-center space-x-2">
+                <input
+                    type="checkbox"
+                    id="checkbox1"
+                     checked="false"
+                    className="ml-2 h-5 w-5 text-black border-midGray rounded focus:ring-2 focus:ring-blue-500"
+                />
+                <label htmlFor="checkbox1" className="flex items-center">
+                    <YoutubeIcon/>
+                    <span className="text-midGray mr-2 font-IRANYekanNormal text-sm">
+                        (12)
+                    </span>
+                </label>
+            </div>
+            </div> */}
+        </div>
+        <div className="grid grid-cols-2 gap-3 mt-4 b1115:mt-0 b1115:mb-1">
+          
+            {/* <div className="col-span-1 flex items-center">
             <div className="flex items-center space-x-2">
                 <input
                     type="checkbox"
@@ -91,7 +92,7 @@ const SourceBox = () =>{
                     </span> 
                 </label>
             </div>
-            </div>
+            </div> */}
            
         </div>
         </div>

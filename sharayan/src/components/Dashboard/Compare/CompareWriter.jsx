@@ -19,35 +19,35 @@ const CompareWriter = ({props}) => {
               listNumber: "1",
               writerName: "خبرگزاری تسنیم",
               socialIcon: <WebIcon/>,
-              gender: "سازمان",
+             // gender: "سازمان",
               mention: "91",
               influence: "5.7"
           }, {
               listNumber: "2",
               writerName: "مشرق نیوز",
               socialIcon: <WebIcon/>,
-              gender: "سازمان",
+             // gender: "سازمان",
               mention: "76",
               influence: "5.1"
           }, {
               listNumber: "3",
               writerName: "حسنا رفیعی",
               socialIcon: <Twitter/>,
-              gender: "زن",
+             // gender: "زن",
               mention: "36",
               influence: "3.6"
           }, {
               listNumber: "4",
               writerName: "milad.Alavi",
               socialIcon: <Instagram/>,
-              gender: "مرد",
+            //  gender: "مرد",
               mention: "14",
               influence: "2.9"
           }, {
               listNumber: "5",
               writerName: "روزبه قادری",
               socialIcon: <Twitter/>,
-              gender: "مرد",
+             // gender: "مرد",
               mention: "5",
               influence: "2.9"
           },
@@ -55,35 +55,35 @@ const CompareWriter = ({props}) => {
               listNumber: "6",
               writerName: "علی طالبزاده",
               socialIcon: <Telegram/>,
-              gender: "مرد",
+              //gender: "مرد",
               mention: "14",
               influence: "8.7"
           }, {
               listNumber: "7",
               writerName: "HomaA",
               socialIcon: <Instagram/>,
-              gender: "زن",
+            //  gender: "زن",
               mention: "21",
               influence: "5.3"
           }, {
               listNumber: "8",
               writerName: "A.Alireza",
               socialIcon: <YoutubeIcon/>,
-              gender: "مرد",
+              ///gender: "مرد",
               mention: "14",
               influence: "6.2"
           }, {
               listNumber: "9",
               writerName: "Yasaman9776",
               socialIcon: <WebIcon/>,
-              gender: "زن",
+             // gender: "زن",
               mention: "2",
               influence: "1.2"
           }, {
               listNumber: "10",
               writerName: "AtaTa",
               socialIcon: <Twitter/>,
-              gender: "مرد",
+            //  gender: "مرد",
               mention: "1",
               influence: "6.5"
           }
@@ -114,8 +114,6 @@ const CompareWriter = ({props}) => {
                 <th
                     className="w-4/12 border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-right text-base font-IRANYekanExtra text-secondColor">نام نویسنده</th>
                 <th
-                    className="w-1/12 border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-center text-base font-IRANYekanExtra text-secondColor">جنسیت</th>
-                <th
                     className="w-3/12 border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-center text-base font-IRANYekanExtra text-secondColor">تعداد منشن</th>
                 <th
                     className="w-3/12 border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-center text-base font-IRANYekanExtra text-secondColor">ضریب نفوذ</th>
@@ -140,9 +138,7 @@ const CompareWriter = ({props}) => {
                         <span>{row.writerName}</span>
                         </Link>
                     </td>
-                    <td className=" px-4 py-[20px]  text-center text-base font-IRANYekanMedium">
-                        {row.gender}
-                    </td>
+                  
                    
                     <td className=" px-4 py-[20px]  text-center text-base font-IRANYekanMedium">
                         {row.mention}

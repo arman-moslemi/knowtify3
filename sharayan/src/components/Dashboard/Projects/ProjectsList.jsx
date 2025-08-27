@@ -25,13 +25,19 @@ const ProjectsList = () => {
             <div className="flex items-center justify-center">
               <div
                 className="w-[40px] h-[40px] rounded-full flex items-center justify-center align-middle bg-eyeBg mx-1 hover:cursor-pointer"
-                onClick={() => navigate("../mentions", { state: { from: "projects" } })}
+                onClick={() => {
+                     selectProject({ id: item.id, name: item.name });
+                     navigate("../mentions", { state: { from: "projects", project: { id: item.id, name: item.name } } });
+                   }}
               >
                 <FaEye fill="#27debf" fontSize={20} />
               </div>
               <div
                 className="w-[40px] h-[40px] rounded-full flex items-center justify-center align-middle bg-cogBg mx-1 hover:cursor-pointer"
-                onClick={() => navigate("../projectSetting", { state: { id: item["id"] } })}
+                onClick={() => {
+                     selectProject({ id: item.id, name: item.name });
+                     navigate("../projectSetting", { state: { id: item.id, project: { id: item.id, name: item.name } } });
+                   }}
               >
                 <FaCog fill="#ffc727" fontSize={20} />
               </div>
@@ -43,7 +49,15 @@ const ProjectsList = () => {
               </div>
             </div>
           ),
-         
+          chatbot:  <div
+          className="w-[40px] h-[40px] rounded-full flex items-center justify-center align-middle bg-eyeBg mx-1 hover:cursor-pointer"
+          onClick={() => {
+               selectProject({ id: item.id, name: item.name });
+               navigate("/dashboard/chatbotMentions", { state: { project: { id: item.id, name: item.name } } });
+             }}
+        >
+          <FaRobot fill="#27debf" fontSize={20} />
+        </div>
         }));
         setTableData(parsedData);
       } else {
@@ -91,7 +105,9 @@ const ProjectsList = () => {
     setIsModalOpen(false);
     setSelectedRowIndex(null);
   };
-
+  const selectProject = (p) => {
+     try { localStorage.setItem("selectedProject", JSON.stringify(p)); } catch {}
+     };
   return (
     <div className="flex w-full flex-col items-center justify-start">
       <div className="flex w-full items-center justify-between p-[20px] border-b border-b-filterGray border-dashed">
@@ -131,12 +147,7 @@ const ProjectsList = () => {
                 <td className="px-4 py-[20px] text-right text-sm font-IRANYekanMedium">{row.keyWord}</td>
                 <td className="px-4 py-[20px] text-center text-sm font-IRANYekanMedium">{row.action}</td>
                 <td className="px-4 py-[20px] text-center text-sm font-IRANYekanMedium flex justify-center">
-                <div
-                className="w-[40px] h-[40px] rounded-full flex items-center justify-center align-middle bg-eyeBg mx-1 hover:cursor-pointer"
-                onClick={() => navigate("/dashboard/chatbotMentions")}
-              >
-                <FaRobot fill="#27debf" fontSize={20} />
-              </div>
+                {row.chatbot}
                 </td>
               </tr>
             ))}

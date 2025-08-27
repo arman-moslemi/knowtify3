@@ -14,10 +14,41 @@ import {
 } from "../../../assets/icon";
 import Cookies from 'universal-cookie';
 import { FaChevronLeft } from "react-icons/fa";
+
+import { useEffect, useState } from "react";
+import { axiosReq } from "../../../commons/axiosReq";
 const Sidebar = ({sideBarOpen, props}) => {
     const location = useLocation(); // دریافت مسیر فعلی
 
     const isActive = (path) => location.pathname === path; // بررسی لینک فعال
+    const [projectName, setProjectName] = useState("");
+
+     useEffect(() => {
+       // 1) از state صفحه اگر موجود است
+       const st = location.state?.project;
+       if (st?.name) {
+         setProjectName(st.name);
+         try { localStorage.setItem("selectedProject", JSON.stringify(st)); } catch {}
+         return;
+       }
+       // 2) از localStorage بخوان
+       try {
+         const saved = JSON.parse(localStorage.getItem("selectedProject") || "null");
+         if (saved?.name) { setProjectName(saved.name); return; }
+         // 3) اگر فقط id داشتیم، از API بگیر
+         if (saved?.id) {
+           axiosReq(`alert/${saved.id}`, "get")
+             .then(res => {
+               const name = res?.data?.name || res?.data?.title;
+              if (name) {
+                 setProjectName(name);
+                 try { localStorage.setItem("selectedProject", JSON.stringify({ id: saved.id, name })); } catch {}
+              }
+            })
+            .catch(() => {});
+        }
+       } catch {}
+     }, [location.key]); // با هر ناوبری دوباره چک می‌کند
     const cookies = new Cookies();
 const navto=()=>{
 return "http://portal.knowtify.ir/"+cookies.get('email')
@@ -62,7 +93,7 @@ return "http://portal.knowtify.ir/"+cookies.get('email')
                             className={`text-white font-IRANYekanMedium mr-4 ${sideBarOpen
                             ? "block"
                             : "hidden"}`}>
-                            نام پروژه اینجا قرار بگیرد
+                           {projectName || "نام پروژه"}
                         </span>
                     </div>
                 </li>

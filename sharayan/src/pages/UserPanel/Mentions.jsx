@@ -14,12 +14,12 @@ const Mentions = () => {
   const cookies = new Cookies();
 
   // شبیه‌سازی لود شدن دیتا
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setLoading(false);
-    }, 2500); // بعد از ۲.۵ ثانیه لودینگ تمام میشه
-    return () => clearTimeout(timer);
-  }, []);
+  // useEffect(() => {
+  //   const timer = setTimeout(() => {
+  //     setLoading(false);
+  //   }, 2500); // بعد از ۲.۵ ثانیه لودینگ تمام میشه
+  //   return () => clearTimeout(timer);
+  // }, []);
 
   const toggleFilter = () => {
     setFilterOpen((prev) => !prev);
@@ -28,6 +28,16 @@ const Mentions = () => {
   const [page, setPage] = useState(1);
   const [row, setRow] = useState(10);
   const [data, setData] = useState([]);
+  const [filters, setFilters] = useState({
+    started_at: "",
+    finished_at: "",
+    sources: [],
+    sentiment: [],
+    tags: [],
+    author_score_min: 0,
+    author_score_max: 0,
+    sort: ""
+  });
 
   const getMentions = async () => {
     try {
@@ -40,6 +50,7 @@ const Mentions = () => {
       if (response?.status === 200 || response?.status === 204) {
         var ss = [];
         ss.push(response.data)
+        setLoading(false)
         setData(ss);
       }
 
@@ -125,7 +136,7 @@ const Mentions = () => {
           className={`bg-white rounded-xl transition-all duration-300 ${filterOpen ? "col-span-2" : "col-span-1"
             }`}
         >
-          <Filter onToggleFilter={toggleFilter} />
+          <Filter onToggleFilter={toggleFilter} setFilters={setFilters} filters={filters} />
         </div>
       </div>
     </>

@@ -20,7 +20,7 @@ const Emotions = ({ id }) => {
   const [data, setData] = useState("");
   const [showToPicker, setShowToPicker] = useState(false);
 
-  const projectId = cookies.get("projectId");
+  const projectId = id ? id : cookies.get("projectId");
 
   // const handleTimeRangeSelect = (timeRange) => {
   //   setSelectedTimeRange(timeRange);

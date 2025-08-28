@@ -269,12 +269,12 @@ const Compare = ({
             <div className="col-span-1">
               <div className="bg-white rounded-xl p-[20px] xs:px-0 my-[10px]">
                 <div className="border xs:border-0 border-midGray rounded-md">
-                  <CompareEmotions />
+                  <Emotions id={selectedProjectId} />
                 </div>
               </div>
               <div className="bg-white rounded-xl p-[20px] xs:px-0 my-[10px]">
                 <div className="border border-midGray xs:border-0 rounded-md">
-                  <CompareMentions />
+                  <Mentions />
                 </div>
               </div>
               <div className="bg-white rounded-xl p-[20px] my-[10px]">
@@ -285,7 +285,7 @@ const Compare = ({
 
               <div className="bg-white rounded-xl p-[20px] my-[10px]">
                 <div className="border border-midGray rounded-md">
-                  <CompareWriter />
+                  <Writer />
                 </div>
               </div>
             </div>

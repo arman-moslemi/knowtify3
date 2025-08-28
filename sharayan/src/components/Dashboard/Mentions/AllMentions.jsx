@@ -171,17 +171,17 @@ const AllMentions = ({ data }) => {
 
   ]);
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 4; // تعداد آیتم‌ها در هر صفحه
+  const itemsPerPage = 10; // تعداد آیتم‌ها در هر صفحه
   const pagesPerGroup = 10; // تعداد صفحات برای نمایش در هر گروه (گام)
 
   // محاسبه داده‌های مربوط به صفحه فعلی
-  const currentData = mentionsData.slice(
+  const currentData = data.slice(
     (currentPage - 1) * itemsPerPage,
     currentPage * itemsPerPage
   );
 
   // محاسبه تعداد صفحات
-  const totalPages = Math.ceil(mentionsData.length / itemsPerPage);
+  const totalPages = Math.ceil(data.length / itemsPerPage);
 
   // تغییر صفحه به صفحه بعدی
   const handleNextPage = () => {
@@ -202,7 +202,7 @@ const AllMentions = ({ data }) => {
   const handleSelectAll = (e) => {
     const isChecked = e.target.checked;
     const updatedSelections = {};
-    mentionsData.forEach((mention) => {
+    data.forEach((mention) => {
       updatedSelections[mention.id] = isChecked;
     });
     setSelectedMentions(updatedSelections);
@@ -218,8 +218,8 @@ const AllMentions = ({ data }) => {
 
   // بررسی آیا همه انتخاب شده‌اند
   const areAllSelected =
-    mentionsData.length > 0 &&
-    mentionsData.every((mention) => selectedMentions[mention.id]);
+    data.length > 0 &&
+    data.every((mention) => selectedMentions[mention.id]);
   const cookies = new Cookies();
   return (
     <>
@@ -313,19 +313,19 @@ const AllMentions = ({ data }) => {
       </div>
 
 
-      {data.map((mention, index) => (
+      {currentData.map((mention, index) => (
         <MentionCard
           id={mention.id}
           key={index}
-          imageSrc={mention["source-type"]}
+          imageSrc={mention["source_type"]}
           title={mention.title}
-          socialName={mention["source-type"]}
-          follower={mention["author-followers"]}
-          influence={"میزان نفوذ " + mention["author-score"]}
-          date={mention["published-at"]?.split("T")[0]}
-          time={mention["published-at"]?.split("T")[1].substring(0, 5)}
+          socialName={mention["source_type"]}
+          follower={mention["author_followers"]}
+          influence={"میزان نفوذ " + mention["author_score"]}
+          date={mention["published_at"]?.split("T")[0]}
+          time={mention["published_at"]?.split("T")[1].substring(0, 5)}
           emotion={mention["sentiment"]}
-          text={mention["short-description"]}
+          text={mention["short_description"]}
           comment={mention["comments_count"]}
           like={mention.likes}
           share={mention.shares}
@@ -346,7 +346,7 @@ const AllMentions = ({ data }) => {
             className="border border-midGray rounded-[5px] w-[40px] h-[25px] font-IRANYekanMedium text-midGray px-[5px] flex items-center justify-between cursor-pointer mr-2"
 
           >
-            <span className="text-midGray text-[10px]">5</span>
+            <span className="text-midGray text-[10px]">10</span>
             <FaCaretDown fill="#c1c1c1" fontSize={10} />
           </div>
         </div>

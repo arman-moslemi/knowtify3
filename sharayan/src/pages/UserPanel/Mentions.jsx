@@ -44,14 +44,26 @@ const Mentions = () => {
       console.log(state)
       const cookies = new Cookies();
       // const response = await axiosReq("mention/" + state?.project?.id + "/340", "get");
-      const response = await axiosReq("mention/" + state?.project?.id + "/340", "get");
+      const response = await axiosReq("mentions/" + state?.project?.id, "post", {
+
+        // started_at: "2025-08-26 00:00:00.000",
+        started_at: filters.started_at + " " + "00:00:00.000",
+        finished_at: filters.finished_at + " " + "00:00:00.000",
+        sources: ["twitter", "telegram", "instagram"],
+        sentiment: [-1, 0, 1],
+        tags: [],
+        author_score_min: 0,
+        author_score_max: 100,
+        sort: "published_at"
+
+      });
       console.log(response)
 
       if (response?.status === 200 || response?.status === 204) {
-        var ss = [];
-        ss.push(response.data)
+        // var ss = [];
+        // ss.push(response.data)
         setLoading(false)
-        setData(ss);
+        setData(response.data);
       }
 
     } catch (error) {
@@ -60,7 +72,7 @@ const Mentions = () => {
   };
   useEffect(() => {
     getMentions();
-  }, []);
+  }, [filters]);
   // const getFilters = async () => {
   //   try {
 

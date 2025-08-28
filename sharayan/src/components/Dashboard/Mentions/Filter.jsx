@@ -173,6 +173,17 @@ const Filter = ({ onToggleFilter, setFilters, filter }) => {
   const handleLocationSelect = (location) => {
     setSelectedLocation(location);
     setIsLocationDropDown(false);
+    setFilters((prev) => ({
+      ...prev,
+
+      // در صورت تمایل می‌تونی بقیه فیلدها رو هم ریست کنی:
+      sources: [],
+      // sentiment: [],
+      // tags: [],
+      // author_score_min: 0,
+      // author_score_max: 0,
+      // sort: ""
+    }));
   };
   const toggleTagModal = () => setShowTagModal((prev) => !prev);
 

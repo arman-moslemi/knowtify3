@@ -6,7 +6,7 @@ import { Link } from "react-router-dom";
 import Cookies from 'universal-cookie';
 import Chatbot from "../../../assets/img/robot.gif"
 
-const AllMentions = ({ data }) => {
+const AllMentions = ({ data, recheck, setRecheck, setFilters, filters }) => {
   const [isSortDropdownOpen, setIsSortDropdownOpen] = useState(false); // وضعیت باز و بسته شدن دراپ‌داون مرتب‌سازی
   const [isStatusDropdownOpen, setIsStatusDropdownOpen] = useState(false); // وضعیت باز و بسته شدن دراپ‌داون وضعیت خواندن
   const [selectedSortOption, setSelectedSortOption] = useState("جدیدترین"); // مقدار پیش‌فرض مرتب‌سازی
@@ -22,11 +22,42 @@ const AllMentions = ({ data }) => {
 
   const handleSelectSortOption = (option) => {
     setSelectedSortOption(option); // ذخیره مقدار انتخاب‌شده مرتب‌سازی
+    console.log(option)
+    if (option == "جدیدترین") {
+      setFilters((prev) => {
+
+        return { ...prev, sort: "published_at" };
+      });
+    }
+    else {
+      setFilters((prev) => {
+
+        return { ...prev, sort: "score" };
+      });
+    }
     setIsSortDropdownOpen(false); // بستن دراپ‌داون پس از انتخاب
   };
 
   const handleSelectStatusOption = (option) => {
     setSelectedStatusOption(option); // ذخیره مقدار انتخاب‌شده وضعیت خواندن
+    if (option == "لایک شده") {
+      setFilters((prev) => {
+
+        return { ...prev, favourite: true };
+      });
+    }
+    else if (option == "لایک نشده") {
+      setFilters((prev) => {
+
+        return { ...prev, favourite: false };
+      });
+    }
+    else {
+      setFilters((prev) => {
+
+        return { ...prev, favourite: null };
+      });
+    }
     setIsStatusDropdownOpen(false); // بستن دراپ‌داون پس از انتخاب
   };
   const handleDelete = (mentionId) => {
@@ -35,14 +66,14 @@ const AllMentions = ({ data }) => {
   };
   const sortOptions = [
     "جدیدترین",
-    "قدیمی‌ترین",
-    "محبوب‌ترین",
+
+    "میزان نفوذ",
 
   ]; // مقادیر مرتب‌سازی
 
   const statusOptions = [
-    "خوانده شده",
-    "خوانده نشده",
+    "لایک شده",
+    "لایک نشده",
     "همه",
   ]; // مقادیر وضعیت خواندن
   const [mentionsData, setMentionsData] = useState([
@@ -316,6 +347,7 @@ const AllMentions = ({ data }) => {
       {currentData.map((mention, index) => (
         <MentionCard
           id={mention.id}
+          recheck={recheck} setRecheck={setRecheck}
           key={index}
           imageSrc={mention["source_type"]}
           title={mention["source_name"]}
@@ -335,6 +367,9 @@ const AllMentions = ({ data }) => {
             handleSelectSingle(mention.id, isChecked)
           }
           commentLink={mention.commentLink}
+          isLikeds={mention.favourite}
+          tags={mention.tags}
+        // tags={["سیاسی"]}
         />
       ))}
       <div className="shadow-medium-shadow py-2 px-3 rounded-md flex justify-between items-center">

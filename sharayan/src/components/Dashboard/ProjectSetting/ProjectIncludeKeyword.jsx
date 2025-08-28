@@ -1,10 +1,10 @@
 import { Keyword } from "../../../assets/icon";
 import { ButtonMain, MainModal } from "../..";
 import { useEffect, useState } from "react";
-import { FaPen,FaTrash } from "react-icons/fa";
+import { FaPen, FaTrash } from "react-icons/fa";
 import { InputWithIcon } from "../../General";
 
-const ProjectIncludeKeyword = ({ alertData, onUpdateIncludedKeywords }) => {
+const ProjectIncludeKeyword = ({ updateData, onUpdateIncludedKeywords, setUpdateData }) => {
   const [tags, setTags] = useState([]);
   const [newTag, setNewTag] = useState("");
   const [addModalOpen, setAddModalOpen] = useState(false);
@@ -16,10 +16,10 @@ const ProjectIncludeKeyword = ({ alertData, onUpdateIncludedKeywords }) => {
   const [deleteModalOpen, setDeleteModalOpen] = useState(false); // Modal delete state
   // ✅ Initialize from alertData
   useEffect(() => {
-    if (alertData?.["included-key-words"]) {
-      setTags(alertData["included-key-words"]);
+    if (updateData.included_key_words) {
+      setTags(updateData.included_key_words);
     }
-  }, [alertData]);
+  }, [updateData]);
 
   // ✅ Sync changes with parent
   useEffect(() => {
@@ -62,6 +62,8 @@ const ProjectIncludeKeyword = ({ alertData, onUpdateIncludedKeywords }) => {
     setError(false);
     closeAddModal();
     setSuccessAddModal(true);
+    setUpdateData({ ...updateData, included_key_words: [...tags, newTag.trim()] })
+
   };
 
   const handleEditTag = () => {
@@ -69,6 +71,14 @@ const ProjectIncludeKeyword = ({ alertData, onUpdateIncludedKeywords }) => {
       setTags((prev) =>
         prev.map((tag, idx) => (idx === selectedTagIndex ? newTag.trim() : tag))
       );
+      const newTags = tags.map((tag, index) =>
+        index === selectedTagIndex ? newTag.trim() : tag
+      );
+      setUpdateData((prev) => ({
+        ...prev,
+        included_key_words: newTags,
+      }));
+
       closeEditModal();
       setSuccessEditModal(true);
     }
@@ -189,8 +199,8 @@ const ProjectIncludeKeyword = ({ alertData, onUpdateIncludedKeywords }) => {
           </div>
         </MainModal>
       )}
-  {/*Delete Modal*/}
-  {deleteModalOpen && (
+      {/*Delete Modal*/}
+      {deleteModalOpen && (
         <MainModal w={"22%"} title={""} setShowModal={setDeleteModalOpen}>
           <div className="text-center">
             <p className="text-black font-IRANYekanMedium my-4">آیا از حذف این کلمه کلیدی اطمینان دارید؟</p>

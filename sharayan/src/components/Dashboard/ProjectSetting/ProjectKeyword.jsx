@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { FaPen, FaTrash } from "react-icons/fa";
 import { InputWithIcon } from "../../General";
 
-const ProjectKeyword = ({ alertData, onUpdate }) => {
+const ProjectKeyword = ({ updateData, onUpdate, setUpdateData }) => {
   const [tags, setTags] = useState([]);
   const [newTag, setNewTag] = useState("");
 
@@ -19,14 +19,14 @@ const ProjectKeyword = ({ alertData, onUpdate }) => {
 
   // Load initial tags from alertData only once
   useEffect(() => {
-    if (Array.isArray(alertData?.["required-keywords"])) {
-      setTags(alertData["required-keywords"]);
+    if (Array.isArray(updateData.required_key_words)) {
+      setTags(updateData.required_key_words);
     }
-  }, [alertData]);
+  }, [updateData]);
 
   // Notify parent on tags update
   useEffect(() => {
-    if (onUpdate) onUpdate(tags);
+    if (onUpdate) setUpdateData(tags);
   }, [tags]);
 
   const openAddModal = () => setAddModalOpen(true);
@@ -64,6 +64,8 @@ const ProjectKeyword = ({ alertData, onUpdate }) => {
     setError(false);
     closeAddModal();
     setSuccessAddModal(true);
+
+    setUpdateData({ ...updateData, required_key_words: [...tags, newTag.trim()] })
   };
 
   const handleEditTag = () => {
@@ -73,6 +75,13 @@ const ProjectKeyword = ({ alertData, onUpdate }) => {
           index === selectedTagIndex ? newTag.trim() : tag
         )
       );
+      const newTags = tags.map((tag, index) =>
+        index === selectedTagIndex ? newTag.trim() : tag
+      );
+      setUpdateData((prev) => ({
+        ...prev,
+        required_key_words: newTags,
+      }));
       closeEditModal();
       setSuccessEditModal(true);
     }

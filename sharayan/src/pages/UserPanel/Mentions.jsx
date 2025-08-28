@@ -8,6 +8,7 @@ import { axiosReq } from "../../commons/axiosReq";
 
 const Mentions = () => {
   const [filterOpen, setFilterOpen] = useState(true);
+  const [recheck, setRecheck] = useState(true);
   const [loading, setLoading] = useState(true); // وضعیت لودینگ
   const { state } = useLocation();
 
@@ -28,6 +29,7 @@ const Mentions = () => {
   const [page, setPage] = useState(1);
   const [row, setRow] = useState(10);
   const [data, setData] = useState([]);
+  const [tags, setTags] = useState([]);
   const [filters, setFilters] = useState({
     started_at: "",
     finished_at: "",
@@ -36,7 +38,8 @@ const Mentions = () => {
     tags: [],
     author_score_min: 0,
     author_score_max: 100,
-    sort: ""
+    sort: "published_at",
+    favourite: null
   });
 
   const getMentions = async () => {
@@ -44,17 +47,18 @@ const Mentions = () => {
       console.log(state)
       const cookies = new Cookies();
       // const response = await axiosReq("mention/" + state?.project?.id + "/340", "get");
-      const response = await axiosReq("mentions/" + state?.project?.id, "post", {
+      const response = await axiosReq("mentions/" + cookies.get("projectId"), "post", {
 
         // started_at: "2025-08-26 00:00:00.000",
         started_at: filters.started_at + " " + "00:00:00.000",
         finished_at: filters.finished_at + " " + "00:00:00.000",
         sources: filters.sources,
         sentiment: filters.sentiment,
-        tags: [],
+        tags: filters.tags,
         author_score_min: filters?.author_score_min,
         author_score_max: filters?.author_score_max,
-        sort: "published_at"
+        sort: filters?.sort,
+        favourite: filters?.favourite
 
       });
       console.log(response)
@@ -64,15 +68,16 @@ const Mentions = () => {
         // ss.push(response.data)
         setLoading(false)
         setData(response.data);
+        const response2 = await axiosReq("alert/tags/" + cookies.get("projectId"), "get")
+        setTags(response2?.data?.tags)
       }
-
     } catch (error) {
       console.error("Error fetching user data:", error);
     }
   };
   useEffect(() => {
     getMentions();
-  }, [filters]);
+  }, [filters, recheck]);
   // const getFilters = async () => {
   //   try {
 
@@ -200,7 +205,7 @@ const Mentions = () => {
           </div>
 
           <div className="bg-white rounded-xl p-[20px]">
-            <AllMentions data={data} />
+            <AllMentions data={data} recheck={recheck} setRecheck={setRecheck} setFilters={setFilters} filters={filters} />
           </div>
         </div>
 
@@ -208,7 +213,7 @@ const Mentions = () => {
           className={`bg-white rounded-xl transition-all duration-300 ${filterOpen ? "col-span-2" : "col-span-1"
             }`}
         >
-          <Filter onToggleFilter={toggleFilter} setFilters={setFilters} filters={filters} />
+          <Filter onToggleFilter={toggleFilter} setFilters={setFilters} filters={filters} tagss={tags} />
         </div>
       </div>
     </>

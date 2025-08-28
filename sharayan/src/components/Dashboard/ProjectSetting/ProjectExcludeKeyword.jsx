@@ -1,10 +1,10 @@
 import { Keyword } from "../../../assets/icon";
 import { ButtonMain, MainModal } from "../..";
 import { useState, useEffect } from "react";
-import { FaPen,FaTrash } from "react-icons/fa";
+import { FaPen, FaTrash } from "react-icons/fa";
 import { InputWithIcon } from "../../General";
 
-const ProjectExcludeKeyword = ({ alertData, setAlertData }) => {
+const ProjectExcludeKeyword = ({ updateData, setAlertData, setUpdateData }) => {
   const [tags, setTags] = useState([]);
   const [newTag, setNewTag] = useState("");
 
@@ -19,16 +19,16 @@ const ProjectExcludeKeyword = ({ alertData, setAlertData }) => {
 
   // ⬇ Initialize from alertData
   useEffect(() => {
-    if (alertData?.["excluded-keywords"]) {
-      setTags(alertData["excluded-keywords"]);
+    if (updateData.excluded_key_words) {
+      setTags(updateData.excluded_key_words);
     }
-  }, [alertData]);
+  }, [updateData]);
 
   const syncToParent = (newTags) => {
     setTags(newTags);
-    setAlertData((prev) => ({
+    setUpdateData((prev) => ({
       ...prev,
-      "excluded-keywords": newTags,
+      excluded_key_words: newTags,
     }));
   };
 
@@ -62,11 +62,13 @@ const ProjectExcludeKeyword = ({ alertData, setAlertData }) => {
       return;
     }
     const newTags = [...tags, newTag.trim()];
-    syncToParent(newTags);
+    // syncToParent(newTags);
     setNewTag("");
     setError(false);
     closeAddModal();
     setSuccessAddModal(true);
+    setUpdateData({ ...updateData, excluded_key_words: [...tags, newTag.trim()] })
+
   };
 
   const handleEditTag = () => {
@@ -121,20 +123,20 @@ const ProjectExcludeKeyword = ({ alertData, setAlertData }) => {
               className="flex ml-2 items-center justify-between py-1 px-2 mb-2 min-w-[100px] bg-lightYellow h-[30px] rounded-full"
             >
               <span className="text-mainColor font-IRANYekanMedium text-[12px]">{tag}</span>
-                <div className="flex items-center">
-                              <div
-                                className="hover:cursor-pointer h-[20px] w-[20px] mr-2 rounded-full bg-mainColor flex items-center justify-center"
-                                onClick={() => openEditModal(index)}
-                              >
-                                <FaPen className="text-white" fontSize={10} />
-                              </div>
-                              <div
-                                className="hover:cursor-pointer h-[20px] w-[20px] mr-1 rounded-full bg-buttonRed flex items-center justify-center"
-                                onClick={() => openDeleteModal(index)} // Open delete modal on click
-                              >
-                                <FaTrash className="text-white" fontSize={10} />
-                              </div>
-                            </div>
+              <div className="flex items-center">
+                <div
+                  className="hover:cursor-pointer h-[20px] w-[20px] mr-2 rounded-full bg-mainColor flex items-center justify-center"
+                  onClick={() => openEditModal(index)}
+                >
+                  <FaPen className="text-white" fontSize={10} />
+                </div>
+                <div
+                  className="hover:cursor-pointer h-[20px] w-[20px] mr-1 rounded-full bg-buttonRed flex items-center justify-center"
+                  onClick={() => openDeleteModal(index)} // Open delete modal on click
+                >
+                  <FaTrash className="text-white" fontSize={10} />
+                </div>
+              </div>
             </div>
           ))}
         </div>
@@ -205,8 +207,8 @@ const ProjectExcludeKeyword = ({ alertData, setAlertData }) => {
           </div>
         </MainModal>
       )}
-  {/* Delete Confirmation Modal */}
-  {deleteModalOpen && (
+      {/* Delete Confirmation Modal */}
+      {deleteModalOpen && (
         <MainModal w={"22%"} title={""} setShowModal={setDeleteModalOpen}>
           <div className="text-center">
             <p className="text-black font-IRANYekanMedium my-4">آیا از حذف این کلمه کلیدی اطمینان دارید؟</p>

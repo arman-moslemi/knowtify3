@@ -234,7 +234,7 @@ const Compare = ({
                     className="w-full h-[42px] border border-midGray rounded-[8px] px-3 text-[13px] font-IRANYekanMedium focus:outline-none focus:ring-2 focus:ring-mainColor bg-white"
                   >
                     <option value="" disabled>یک پروژه را انتخاب کنید...</option>
-                    {data.map((p) => (
+                    {data?.map((p) => (
                       <option key={p.id} value={p.id}>{p.name}</option>
                     ))}
                   </select>

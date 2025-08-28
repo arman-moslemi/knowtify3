@@ -11,7 +11,7 @@ import DatePicker from "react-multi-date-picker"
 // نکته: این کامپوننت انتظار دارد از والد، props های زیر بیاید:
 // setFilters: تابع ست‌کردن استیت فیلترها در والد
 // filter: شیء فیلتر فعلی والد
-const Filter = ({ onToggleFilter, setFilters, filters }) => {
+const Filter = ({ onToggleFilter, setFilters, filters, tagss }) => {
   const [isTextVisible, setIsTextVisible] = useState(true);
   const [isTimeDropdownOpen, setIsTimeDropdownOpen] = useState(false);
   const [selectedTimeRange, setSelectedTimeRange] = useState("7 روز گذشته");
@@ -145,7 +145,7 @@ const Filter = ({ onToggleFilter, setFilters, filters }) => {
   const [showTagModal, setShowTagModal] = useState(false);
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [deleteTagIndex, setDeleteTagIndex] = useState(null);
-  const [tags, setTags] = useState(["سیاسی", "اقتصاد", "فیلترینگ"]);
+  const [tags, setTags] = useState(tagss);
   const [editTagIndex, setEditTagIndex] = useState(null);
   const [newTagText, setNewTagText] = useState("");
   const handleEdit = (index) => {
@@ -241,6 +241,15 @@ const Filter = ({ onToggleFilter, setFilters, filters }) => {
       setSelectedTimeRange("7 روز گذشته");
     }
   }, []);
+  const toggleTag = (tag) => {
+    setFilters((prev) => {
+      const cur = prev.tags || [];
+      const next = cur.includes(tag)
+        ? cur.filter((t) => t !== tag)      // اگر بود، بردار
+        : [...cur, tag];                    // اگر نبود، اضافه کن
+      return { ...prev, tags: next };
+    });
+  };
 
   return (
     <div className="py-5 b1115:py-3 px-3 b1115:flex b1115:flex-wrap">
@@ -495,18 +504,38 @@ const Filter = ({ onToggleFilter, setFilters, filters }) => {
           </div>
         </div>
 
-        {isTextVisible && (
-          <div className="flex flex-wrap">
-            {tags.map((tag, index) => (
-              <div key={index} className="flex ml-2 items-center justify-between py-1 px-2 mb-2 b1115:mb-1 min-w-[100px] bg-lightYellow h-[30px] rounded-full">
-                <span className="text-mainColor font-IRANYekanMedium text-[12px]">{tag}</span>
-                <div onClick={() => handleRemove(index)} className="hover:cursor-pointer h-[20px] w-[20px] mr-2 rounded-full bg-mainColor flex items-center justify-center">
-                  <FaTimes className="text-white" fontSize={12} />
-                </div>
+        {/* {isTextVisible && ( */}
+        <div className="flex flex-wrap">
+          {tagss?.map((item, index) => {
+            const isSelected = (filters?.tags || []).includes(item);
+            return (
+              <div
+                key={index}
+                onClick={() => toggleTag(item)}
+                role="button"
+                aria-pressed={isSelected}
+                className={
+                  `flex ml-2 items-center justify-between py-1 px-2 mb-2 b1115:mb-1 min-w-[100px] h-[30px] rounded-full cursor-pointer transition-colors
+           ${isSelected ? "bg-mainColor" : "bg-lightYellow"}`
+                }
+              >
+                <span className={`font-IRANYekanMedium text-[12px] ${isSelected ? "text-white" : "text-mainColor"}`}>
+                  {item}
+                </span>
+
+                {/* اگر بخوای ایکس حذف هم داشته باشی، این رو باز کن */}
+                {/* <div
+          onClick={(e) => { e.stopPropagation(); toggleTag(item); }}
+          className={`hover:cursor-pointer h-[20px] w-[20px] mr-2 rounded-full flex items-center justify-center
+                      ${isSelected ? "bg-white" : "bg-mainColor"}`}
+        >
+          <FaTimes className={`${isSelected ? "text-mainColor" : "text-white"}`} fontSize={12} />
+        </div> */}
               </div>
-            ))}
-          </div>
-        )}
+            );
+          })}
+        </div>
+        {/* )} */}
       </div>
 
       {/* مدال تگ‌ها */}

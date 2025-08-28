@@ -33,7 +33,7 @@ const LoginUser = () => {
     password: "",
     securityCode: "",
   });
-
+  const ensureBearer = (t="") => t?.startsWith("Bearer ") ? t : (t ? `Bearer ${t}` : "");
   const handleRefreshCode = () => setGeneratedCode(generateSecurityCode());
 
   const handleEmailChange = (e) => {
@@ -106,13 +106,20 @@ const LoginUser = () => {
   };
   const fetchProfile = async (token) => {
     try {
-      const res = await axios.get(apiUrl + "fetch-user", {
-        headers: { Authorization: token },
+      const res = await axios.get(apiUrl + "user", {
+        headers: { Authorization: ensureBearer(token) },
       });
-      return res?.data || {};
+      const raw = res?.data || {};
+      // نرمال‌سازی کلیدها
+      return {
+        email: raw?.email || "",
+        phoneNumber: raw?.["phone-number"] || raw?.phone_number || raw?.phoneNumber || "",
+        fullName: raw?.["full-name"] || raw?.full_name || raw?.fullName || "",
+        company: raw?.company || "",
+      };
     } catch (e) {
       console.warn("خطا در دریافت پروفایل:", e);
-      return {};
+      return { email: "", phoneNumber: "", fullName: "", company: "" };
     }
   };
   const handleSubmit = async (e) => {
@@ -147,15 +154,17 @@ const LoginUser = () => {
         // 2) پروفایل بگیر (full_name, company, ...)
         const profile = await fetchProfile(token);
 
-        const displayName =
-          profile.full_name ||
-          profile.name ||
-          `${profile.first_name || ""} ${profile.last_name || ""}`.trim() ||
-          guessNameFromEmail(normalizedEmail);
-
+        const displayName = profile.fullName || guessNameFromEmail(normalizedEmail);
+        const userForCookie = {
+          email: profile.email || normalizedEmail,
+          phoneNumber: profile.phoneNumber || "",
+          fullName: displayName || "",
+          company: profile.company || "",
+        };
+        cookies.set("user", JSON.stringify(userForCookie), cookieOpts);
         if (displayName) cookies.set("displayName", displayName, cookieOpts);
         if (profile.company) cookies.set("company", profile.company, cookieOpts);
-
+        if (profile.phoneNumber) cookies.set("phoneNumber", profile.phoneNumber, cookieOpts);
         setSnipper(false);
         navigate("/setUpProject");
       } else {

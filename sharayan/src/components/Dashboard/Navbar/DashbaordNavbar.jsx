@@ -36,7 +36,7 @@ const DashbaordNavbar = ({ onMenuClick }) => {
 
   const fetchProfile = async (token) => {
     try {
-      const res = await axios.get(apiUrl + "fetch-user", {
+      const res = await axios.get(apiUrl + "user", {
         headers: { Authorization: token },
       });
       const p = res?.data || {};

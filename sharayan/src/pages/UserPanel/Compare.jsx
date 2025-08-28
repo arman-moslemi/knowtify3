@@ -1,5 +1,5 @@
 import { CompareIcon } from "../../assets/icon";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { FaCaretDown } from "react-icons/fa";
 import {
   CompareEmotions,
@@ -18,6 +18,8 @@ import { ButtonMain } from "../../components";
 import { useNavigate } from "react-router-dom";
 import Gif from "../../assets/img/robot.gif";
 import { Link } from "react-router-dom";
+import { axiosReq } from "../../commons/axiosReq";
+
 const Compare = ({
   props,
   isSecondaryProject: isSecondaryProjectProp, // دیگه پیش‌فرض نذار
@@ -25,6 +27,26 @@ const Compare = ({
   onSelectSecondaryProject,
 }) => {
   const [isSecondaryProjectDev, setIsSecondaryProjectDev] = useState(false);
+  const [data, setData] = useState([]);
+
+  const fetchAlerts = async () => {
+    try {
+      const res = await axiosReq("alerts", "get");
+      if (res?.status === 200 && Array.isArray(res.data)) {
+        const parsedData = res.data;
+
+        setData(parsedData);
+      } else {
+        console.warn("Unexpected API structure:", res);
+      }
+    } catch (err) {
+      console.error("❌ Error fetching alerts:", err);
+    }
+  };
+
+  useEffect(() => {
+    fetchAlerts();
+  }, []);
   const projects = projectsProp.length
     ? projectsProp
     : [
@@ -212,7 +234,7 @@ const Compare = ({
                     className="w-full h-[42px] border border-midGray rounded-[8px] px-3 text-[13px] font-IRANYekanMedium focus:outline-none focus:ring-2 focus:ring-mainColor bg-white"
                   >
                     <option value="" disabled>یک پروژه را انتخاب کنید...</option>
-                    {projects.map((p) => (
+                    {data.map((p) => (
                       <option key={p.id} value={p.id}>{p.name}</option>
                     ))}
                   </select>

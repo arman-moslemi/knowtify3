@@ -1,20 +1,27 @@
 import RangeSlider from 'react-range-slider-input';
 import 'react-range-slider-input/dist/style.css';
 import { useState } from 'react';
-const InfluenceBox = () => {
+const InfluenceBox = ({ filters, setFilters }) => {
   const [range, setRange] = useState([0, 10]); // مقدار اولیه برای بازه
 
   const min = 0;
   const max = 100;
   const step = 10;
-
+  const toggleSource = (key) => {
+    console.log(88)
+    console.log(key)
+    setRange(key);
+    setFilters((prev) => {
+      return { ...prev, author_score_min: key[0], author_score_max: key[1] }
+    });
+  };
   // تولید اعداد استپ‌ها
   const steps = Array.from({ length: (max - min) / step + 1 }, (_, i) => min + i * step);
 
   return (
     <div className="w-full b1115:pt-[14px] b1115:pl-8 max-w-lg mx-auto md:mb-3">
       <RangeSlider
-        onInput={(newRange) => setRange(newRange)}
+        onInput={(newRange) => toggleSource(newRange)}
         min={min}
         max={max}
         step={step}

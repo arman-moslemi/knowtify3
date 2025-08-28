@@ -31,11 +31,11 @@ const Mentions = () => {
   const [filters, setFilters] = useState({
     started_at: "",
     finished_at: "",
-    sources: [],
-    sentiment: [],
+    sources: ["twitter", "telegram", "instagram"],
+    sentiment: [-1, 0, 1],
     tags: [],
     author_score_min: 0,
-    author_score_max: 0,
+    author_score_max: 100,
     sort: ""
   });
 
@@ -49,11 +49,11 @@ const Mentions = () => {
         // started_at: "2025-08-26 00:00:00.000",
         started_at: filters.started_at + " " + "00:00:00.000",
         finished_at: filters.finished_at + " " + "00:00:00.000",
-        sources: ["twitter", "telegram", "instagram"],
-        sentiment: [-1, 0, 1],
+        sources: filters.sources,
+        sentiment: filters.sentiment,
         tags: [],
-        author_score_min: 0,
-        author_score_max: 100,
+        author_score_min: filters?.author_score_min,
+        author_score_max: filters?.author_score_max,
         sort: "published_at"
 
       });
@@ -97,7 +97,67 @@ const Mentions = () => {
   // useEffect(() => {
   //   getFilters();
   // }, []);
+  const startOfDay = (d) => {
+    const x = new Date(d);
+    x.setHours(0, 0, 0, 0);
+    return x;
+  };
+  const endOfDay = (d) => {
+    const x = new Date(d);
+    x.setHours(23, 59, 59, 999);
+    return x;
+  };
+  const getPredefinedRange = (label) => {
+    const now = new Date();
+    switch (label) {
+      case "امروز": {
+        return { start: startOfDay(now), end: endOfDay(now) };
+      }
+      case "روز گذشته": {
+        const y = new Date(now);
+        y.setDate(y.getDate() - 1);
+        return { start: startOfDay(y), end: endOfDay(y) };
+      }
+      case "7 روز گذشته": {
+        // شامل امروز: ۷ روز کامل تا پایان امروز
+        const s = new Date(now);
+        s.setDate(s.getDate() - 6);
+        return { start: startOfDay(s), end: endOfDay(now) };
+      }
+      case "30 روز گذشته": {
+        const s = new Date(now);
+        s.setDate(s.getDate() - 29);
+        return { start: startOfDay(s), end: endOfDay(now) };
+      }
+      // case "سال گذشته": {
+      //   const s = new Date(now);
+      //   s.setFullYear(s.getFullYear() - 1);
+      //   return { start: startOfDay(s), end: endOfDay(now) };
+      // }
+      default:
+        return null;
+    }
+  };
+  const formatDateForAPI = (date) => date.toISOString().slice(0, 10);
 
+  const applyRangeToFilter = (start, end) => {
+    // به تاریخ روزانه normalize می‌کنیم
+    const s = startOfDay(start);
+    const e = endOfDay(end);
+
+    setFilters((prev) => ({
+      ...prev,
+      started_at: formatDateForAPI(s),
+      finished_at: formatDateForAPI(e),
+    }));
+  };
+  useEffect(() => {
+    // set default range = 7 days ago until today
+    const range = getPredefinedRange("7 روز گذشته");
+    if (range) {
+      applyRangeToFilter(range.start, range.end);
+    }
+  }, []);
 
   if (loading) {
     return (

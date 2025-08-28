@@ -228,9 +228,9 @@ const AllMentions = ({ data }) => {
         <div className="flex items-center md:mb-4">
           <MentionsIcon width="25px" height="25px" fill="#2e3f59" />
           <span className="pageTitle">منشن‌ها</span>
-          <span className="font-IRANYekanExtra text-secondColor ml-2">/</span>
+          <span className="font-IRANYekanExtra text-secondColor ml-2"></span>
           <span className="font-IRANYekanExtra text-mainColor text-[15px]">
-            مسعود پزشکیان
+            {/* مسعود پزشکیان */}
           </span>
         </div>
 
@@ -318,7 +318,7 @@ const AllMentions = ({ data }) => {
           id={mention.id}
           key={index}
           imageSrc={mention["source_type"]}
-          title={mention.title}
+          title={mention["source_name"]}
           socialName={mention["source_type"]}
           follower={mention["author_followers"]}
           influence={"میزان نفوذ " + mention["author_score"]}

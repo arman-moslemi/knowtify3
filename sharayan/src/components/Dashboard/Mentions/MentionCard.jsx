@@ -35,7 +35,7 @@ const MentionCard = ({
     };
 
     // تنظیم رنگ پس‌زمینه بر اساس مقدار emotion
-    const emotionColor = emotion === "مثبت" ? "bg-[#0f9d26]" : emotion === "منفی" ? "bg-red" : "bg-midGray";
+    const emotionColor = emotion === "positive" ? "bg-[#0f9d26]" : emotion === "negative" ? "bg-red" : "bg-midGray";
     const openModal = () => {
         setIsModalOpen(true);
     };

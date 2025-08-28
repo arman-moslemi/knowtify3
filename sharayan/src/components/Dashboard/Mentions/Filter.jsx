@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { FilterIcon, TimeIcon, SourceIcon, EmotionIcon, InfluenceIcon, LocationIcon, TagsIcon, SettingIcon } from "../../../assets/icon";
 import { FaChevronLeft, FaCaretDown, FaTimes, FaSearch, FaPlus, FaTrash, FaPen } from "react-icons/fa";
 import MainModal from "../../../components/General/MainModal"
@@ -11,7 +11,7 @@ import DatePicker from "react-multi-date-picker"
 // نکته: این کامپوننت انتظار دارد از والد، props های زیر بیاید:
 // setFilters: تابع ست‌کردن استیت فیلترها در والد
 // filter: شیء فیلتر فعلی والد
-const Filter = ({ onToggleFilter, setFilters, filter }) => {
+const Filter = ({ onToggleFilter, setFilters, filters }) => {
   const [isTextVisible, setIsTextVisible] = useState(true);
   const [isTimeDropdownOpen, setIsTimeDropdownOpen] = useState(false);
   const [selectedTimeRange, setSelectedTimeRange] = useState("7 روز گذشته");
@@ -233,6 +233,15 @@ const Filter = ({ onToggleFilter, setFilters, filter }) => {
     }));
   };
 
+  useEffect(() => {
+    // set default range = 7 days ago until today
+    const range = getPredefinedRange("7 روز گذشته");
+    if (range) {
+      applyRangeToFilter(range.start, range.end);
+      setSelectedTimeRange("7 روز گذشته");
+    }
+  }, []);
+
   return (
     <div className="py-5 b1115:py-3 px-3 b1115:flex b1115:flex-wrap">
       <div className={`flex b1115:w-full items-center ${isTextVisible ? "justify-between" : "justify-center"} border-b border-b-filterGray pb-3 relative`}>
@@ -319,7 +328,7 @@ const Filter = ({ onToggleFilter, setFilters, filter }) => {
                       {/* از تاریخ */}
                       <div className="flex-1">
                         <label className="block text-[12px] font-IRANYekanBold text-gray-500 mb-1">از تاریخ</label>
-                        <DatePicker
+                        {/* <DatePicker
                           show={showFromPicker}
                           position="center"
                           direction="rtl"
@@ -333,13 +342,26 @@ const Filter = ({ onToggleFilter, setFilters, filter }) => {
                             setShowFromPicker(false);
                             setShowToPicker(true);
                           }}
+                        /> */}
+                        <DatePicker
+                          show={showFromPicker}
+                          onChange={(dateObject) => {
+                            if (!dateObject) return;
+                            const formatted = dateObject.format("YYYY-MM-DD");
+                            setFromDate(formatted); // ← اینو مستقیم برای API بفرست
+                            setShowFromPicker(false);
+                            setShowToPicker(true);
+                          }}
+
+                          inputAttributes={{ placeholder: "از تاریخ" }}
+                          inputClass="w-full h-[38px] border border-gray-300 font-IRANYekanMedium rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]"
                         />
                       </div>
 
                       {/* تا تاریخ */}
                       <div className="flex-1">
                         <label className="block text-[12px] font-IRANYekanBold text-gray-500 mb-1">تا تاریخ</label>
-                        <DatePicker
+                        {/* <DatePicker
                           show={showToPicker}
                           position="center"
                           direction="rtl"
@@ -352,6 +374,19 @@ const Filter = ({ onToggleFilter, setFilters, filter }) => {
                             setToDate(d);
                             setShowToPicker(false);
                           }}
+                        /> */}
+
+                        <DatePicker
+                          onChange={(dateObject) => {
+                            if (!dateObject) return;
+                            const formatted = dateObject.format("YYYY-MM-DD");
+                            setToDate(formatted);
+                            setShowToPicker(false);
+                          }}
+
+                          inputAttributes={{ placeholder: "تا تاریخ" }}
+                          inputClass="w-full h-[38px] border border-gray-300 font-IRANYekanMedium rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]"
+
                         />
                       </div>
                     </div>
@@ -387,7 +422,7 @@ const Filter = ({ onToggleFilter, setFilters, filter }) => {
             {isTextVisible && <span className="font-IRANYekanBold text-base text-black mr-2">منابع</span>}
           </div>
         </div>
-        {isTextVisible && <SourcBox />}
+        {isTextVisible && <SourcBox filters={filters} setFilters={setFilters} />}
       </div>
 
       <div className="b1115:flex b1115:justify-start b1115:items-center">
@@ -397,7 +432,7 @@ const Filter = ({ onToggleFilter, setFilters, filter }) => {
             {isTextVisible && <span className="font-IRANYekanBold text-base text-black mr-2 ">احساسات</span>}
           </div>
         </div>
-        {isTextVisible && <EmotionBox />}
+        {isTextVisible && <EmotionBox filters={filters} setFilters={setFilters} />}
       </div>
 
       <div className="b1115:flex b1115:justify-start b1115:items-center b1115:min-w-[370px] b1115:md:min-w-[310px] md:flex-col md:items-start ">
@@ -407,10 +442,10 @@ const Filter = ({ onToggleFilter, setFilters, filter }) => {
             {isTextVisible && <span className="font-IRANYekanBold text-base b1115:min-w-[74px] text-black mr-2">میزان نفوذ</span>}
           </div>
         </div>
-        {isTextVisible && <InfluenceBox />}
+        {isTextVisible && <InfluenceBox filters={filters} setFilters={setFilters} />}
       </div>
 
-      <div className="b1115:flex b1115:justify-start b1115:items-center b1115:min-w-[248.5px] b1115:ml-8">
+      {/* <div className="b1115:flex b1115:justify-start b1115:items-center b1115:min-w-[248.5px] b1115:ml-8">
         <div className={`flex items-center b1115:ml-4 b1115:justify-start ${isTextVisible ? "justify-between" : "justify-center"} ${isTextVisible ? "mt-12" : "my-5"} mb-5 b1115:my-3`}>
           <div className="flex items-center">
             <LocationIcon fill={isTextVisible ? "#c1c1c1" : "#FFC727"} />
@@ -427,7 +462,7 @@ const Filter = ({ onToggleFilter, setFilters, filter }) => {
               <FaCaretDown fill="#c1c1c1" />
             </div>
 
-            {isLocationDropDown && (
+            {/* {isLocationDropDown && (
               <div className="absolute left-0 mt-0 w-full bg-white  rounded-md shadow-dropbox-shadow">
                 <ul>
                   {["ایران", "فرانسه", "چین", "لهستان", "اسپانیا", "روسیه"].map((loc) => (
@@ -441,10 +476,8 @@ const Filter = ({ onToggleFilter, setFilters, filter }) => {
                   ))}
                 </ul>
               </div>
-            )}
-          </div>
-        )}
-      </div>
+            )} */}
+
 
       {/* تگ‌ها */}
       <div className="b1115:flex b1115:justify-start b1115:items-center b1115:mt-2">
@@ -454,11 +487,11 @@ const Filter = ({ onToggleFilter, setFilters, filter }) => {
               <TagsIcon fill={isTextVisible ? "#c1c1c1" : "#FFC727"} />
               {isTextVisible && <span className="font-IRANYekanBold text-base text-black mr-2">تگ ها</span>}
             </div>
-            {isTextVisible && (
+            {/* {isTextVisible && (
               <div className="hover:cursor-pointer" onClick={toggleTagModal}>
                 <SettingIcon />
               </div>
-            )}
+            )} */}
           </div>
         </div>
 
@@ -477,81 +510,85 @@ const Filter = ({ onToggleFilter, setFilters, filter }) => {
       </div>
 
       {/* مدال تگ‌ها */}
-      {showTagModal && (
-        <MainModal w={"40%"} title={"مدیریت تگ‌ها"} buttonName={"ذخیره"} setShowModal={setShowTagModal}>
-          <InputWithIcon marginBlock="10px" placeholder="جستجو کنید ..." icon={<FaSearch />} />
+      {
+        showTagModal && (
+          <MainModal w={"40%"} title={"مدیریت تگ‌ها"} buttonName={"ذخیره"} setShowModal={setShowTagModal}>
+            <InputWithIcon marginBlock="10px" placeholder="جستجو کنید ..." icon={<FaSearch />} />
 
-          <span className="font-IRANYekanBold text-base text-black">افزودن تگ جدید</span>
-          <div className="flex items-center justify-between my-2">
-            <InputWithIcon
-              placeholder="عنوان تگ جدید را بنویسید"
-              value={newTag}
-              onChange={(e) => setNewTag(e.target.value)}
-            />
-            <button
-              onClick={handleAddTag}
-              className="bg-mainColor mr-2 w-[40px] h-[40px] hover:cursor-pointer rounded-lg shadow-smallyellow flex justify-center items-center"
-            >
-              <FaPlus fill="#fff" />
-            </button>
-          </div>
+            <span className="font-IRANYekanBold text-base text-black">افزودن تگ جدید</span>
+            <div className="flex items-center justify-between my-2">
+              <InputWithIcon
+                placeholder="عنوان تگ جدید را بنویسید"
+                value={newTag}
+                onChange={(e) => setNewTag(e.target.value)}
+              />
+              <button
+                onClick={handleAddTag}
+                className="bg-mainColor mr-2 w-[40px] h-[40px] hover:cursor-pointer rounded-lg shadow-smallyellow flex justify-center items-center"
+              >
+                <FaPlus fill="#fff" />
+              </button>
+            </div>
 
-          <span className="font-IRANYekanBold text-base text-black">لیست تگ‌ها</span>
-          <div className="max-h-[200px] overflow-y-auto">
-            {tags.map((tag, index) => (
-              <div key={index} className="my-2 bg-[#efefef] w-full rounded-md p-2 flex justify-between items-center">
-                {editTagIndex === index ? (
-                  <div className="flex items-center justify-between">
-                    <InputWithIcon
-                      placeholder="مقدار جدید تگ"
-                      value={newTagText}
-                      onChange={(e) => setNewTagText(e.target.value)}
-                    />
-                    <button onClick={handleSave} className="ml-2 bg-mainColor text-white px-2 py-1 rounded-md font-IRANYekanMedium mr-2 h-[40px]">
-                      ذخیره
-                    </button>
-                  </div>
-                ) : (
-                  <span className="text-sm font-IRANYekanMedium">{tag}</span>
-                )}
-
-                <div className="flex items-center justify-between">
+            <span className="font-IRANYekanBold text-base text-black">لیست تگ‌ها</span>
+            <div className="max-h-[200px] overflow-y-auto">
+              {tags.map((tag, index) => (
+                <div key={index} className="my-2 bg-[#efefef] w-full rounded-md p-2 flex justify-between items-center">
                   {editTagIndex === index ? (
-                    <span></span>
+                    <div className="flex items-center justify-between">
+                      <InputWithIcon
+                        placeholder="مقدار جدید تگ"
+                        value={newTagText}
+                        onChange={(e) => setNewTagText(e.target.value)}
+                      />
+                      <button onClick={handleSave} className="ml-2 bg-mainColor text-white px-2 py-1 rounded-md font-IRANYekanMedium mr-2 h-[40px]">
+                        ذخیره
+                      </button>
+                    </div>
                   ) : (
-                    <>
-                      <div onClick={() => handleEdit(index)} className="w-[35px] h-[35px] bg-lightYellow rounded-full flex justify-center items-center hover:cursor-pointer">
-                        <FaPen fill="#f7ba34" />
-                      </div>
-                      <div onClick={() => handleRemove(index)} className="w-[35px] h-[35px] bg-lightRed rounded-full flex justify-center items-center mr-2 hover:cursor-pointer">
-                        <FaTrash fill="#ff0012" />
-                      </div>
-                    </>
+                    <span className="text-sm font-IRANYekanMedium">{tag}</span>
                   )}
+
+                  <div className="flex items-center justify-between">
+                    {editTagIndex === index ? (
+                      <span></span>
+                    ) : (
+                      <>
+                        <div onClick={() => handleEdit(index)} className="w-[35px] h-[35px] bg-lightYellow rounded-full flex justify-center items-center hover:cursor-pointer">
+                          <FaPen fill="#f7ba34" />
+                        </div>
+                        <div onClick={() => handleRemove(index)} className="w-[35px] h-[35px] bg-lightRed rounded-full flex justify-center items-center mr-2 hover:cursor-pointer">
+                          <FaTrash fill="#ff0012" />
+                        </div>
+                      </>
+                    )}
+                  </div>
                 </div>
-              </div>
-            ))}
-          </div>
-        </MainModal>
-      )}
+              ))}
+            </div>
+          </MainModal>
+        )
+      }
 
       {/* مدال تأیید حذف */}
-      {showConfirmModal && (
-        <MainModal w={"10%"} title={"تأیید حذف"} buttonName={null}>
-          <p className="text-center text-black font-IRANYekanMedium my-4">
-            آیا از حذف تگ انتخاب شده اطمینان دارید ؟
-          </p>
-          <div className="flex justify-center mt-4">
-            <button onClick={confirmDelete} className="bg-redBg text-white px-4 py-2 rounded-md font-IRANYekanBold mx-2">
-              بله
-            </button>
-            <button onClick={cancelDelete} className="bg-gray-300 text-black px-4 py-2 rounded-md font-IRANYekanBold mx-2">
-              خیر
-            </button>
-          </div>
-        </MainModal>
-      )}
-    </div>
+      {
+        showConfirmModal && (
+          <MainModal w={"10%"} title={"تأیید حذف"} buttonName={null}>
+            <p className="text-center text-black font-IRANYekanMedium my-4">
+              آیا از حذف تگ انتخاب شده اطمینان دارید ؟
+            </p>
+            <div className="flex justify-center mt-4">
+              <button onClick={confirmDelete} className="bg-redBg text-white px-4 py-2 rounded-md font-IRANYekanBold mx-2">
+                بله
+              </button>
+              <button onClick={cancelDelete} className="bg-gray-300 text-black px-4 py-2 rounded-md font-IRANYekanBold mx-2">
+                خیر
+              </button>
+            </div>
+          </MainModal>
+        )
+      }
+    </div >
   );
 };
 

@@ -90,8 +90,8 @@ const WordCloudComponent = () => {
 
           prot.push({
             word: item.word,
-            size: item?.count === 1 ? 'text-xl' : item?.count === 2 ? 'text-2xl' : item?.count === 3 ? 'text-3xl' : item?.count > 3 ? 'text-4xl' : 'text-xl',
-            font: item?.count === 1 ? 'font-IRANYekanMedium' : item?.count === 2 ? 'font-IRANYekanExtra' : item?.count === 3 ? 'font-IRANYekanExtra' : item?.count > 3 ? 'font-IRANYekanExtra' : 'font-IRANYekanMedium',
+            size: item?.score <= 30 ? 'text-xl' : item?.score > 30 && item?.score <= 50 ? 'text-2xl' : item?.score > 50 && item?.score <= 70 ? 'text-3xl' : item?.score > 70 ? 'text-4xl' : 'text-xl',
+            font: item?.score <= 30 ? 'font-IRANYekanMedium' : item?.score > 30 && item?.score <= 50 ? 'font-IRANYekanExtra' : item?.score > 50 && item?.score <= 70 ? 'font-IRANYekanExtra' : item?.score > 70 ? 'font-IRANYekanExtra' : 'font-IRANYekanMedium',
             color: 'text-midGray',
           })
         })

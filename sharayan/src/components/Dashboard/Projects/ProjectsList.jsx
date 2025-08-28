@@ -1,15 +1,17 @@
 import { ProjectIcon } from "../../../assets/icon";
 import { ButtonMain, MainModal } from "../../../components";
-import { FaEye, FaTrash, FaCog ,FaRobot } from "react-icons/fa";
+import { FaEye, FaTrash, FaCog, FaRobot } from "react-icons/fa";
 import { useState, useEffect } from "react";
 import { axiosReq } from "../../../commons/axiosReq";
 import { useNavigate } from "react-router-dom";
+import Cookies from "universal-cookie";
 
 const ProjectsList = () => {
   const navigate = useNavigate();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedRowIndex, setSelectedRowIndex] = useState(null);
   const [tableData, setTableData] = useState([]);
+  const cookies = new Cookies();
 
   // Fetch alerts from API and build full table rows (including action column)
   const fetchAlerts = async () => {
@@ -26,18 +28,18 @@ const ProjectsList = () => {
               <div
                 className="w-[40px] h-[40px] rounded-full flex items-center justify-center align-middle bg-eyeBg mx-1 hover:cursor-pointer"
                 onClick={() => {
-                     selectProject({ id: item.id, name: item.name });
-                     navigate("../mentions", { state: { from: "projects", project: { id: item.id, name: item.name } } });
-                   }}
+                  selectProject({ id: item.id, name: item.name });
+                  navigate("../mentions", { state: { from: "projects", project: { id: item.id, name: item.name } } });
+                }}
               >
                 <FaEye fill="#27debf" fontSize={20} />
               </div>
               <div
                 className="w-[40px] h-[40px] rounded-full flex items-center justify-center align-middle bg-cogBg mx-1 hover:cursor-pointer"
                 onClick={() => {
-                     selectProject({ id: item.id, name: item.name });
-                     navigate("../projectSetting", { state: { id: item.id, project: { id: item.id, name: item.name } } });
-                   }}
+                  selectProject({ id: item.id, name: item.name });
+                  navigate("../projectSetting", { state: { id: item.id, project: { id: item.id, name: item.name } } });
+                }}
               >
                 <FaCog fill="#ffc727" fontSize={20} />
               </div>
@@ -49,15 +51,15 @@ const ProjectsList = () => {
               </div>
             </div>
           ),
-          chatbot:  <div
-          className="w-[40px] h-[40px] rounded-full flex items-center justify-center align-middle bg-eyeBg mx-1 hover:cursor-pointer"
-          onClick={() => {
-               selectProject({ id: item.id, name: item.name });
-               navigate("/dashboard/chatbotMentions", { state: { project: { id: item.id, name: item.name } } });
-             }}
-        >
-          <FaRobot fill="#27debf" fontSize={20} />
-        </div>
+          chatbot: <div
+            className="w-[40px] h-[40px] rounded-full flex items-center justify-center align-middle bg-eyeBg mx-1 hover:cursor-pointer"
+            onClick={() => {
+              selectProject({ id: item.id, name: item.name });
+              navigate("/dashboard/chatbotMentions", { state: { project: { id: item.id, name: item.name } } });
+            }}
+          >
+            <FaRobot fill="#27debf" fontSize={20} />
+          </div>
         }));
         setTableData(parsedData);
       } else {
@@ -106,8 +108,17 @@ const ProjectsList = () => {
     setSelectedRowIndex(null);
   };
   const selectProject = (p) => {
-     try { localStorage.setItem("selectedProject", JSON.stringify(p)); } catch {}
-     };
+    try {
+      // save in localStorage (if you still need it)
+      localStorage.setItem("selectedProject", JSON.stringify(p));
+
+      // also save in cookies
+      cookies.set("projectId", p.id, { path: "/" });
+      cookies.set("projectName", p.name, { path: "/" });
+    } catch (err) {
+      console.error("❌ Error setting project in storage:", err);
+    }
+  };
   return (
     <div className="flex w-full flex-col items-center justify-start">
       <div className="flex w-full items-center justify-between p-[20px] border-b border-b-filterGray border-dashed">
@@ -138,16 +149,15 @@ const ProjectsList = () => {
             {tableData.map((row, index) => (
               <tr
                 key={index}
-                className={`${
-                  index % 2 === 0 ? "bg-white" : "bg-gray-50"
-                } last:border-b-0 border-b w-full border-dashed border-[#f1f1f3]`}
+                className={`${index % 2 === 0 ? "bg-white" : "bg-gray-50"
+                  } last:border-b-0 border-b w-full border-dashed border-[#f1f1f3]`}
               >
                 <td className="px-4 py-[20px] text-right text-sm font-IRANYekanMedium">{row.listNumber}</td>
                 <td className="px-4 py-[20px] text-right text-sm font-IRANYekanMedium">{row.projectName}</td>
                 <td className="px-4 py-[20px] text-right text-sm font-IRANYekanMedium">{row.keyWord}</td>
                 <td className="px-4 py-[20px] text-center text-sm font-IRANYekanMedium">{row.action}</td>
                 <td className="px-4 py-[20px] text-center text-sm font-IRANYekanMedium flex justify-center">
-                {row.chatbot}
+                  {row.chatbot}
                 </td>
               </tr>
             ))}

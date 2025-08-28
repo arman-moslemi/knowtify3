@@ -5,9 +5,9 @@ import React, { useState } from 'react';
 import { PieChart, Pie, Sector, ResponsiveContainer } from 'recharts';
 
 const data = [
-  { name: 'سیاسی', value: 736,fill: '#11b36d' },
-  { name: 'اقتصادی', value: 912,fill: '#ffc727' },
-  { name: 'فیلترینگ', value: 438,fill: '#ef7414' },
+  { name: 'سیاسی', value: 736, fill: '#11b36d' },
+  { name: 'اقتصادی', value: 912, fill: '#ffc727' },
+  { name: 'فیلترینگ', value: 438, fill: '#ef7414' },
 
 ];
 
@@ -59,22 +59,22 @@ const renderActiveShape = (props) => {
         stroke="#ccc" // رنگ حاشیه
         rx="5" // گوشه‌های گرد
         ry="5"
-        style={{ boxShadow: '0 2px 5px rgba(0,0,0,0.2)',zIndex:'1000',backgroundColor:'#fff' }} 
+        style={{ boxShadow: '0 2px 5px rgba(0,0,0,0.2)', zIndex: '1000', backgroundColor: '#fff' }}
       />
-      <text x={ex + (cos >= 0 ? 1 : -0.5) * 72} y={ey - (cos >= 0 ? 0 : -25)} textAnchor={textAnchor} fill="#000" style={{ fontSize: '14px',fontFamily:'IRANYekanBold' }}>{` ${value} منشن `}</text>
-      <text x={ex + (cos >= 0 ? 1 : -0.5) * 42} y={ey - (cos >= 0 ? 0 : -25)} dy={18} textAnchor={textAnchor} fill="#000" style={{ fontFamily:'IRANYekanBold',fontSize: '10px' }}>
+      <text x={ex + (cos >= 0 ? 1 : -0.5) * 72} y={ey - (cos >= 0 ? 0 : -25)} textAnchor={textAnchor} fill="#000" style={{ fontSize: '14px', fontFamily: 'IRANYekanBold' }}>{` ${value} منشن `}</text>
+      <text x={ex + (cos >= 0 ? 1 : -0.5) * 42} y={ey - (cos >= 0 ? 0 : -25)} dy={18} textAnchor={textAnchor} fill="#000" style={{ fontFamily: 'IRANYekanBold', fontSize: '10px' }}>
         {` ${(percent * 100).toFixed(2)} % `}
       </text>
     </g>
   );
 };
 const TagsBox = () => {
-    const [activeIndex, setActiveIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(0);
 
-    const onPieEnter = (_, index) => {
-      setActiveIndex(index);
-    };
-    const colors = ['#FFb921', '#00FF00', '#0000FF', '#FFFF00'];
+  const onPieEnter = (_, index) => {
+    setActiveIndex(index);
+  };
+  const colors = ['#FFb921', '#00FF00', '#0000FF', '#FFFF00'];
 
   const tags = ["سیاسی", "اقتصادی", "فیلترینگ"];
 
@@ -139,12 +139,12 @@ const TagsBox = () => {
                   >
                     30 روز گذشته
                   </li>
-                  <li
+                  {/* <li
                     onClick={() => handleTimeRangeSelect("سال گذشته")}
                     className="px-3 py-2 hover:bg-gray-200 cursor-pointer font-IRANYekanMedium text-[12px]"
                   >
                     سال گذشته
-                  </li>
+                  </li> */}
                   <li
                     onClick={() => handleTimeRangeSelect("بازه دلخواه")}
                     className="px-3 py-2 hover:bg-gray-200 cursor-pointer font-IRANYekanMedium text-[12px]"
@@ -170,23 +170,23 @@ const TagsBox = () => {
           </div>
         ))}
       </div>
-      <div style={{ height: '350px', width: '100%',fontFamily:'IRANYekan' }}>
-      <ResponsiveContainer>
-        <PieChart>
-          <Pie
-         activeIndex={activeIndex}
-         activeShape={renderActiveShape}
-         data={data}
-         cx="50%"
-         cy="50%"
-         innerRadius={50}
-         outerRadius={80}
-         dataKey="value"
-         onMouseEnter={onPieEnter}
-          />
-        </PieChart>
-      </ResponsiveContainer>
-    </div>
+      <div style={{ height: '350px', width: '100%', fontFamily: 'IRANYekan' }}>
+        <ResponsiveContainer>
+          <PieChart>
+            <Pie
+              activeIndex={activeIndex}
+              activeShape={renderActiveShape}
+              data={data}
+              cx="50%"
+              cy="50%"
+              innerRadius={50}
+              outerRadius={80}
+              dataKey="value"
+              onMouseEnter={onPieEnter}
+            />
+          </PieChart>
+        </ResponsiveContainer>
+      </div>
     </>
   );
 };

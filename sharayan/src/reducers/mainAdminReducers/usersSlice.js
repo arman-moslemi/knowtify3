@@ -29,11 +29,11 @@ export const deleteApiUser = createAsyncThunk(
     });
 
 export const updateApiUser = createAsyncThunk(
-  "/users/updateApiUser",
-  async ({ id, user }) => {
-    const updatedFields = await editUser(id, user); // returns only changes
-    return { id, ...updatedFields };
-  }
+    "/users/updateApiUser",
+    async ({ id, user }) => {
+        const updatedFields = await editUser(id, user); // returns only changes
+        return { id, ...updatedFields };
+    }
 );
 
 
@@ -92,6 +92,10 @@ const usersSlice = createSlice({
 export const selectAllUsers = state => state.users.users;
 export const selectUserById = (state, userId) =>
     state.users.users.find((user) => user.id === userId);
+export const selectUserByEmail = (state, userEmail) =>
+    state.users.users.find(
+        (user) => user.email?.toLowerCase() === userEmail?.toLowerCase()
+    );
 
 export const { userUpdate, userDelete } = usersSlice.actions;
 export default usersSlice.reducer;

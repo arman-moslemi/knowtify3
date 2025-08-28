@@ -7,8 +7,7 @@ import SourcBox from "./SourceBox";
 import EmotionBox from "./EmotionBox";
 import InfluenceBox from "./InfluenceBox";
 import ButtonMain from "../../General/ButtonMain";
-import { DatePicker } from "zaman";
-
+import DatePicker from "react-multi-date-picker"
 // نکته: این کامپوننت انتظار دارد از والد، props های زیر بیاید:
 // setFilters: تابع ست‌کردن استیت فیلترها در والد
 // filter: شیء فیلتر فعلی والد
@@ -102,11 +101,11 @@ const Filter = ({ onToggleFilter, setFilters, filter }) => {
         s.setDate(s.getDate() - 29);
         return { start: startOfDay(s), end: endOfDay(now) };
       }
-      case "سال گذشته": {
-        const s = new Date(now);
-        s.setFullYear(s.getFullYear() - 1);
-        return { start: startOfDay(s), end: endOfDay(now) };
-      }
+      // case "سال گذشته": {
+      //   const s = new Date(now);
+      //   s.setFullYear(s.getFullYear() - 1);
+      //   return { start: startOfDay(s), end: endOfDay(now) };
+      // }
       default:
         return null;
     }
@@ -297,7 +296,7 @@ const Filter = ({ onToggleFilter, setFilters, filter }) => {
                   <li onClick={() => handleTimeRangeSelect("روز گذشته")} className="px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm font-IRANYekanMedium">روز گذشته</li>
                   <li onClick={() => handleTimeRangeSelect("7 روز گذشته")} className="px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm font-IRANYekanMedium">7 روز گذشته</li>
                   <li onClick={() => handleTimeRangeSelect("30 روز گذشته")} className="px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm font-IRANYekanMedium">30 روز گذشته</li>
-                  <li onClick={() => handleTimeRangeSelect("سال گذشته")} className="px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm font-IRANYekanMedium">سال گذشته</li>
+                  {/* <li onClick={() => handleTimeRangeSelect("سال گذشته")} className="px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm font-IRANYekanMedium">سال گذشته</li> */}
 
                   {/* گزینه‌ی بازه دلخواه */}
                   <li

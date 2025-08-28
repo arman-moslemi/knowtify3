@@ -20,7 +20,7 @@ const wordCloud = [
   { word: 'واتساپ', size: 'text-3xl', font: 'font-IRANYekanExtra', color: 'text-midGray' },
   { word: 'گوگل پلی', size: 'text-xl', font: 'font-IRANYekanBold', color: 'text-midGray' },
   { word: 'شورای عالی فضای مجازی', size: 'text-2xl', font: 'font-IRANYekanExtra', color: 'text-midGray' },
- ];
+];
 
 
 // تابع برای تصادفی کردن ترتیب کلمات
@@ -96,12 +96,12 @@ const WordCloudComponent = () => {
                   >
                     30 روز گذشته
                   </li>
-                  <li
+                  {/* <li
                     onClick={() => handleTimeRangeSelect("سال گذشته")}
                     className="px-3 py-2 hover:bg-gray-200 cursor-pointer font-IRANYekanMedium text-[12px]"
                   >
                     سال گذشته
-                  </li>
+                  </li> */}
                   <li
                     onClick={() => handleTimeRangeSelect("بازه دلخواه")}
                     className="px-3 py-2 hover:bg-gray-200 cursor-pointer font-IRANYekanMedium text-[12px]"

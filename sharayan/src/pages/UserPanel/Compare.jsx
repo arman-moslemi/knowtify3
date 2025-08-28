@@ -19,23 +19,23 @@ import { useNavigate } from "react-router-dom";
 import Gif from "../../assets/img/robot.gif";
 import { Link } from "react-router-dom";
 const Compare = ({
-    props,
-    isSecondaryProject: isSecondaryProjectProp, // دیگه پیش‌فرض نذار
-    projects: projectsProp = [],
-    onSelectSecondaryProject,
-  }) => {
-    const [isSecondaryProjectDev, setIsSecondaryProjectDev] = useState(false);
-const projects = projectsProp.length
-  ? projectsProp
-  : [
+  props,
+  isSecondaryProject: isSecondaryProjectProp, // دیگه پیش‌فرض نذار
+  projects: projectsProp = [],
+  onSelectSecondaryProject,
+}) => {
+  const [isSecondaryProjectDev, setIsSecondaryProjectDev] = useState(false);
+  const projects = projectsProp.length
+    ? projectsProp
+    : [
       { id: "p1", name: "پروژه تست ۱" },
       { id: "p2", name: "پروژه تست ۲" },
     ];
 
-// اگر پراپ نیومد، از dev state استفاده کن
-const isSecondaryProject = typeof isSecondaryProjectProp === "boolean"
-  ? isSecondaryProjectProp
-  : isSecondaryProjectDev;
+  // اگر پراپ نیومد، از dev state استفاده کن
+  const isSecondaryProject = typeof isSecondaryProjectProp === "boolean"
+    ? isSecondaryProjectProp
+    : isSecondaryProjectDev;
   const [isTimeDropdownOpen, setIsTimeDropdownOpen] = useState(false);
   const [selectedTimeRange, setSelectedTimeRange] = useState("7 روز گذشته");
 
@@ -124,12 +124,12 @@ const isSecondaryProject = typeof isSecondaryProjectProp === "boolean"
                   >
                     30 روز گذشته
                   </li>
-                  <li
+                  {/* <li
                     onClick={() => handleTimeRangeSelect("سال گذشته")}
                     className="px-3 py-2 hover:bg-gray-200 cursor-pointer font-IRANYekanMedium text-[12px]"
                   >
                     سال گذشته
-                  </li>
+                  </li> */}
                   <li
                     onClick={() => handleTimeRangeSelect("بازه دلخواه")}
                     className="px-3 py-2 hover:bg-gray-200 cursor-pointer font-IRANYekanMedium text-[12px]"
@@ -143,18 +143,18 @@ const isSecondaryProject = typeof isSecondaryProjectProp === "boolean"
         </div>
       </div>
       <div className="bg-lightYellow border-r-[5px] mb-4 items-center border-mainColor rounded-xl w-full px-[15px] h-[70px] flex flex-wrap justify-between">
-            <div className="flex items-center w-[80%]">
-              <img src={Gif} alt="" className="w-[60px]" />
-              <p className="font-IRANYekanBold text-[14px] text-secondColor">
-               دستیار هوشمند ما اینجاست تا در مقایسه به شما کمک کند.ابتدا پروژه دوم جهت مقایسه را انتخاب کنید!
-              </p>
-            </div>
-            <div className="w-[90px] h-[40px]">
-              <ButtonMain>
-                <Link to={"/dashboard/chatbotMentions"}>شروع !</Link>
-              </ButtonMain>
-            </div>
-          </div>      
+        <div className="flex items-center w-[80%]">
+          <img src={Gif} alt="" className="w-[60px]" />
+          <p className="font-IRANYekanBold text-[14px] text-secondColor">
+            دستیار هوشمند ما اینجاست تا در مقایسه به شما کمک کند.ابتدا پروژه دوم جهت مقایسه را انتخاب کنید!
+          </p>
+        </div>
+        <div className="w-[90px] h-[40px]">
+          <ButtonMain>
+            <Link to={"/dashboard/chatbotMentions"}>شروع !</Link>
+          </ButtonMain>
+        </div>
+      </div>
       <div className="grid grid-cols-2 lg:grid-cols-1 gap-5">
         <div className="col-span-1">
           <div className="bg-white rounded-xl p-[20px] xs:px-0 my-[10px]">
@@ -167,7 +167,7 @@ const isSecondaryProject = typeof isSecondaryProjectProp === "boolean"
               <CompareMentions />
             </div>
           </div>
-        
+
           <div className="bg-white rounded-xl p-[20px] my-[10px]">
             <div className="border border-midGray rounded-md">
               <SourceBox />
@@ -180,90 +180,90 @@ const isSecondaryProject = typeof isSecondaryProjectProp === "boolean"
           </div>
         </div>
 
-       {/* ستون چپ – فقط این بخش را جایگزین کن */}
-{
-  projects.length === 0 ? (
-    // حالت 1: هیچ پروژه دومی نداریم
-    <div className="bg-white rounded-xl p-[20px] text-center min-h-[446px] flex flex-col justify-start">
-      <p className="text-secondColor text-[16px] font-IRANYekanBold mb-4">
-        برای مقایسه نیاز به تعریف یک پروژه‌ی دیگر دارید.
-        <br />
-        لطفاً یک پروژه جدید ایجاد کنید.
-      </p>
-      <div className="w-[140px] h-[40px] mx-auto">
-        <ButtonMain btFunction={handleAddClick}>تعریف پروژه</ButtonMain>
-      </div>
-    </div>
-  ) : !isSecondaryProject ? (
-    // حالت 2: پروژه‌ها هستند ولی هنوز انتخاب نشده → دراپ‌داون انتخاب
-    <div className="bg-white rounded-xl p-[20px] min-h-[446px] flex flex-col justify-start">
-      <h3 className="text-[16px] text-secondColor font-IRANYekanBold mb-4 text-center">
-        از بین پروژه‌های زیر یکی را برای مقایسه انتخاب کنید
-      </h3>
+        {/* ستون چپ – فقط این بخش را جایگزین کن */}
+        {
+          projects.length === 0 ? (
+            // حالت 1: هیچ پروژه دومی نداریم
+            <div className="bg-white rounded-xl p-[20px] text-center min-h-[446px] flex flex-col justify-start">
+              <p className="text-secondColor text-[16px] font-IRANYekanBold mb-4">
+                برای مقایسه نیاز به تعریف یک پروژه‌ی دیگر دارید.
+                <br />
+                لطفاً یک پروژه جدید ایجاد کنید.
+              </p>
+              <div className="w-[140px] h-[40px] mx-auto">
+                <ButtonMain btFunction={handleAddClick}>تعریف پروژه</ButtonMain>
+              </div>
+            </div>
+          ) : !isSecondaryProject ? (
+            // حالت 2: پروژه‌ها هستند ولی هنوز انتخاب نشده → دراپ‌داون انتخاب
+            <div className="bg-white rounded-xl p-[20px] min-h-[446px] flex flex-col justify-start">
+              <h3 className="text-[16px] text-secondColor font-IRANYekanBold mb-4 text-center">
+                از بین پروژه‌های زیر یکی را برای مقایسه انتخاب کنید
+              </h3>
 
-      <div className="max-w-[360px] w-full mx-auto">
-      
+              <div className="max-w-[360px] w-full mx-auto">
 
-        <div className="relative">
-          <select
-            id="secondary-project-left"
-            value={selectedProjectId}
-            onChange={(e) => setSelectedProjectId(e.target.value)}
-            className="w-full h-[42px] border border-midGray rounded-[8px] px-3 text-[13px] font-IRANYekanMedium focus:outline-none focus:ring-2 focus:ring-mainColor bg-white"
-          >
-            <option value="" disabled>یک پروژه را انتخاب کنید...</option>
-            {projects.map((p) => (
-              <option key={p.id} value={p.id}>{p.name}</option>
-            ))}
-          </select>
-          <FaCaretDown className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-        </div>
 
-        <div className="mt-4 w-[140px] h-[40px]">
-        <ButtonMain
-  btFunction={() => {
-    if (!selectedProjectId) return;
-    if (typeof onSelectSecondaryProject === "function") {
-      onSelectSecondaryProject(selectedProjectId);
-    } else {
-      setIsSecondaryProjectDev(true); // فقط برای تست محلی
-    }
-  }}
-  disabled={!selectedProjectId}
->
-  شروع مقایسه
-</ButtonMain>
+                <div className="relative">
+                  <select
+                    id="secondary-project-left"
+                    value={selectedProjectId}
+                    onChange={(e) => setSelectedProjectId(e.target.value)}
+                    className="w-full h-[42px] border border-midGray rounded-[8px] px-3 text-[13px] font-IRANYekanMedium focus:outline-none focus:ring-2 focus:ring-mainColor bg-white"
+                  >
+                    <option value="" disabled>یک پروژه را انتخاب کنید...</option>
+                    {projects.map((p) => (
+                      <option key={p.id} value={p.id}>{p.name}</option>
+                    ))}
+                  </select>
+                  <FaCaretDown className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                </div>
 
-        </div>
-      </div>
-    </div>
-  ) : (
-    // حالت 3: پروژه دوم انتخاب شده → چارت‌های ستون چپ (بدون تغییر)
-    <div className="col-span-1">
-      <div className="bg-white rounded-xl p-[20px] xs:px-0 my-[10px]">
-        <div className="border xs:border-0 border-midGray rounded-md">
-          <CompareEmotions />
-        </div>
-      </div>
-      <div className="bg-white rounded-xl p-[20px] xs:px-0 my-[10px]">
-        <div className="border border-midGray xs:border-0 rounded-md">
-          <CompareMentions />
-        </div>
-      </div>
-      <div className="bg-white rounded-xl p-[20px] my-[10px]">
-        <div className="border border-midGray rounded-md">
-          <SourceBox />
-        </div>
-      </div>
-     
-      <div className="bg-white rounded-xl p-[20px] my-[10px]">
-        <div className="border border-midGray rounded-md">
-          <CompareWriter />
-        </div>
-      </div>
-    </div>
-  )
-}
+                <div className="mt-4 w-[140px] h-[40px]">
+                  <ButtonMain
+                    btFunction={() => {
+                      if (!selectedProjectId) return;
+                      if (typeof onSelectSecondaryProject === "function") {
+                        onSelectSecondaryProject(selectedProjectId);
+                      } else {
+                        setIsSecondaryProjectDev(true); // فقط برای تست محلی
+                      }
+                    }}
+                    disabled={!selectedProjectId}
+                  >
+                    شروع مقایسه
+                  </ButtonMain>
+
+                </div>
+              </div>
+            </div>
+          ) : (
+            // حالت 3: پروژه دوم انتخاب شده → چارت‌های ستون چپ (بدون تغییر)
+            <div className="col-span-1">
+              <div className="bg-white rounded-xl p-[20px] xs:px-0 my-[10px]">
+                <div className="border xs:border-0 border-midGray rounded-md">
+                  <CompareEmotions />
+                </div>
+              </div>
+              <div className="bg-white rounded-xl p-[20px] xs:px-0 my-[10px]">
+                <div className="border border-midGray xs:border-0 rounded-md">
+                  <CompareMentions />
+                </div>
+              </div>
+              <div className="bg-white rounded-xl p-[20px] my-[10px]">
+                <div className="border border-midGray rounded-md">
+                  <SourceBox />
+                </div>
+              </div>
+
+              <div className="bg-white rounded-xl p-[20px] my-[10px]">
+                <div className="border border-midGray rounded-md">
+                  <CompareWriter />
+                </div>
+              </div>
+            </div>
+          )
+        }
 
       </div>
     </div>

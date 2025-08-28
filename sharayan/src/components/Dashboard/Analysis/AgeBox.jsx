@@ -5,12 +5,12 @@ import React, { useState } from 'react';
 import { PieChart, Pie, Sector, ResponsiveContainer } from 'recharts';
 
 const data = [
-  { name: '0-10 سال', value: 5,fill: '#11b36d' },
-  { name: '10-20 سال', value: 150,fill: '#ef7414' },
-  { name: '20-30 سال', value: 300,fill: '#ffc727' },
-  { name: '30-40 سال', value: 400,fill: '#794387' },
-  { name: '40-50 سال', value: 320,fill: '#f42332' },
-  { name: '50+ سال', value: 75,fill: '#1d93d2' },
+  { name: '0-10 سال', value: 5, fill: '#11b36d' },
+  { name: '10-20 سال', value: 150, fill: '#ef7414' },
+  { name: '20-30 سال', value: 300, fill: '#ffc727' },
+  { name: '30-40 سال', value: 400, fill: '#794387' },
+  { name: '40-50 سال', value: 320, fill: '#f42332' },
+  { name: '50+ سال', value: 75, fill: '#1d93d2' },
 ];
 
 const renderActiveShape = (props) => {
@@ -61,22 +61,22 @@ const renderActiveShape = (props) => {
         stroke="#ccc" // رنگ حاشیه
         rx="5" // گوشه‌های گرد
         ry="5"
-        style={{ boxShadow: '0 2px 5px rgba(0,0,0,0.2)',zIndex:'1000',backgroundColor:'#fff' }} 
+        style={{ boxShadow: '0 2px 5px rgba(0,0,0,0.2)', zIndex: '1000', backgroundColor: '#fff' }}
       />
-      <text x={ex + (cos >= 0 ? 1 : -0.5) * 52} y={ey - (cos >= 0 ? 0 : -25)} textAnchor={textAnchor} fill="#000" style={{ fontSize: '14px',fontFamily:'IRANYekanBold' }}>{` ${(percent * 100).toFixed(2)} % `}</text>
-      <text x={ex + (cos >= 0 ? 1 : -0.5) * 42} y={ey - (cos >= 0 ? 0 : -25)} dy={18} textAnchor={textAnchor} fill="#c1c1c1" style={{ fontFamily:'IRANYekanBold',fontSize: '10px' }}>
+      <text x={ex + (cos >= 0 ? 1 : -0.5) * 52} y={ey - (cos >= 0 ? 0 : -25)} textAnchor={textAnchor} fill="#000" style={{ fontSize: '14px', fontFamily: 'IRANYekanBold' }}>{` ${(percent * 100).toFixed(2)} % `}</text>
+      <text x={ex + (cos >= 0 ? 1 : -0.5) * 42} y={ey - (cos >= 0 ? 0 : -25)} dy={18} textAnchor={textAnchor} fill="#c1c1c1" style={{ fontFamily: 'IRANYekanBold', fontSize: '10px' }}>
         {` ${value} نفر `}
-      </text> 
+      </text>
     </g>
   );
 };
 const AgeBox = () => {
-    const [activeIndex, setActiveIndex] = useState(2);
+  const [activeIndex, setActiveIndex] = useState(2);
 
-    const onPieEnter = (_, index) => {
-      setActiveIndex(index);
-    };
-    const colors = ['#FFb921', '#00FF00', '#0000FF', '#FFFF00'];
+  const onPieEnter = (_, index) => {
+    setActiveIndex(index);
+  };
+  const colors = ['#FFb921', '#00FF00', '#0000FF', '#FFFF00'];
 
 
   const [isTimeDropdownOpen, setIsTimeDropdownOpen] = useState(false);
@@ -140,12 +140,12 @@ const AgeBox = () => {
                   >
                     30 روز گذشته
                   </li>
-                  <li
+                  {/* <li
                     onClick={() => handleTimeRangeSelect("سال گذشته")}
                     className="px-3 py-2 hover:bg-gray-200 cursor-pointer font-IRANYekanMedium text-[12px]"
                   >
                     سال گذشته
-                  </li>
+                  </li> */}
                   <li
                     onClick={() => handleTimeRangeSelect("بازه دلخواه")}
                     className="px-3 py-2 hover:bg-gray-200 cursor-pointer font-IRANYekanMedium text-[12px]"
@@ -160,61 +160,61 @@ const AgeBox = () => {
       </div>
 
       <div className="grid grid-cols-3 mt-[20px] px-[10px]">
-      
-         <div className="col-span-1 flex items-center my-1">
+
+        <div className="col-span-1 flex items-center my-1">
           <div className="w-[13px] h-[13px] bg-[#11b36d] rounded-full ml-1">
 
           </div>
           <span className="font-IRANYekanBold text-[#11b36d]">0-10 سال</span>
-         </div>
-         <div className="col-span-1 flex items-center my-1">
+        </div>
+        <div className="col-span-1 flex items-center my-1">
           <div className="w-[13px] h-[13px] bg-[#ef7414] rounded-full ml-1">
 
           </div>
           <span className="font-IRANYekanBold text-[#ef7414]">10-20 سال</span>
-         </div>
-         <div className="col-span-1 flex items-center my-1">
+        </div>
+        <div className="col-span-1 flex items-center my-1">
           <div className="w-[13px] h-[13px] bg-[#ffc727] rounded-full ml-1">
 
           </div>
           <span className="font-IRANYekanBold text-[#ffc727]">20-30 سال</span>
-         </div>
-         <div className="col-span-1 flex items-center my-1">
+        </div>
+        <div className="col-span-1 flex items-center my-1">
           <div className="w-[13px] h-[13px] bg-[#794387] rounded-full ml-1">
 
           </div>
           <span className="font-IRANYekanBold text-[#794387]">30-40 سال</span>
-         </div>
-         <div className="col-span-1 flex items-center my-1">
+        </div>
+        <div className="col-span-1 flex items-center my-1">
           <div className="w-[13px] h-[13px] bg-[#f42332] rounded-full ml-1">
 
           </div>
           <span className="font-IRANYekanBold text-[#f42332]">40-50 سال</span>
-         </div>
-         <div className="col-span-1 flex items-center my-1">
+        </div>
+        <div className="col-span-1 flex items-center my-1">
           <div className="w-[13px] h-[13px] bg-[#1d93d2] rounded-full ml-1">
 
           </div>
           <span className="font-IRANYekanBold text-[#1d93d2]">50 سال به بالا</span>
-         </div>
+        </div>
       </div>
-      <div style={{ height: '350px', width: '100%',fontFamily:'IRANYekanBold',marginTop:'-9%' }}>
-      <ResponsiveContainer>
-        <PieChart>
-          <Pie
-         activeIndex={activeIndex}
-         activeShape={renderActiveShape}
-         data={data}
-         cx="50%"
-         cy="50%"
-         innerRadius={50}
-         outerRadius={80}
-         dataKey="value"
-         onMouseEnter={onPieEnter}
-          />
-        </PieChart>
-      </ResponsiveContainer>
-    </div>
+      <div style={{ height: '350px', width: '100%', fontFamily: 'IRANYekanBold', marginTop: '-9%' }}>
+        <ResponsiveContainer>
+          <PieChart>
+            <Pie
+              activeIndex={activeIndex}
+              activeShape={renderActiveShape}
+              data={data}
+              cx="50%"
+              cy="50%"
+              innerRadius={50}
+              outerRadius={80}
+              dataKey="value"
+              onMouseEnter={onPieEnter}
+            />
+          </PieChart>
+        </ResponsiveContainer>
+      </div>
     </>
   );
 };

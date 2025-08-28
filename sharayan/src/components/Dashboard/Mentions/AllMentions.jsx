@@ -206,13 +206,13 @@ const AllMentions = ({ data, recheck, setRecheck, setFilters, filters }) => {
   const pagesPerGroup = 10; // تعداد صفحات برای نمایش در هر گروه (گام)
 
   // محاسبه داده‌های مربوط به صفحه فعلی
-  const currentData = data.slice(
+  const currentData = data?.slice(
     (currentPage - 1) * itemsPerPage,
     currentPage * itemsPerPage
   );
 
   // محاسبه تعداد صفحات
-  const totalPages = Math.ceil(data.length / itemsPerPage);
+  const totalPages = Math.ceil(data?.length / itemsPerPage);
 
   // تغییر صفحه به صفحه بعدی
   const handleNextPage = () => {
@@ -249,7 +249,7 @@ const AllMentions = ({ data, recheck, setRecheck, setFilters, filters }) => {
 
   // بررسی آیا همه انتخاب شده‌اند
   const areAllSelected =
-    data.length > 0 &&
+    data?.length > 0 &&
     data.every((mention) => selectedMentions[mention.id]);
   const cookies = new Cookies();
   return (
@@ -286,7 +286,7 @@ const AllMentions = ({ data, recheck, setRecheck, setFilters, filters }) => {
                 {isSortDropdownOpen && (
                   <div className="absolute right-0 mt-1 w-[120px] bg-white rounded-md shadow-dropbox-shadow z-10">
                     <ul>
-                      {sortOptions.map((option, index) => (
+                      {sortOptions?.map((option, index) => (
                         <li
                           key={index}
                           onClick={() => handleSelectSortOption(option)}
@@ -317,7 +317,7 @@ const AllMentions = ({ data, recheck, setRecheck, setFilters, filters }) => {
                 {isStatusDropdownOpen && (
                   <div className="absolute right-0 mt-1 w-[120px] bg-white rounded-md shadow-dropbox-shadow z-10">
                     <ul>
-                      {statusOptions.map((option, index) => (
+                      {statusOptions?.map((option, index) => (
                         <li
                           key={index}
                           onClick={() => handleSelectStatusOption(option)}
@@ -344,7 +344,7 @@ const AllMentions = ({ data, recheck, setRecheck, setFilters, filters }) => {
       </div>
 
 
-      {currentData.map((mention, index) => (
+      {currentData?.map((mention, index) => (
         <MentionCard
           id={mention.id}
           recheck={recheck} setRecheck={setRecheck}

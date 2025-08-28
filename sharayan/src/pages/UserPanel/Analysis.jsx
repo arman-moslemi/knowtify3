@@ -17,10 +17,10 @@ const Analysis = () => {
         <div className="p-[20px] xs:p-[8px]">
             <div className="grid grid-cols-2 lg:grid-cols-1 gap-5 mb-[20px]">
                 <div className="col-span-1 bg-white rounded-xl ">
-                    <Emotions filters={filters} setFilters={setFilters} />
+                    <Emotions />
                 </div>
                 <div className="col-span-1 bg-white rounded-xl ">
-                    <Mentions filters={filters} setFilters={setFilters} />
+                    <Mentions />
                 </div>
             </div>
             <div className="grid grid-cols-3 e1440:grid-cols-1 gap-5 mb-[20px]">

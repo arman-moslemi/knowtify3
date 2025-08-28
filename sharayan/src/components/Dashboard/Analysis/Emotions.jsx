@@ -7,7 +7,7 @@ import { FaCaretDown } from "react-icons/fa";
 
 import DatePicker from "react-multi-date-picker"
 
-const Emotions = ({ setFilters, filters }) => {
+const Emotions = () => {
   const [isTextVisible, setIsTextVisible] = useState(true);
   const [isTimeDropdownOpen, setIsTimeDropdownOpen] = useState(false);
   const [selectedTimeRange, setSelectedTimeRange] = useState("7 روز گذشته");
@@ -30,6 +30,17 @@ const Emotions = ({ setFilters, filters }) => {
     setIsTimeDropdownOpen(!isTimeDropdownOpen);
   };
 
+  const [filters, setFilters] = useState({
+    started_at: "",
+    finished_at: "",
+    sources: [],
+    sentiment: [],
+    tags: [],
+    author_score_min: 0,
+    author_score_max: 0,
+    sort: ""
+  });
+
   const getData = async () => {
     console.log(55);
 
@@ -46,8 +57,21 @@ const Emotions = ({ setFilters, filters }) => {
       console.log(response);
 
       if (response?.status === 200 || response?.status === 204) {
-        const data = response?.data || [];
-        setData(data);
+        var prot = []
+
+        response.data?.mentions?.map((item, index) => {
+          console.log(88)
+
+          prot.push({
+            name: item?.date.split('T')[0],
+            مثبت: item.positive,
+            منفی: item.negative,
+            خنثی: item.neutral,
+          })
+        })
+        setData(prot);
+        // const data = response?.data || [];
+        // setData(data);
       }
 
     } catch (error) {

@@ -55,8 +55,18 @@ const Emotions = ({ setFilters, filters }) => {
     }
   };
   useEffect(() => {
+    // set default range = 7 days ago until today
+    const range = getPredefinedRange("7 روز گذشته");
+    if (range) {
+      applyRangeToFilter(range.start, range.end);
+      setSelectedTimeRange("7 روز گذشته");
+    }
+  }, []); // run only once when component mounts
+  useEffect(() => {
     getData();
   }, [filters]);
+
+
 
 
   // const data = [
@@ -271,7 +281,7 @@ const Emotions = ({ setFilters, filters }) => {
                 className="border border-midGray rounded-[5px] min-w-[145px] w-auto h-[35px] font-IRANYekanMedium text-midGray px-[10px] flex items-center justify-between cursor-pointer bg-white"
                 onClick={toggleTimeDropdown}
               >
-                <span className="text-midGray">{selectedTimeRange}</span>
+                <span className="text-midGray ">{selectedTimeRange}</span>
                 <FaCaretDown fill="#c1c1c1" />
               </div>
 

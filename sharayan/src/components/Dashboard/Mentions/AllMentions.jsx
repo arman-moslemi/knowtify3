@@ -275,7 +275,7 @@ const cookies = new Cookies();
            
             <div className="relative">
             <div
-              className="border border-midGray rounded-[5px] w-[120px] h-[35px] font-IRANYekanMedium text-midGray px-[10px] flex items-center justify-between cursor-pointer"
+              className="border border-midGray rounded-[5px] min-w-[120px] w-auto h-[35px] font-IRANYekanMedium text-midGray px-[10px] flex items-center justify-between cursor-pointer"
               onClick={toggleStatusDropdown}
             >
               <span className="text-midGray">{selectedStatusOption}</span>
@@ -284,7 +284,7 @@ const cookies = new Cookies();
 
             {/* دراپ‌داون وضعیت خواندن */}
             {isStatusDropdownOpen && (
-              <div className="absolute right-0 mt-1 w-[120px] bg-white rounded-md shadow-dropbox-shadow z-10">
+              <div className="absolute right-0 mt-1 min-w-[120px] w-auto bg-white rounded-md shadow-dropbox-shadow z-10">
                 <ul>
                   {statusOptions.map((option, index) => (
                     <li

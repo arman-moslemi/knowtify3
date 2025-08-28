@@ -11,7 +11,12 @@ import { apiUrl } from "../../../commons/inFormTypes";
 import axios from "axios";
 
 const generateSecurityCode = () => Math.floor(100000 + Math.random() * 900000);
-
+const normalizeDigits = (s = "") =>
+  s.replace(/[۰-۹]/g, d => "0123456789"["۰۱۲۳۴۵۶۷۸۹".indexOf(d)]);
+const guessNameFromEmail = (email="") => {
+  const local = email.split("@")[0];
+  return local.split(/[._-]+/).filter(Boolean).map(s => s[0]?.toUpperCase()+s.slice(1)).join(" ");
+};
 const LoginUser = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -99,45 +104,68 @@ const LoginUser = () => {
 
     return !Object.values(newErrors).some((error) => error);
   };
-
-  const handleSubmit =async (e) => {
+  const fetchProfile = async (token) => {
+    try {
+      const res = await axios.get(apiUrl + "fetch-user", {
+        headers: { Authorization: token },
+      });
+      return res?.data || {};
+    } catch (e) {
+      console.warn("خطا در دریافت پروفایل:", e);
+      return {};
+    }
+  };
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (validateForm()) {
-      setLoading(true);
-    await  setTimeout(() => {
-        console.log("فرم با موفقیت ارسال شد:", { email, password, securityCode });
-        axios.post(apiUrl + "sign-in", {
-                        email: email.replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)),
-                        password: password.replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
-                    }
-                    // ,{
-                    //   referrerPolicy: "unsafe-url" 
-                    // }
-                  )
-                    .then(function (response) {
-                        console.log(123456)
-                        console.log(response)
+    if (!validateForm()) return;
 
-                        if (response.request.status == 200) {
-                            const cookies = new Cookies();
-                            cookies.set('token', response.headers.authorization, { path: '/' })
-                            cookies.set('email', email.replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)), { path: '/' })
+    setLoading(true);
+    setSnipper(true);
 
-                            setSnipper(false)
-                            navigate("/setUpProject");
-                            
-                        }
-                        else {
-                            setSnipper(false)
-                        }
-                    })
-                    .catch(function (error) {
-                        console.log(error);
-                        setSnipper(false)
+    try {
+      const normalizedEmail = normalizeDigits(email);
+      const normalizedPassword = normalizeDigits(password);
 
-                    });
-        setLoading(false);
-      }, 2000);
+      // 1) لاگین
+      const response = await axios.post(apiUrl + "sign-in", {
+        email: normalizedEmail,
+        password: normalizedPassword,
+      });
+
+      if (response.status === 200) {
+        const cookies = new Cookies();
+
+        // اگر «مرا به خاطر بسپار» روشن باشد، کوکی‌ها ماندگارتر شوند
+        const cookieOpts = rememberMe
+          ? { path: "/", maxAge: 60 * 60 * 24 * 7 } // 7 روز
+          : { path: "/" };
+
+        const token = response.headers.authorization; // مثلا "Bearer xxxxxx"
+        cookies.set("token", token, cookieOpts);
+        cookies.set("email", normalizedEmail, cookieOpts);
+
+        // 2) پروفایل بگیر (full_name, company, ...)
+        const profile = await fetchProfile(token);
+
+        const displayName =
+          profile.full_name ||
+          profile.name ||
+          `${profile.first_name || ""} ${profile.last_name || ""}`.trim() ||
+          guessNameFromEmail(normalizedEmail);
+
+        if (displayName) cookies.set("displayName", displayName, cookieOpts);
+        if (profile.company) cookies.set("company", profile.company, cookieOpts);
+
+        setSnipper(false);
+        navigate("/setUpProject");
+      } else {
+        setSnipper(false);
+      }
+    } catch (error) {
+      console.log(error);
+      setSnipper(false);
+    } finally {
+      setLoading(false);
     }
   };
 

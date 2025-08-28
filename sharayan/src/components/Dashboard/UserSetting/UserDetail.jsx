@@ -2,9 +2,12 @@ import { InputWithIcon } from "../../General";
 import { FaBuilding,FaEnvelope,FaMobileAlt,FaLock,FaUser } from "react-icons/fa";
 import {ButtonMain,MainModal} from "../../../components"
 import { useState } from "react";
+import Cookies from "universal-cookie";
+
 const UserDetail = () =>{
     const [showModal,setShowModal] = useState(false);
     const [showPasswordModal,setShowPasswordModal] = useState(false);
+   
     const openModal =() =>{
         setShowModal(true)
     
@@ -13,7 +16,9 @@ const UserDetail = () =>{
         setShowPasswordModal(true)
     
     }
-    return (
+      const cookies = new Cookies();
+    
+   return (
 
         <>
          <div className="grid grid-cols-3 sm:grid-cols-1 gap-4">
@@ -23,8 +28,8 @@ const UserDetail = () =>{
                     icon={<FaUser/>}
                     iconColor="#ced6e3"
                     type="text"
-                    placeholder="آرمان مسلمی"
-
+                    
+                    value=""  
                 />
             </div>
             <div className="col-span-1 mt-2">

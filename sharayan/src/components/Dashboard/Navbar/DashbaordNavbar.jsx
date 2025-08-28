@@ -5,16 +5,74 @@ import { FaSearch, FaCaretDown } from "react-icons/fa";
 import StarImg from "../../../assets/img/StarImg.png";
 import { Link,useLocation } from "react-router-dom";
 import DashboardSidebarSmall from "../Sidebar/DashboardSidebarSmall";
-
+import Cookies from "universal-cookie";
+import axios from "axios";
+import { apiUrl } from "../../../commons/inFormTypes";
 const DashbaordNavbar = ({ onMenuClick }) => {
   const [currentTime, setCurrentTime] = useState("");
   const [currentDate, setCurrentDate] = useState("");
   const [showDetailBox, setShowDetailBox] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false); // State برای کنترل باز یا بسته بودن منو
   const [menuOpen, setMenuOpen] = useState(false);
-  
+  const [displayName, setDisplayName] = useState("");
+  const [avatarLetter, setAvatarLetter] = useState("؟");
+  const cookies = new Cookies();
+
+  // کمک‌تابع‌ها
+  const deriveAvatar = (nameOrEmail) => {
+    const s = (nameOrEmail || "").trim();
+    if (!s) return "؟";
+    // اولین کاراکتر غیر فاصله (برای فارسی/لاتین)
+    const ch = s[0];
+    // برای لاتین، حروف بزرگ
+    return /[a-z]/i.test(ch) ? ch.toUpperCase() : ch;
+  };
+
+  const updateNameFromValues = (name, email) => {
+    const finalName = name || email || "کاربر";
+    setDisplayName(finalName);
+    setAvatarLetter(deriveAvatar(finalName));
+  };
+
+  const fetchProfile = async (token) => {
+    try {
+      const res = await axios.get(apiUrl + "fetch-user", {
+        headers: { Authorization: token },
+      });
+      const p = res?.data || {};
+      const fullName =
+        p.full_name ||
+        p.name ||
+        [p.first_name, p.last_name].filter(Boolean).join(" ").trim();
+      if (fullName) {
+        cookies.set("displayName", fullName, { path: "/" });
+        updateNameFromValues(fullName, cookies.get("email"));
+      } else {
+        updateNameFromValues("", cookies.get("email"));
+      }
+    } catch (e) {
+      // اگر خطا بود، حداقل ایمیل را نمایش بده
+      updateNameFromValues("", cookies.get("email"));
+    }
+  };
+
+  // بارگذاری نام کاربر از کوکی/پروفایل
   useEffect(() => {
-    // تابع برای گرفتن زمان و تاریخ
+    const name = cookies.get("displayName");
+    const email = cookies.get("email");
+    const token = cookies.get("token");
+    if (name) {
+      updateNameFromValues(name, email);
+    } else if (token) {
+      fetchProfile(token);
+    } else {
+      updateNameFromValues("", email);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // زمان/تاریخ
+  useEffect(() => {
     const updateTime = () => {
       const now = new Date();
       const options = { timeZone: "Asia/Tehran", hour12: false };
@@ -33,25 +91,21 @@ const DashbaordNavbar = ({ onMenuClick }) => {
       setCurrentTime(timeFormatter.format(now));
       setCurrentDate(dateFormatter.format(now));
     };
-
-    // اجرای تابع و به‌روزرسانی هر ثانیه
     updateTime();
     const intervalId = setInterval(updateTime, 1000);
-
-    // پاک کردن تایمر هنگام خروج از کامپوننت
     return () => clearInterval(intervalId);
   }, []);
 
   const handleMenuClick = () => {
-    setIsMenuOpen(!isMenuOpen); // وضعیت منو را تغییر می‌دهیم
-    onMenuClick(); // اگر تابع onMenuClick هم باید اجرا شود
+    setIsMenuOpen((v) => !v);
+    onMenuClick && onMenuClick();
   };
 
-  const handleMenuClickSmall = () => {
-    setMenuOpen(!menuOpen); 
-  };
+  const handleMenuClickSmall = () => setMenuOpen((v) => !v);
+
   const location = useLocation();
-  const shouldReducePadding = location.pathname.includes('projects');
+  const shouldReducePadding = location.pathname.includes("projects");
+
   return (
     <>
       <div
@@ -91,10 +145,10 @@ const DashbaordNavbar = ({ onMenuClick }) => {
           </Link>
           <div className="flex items-center relative">
             <div className="bg-secondColor w-[30px] h-[30px] min-h-[30px] min-w-[30px] rounded-full flex items-center justify-center ml-3">
-              <span className="text-sm font-IRANYekanExtra text-white">Y</span>
+              <span className="text-sm font-IRANYekanExtra text-white">{avatarLetter}</span>
             </div>
             <span className="font-IRANYekanBold text-base text-secondColor ml-4">
-               آرمان مسلمی
+              {displayName}
             </span>
 
             <div onClick={() => setShowDetailBox(!showDetailBox)} className="hover:cursor-pointer">
@@ -160,10 +214,10 @@ const DashbaordNavbar = ({ onMenuClick }) => {
           </Link>
           <div className="flex items-center relative">
             <div className="bg-secondColor w-[30px] h-[30px] min-h-[30px] min-w-[30px] rounded-full flex items-center justify-center ml-3">
-              <span className="text-sm font-IRANYekanExtra text-white">Y</span>
+              <span className="text-sm font-IRANYekanExtra text-white">{avatarLetter}</span>
             </div>
             <span className="font-IRANYekanBold text-base text-secondColor ml-4">
-               آرمان مسلمی
+            {displayName}
             </span>
 
             <div onClick={() => setShowDetailBox(!showDetailBox)} className="hover:cursor-pointer">

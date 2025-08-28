@@ -18,7 +18,7 @@ const ChatbotMentions = () => {
 
   const listRef = useRef(null);
   const endRef  = useRef(null);
-
+  const [summary, setSummary] = useState("");
   // UI states
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
@@ -98,6 +98,7 @@ const ChatbotMentions = () => {
   const fetchMessages = async () => {
     setMessagesLoading(true); // بهتره true بشه
     try {
+      let summaryText = "";
       let normalized = [];
       let mentionList = [];
             if (DEMO) {
@@ -112,6 +113,23 @@ const ChatbotMentions = () => {
           sender: m.role === "user" ? "user" : "assistant",
           text: m.content ?? "",
         }));
+
+        const rawSummary = res?.data?.alert_summary;
+        console.log(rawSummary);
+        if (typeof rawSummary === "string") {
+          summaryText = rawSummary;
+        } else if (Array.isArray(rawSummary)) {
+          summaryText = rawSummary
+            .map(x => typeof x === "string" ? x : (x?.alert_summary || x?.summary || x?.text || ""))
+            .filter(Boolean)
+            .join("\n\n");
+        } else if (rawSummary && typeof rawSummary === "object") {
+          summaryText = rawSummary.alert_summary || rawSummary.summary || rawSummary.text || "";
+        }
+        
+        setSummary(summaryText || "");
+      
+
         const mentionArr = Array.isArray(res?.data?.relevant_mentions) ? res.data.relevant_mentions : [];
         mentionList = mentionArr.map(r => ({
           title: r.title,
@@ -145,11 +163,11 @@ const ChatbotMentions = () => {
       setMessages(
         normalized.length
           ? normalized
-          : [{ text: "هنوز پیامی در این جلسه ثبت نشده؛ پیام بفرستید.", sender: "assistant" }]
+          : [{ text: "تا کنون پیامی ثبت نشده است!", sender: "assistant" }]
       );
   
     } catch (e) {
-      console.error("خطا در دریافت پیام‌های جلسه:", e);
+      console.error("خطا در دریافت پیام ها", e);
       setMessages([{ text: "خطا در دریافت پیام‌ها.", sender: "assistant" }]); // آرایه بماند
       setMentions([]);
     } finally {
@@ -262,7 +280,8 @@ const ChatbotMentions = () => {
     if (e.key === "Enter")
       handleSend();
   };
-
+  const [summaryModalOpen, setSummaryModalOpen] = useState(false);
+  const summaryBubbleRef = useRef(null);
 
   // UI
   if (loading) {
@@ -277,100 +296,11 @@ const ChatbotMentions = () => {
   }
 
   const isActive = (sid) => sid === activeSessionId;
-
+  const truncate = (txt="", n=110) => (txt.length > n ? txt.slice(0, n) + "…" : txt);
+  
   return (
     <div className="min-h-screen h-full flex flex-col lg:h-full items-start bg-gray-100 px-4 py-6">
-      <div className="w-[80%] mx-auto lg:w-full ">
-        <div className="grid grid-cols-5 gap-2 w-full">
-          {/* تاریخچه جلسات */}
-          {/* <div className="col-span-1">
-            <div className="bg-white rounded-3xl shadow-lg w-full mx-auto min-h-[550px]">
-              <div className="py-3 px-4 flex items-center w-full border-b border-silvers bg-secondColor rounded-t-3xl">
-                <MentionsIcon width="30px" height="30px" fill="#fff"/>
-                <span className="font-IRANYekanExtra mr-2 text-white">تاریخچه چت‌ها</span>
-              </div>
-
-              <div className="h-full overflow-y-auto max-h-[500px]">
-                {sessionsLoading && <div className="p-4 text-gray-500 text-sm">… درحال دریافت جلسات</div>}
-                {!sessionsLoading && sessions.length === 0 && <div className="p-4 text-gray-500 text-sm">هنوز گفتگویی ندارید.</div>}
-
-                {sessions.map(s => (
-                  <div
-                    key={s.id}
-                    onClick={() => navigate(`/dashboard/chatbotMentions/${s.id}`)}
-                    className={`flex items-center p-4 justify-between w-full border-b border-b-[#dfdfdf] hover:bg-gray-50 cursor-pointer ${isActive(s.id) ? "bg-gray-50" : ""}`}
-                  >
-                    <span className="text-black font-IRANYekanBold">{s.dateFa || s.title || "بدون عنوان"}</span>
-                    <Left/>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div> */}
-
-          {/* چت */}
-          <div className="col-span-5">
-            <div className="bg-white rounded-3xl shadow-lg p-8 w-full mx-auto min-h-[500px]" id="chatBack">
-              <div ref={listRef} className="w-full flex-1 overflow-y-auto p-4 space-y-3 h-[450px] min-h-[450px]">
-                {messagesLoading ? (
-                  <div className="text-gray-500 text-sm">… در حال دریافت پیام‌ها</div>
-                ) : (
-                  messages?.map((msg, index) => (
-                    <div key={index} className={`flex ${msg.sender === "user" ? "justify-start" : "justify-end"}`}>
-                      {msg.type === "summary" ? (
-                        <div className="bg-cg text-gray-700 text-sm p-3 rounded-xl space-y-4 max-w-[75%]">
-                         
-                          <div className="text-sm text-gray-700 whitespace-pre-line font-IRANYekanMedium">{msg.text}</div>
-                        
-                          
-                        </div>
-                      ) : msg.type === "recommendations" ? (
-                        <div className="bg-cg text-gray-700 text-sm p-3 rounded-xl space-y-4 max-w-[75%]">
-                          <div style={{ marginBottom: "1.5rem" }}>
-                            <h2 className="font-bold text-[#265069]">{msg?.text?.city}</h2>
-                            <p className="whitespace-pre-line font-IRANYekanMedium">{msg?.text?.description}</p>
-                          </div>
-                        </div>
-                      ) : (
-                        <div
-                          className={`max-w-[75%] px-4 py-2 text-sm font-IRANYekanMedium ${
-                            msg.sender === "user"
-                              ? "bg-cb text-blue-800 rounded-tr-xl rounded-tl-xl rounded-br-xl rounded-bl-sm"
-                              : "bg-cg text-gray-700 rounded-tl-xl rounded-bl-xl rounded-tr-xl rounded-br-sm"
-                          }`}
-                        >
-                          {msg.text}
-                        </div>
-                      )}
-                    </div>
-                  ))
-                )}
-                <div ref={endRef} />
-              </div>
-
-              <div className="w-full mt-4 flex items-center gap-2">
-                <input
-                  type="text"
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  onKeyDown={handleKeyDown}
-                  placeholder="پیام خود را بنویسید..."
-                  className="font-IRANYekanMedium flex-1 border border-[#0b94ca] rounded-full px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#0b94ca]"
-                />
-                <button
-                  onClick={handleSend}
-                  disabled={sending} // فقط هنگام ارسال غیرفعال می‌شود
-                  className="bg-[#0b94ca] p-2 rounded-full text-white hover:bg-[#087cad] disabled:opacity-50"
-                >
-                  <SendIcon className="w-5 h-5" />
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="w-[80%] mx-auto flex items-center justify-between lg:w-full mt-5">
+       <div className="w-[80%] mx-auto flex items-center justify-between lg:w-full mb-5">
         <div className="w-[120px] h-[40px]">
            <ButtonMain btFunction={openModal}>
                       مشاهده پیام‌ها
@@ -464,11 +394,124 @@ const ChatbotMentions = () => {
             )
         }
         
-        <Link to={'/dashboard/mentions'} className="flex items-center justify-end font-IRANYekanBold mt-2 text-[#265069]">
+        <Link to={'/dashboard/mentions'} className="flex items-center justify-end font-IRANYekanBold mb-2 text-[#265069]">
           بازگشت به عقب
           <Left/>
         </Link>
       </div>
+      <div className="w-[80%] mx-auto lg:w-full ">
+        <div className="grid grid-cols-5 gap-2 w-full">
+        
+     
+          {/* چت */}
+          <div className="col-span-5">
+          {/* {summary && (
+    <div className=" mb-4">
+      <div className="border rounded-xl p-4 bg-[#FFFBEB] border-[#FDE68A] shadow-sm w-full">
+        <div className="flex items-center gap-2 mb-2">
+          <span className="text-[14px] font-IRANYekanBold text-[#8A6D3B]">خلاصه</span>
+        </div>
+        <p className="font-IRANYekanMedium text-gray-800 whitespace-pre-line text-[14px]">
+          {summary}
+        </p>
+      </div>
+    </div>
+  )} */}
+
+            <div className="bg-white rounded-3xl shadow-lg p-8 w-full mx-auto min-h-[500px]" id="chatBack">
+            {summary && (
+    <div className="mb-3 px-3 py-2 rounded-lg bg-[#F0F9FF] border border-[#BAE6FD] text-[#0C4A6E] flex items-center justify-between">
+      <div className="flex items-center gap-2 min-w-0">
+        {/* آیکن سنجاق */}
+        <svg width="16" height="16" viewBox="0 0 24 24" className="shrink-0">
+          <path d="M14 2l8 8-2 2-2-2-4 4 2 2-2 2-4-4-6 6-2-2 6-6-4-4 2-2 2 2 4-4-2-2 2-2z" fill="currentColor" />
+        </svg>
+        <span className="font-IRANYekanBold shrink-0">خلاصه نظرات مردم تاکنون</span>
+        <span className="mx-2 opacity-60">|</span>
+        <span className="truncate max-w-[60ch] font-IRANYekanMedium">{truncate(summary)}</span>
+      </div>
+      <div className="flex items-center gap-2">
+        <button
+          onClick={() => summaryBubbleRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
+          className="text-xs underline font-IRANYekanBold"
+        >
+          رفتن به پیام
+        </button>
+       
+      </div>
+    </div>
+  )}
+              <div ref={listRef} className="w-full flex-1 overflow-y-auto p-4 space-y-3 h-[450px] min-h-[450px]">
+              {summary && (
+      <div ref={summaryBubbleRef} className="bg-[#FFFBEB] border border-[#FDE68A] text-[#8A6D3B] px-4 py-3 rounded-xl max-w-[75%]">
+        <span className="block text-[12px] font-IRANYekanBold mb-1">خلاصه</span>
+        <p className="font-IRANYekanMedium whitespace-pre-line leading-7 text-[13px]">
+          {summary}
+        </p>
+      </div>
+    )}
+   
+
+                {messagesLoading ? (
+                  <div className="text-gray-500 text-sm font-IRANYekanExtra">… در حال دریافت پیام‌ها</div>
+                ) : (
+                  messages?.map((msg, index) => (
+                    <div key={index} className={`flex ${msg.sender === "user" ? "justify-start" : "justify-end"}`}>
+                      <p>{}</p>
+                      {msg.type === "summary" ? (
+                        <div className="bg-cg text-gray-700 text-sm p-3 rounded-xl space-y-4 max-w-[75%]">
+                         
+                          <div className="text-sm text-gray-700 whitespace-pre-line font-IRANYekanMedium">{msg.text}</div>
+                        
+                          
+                        </div>
+                      ) : msg.type === "recommendations" ? (
+                        <div className="bg-cg text-gray-700 text-sm p-3 rounded-xl space-y-4 max-w-[75%]">
+                          <div style={{ marginBottom: "1.5rem" }}>
+                            <h2 className="font-bold text-[#265069]">{msg?.text?.city}</h2>
+                            <p className="whitespace-pre-line font-IRANYekanMedium">{msg?.text?.description}</p>
+                          </div>
+                        </div>
+                      ) : (
+                        <div
+                          className={`max-w-[75%] px-4 py-2 text-sm font-IRANYekanMedium ${
+                            msg.sender === "user"
+                              ? "bg-cb text-blue-800 rounded-tr-xl rounded-tl-xl rounded-br-xl rounded-bl-sm"
+                              : "bg-cg text-gray-700 rounded-tl-xl rounded-bl-xl rounded-tr-xl rounded-br-sm"
+                          }`}
+                        >
+                          {msg.text}
+                        </div>
+                      )}
+                    </div>
+                  ))
+                )}
+                <div ref={endRef} />
+              </div>
+
+              <div className="w-full mt-4 flex items-center gap-2">
+                <input
+                  type="text"
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  onKeyDown={handleKeyDown}
+                  placeholder="پیام خود را بنویسید..."
+                  className="font-IRANYekanMedium flex-1 border border-[#0b94ca] rounded-full px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#0b94ca]"
+                />
+                <button
+                  onClick={handleSend}
+                  disabled={sending} // فقط هنگام ارسال غیرفعال می‌شود
+                  className="bg-[#0b94ca] p-2 rounded-full text-white hover:bg-[#087cad] disabled:opacity-50"
+                >
+                  <SendIcon className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+     
     </div>
   );
 };

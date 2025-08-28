@@ -30,8 +30,7 @@ const MainBottom = () => {
             <div className="absolute b1115:hidden top-[60%] left-[23%] e1440:left-[21%]"><Thing4/></div>
             <div className="absolute xl:hidden top-[78%] right-[27%] a1475:right-[23%]"><Thing5/></div>
             <div className="absolute xl:hidden top-[78%] left-[28%] d1690:left-[22%]"><Thing6/></div>
-            <div className="absolute b1115:hidden top-[48%] left-[0%]"><Thing7/></div>
-            <div className="absolute b1115:hidden top-[60%] right-[0%]"><Thing8/></div>
+           
             {/* <div className="absolute top-[68%] left-[33%] z-10"><Thing9/></div> */}
 
 

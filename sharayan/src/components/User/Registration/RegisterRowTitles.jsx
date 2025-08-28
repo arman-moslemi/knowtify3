@@ -5,11 +5,11 @@ const RegisterRowTitles = () => {
         <div>
             <div><RegisterRowTitle>تعداد موضوعات</RegisterRowTitle></div>
             <div><RegisterRowTitle>تعداد کلمات کلیدی به ازای هر موضوع</RegisterRowTitle></div>
-            <div><RegisterRowTitle>تعداد پیام های رصد شده هر موضوع</RegisterRowTitle></div>
+            <div><RegisterRowTitle>تعداد پیام های رصد شده به ازای هر موضوع</RegisterRowTitle></div>
             <div><RegisterRowTitle>تعداد گزارش PDF/Excel در ماه</RegisterRowTitle></div>
             <div><RegisterRowTitle>نرخ به روز رسانی داده</RegisterRowTitle></div>
             <div><RegisterRowTitle>چت بات تحلیلی (تعداد سوال روزانه)</RegisterRowTitle></div>
-            <div><RegisterRowTitle>گزارش آماری عددی و جدولی</RegisterRowTitle></div>
+            <div><RegisterRowTitle>گزارش آماری عددی </RegisterRowTitle></div>
             <div><RegisterRowTitle>تحلیل هوشمند</RegisterRowTitle></div>
             <div><RegisterRowTitle>فیلتر بر اساس بستر</RegisterRowTitle></div>
             <div><RegisterRowTitle>فیلتر بر اساس تاریخ</RegisterRowTitle></div>

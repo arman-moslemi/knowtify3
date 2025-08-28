@@ -274,18 +274,18 @@ const Compare = ({
               </div>
               <div className="bg-white rounded-xl p-[20px] xs:px-0 my-[10px]">
                 <div className="border border-midGray xs:border-0 rounded-md">
-                  <Mentions />
+                  <Mentions id={selectedProjectId} />
                 </div>
               </div>
               <div className="bg-white rounded-xl p-[20px] my-[10px]">
                 <div className="border border-midGray rounded-md">
-                  <SourceBox />
+                  <SourceBox id={selectedProjectId} />
                 </div>
               </div>
 
               <div className="bg-white rounded-xl p-[20px] my-[10px]">
                 <div className="border border-midGray rounded-md">
-                  <Writer />
+                  <Writer id={selectedProjectId} />
                 </div>
               </div>
             </div>

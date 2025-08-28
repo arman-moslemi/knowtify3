@@ -69,7 +69,7 @@ const renderActiveShape = (props) => {
     </g>
   );
 };
-const SourceBox = () => {
+const SourceBox = ({ id }) => {
   const [activeIndex, setActiveIndex] = useState(2);
 
   const onPieEnter = (_, index) => {
@@ -99,7 +99,7 @@ const SourceBox = () => {
   const [data, setData] = useState([]);
   const [showToPicker, setShowToPicker] = useState(false);
 
-  const projectId = cookies.get("projectId");
+  const projectId = id ? id : cookies.get("projectId");
 
   const [filters, setFilters] = useState({
     started_at: "",

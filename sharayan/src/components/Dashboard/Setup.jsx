@@ -2,9 +2,10 @@ import Earth from "../../assets/img/earth.jpg";
 import { InputWithIcon } from "../General";
 import { useState } from "react";
 import ButtonMain from "../General/ButtonMain";
-import {axiosReq} from "../../../src/commons/axiosReq"
+import { axiosReq } from "../../../src/commons/axiosReq"
 import { ImSpinner8 } from "react-icons/im"; // آیکون اسپینر
 import { useNavigate } from "react-router-dom";
+import Cookies from "universal-cookie";
 const Setup = () => {
   const [name, setName] = useState("");
   const [keywordInput, setKeywordInput] = useState("");
@@ -14,7 +15,7 @@ const Setup = () => {
     name: "",
     keyword: "",
   });
-  let navigate=useNavigate();
+  let navigate = useNavigate();
   const handleNameChange = (e) => {
     const value = e.target.value;
     setName(value);
@@ -33,7 +34,7 @@ const Setup = () => {
 
   const handleKeywordInputChange = (e) => {
     const value = e.target.value;
-  
+
     // وقتی ویرگول تایپ شد، کلمه را به لیست اضافه کن
     if (value.includes(",")) {
       const newKeyword = value.replace(",", "").trim(); // حذف ویرگول و فضای اضافی
@@ -45,7 +46,7 @@ const Setup = () => {
       setKeywordInput(value); // به‌روزرسانی مقدار اینپوت
     }
   };
-  
+
   const handleKeywordKeyDown = (e) => {
     if (e.key === "Backspace" && !keywordInput && keywords.length > 0) {
       // حذف آخرین کلمه کلیدی
@@ -85,29 +86,33 @@ const Setup = () => {
   //   }
   // };
   const handleSubmit = async (e) => {
-  e.preventDefault();
-  if (validateForm()) {
-    setLoading(true); // شروع لودینگ
+    e.preventDefault();
+    if (validateForm()) {
+      setLoading(true); // شروع لودینگ
 
-    const payload = {
-      name: name,
-      description: "",
-      "required-key-words": keywords,
-    };
+      const payload = {
+        name: name,
+        description: "",
+        "required-key-words": keywords,
+      };
 
-    const response = await axiosReq("alert", "post", payload);
+      const response = await axiosReq("alert", "post", payload);
 
-    setLoading(false); // پایان لودینگ
+      setLoading(false); // پایان لودینگ
 
-    if (response?.status === 200 || response?.status === 201) {
-      console.log("پروژه با موفقیت ایجاد شد", response.data);
-      navigate("../dashboard/mentions",{state:{id: response.data["alert-id"]}});
-    } else {
-      alert("خطا در ایجاد پروژه. لطفاً دوباره تلاش کنید.");
-      console.log("API error", response);
+      if (response?.status === 200 || response?.status === 201) {
+        console.log("پروژه با موفقیت ایجاد شد", response.data);
+        const cookies = new Cookies();
+
+        cookies.set("projectId", response.data["alert_id"], { path: "/" });
+        cookies.set("projectName", name, { path: "/" });
+        navigate("../dashboard/mentions", { state: { id: response.data["alert_id"] } });
+      } else {
+        alert("خطا در ایجاد پروژه. لطفاً دوباره تلاش کنید.");
+        console.log("API error", response);
+      }
     }
-  }
-};
+  };
 
   return (
     <>
@@ -148,15 +153,15 @@ const Setup = () => {
                     </button>
                   </div>
                 ))}
-        <input
-  type="text"
-  value={keywordInput}
-  onChange={handleKeywordInputChange}
-  onKeyDown={handleKeywordKeyDown} // اتصال تابع برای Backspace
-  placeholder={keywords.length === 0 ? "کلمه کلیدی را تایپ کنید" : ""}
-  className="outline-none border-none flex-grow font-IRANYekanNormal text-sm"
-  style={{ Width: "100%" }}
-/>
+                <input
+                  type="text"
+                  value={keywordInput}
+                  onChange={handleKeywordInputChange}
+                  onKeyDown={handleKeywordKeyDown} // اتصال تابع برای Backspace
+                  placeholder={keywords.length === 0 ? "کلمه کلیدی را تایپ کنید" : ""}
+                  className="outline-none border-none flex-grow font-IRANYekanNormal text-sm"
+                  style={{ Width: "100%" }}
+                />
               </div>
               {errors.keyword && (
                 <p className="text-bronze font-IRANYekanNormal text-xs mt-1">
@@ -169,7 +174,7 @@ const Setup = () => {
             </div>
 
             <div className="w-[120px] xs:w-[100%] xs:h-[40px] h-[35px] mt-4 xs:mt-6">
-              <ButtonMain type="submit" disabled={loading} text={"15px"} 
+              <ButtonMain type="submit" disabled={loading} text={"15px"}
               // btFunction={()=>navigate("../dashboard/projects")}
               >
                 {loading ? (

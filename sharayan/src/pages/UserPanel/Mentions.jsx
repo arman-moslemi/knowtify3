@@ -16,11 +16,18 @@ const Mentions = () => {
 
   // شبیه‌سازی لود شدن دیتا
   // useEffect(() => {
-  //   const timer = setTimeout(() => {
-  //     setLoading(false);
-  //   }, 2500); // بعد از ۲.۵ ثانیه لودینگ تمام میشه
-  //   return () => clearTimeout(timer);
+  //   if (loading) {
+  //     console.log(loading)
+  //     const timer = setTimeout(() => {
+  //       // setLoading(false);
+  //       getMentions();
+
+  //     }, 2500); // بعد از ۲.۵ ثانیه لودینگ تمام میشه
+  //     return () => setInterval(timer);
+
+  //   }
   // }, []);
+
 
   const toggleFilter = () => {
     setFilterOpen((prev) => !prev);
@@ -42,6 +49,19 @@ const Mentions = () => {
     favourite: null
   });
 
+
+  useEffect(() => {
+    if (data && (!Array.isArray(data) || data.length > 0)) return;
+
+    // immediate attempt
+    getMentions();
+
+    const id = setInterval(() => {
+      getMentions();
+    }, 10000);
+
+    return () => clearInterval(id);
+  }, [data /*, state?.project?.id */]);
   const getMentions = async () => {
     try {
       console.log(state)
@@ -63,7 +83,7 @@ const Mentions = () => {
       });
       console.log(response)
 
-      if (response?.status === 200 || response?.status === 204) {
+      if ((response?.status === 200 || response?.status === 204) && response?.data) {
         // var ss = [];
         // ss.push(response.data)
         setLoading(false)

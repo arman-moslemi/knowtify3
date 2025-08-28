@@ -100,11 +100,11 @@ const Compare = ({
             مقایسه
           </span>
           <span className="font-IRANYekanExtra text-mainColor text-[15px] mr-[10px]">
-            مسعود پزشکیان
+            {/* مسعود پزشکیان */}
           </span>
           <span className="font-IRANYekanExtra text-secondColor mx-2">/</span>
           <span className="font-IRANYekanExtra text-mainColor text-[15px]">
-            سعید جلیلی
+            {/* سعید جلیلی */}
           </span>
         </div>
         <div className="flex items-center">

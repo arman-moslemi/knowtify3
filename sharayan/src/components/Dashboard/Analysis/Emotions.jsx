@@ -7,7 +7,7 @@ import { FaCaretDown } from "react-icons/fa";
 
 import DatePicker from "react-multi-date-picker"
 
-const Emotions = () => {
+const Emotions = ({ }) => {
   const [isTextVisible, setIsTextVisible] = useState(true);
   const [isTimeDropdownOpen, setIsTimeDropdownOpen] = useState(false);
   const [selectedTimeRange, setSelectedTimeRange] = useState("7 روز گذشته");

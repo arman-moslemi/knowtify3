@@ -10,22 +10,22 @@ const MainTop = () => {
     return(
         <div className="pt-[57px] px-[78px] pb-[100px] h800:pb-[60px] md:pt-[40px] md:px-[30px] ">
             <div className="hidden xl:flex flex-col items-center mx-[60px] mb-12 h800:mb-7 h800:mx-1">
-                <p className="text-[30px] md:text-[22px] md:xs:text-[18px] text-textColor font-IRANYekanExtra mb-[24px]">رصد و تحلیل شبکه های اجتماعی</p>
+                <p className="text-[30px] md:text-[22px] md:xs:text-[18px] text-textColor font-IRANYekanExtra mb-[24px]">پلتفرم افاکرسنجی نوتیفای</p>
                 <div className=" xs:hidden "><MainTopPic size={'438'}/></div>
                 <div className=" hidden xs:flex "><MainTopPic size={'300'}/></div>
             </div>
-            <div className="flex h800:flex-col  items-center justify-center">
-            <div className=" xl:ml-12 h800:ml-0 h800:mb-8 ">
-                <div className="mb-[33px]"><SmallNews id="div1" name="name1" icon={<Hashtag id="div11" name="name11"/>} text={"در جریان هشتگ‌ها قرار بگیرید تا موفق شوید!"} title={"هشتگ‌های ترند شده"}/></div>
-                <div><SmallNews id="div2" name="name2" icon={<Diagram id="div22" name="name22"/>} text={"در جریان هشتگ‌ها قرار بگیرید تا موفق شوید!"} title={"آگاهی از آمار نظرات کاربران"}/></div>
+            <div className="grid grid-cols-3 h800:flex-col  items-center justify-center">
+            <div className="col-span-1 xl:ml-12 h800:ml-0 h800:mb-8 ">
+                <div className="mb-[33px]"><SmallNews id="div1" name="name1" icon={<Hashtag id="div11" name="name11"/>} text={"گفت‌وگوهای عمومی درباره برندتان را در لحظه دنبال کنید و روندها را شناسایی کنید."} title={"رصد پیام‌های کاربران"}/></div>
+                <div><SmallNews id="div2" name="name2" icon={<Diagram id="div22" name="name22"/>} text={"از احساسات کاربران نسبت به موضوعات مختلف باخبر شوید و نمودارهای قابل تفسیر دریافت کنید."} title={"تحلیل احساسات و گزارش آماری"}/></div>
             </div>
-            <div className="flex xl:hidden flex-col items-center mx-[60px]">
+            <div className="col-span-1 flex xl:hidden flex-col items-center">
                 <p className="text-[30px] text-nowrap text-textColor font-IRANYekanExtra mb-[24px]">رصد و تحلیل شبکه های اجتماعی</p>
                 <MainTopPic/>
             </div>
-            <div className=" ">
-                <div className="mb-[33px]"><SmallNews id="div3" name="name3"icon={<Hashtag id="div33" name="name33"/>} text={"در جریان هشتگ‌ها قرار بگیرید تا موفق شوید!"} title={"هشتگ‌های ترند شده"}/></div>
-                <div><SmallNews id="div4" name="name4" icon={<Diagram id="div44" name="name44"/>} text={"در جریان هشتگ‌ها قرار بگیرید تا موفق شوید!"} title={"آگاهی از آمار نظرات کاربران"}/></div>
+            <div className="col-span-1 ">
+                <div className="mb-[33px]"><SmallNews id="div3" name="name3"icon={<Hashtag id="div33" name="name33"/>} title={"چت بات هوشمند تحلیلی"} text={"سؤال بپرسید، تفسیر بخواهید، مقایسه کنید؛ چت‌بات ما داده‌های پیچیده را به بینش‌های کلیدی تبدیل می‌کند."}/></div>
+                <div><SmallNews id="div4" name="name4" icon={<Diagram id="div44" name="name44"/>} text={"جایگاه خود را نسبت به رقبا ببینید و نقاط قوت و ضعفتان را شناسایی کنید."} title={"مقایسه با رقبا"}/></div>
             </div>
             </div>
             

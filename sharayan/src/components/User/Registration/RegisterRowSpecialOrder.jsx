@@ -104,7 +104,7 @@ const RegisterRowSpecialOrder = (props) => {
    const [selectedUpdateTime, setSelectedUpdateTime] = useState("")
     
     return(
-        <div className="w-full h-[1080px] rounded-[10px] bg-white shadow-row flex flex-col items-center">
+        <div className="w-full h-[1190px] rounded-[10px] bg-white shadow-row flex flex-col items-center">
             <div className=" w-[154px] xs:w-[110px] relative h-[89px] rounded-[10px] flex justify-center items-center -mt-[18px] bg-gradient-to-l from-speciale to-specials ">
                 <p className="text-[30px] xs:text-[20px] font-IRANYekanExtra text-white">ویژه</p>
                 <div className=" w-4 h-4 bg-transparent right-0 -mb-[40.5px] shadow-4xl  absolute rounded-br-[12px]"></div>
@@ -113,7 +113,7 @@ const RegisterRowSpecialOrder = (props) => {
                 <div className="absolute bg-white w-[78px] h-[18px] -mb-[7px] bottom-0 left-0 skew-y-12 "></div>
             </div>
             <div className="w-full">
-                <div className="h-[70px] w-full mt-[20px] flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
+                <div className="h-[70px] w-full mt-[12px] flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
                 <Listbox value={selectedNumberOfContents} onChange={setSelectedNumberOfContents}>
                     {/* <Label className="block text-sm/6 font-medium text-gray-900">Assigned to</Label> */}
                     <div className="relative">
@@ -314,6 +314,46 @@ const RegisterRowSpecialOrder = (props) => {
                 </Listbox>
                 </div>
                 <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
+                <Listbox value={selectedUpdateTime} onChange={setSelectedUpdateTime}>
+                    {/* <Label className="block text-sm/6 font-medium text-gray-900">Assigned to</Label> */}
+                    <div className="relative">
+                    <ListboxButton className="relative w-[114px] h-[30px] cursor-default rounded-md bg-white py-1 pl-3 pr-2 text-right  ring-[1px] ring-inset ring-gray2 focus:outline-none focus:ring-2 focus:ring-indigo-500 sm:text-sm/6">
+                        <span className="flex items-center">
+                        {selectedUpdateTime.name ?
+                        <span className="ml-3 block truncate font-IRANYekanMedium text-[12px]">{selectedUpdateTime.name}</span>
+                    
+                    : 
+                    <span className="ml-3 block truncate font-IRANYekanMedium text-[12px] text-gray2">انتخاب کنید</span>
+                    }    
+                            
+                        </span>
+                        <span className="pointer-events-none absolute inset-y-0 left-0 ml-3 flex items-center pr-2">
+                            <SelectBoxIcon aria-hidden="true"/>
+                        </span>
+                    </ListboxButton>
+
+                    <ListboxOptions
+          transition
+          className="absolute z-10 mt-1 max-h-56 w-full overflow-auto rounded-md bg-white  text-base shadow-lg ring-1 ring-black/5 focus:outline-none data-[closed]:data-[leave]:opacity-0 data-[leave]:transition data-[leave]:duration-100 data-[leave]:ease-in sm:text-sm"
+        >
+          {updateTime.map((item) => (
+            <ListboxOption
+              key={item.id}
+              value={item}
+              className="group relative cursor-default select-none py-1 px-3 text-gray-900 border-b-[1px] border-black/5 text-[12px] data-[focus]:bg-bgGray"
+            >
+              <div className="flex items-center">
+                <span className="ml-3 block truncate font-IRANYekanMedium text-[12px] group-data-[selected]:font-IRANYekanBold">
+                  {item.name}
+                </span>
+              </div>
+            </ListboxOption>
+          ))}
+                    </ListboxOptions>
+                    </div>
+                </Listbox>
+                </div>
+                <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
                     <div className="flex items-center justify-center">
                     <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px] xs:ml-[8px]">
                     <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="IsMa" value="true" />
@@ -445,6 +485,19 @@ const RegisterRowSpecialOrder = (props) => {
                     </label>
                     </div>
                 </div>
+                <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
+                <div className="flex items-center justify-center">
+                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px] xs:ml-[8px]">
+                    <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Isb" value="true" />
+                    بله
+                    </label> 
+                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px]">
+                    <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Isb" value="false" />
+                    خیر
+                    </label>
+                    </div>
+                </div>
+              
                 <div className="h-[53px] w-full mb-5 flex justify-center items-center ">
                 <div className="flex items-center justify-center">
                     <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px] xs:ml-[8px]">
@@ -458,7 +511,7 @@ const RegisterRowSpecialOrder = (props) => {
                     </div>
                 </div>
             </div>
-            <button onClick={() => props.setShowModal(true)} className="w-[154px] xs:w-[110px] h-[87px] rounded-[10px] -mb-14 flex flex-col justify-center px-[5px]  bg-gradient-to-l from-speciale to-specials">
+            <button onClick={() => props.setShowModal(true)} className="w-[154px] xs:w-[110px] h-[87px] rounded-[10px] -mb-12 flex flex-col justify-center px-[5px]  bg-gradient-to-l from-speciale to-specials">
                 <div className="flex w-full items-center justify-between mb-2">
                     <p className="text-[20px] xs:text-[12px] font-IRANYekanExtra text-white">ماهیانه</p>
                     <p className="text-[12px] xs:text-[10px] font-IRANYekanMedium text-white border-b-[1px] border-dashed pb-[1px]">شخصی سازی</p>

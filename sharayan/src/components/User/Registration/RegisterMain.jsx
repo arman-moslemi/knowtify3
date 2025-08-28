@@ -17,80 +17,67 @@ const RegisterMain = () => {
     const collection = [
         {
             title: "برنزی",
-            monthlyPrice: "125000",
-            numberOfContents: "1000",
-            numberOfReports: "5",
-            numberOfKeywords: "3",
-            numberOfTopics: "2",
-            updateTime: "12",
-            comparisonWithCompetitors: false,
-            hashtagAnalysis: true,
-            sentimentAnalysis: true,
-            bigWords: true,
-            similarComments: false,
-            influencerAnalysis: false,
-            locationAnalysis: false,
-            personalization: false,
-            marketResponseWithAI: false,
-            filterByPlatformAndDate: true,
-            filterByEmotionType: true,
-            filterByLocationAndGender: false,
-            modal: setShowBronzeModal,
-
-        },
-        {
-            title: "نقره ای",
-            monthlyPrice: "125000",
-            numberOfContents: "3000",
-            numberOfReports: "20",
-            numberOfKeywords: "5",
-            numberOfTopics: "3",
-            updateTime: "6",
-            comparisonWithCompetitors: true,
-            hashtagAnalysis: true,
-            sentimentAnalysis: true,
-            bigWords: true,
-            similarComments: false,
-            influencerAnalysis: false,
-            locationAnalysis: true,
-            personalization: false,
-            marketResponseWithAI: false,
-            filterByPlatformAndDate: true,
-            filterByEmotionType: true,
-            filterByLocationAndGender: false,
-            modal: setShowSilverModal,
-        },
-        {
-            title: "طلایی",
-            monthlyPrice: "125000",
-            numberOfContents: "10000",
-            numberOfReports: "50",
-            numberOfKeywords: "10",
+            monthlyPrice: "1.5 میلیون",
+            numberOfContents: "2",
+            numberOfReports: "3",
+            numberOfKeywords: "3000",
             numberOfTopics: "5",
-            updateTime: "1",
+            updateTime: "هر 6 ساعت",
             comparisonWithCompetitors: true,
+            chatbot:"10",
             hashtagAnalysis: true,
-            sentimentAnalysis: true,
+            sentimentAnalysis: false,
             bigWords: true,
             similarComments: true,
             influencerAnalysis: true,
             locationAnalysis: true,
             personalization: true,
-            marketResponseWithAI: false,
-            filterByPlatformAndDate: true,
-            filterByEmotionType: true,
-            filterByLocationAndGender: true,
-            modal: setShowGoldModal,
+            marketResponseWithAI: true,
+            smartAnalys:true,
+
+            filterByPlatformAndDate: false,
+            filterByEmotionType: false,
+            filterByLocationAndGender: false,
+            report:false,
+            modal: setShowBronzeModal,
+
         },
         {
-            title: "الماسی",
-            monthlyPrice: "125000",
-            numberOfContents: "50000",
-            numberOfReports: "100",
-            numberOfKeywords: "50",
+            title: "نقره ای",
+            monthlyPrice: "3.5 میلیون",
+            numberOfContents: "4",
+            numberOfReports: "5",
+            numberOfKeywords: "6000",
             numberOfTopics: "10",
-            updateTime: "0",
+            updateTime: "هر 1 ساعت",
             comparisonWithCompetitors: true,
+            chatbot:"30",
+            hashtagAnalysis: true,
+            sentimentAnalysis: false,
+            bigWords: true,
+            similarComments: true,
+            influencerAnalysis: true,
+            locationAnalysis: true,
+            personalization: true,
+            marketResponseWithAI: true,
+            smartAnalys:true,
+
+            filterByPlatformAndDate: true,
+            filterByEmotionType: false,
+            filterByLocationAndGender: false,
+            report:false,
+            modal: setShowSilverModal,
+        },
+        {
+            title: "طلایی",
+            monthlyPrice: "6 میلیون",
+            numberOfContents: "6",
+            numberOfReports: "10",
+            numberOfKeywords: "12000",
+            numberOfTopics: "20",
+            updateTime: "لحظه‌ای",
+            comparisonWithCompetitors: true,
+            chatbot:"50",
             hashtagAnalysis: true,
             sentimentAnalysis: true,
             bigWords: true,
@@ -99,11 +86,15 @@ const RegisterMain = () => {
             locationAnalysis: true,
             personalization: true,
             marketResponseWithAI: true,
+            smartAnalys:true,
+
             filterByPlatformAndDate: true,
             filterByEmotionType: true,
             filterByLocationAndGender: true,
-            modal: setShowDiamondModal,
+            report:true,
+            modal: setShowGoldModal,
         },
+     
     ];
  
     
@@ -137,7 +128,7 @@ const RegisterMain = () => {
                     setItemsPerPage(1);
                 }
                 else {
-                    setItemsPerPage(4);
+                    setItemsPerPage(3);
                 }
             }
         };
@@ -195,7 +186,7 @@ const RegisterMain = () => {
                     <button onClick={()=>setPersonalization(false)} className="w-[120px] hidden sm:flex justify-center items-center text-white rounded-md font-IRANYekanBold text-[16px] h-[43px] ml-[12px] bg-mainColor">اشتراک ها</button>
                     </div>
                     </div>
-                    <div className="flex xs:justify-end ">
+                    <div className="flex justify-center pl-4 xs:justify-end ">
                     
                     {displayedItems?.map((collection) => (
                     <>
@@ -205,7 +196,8 @@ const RegisterMain = () => {
 
                     <div className="w-[18%] ml-[2%]"><RegisterRowOrder setShowModal={setShowGoldModal} data={collection} /></div> */}
 
-                    <div className={`w-[18%] ${personalization? 'sm:hidden' : 'sm:flex'} minxl:w-[30%] minxl:z940:w-[48%] minxl:z940:sm:w-[95%] minxl:z940:sm:xs:w-[100%] sm:mr-[2%] ml-[2%]`}><RegisterRowOrder  setShowModal={collection.modal}  data={collection} /></div>
+                    <div className={`w-[18%] ${personalization? 'sm:hidden' : 'sm:flex'} minxl:w-[30%] minxl:z940:w-[48%] minxl:z940:sm:w-[95%] minxl:z940:sm:xs:w-[100%] sm:mr-[2%] ml-[2%]`}>
+                        <RegisterRowOrder  setShowModal={collection.modal}  data={collection} /></div>
 
                     </>
                     ))}
@@ -218,7 +210,6 @@ const RegisterMain = () => {
             {showBronzeModal ? <MainModal w={'22%'} title={'خرید اشتراک برنزی'} buttonName={'خرید اشتراک'} setShowModal={setShowBronzeModal} modalFunction={buySubscriptionBronze}><RegisterRowOrderModal/></MainModal> : null} 
             {showSilverModal ? <MainModal w={'22%'} title={'خرید اشتراک نقره ای'} buttonName={'خرید اشتراک'} setShowModal={setShowSilverModal} modalFunction={buySubscriptionSilver} ><RegisterRowOrderModal/></MainModal> : null}
             {showGoldModal ? <MainModal w={'22%'} title={'خرید اشتراک طلایی'} buttonName={'خرید اشتراک'} setShowModal={setShowGoldModal} modalFunction={buySubscriptionGold} ><RegisterRowOrderModal/></MainModal> : null}
-            {showDiamondModal ? <MainModal w={'22%'} title={'خرید اشتراک الماسی'} buttonName={'خرید اشتراک'} setShowModal={setShowDiamondModal} modalFunction={buySubscriptionDiamond} ><RegisterRowOrderModal/></MainModal> : null}
             {showSpecialModal ? <MainModal w={'22%'} title={'خرید اشتراک ویژه'} buttonName={'ثبت درخواست'} setShowModal={setShowSpecialModal} modalFunction={buySubscriptionSpecial} ><RegisterRowSpecialModal/></MainModal> : null}
 
         </div>

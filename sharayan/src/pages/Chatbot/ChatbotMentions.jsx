@@ -4,7 +4,9 @@ import { MentionsIcon } from "../../assets/icon";
 import Left from "../../assets/icon/chatbot/Left";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { axiosReq } from "../../commons/axiosReq";
-
+import { ButtonMain,MainModal } from "../../components";
+import Cookies from "universal-cookie";
+import MentionCardChatBot from "../../components/Dashboard/Mentions/MentionCardChatBot";
 // ⬇️ برای تست صفحه‌ی پُر، این را true بگذار. برای اتصال واقعی false کن.
 const DEMO = true;
 
@@ -16,21 +18,27 @@ const ChatbotMentions = () => {
 
   const listRef = useRef(null);
   const endRef  = useRef(null);
-
+  const [summary, setSummary] = useState("");
   // UI states
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
-  const [sessionsLoading, setSessionsLoading] = useState(false);
+  const [showModal, setShowModal] = useState(false);
   const [messagesLoading, setMessagesLoading] = useState(false);
 
   // Data
   const [sessions, setSessions] = useState([]);   // [{id, dateFa, title, updatedAt}]
   const [activeSessionId, setActiveSessionId] = useState(routeSessionId || null);
   const [messages, setMessages] = useState([
-    { text: "سلام! اینجا خلاصه‌ی پیام‌های کاربران را می‌بینی و می‌تونی با بات گفتگو کنی 😊", sender: "bot" }
+    { text: "سلام! اینجا خلاصه‌ی پیام‌های کاربران را می‌بینی و می‌تونی با بات گفتگو کنی 😊", sender: "assistant" }
   ]);
-  const [input, setInput] = useState("");
+  const [mentions,setMentions] = useState([
 
+  ])
+  const [input, setInput] = useState("");
+  const openModal =() =>{
+    setShowModal(true)
+
+}
   // ---------- خلاصهٔ جلسه ----------
   const fetchSessionSummary = async (sid) => {
     if (DEMO) {
@@ -56,162 +64,224 @@ const ChatbotMentions = () => {
   };
 
   // ---------- لیست جلسات ----------
-  const fetchSessions = async () => {
-    setSessionsLoading(true);
-    try {
-      if (DEMO) {
-        const list = [
-          { id: "1404-05-27", dateFa: "1404/05/27", title: "بازخورد امروز", updatedAt: new Date().toISOString() },
-          { id: "1404-05-26", dateFa: "1404/05/26", title: "سوالات دیروز", updatedAt: new Date(Date.now()-86400000).toISOString() },
-          { id: "1404-05-25", dateFa: "1404/05/25", title: "مکالمات کمپین", updatedAt: new Date(Date.now()-2*86400000).toISOString() },
-        ];
-        setSessions(list);
-        if (!routeSessionId) {
-          setActiveSessionId(list[0].id);
-          navigate(`/dashboard/chatbotMentions/${list[0].id}`, { replace: true });
-        }
-      } else {
-        const res = await axiosReq("chat_sessions", "get");
-        const list = Array.isArray(res?.data) ? res.data : [];
-        setSessions(list);
-        if (!routeSessionId && list[0]?.id) {
-          setActiveSessionId(list[0].id);
-          navigate(`/dashboard/chatbotMentions/${list[0].id}`, { replace: true });
-        }
-      }
-    } catch (e) {
-      console.error("خطا در دریافت لیست جلسات:", e);
-    } finally {
-      setSessionsLoading(false);
-    }
-  };
+  // const fetchSessions = async () => {
+  //   setSessionsLoading(true);
+  //   try {
+  //     if (DEMO) {
+  //     //   const list = [
+  //     //     { id: "1404-05-27", dateFa: "1404/05/27", title: "بازخورد امروز", updatedAt: new Date().toISOString() },
+  //     //     { id: "1404-05-26", dateFa: "1404/05/26", title: "سوالات دیروز", updatedAt: new Date(Date.now()-86400000).toISOString() },
+  //     //     { id: "1404-05-25", dateFa: "1404/05/25", title: "مکالمات کمپین", updatedAt: new Date(Date.now()-2*86400000).toISOString() },
+  //     //   ];
+  //     //   setSessions(list);
+  //     //   if (!routeSessionId) {
+  //     //     setActiveSessionId(list[0].id);
+  //     //     navigate(`/dashboard/chatbotMentions/${list[0].id}`, { replace: true });
+  //     //   }
+  //     // } else {
+  //       const res = await axiosReq("chat_sessions", "get");
+  //       const list = Array.isArray(res?.data) ? res.data : [];
+  //       setSessions(list);
+  //       if (!routeSessionId && list[0]?.id) {
+  //         setActiveSessionId(list[0].id);
+  //         navigate(`/dashboard/chatbotMentions/${list[0].id}`, { replace: true });
+  //       }
+  //     }
+  //   } catch (e) {
+  //     console.error("خطا در دریافت لیست جلسات:", e);
+  //   } finally {
+  //     setSessionsLoading(false);
+  //   }
+  // };
 
   // ---------- پیام‌های جلسه ----------
-  const fetchMessages = async (sid) => {
-    if (!sid) return;
-    setMessagesLoading(true);
+  const fetchMessages = async () => {
+    setMessagesLoading(true); // بهتره true بشه
     try {
+      let summaryText = "";
       let normalized = [];
-      if (DEMO) {
-        const demoMsgs = {
-          "1404-05-27": [
-            { sender: "user", text: "سلام، وضعیت ارسال سفارش‌های امروز چطوره؟", time: new Date().toISOString() },
-            { sender: "bot",  text: "پاسخ: ۱۲ سفارش با تاخیر یک‌روزه. پیامک وضعیت سفارش پیشنهاد شد.", time: new Date().toISOString() },
-          ],
-          "1404-05-26": [
-            { sender: "user", text: "کاربران درباره قیمت‌گذاری چی گفتن؟" },
-            { sender: "bot",  text: "پاسخ: نیاز به بنر قیمت لحظه‌ای و به‌روزرسانی FAQ مطرح شد." },
-          ],
-          "1404-05-25": [
-            { sender: "user", text: "بسته‌بندی جدید بازخورد داشت؟" },
-            { sender: "bot",  text: "پاسخ: بازخورد مثبت زیاد و ۳ گزارش پارگی در شهرستان‌ها." },
-          ],
-        };
-        normalized = demoMsgs[sid] || [];
-      } else {
-        const res = await axiosReq(`chat_sessions/${sid}/messages`, "get");
-        const arr = Array.isArray(res?.data) ? res.data : [];
+      let mentionList = [];
+            if (DEMO) {
+        setLoading(false);
+        // اگر حالت دموه، می‌تونی اینجا نمونه بسازی یا از API واقعی رد شی
+        const cookies = new Cookies();
+        const id = cookies.get("projectId");
+        const res = await axiosReq(`alert/opinion/${id}`, "get");
+  
+        const arr = Array.isArray(res?.data?.messages) ? res.data.messages : [];
         normalized = arr.map(m => ({
-          sender: m.role === "user" ? "user" : "bot",
-          text: m.text,
-          time: m.createdAt
+          sender: m.role === "user" ? "user" : "assistant",
+          text: m.content ?? "",
+        }));
+
+        const rawSummary = res?.data?.alert_summary;
+        console.log(rawSummary);
+        if (typeof rawSummary === "string") {
+          summaryText = rawSummary;
+        } else if (Array.isArray(rawSummary)) {
+          summaryText = rawSummary
+            .map(x => typeof x === "string" ? x : (x?.alert_summary || x?.summary || x?.text || ""))
+            .filter(Boolean)
+            .join("\n\n");
+        } else if (rawSummary && typeof rawSummary === "object") {
+          summaryText = rawSummary.alert_summary || rawSummary.summary || rawSummary.text || "";
+        }
+        
+        setSummary(summaryText || "");
+      
+
+        const mentionArr = Array.isArray(res?.data?.relevant_mentions) ? res.data.relevant_mentions : [];
+        mentionList = mentionArr.map(r => ({
+          title: r.title,
+          description: r.description,
+          sourceDescription:r.short_description,
+          sourceUrl:r.url,
+          publishedAt:r.published_at,
+          sourceType:r.source_type,
+          sourceName:r.source_name,
+          sentiment:r.sentiment,
+          favourite:r.favourite,
+          tags:r.tags,
+          likes:r.likes,
+          commentsCount:r.comments_count,
+          shares:r.shares,
+          authorName:r.author_name,
+          authorUrl:r.author_url,
+          authorScore:r.author_score,
+          authorFollowers:r.author_followers,
+         
         }));
       }
-
-      // ⬇️ «خلاصه» را به عنوان اولین پیام اضافه کن
-      const sum = await fetchSessionSummary(sid);
-      const summaryBubble = {
-        sender: "bot",
-        type: "summary",
-        text: sum.text,
-        topics: sum.topics,
-        stats: sum.stats
-      };
-
-      setMessages([
-        summaryBubble,
-        ...(normalized.length
+      setMentions(
+        mentionList.length
+          ? mentionList
+          : []
+          // یا:
+          // : [{ title: "تست", description: "فعلاً موردی برنگشته."}]
+      );
+      // ✅ مهم: آرایه را بدون «پخش» ست کن
+      setMessages(
+        normalized.length
           ? normalized
-          : [{ text: "هنوز پیامی در این جلسه ثبت نشده؛ پیام بفرستید.", sender: "bot" }])
-      ]);
+          : [{ text: "تا کنون پیامی ثبت نشده است!", sender: "assistant" }]
+      );
+  
     } catch (e) {
-      console.error("خطا در دریافت پیام‌های جلسه:", e);
-      setMessages([{ text: "خطا در دریافت پیام‌ها.", sender: "bot" }]);
+      console.error("خطا در دریافت پیام ها", e);
+      setMessages([{ text: "خطا در دریافت پیام‌ها.", sender: "assistant" }]); // آرایه بماند
+      setMentions([]);
     } finally {
       setMessagesLoading(false);
     }
   };
+  
 
   // Mount
-  useEffect(() => {
-    (async () => {
-      await fetchSessions();
-      setLoading(false);
-    })();
-  }, []);
+  // useEffect(() => {
+  //   (async () => {
+  //     // await fetchSessions();
+  //     setLoading(false);
+  //   })();
+  // }, []);
 
   // تغییر جلسه بر اساس route
   useEffect(() => {
-    if (!routeSessionId) return;
-    setActiveSessionId(routeSessionId);
-    fetchMessages(routeSessionId);
-  }, [routeSessionId]);
+    // if (!routeSessionId) return;
+    // setActiveSessionId(routeSessionId);
+    fetchMessages();
+  }, []);
 
   // اگر از صفحه دیگر ریکامندیشن آمد (اختیاری)
-  useEffect(() => {
-    if (Array.isArray(recommendationsFromState) && recommendationsFromState.length > 0) {
-      const recs = recommendationsFromState.map(item => ({
-        sender: "bot",
-        text: { city: item.city, description: item.description },
-        type: "recommendations"
-      }));
-      setMessages(prev => [...prev, ...recs]);
-    }
-  }, []);
+  // useEffect(() => {
+  //   if (Array.isArray(recommendationsFromState) && recommendationsFromState.length > 0) {
+  //     const recs = recommendationsFromState.map(item => ({
+  //       sender: "assistant",
+  //       text: { city: item.city, description: item.description },
+  //       type: "recommendations"
+  //     }));
+  //     setMessages(prev => [...prev, ...recs]);
+  //   }
+  // }, []);
 
   // اسکرول به انتها
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [messages, sending]);
 
-  const handleSend = async () => {
+  const handleSend = async (e) => {
+    e?.preventDefault?.();
     const val = (input || "").trim();
-    if (!val) return;
-
+    if (!val || sending) return;
+  
     setSending(true);
-    const userMsg = { text: val, sender: "user" };
-    setMessages(prev => [...prev, userMsg]);
+    setMessages(prev => [...prev, { text: val, sender: "user" }]);
     setInput("");
-
+  
     try {
-      if (DEMO) {
-        setTimeout(() => {
-          setMessages(prev => [
-            ...prev,
-            { text: "خلاصه: " + (val.length > 50 ? val.slice(0, 50) + "…" : val) + " | پاسخ نمونه.", sender: "bot" }
-          ]);
-          setSending(false);
-        }, 450);
-        return;
+      const cookies = new Cookies();
+      const alertId = cookies.get("projectId"); // یا routeSessionId اگر لازم داری
+      if (!alertId) throw new Error("alert-id (projectId) یافت نشد.");
+  
+      // ✅ اندپوینت درست
+      const response = await axiosReq(`alert/chat/${alertId}`, "post", {
+        // اگر بک‌اند فقط یک کلید خاص می‌خواهد، همان را بگذار (مثلاً message)
+        prompt: val,
+        message: val,
+        text: val,
+      });
+  
+      const data = response?.data || {};
+      // برای دیباگ: ببین چه کلیدهایی می‌آید
+      // console.log("chat response:", data);
+  
+      // ✅ اول متن پاسخ را از کلید درست بخوان
+      const botText =
+        data?.system_response ??
+        data?.answer ??
+        data?.reply ??
+        data?.message ??
+        data?.text ??
+        null;
+  
+      if (botText) {
+        setMessages(prev => [...prev, { text: botText, sender: "assistant" }]);
       }
-
-      const res = await axiosReq(`chat_sessions/${activeSessionId}/messages`, "post", { text: val });
-      const botText = res?.data?.assistantReply?.text || res?.data?.answer || "پاسخی دریافت نشد.";
-      setMessages(prev => [...prev, { text: botText, sender: "bot" }]);
-    } catch (e) {
-      console.error("خطا در ارسال:", e);
-      setMessages(prev => [...prev, { text: "ارسال ناموفق بود. دوباره تلاش کنید.", sender: "bot" }]);
+  
+      // ✅ اگر ریکامندیشن‌ها آمده
+      if (Array.isArray(data?.recommendations) && data.recommendations.length) {
+        const recBubbles = data.recommendations.map(item => ({
+          sender: "assistant",
+          type: "recommendations",
+          text: {
+            city: item.city,
+            description: item.description,
+          },
+        }));
+        setMessages(prev => [...prev, ...recBubbles]);
+      }
+  
+      // اگر هیچ‌کدام نبود، پیام پیش‌فرض بده
+      if (!botText && !(Array.isArray(data?.recommendations) && data.recommendations.length)) {
+        setMessages(prev => [...prev, { text: "پاسخی دریافت نشد.", sender: "assistant" }]);
+      }
+  
+    } catch (err) {
+      console.error("خطا در ارتباط با API:", err?.response || err);
+      setMessages(prev => [
+        ...prev,
+        { text: `خطایی در ارتباط با سرور پیش آمد${err?.response?.status ? ` (${err.response.status})` : ""}.`, sender: "assistant" },
+      ]);
     } finally {
       setSending(false);
     }
   };
-
+  
   const handleKeyDown = (e) => {
-    if (e.key === "Enter" && !e.shiftKey) {
-      e.preventDefault();
+    if (e.key === "Enter")
       handleSend();
-    }
   };
+  const [summaryModalOpen, setSummaryModalOpen] = useState(false);
+  const summaryBubbleRef = useRef(null);
 
   // UI
   if (loading) {
@@ -226,46 +296,168 @@ const ChatbotMentions = () => {
   }
 
   const isActive = (sid) => sid === activeSessionId;
-
+  const truncate = (txt="", n=110) => (txt.length > n ? txt.slice(0, n) + "…" : txt);
+  
   return (
     <div className="min-h-screen h-full flex flex-col lg:h-full items-start bg-gray-100 px-4 py-6">
+       <div className="w-[80%] mx-auto flex items-center justify-between lg:w-full mb-5">
+        <div className="w-[120px] h-[40px]">
+           <ButtonMain btFunction={openModal}>
+                      مشاهده پیام‌ها
+                    </ButtonMain>
+                </div>
+                {
+            showModal && (
+              <MainModal
+              w={"60%"}
+              title={"مشاهده پیام ها"}
+              setShowModal={setShowModal}
+              buttonName={null}
+            >
+              <div className="border-t border-t-bgGray mt-2">
+            
+                {/* عنوان و تعداد */}
+                <div className="flex items-center justify-between py-3">
+                 
+                  <span className="text-xs font-IRANYekanBold bg-[#0b94ca]/10 text-[#0b94ca] px-2 py-1 rounded-full">
+                    {Array.isArray(mentions) ? mentions.length : 0} مورد
+                  </span>
+                </div>
+            
+                {/* لیست */}
+                {messagesLoading ? (
+                  <div className="p-4 text-gray-500 text-sm font-IRANYekanMedium">… در حال دریافت منشن‌ها</div>
+                ) : (
+                  Array.isArray(mentions) && mentions.length > 0 ? (
+                    <div className="max-h-[60vh] overflow-y-auto space-y-3 pr-1">
+                      {mentions.map((mn, idx) => (
+                        // <div
+                        //   key={idx}
+                        //   className="border border-[#e5e7eb] rounded-xl p-3 hover:bg-gray-50 transition"
+                        // >
+                        //   <div className="flex items-start gap-3">
+                        //     <div className="w-8 h-8 flex items-center justify-center rounded-full bg-[#0b94ca]/10 font-IRANYekanBold">
+                        //       {idx + 1}
+                        //     </div>
+                        //     <div className="flex-1">
+                        //       <h4 className="font-IRANYekanBold text-[#265069] mb-1">
+                        //         {mn?.title || "بدون عنوان"}
+                        //       </h4>
+                        //       <p className="font-IRANYekanMedium text-gray-700 whitespace-pre-line leading-6">
+                        //         {mn?.description || "—"}
+                        //       </p>
+                        //       <p>
+                        //         {mn?.author_name}
+                        //       </p>
+                        //     </div>
+                        //   </div>
+                        // </div>
+                        <MentionCardChatBot
+                        id={mn.id}
+                        key={mn}
+                        imageSrc={mn.sourceType}
+                        
+                        title={mn.sourceName}
+                        follower={mn.follower}
+                        influence={"میزان نفوذ " + mn.authorScore}
+                        date={mn.publishedAt?.split("T")[0]}
+                        time={mn.publishedAt?.split("T")[1].substring(0, 5)}
+                        emotion={mn.sentiment}
+                        text={mn.sourceDescription}
+                        comment={mn.commentsCount}
+                        like={mn.likes}
+                        share={mn.shares}
+                       
+                        commentLink={mn.commentLink}
+                      />
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="p-4 text-gray-500 text-sm text-center">
+                      موردی برای نمایش وجود ندارد.
+                    </div>
+                  )
+                )}
+            
+                {/* دکمه‌ها */}
+                <div className="flex justify-center space-x-4 mt-4">
+                  <button
+                    onClick={() => setShowModal(false)}
+                    className="bg-green text-white px-4 py-2 rounded-md font-IRANYekanBold mx-2"
+                  >
+                    بستن
+                  </button>
+                </div>
+              </div>
+            </MainModal>
+            
+            )
+        }
+        
+        <Link to={'/dashboard/mentions'} className="flex items-center justify-end font-IRANYekanBold mb-2 text-[#265069]">
+          بازگشت به عقب
+          <Left/>
+        </Link>
+      </div>
       <div className="w-[80%] mx-auto lg:w-full ">
         <div className="grid grid-cols-5 gap-2 w-full">
-          {/* تاریخچه جلسات */}
-          <div className="col-span-1">
-            <div className="bg-white rounded-3xl shadow-lg w-full mx-auto min-h-[550px]">
-              <div className="py-3 px-4 flex items-center w-full border-b border-silvers bg-secondColor rounded-t-3xl">
-                <MentionsIcon width="30px" height="30px" fill="#fff"/>
-                <span className="font-IRANYekanExtra mr-2 text-white">تاریخچه چت‌ها</span>
-              </div>
-
-              <div className="h-full overflow-y-auto max-h-[500px]">
-                {sessionsLoading && <div className="p-4 text-gray-500 text-sm">… درحال دریافت جلسات</div>}
-                {!sessionsLoading && sessions.length === 0 && <div className="p-4 text-gray-500 text-sm">هنوز گفتگویی ندارید.</div>}
-
-                {sessions.map(s => (
-                  <div
-                    key={s.id}
-                    onClick={() => navigate(`/dashboard/chatbotMentions/${s.id}`)}
-                    className={`flex items-center p-4 justify-between w-full border-b border-b-[#dfdfdf] hover:bg-gray-50 cursor-pointer ${isActive(s.id) ? "bg-gray-50" : ""}`}
-                  >
-                    <span className="text-black font-IRANYekanBold">{s.dateFa || s.title || "بدون عنوان"}</span>
-                    <Left/>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
+        
+     
           {/* چت */}
-          <div className="col-span-4">
+          <div className="col-span-5">
+          {/* {summary && (
+    <div className=" mb-4">
+      <div className="border rounded-xl p-4 bg-[#FFFBEB] border-[#FDE68A] shadow-sm w-full">
+        <div className="flex items-center gap-2 mb-2">
+          <span className="text-[14px] font-IRANYekanBold text-[#8A6D3B]">خلاصه</span>
+        </div>
+        <p className="font-IRANYekanMedium text-gray-800 whitespace-pre-line text-[14px]">
+          {summary}
+        </p>
+      </div>
+    </div>
+  )} */}
+
             <div className="bg-white rounded-3xl shadow-lg p-8 w-full mx-auto min-h-[500px]" id="chatBack">
+            {summary && (
+    <div className="mb-3 px-3 py-2 rounded-lg bg-[#F0F9FF] border border-[#BAE6FD] text-[#0C4A6E] flex items-center justify-between">
+      <div className="flex items-center gap-2 min-w-0">
+        {/* آیکن سنجاق */}
+        <svg width="16" height="16" viewBox="0 0 24 24" className="shrink-0">
+          <path d="M14 2l8 8-2 2-2-2-4 4 2 2-2 2-4-4-6 6-2-2 6-6-4-4 2-2 2 2 4-4-2-2 2-2z" fill="currentColor" />
+        </svg>
+        <span className="font-IRANYekanBold shrink-0">خلاصه نظرات مردم تاکنون</span>
+        <span className="mx-2 opacity-60">|</span>
+        <span className="truncate max-w-[60ch] font-IRANYekanMedium">{truncate(summary)}</span>
+      </div>
+      <div className="flex items-center gap-2">
+        <button
+          onClick={() => summaryBubbleRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
+          className="text-xs underline font-IRANYekanBold"
+        >
+          رفتن به پیام
+        </button>
+       
+      </div>
+    </div>
+  )}
               <div ref={listRef} className="w-full flex-1 overflow-y-auto p-4 space-y-3 h-[450px] min-h-[450px]">
+              {summary && (
+      <div ref={summaryBubbleRef} className="bg-[#FFFBEB] border border-[#FDE68A] text-[#8A6D3B] px-4 py-3 rounded-xl max-w-[75%]">
+        <span className="block text-[12px] font-IRANYekanBold mb-1">خلاصه</span>
+        <p className="font-IRANYekanMedium whitespace-pre-line leading-7 text-[13px]">
+          {summary}
+        </p>
+      </div>
+    )}
+   
+
                 {messagesLoading ? (
-                  <div className="text-gray-500 text-sm">… در حال دریافت پیام‌ها</div>
+                  <div className="text-gray-500 text-sm font-IRANYekanExtra">… در حال دریافت پیام‌ها</div>
                 ) : (
-                  messages.map((msg, index) => (
-                    <div key={index} className={`flex ${msg.sender === "user" ? "justify-end" : "justify-start"}`}>
+                  messages?.map((msg, index) => (
+                    <div key={index} className={`flex ${msg.sender === "user" ? "justify-start" : "justify-end"}`}>
+                      <p>{}</p>
                       {msg.type === "summary" ? (
                         <div className="bg-cg text-gray-700 text-sm p-3 rounded-xl space-y-4 max-w-[75%]">
                          
@@ -319,12 +511,7 @@ const ChatbotMentions = () => {
         </div>
       </div>
 
-      <div className="w-[80%] mx-auto lg:w-full">
-        <Link to={'/dashboard/mentions'} className="flex items-center justify-end font-IRANYekanBold mt-2 text-[#265069]">
-          بازگشت به عقب
-          <Left/>
-        </Link>
-      </div>
+     
     </div>
   );
 };

@@ -1,34 +1,27 @@
 import { InputWithIcon } from "../../General";
 import { FaBuilding, FaEnvelope, FaMobileAlt, FaLock, FaUser } from "react-icons/fa";
 import { ButtonMain, MainModal } from "../../../components"
-import { useSelector } from "react-redux";
-import { useDispatch } from "react-redux";
-import { fetchUsers, selectUserByEmail } from "../../../reducers/mainAdminReducers/usersSlice";
 import { useState, useEffect } from "react";
 import Cookies from "universal-cookie";
+import axios from "axios";
+import { apiUrl } from "../../../commons/inFormTypes";
+
+
+
+
+
 const UserDetail = () => {
+    const toStr = (x) => (x == null ? "" : String(x));
     const [showModal, setShowModal] = useState(false);
-
-    // const [email1, setEmail1] = useState("");
     const [showPasswordModal, setShowPasswordModal] = useState(false);
-
-    const dispatch = useDispatch();
-    const cookies = new Cookies();
-    const email1 = cookies.get("email");
-
-    // kick off loading users when component mounts
-    const status = useSelector((state) => state.users.status);
-    useEffect(() => {
-        if (status === "idle") {
-            dispatch(fetchUsers());
-        }
-    }, [status, dispatch]);
-
-    const user = useSelector((state) => selectUserByEmail(state, email1));
-
-    console.log("cookie email:", email1);
-    console.log("user found:", user);
-
+    const [saving, setSaving] = useState(false);
+    const [saveError, setSaveError] = useState("");
+    const [form, setForm] = useState({
+        fullName: "",
+        email: "",
+        company: "",
+        phoneNumber: "",
+    });
     const openModal = () => {
         setShowModal(true)
 
@@ -37,6 +30,111 @@ const UserDetail = () => {
         setShowPasswordModal(true)
 
     }
+
+
+    useEffect(() => {
+        const cookies = new Cookies();
+
+        // 1) بخون از کوکی (سریع)
+        let cookieUser = {};
+        try { cookieUser = JSON.parse(cookies.get("user") || "{}"); } catch { }
+        const fromCookies = {
+            email: cookieUser.email || cookies.get("email") || "",
+            fullName:
+                cookieUser.fullName ||
+                cookieUser["full-name"] ||
+                cookies.get("displayName") ||
+                "",
+            company: cookieUser.company || cookies.get("company") || "",
+            phoneNumber:
+                cookieUser.phoneNumber ||
+                cookieUser["phone-number"] ||
+                cookies.get("phoneNumber") ||
+                "",
+        };
+        setForm((f) => ({ ...f, ...fromCookies }));
+
+        // 2) اگر چیزی ناقص بود و توکن داریم، همون‌جا از API به‌روز کن
+        const token = cookies.get("token");
+        const needsFetch =
+            !fromCookies.fullName || !fromCookies.company || !fromCookies.phoneNumber;
+
+        if (token && needsFetch) {
+            axios.get(apiUrl + "user", { headers: { Authorization: token } })
+                .then((res) => {
+                    const raw = res?.data || {};
+                    const normalized = {
+                        email: raw?.email || fromCookies.email,
+                        fullName:
+                            raw?.["full-name"] || raw?.full_name || raw?.fullName || fromCookies.fullName,
+                        company: raw?.company || fromCookies.company,
+                        phoneNumber:
+                            raw?.["phone-number"] ||
+                            raw?.phone_number ||
+                            raw?.phoneNumber ||
+                            fromCookies.phoneNumber,
+                    };
+                    setForm((f) => ({ ...f, ...normalized }));
+                    // کش دوباره در کوکی برای دفعات بعد
+                    cookies.set("user", JSON.stringify(normalized), { path: "/" });
+                })
+                .catch(() => { });
+        }
+    }, []);
+    console.log(form.phoneNumber)
+    const onChange = (k) => (e) => setForm((s) => ({ ...s, [k]: e.target.value }));
+    //   const onChange = (k) => (e) =>console.log(e.target.value);
+    const handleSave = async () => {
+        setSaveError("");
+        const cookies = new Cookies();
+        const token = cookies.get("token");
+        console.log(form)
+        if (!token) {
+            setSaveError("توکن ورود یافت نشد. لطفاً دوباره وارد شوید.");
+            setShowModal(true);
+            return;
+        }
+        const payload = {
+            "full-name": form.fullName?.trim(),
+            "phone-number": form.phoneNumber?.trim(),
+            "company": form.company?.trim(),
+            "email": form.email?.trim(), // اگر سرور اجازه ویرایش ایمیل می‌دهد
+        };
+
+        setSaving(true);
+        try {
+            const res = await axios.put(
+                apiUrl + "user",
+                payload,
+                { headers: { Authorization: `${cookies.get('token')}` } }
+            );
+
+            // پاسخ را نرمال کن (اگر بدنه برمی‌گردد)
+            const raw = res?.data || {};
+            const normalized = {
+                email: toStr(raw?.email ?? payload.email ?? ""),
+                fullName: toStr(raw?.["full-name"] || raw?.full_name || raw?.fullName || payload["full-name"] || ""),
+                company: toStr(raw?.company ?? payload.company ?? ""),
+                phoneNumber: toStr(
+                    raw?.["phone-number"] || raw?.phone_number || raw?.phoneNumber || payload["phone-number"] || ""
+                ),
+            };
+
+            // فرم و کوکی را به‌روز کن
+            setForm(f => ({ ...f, ...normalized }));
+            cookies.set("user", JSON.stringify(normalized), { path: "/" });
+
+            setShowModal(true); // موفقیت
+        } catch (e) {
+            console.error(e);
+            setSaveError(
+                e?.response?.data?.message || "ذخیره اطلاعات با خطا مواجه شد. لطفاً دوباره تلاش کنید."
+            );
+            setShowModal(true);
+        } finally {
+            setSaving(false);
+        }
+    };
     return (
 
         <>
@@ -47,8 +145,8 @@ const UserDetail = () => {
                         icon={<FaUser />}
                         iconColor="#ced6e3"
                         type="text"
-                        placeholder="آرمان مسلمی"
-
+                        value={form.fullName}
+                        onChange={onChange("fullName")}
                     />
                 </div>
                 <div className="col-span-1 mt-2">
@@ -57,9 +155,9 @@ const UserDetail = () => {
                         icon={<FaEnvelope />}
                         iconColor="#ced6e3"
                         type="email"
-                        value={user?.email || ""}   // <-- safe
                         placeholder="info@yahoo.com"
-
+                        value={form.email}
+                        onChange={onChange("email")}
                     />
                 </div>
                 <div className="col-span-1 mt-2">
@@ -67,9 +165,10 @@ const UserDetail = () => {
                         label="تغییر شماره تماس"
                         icon={<FaMobileAlt />}
                         iconColor="#ced6e3"
-                        type="number"
+                        type="text"
                         placeholder="09120760632"
-
+                        value={form.phoneNumber}
+                        onChange={onChange("phoneNumber")}
                     />
                 </div>
                 <div className="col-span-1 mt-2">
@@ -79,7 +178,8 @@ const UserDetail = () => {
                         iconColor="#ced6e3"
                         type="text"
                         placeholder="شرکت توسعه هوشمند ورنا ایرانیان"
-
+                        value={form.company}
+                        onChange={onChange("company")}
                     />
                 </div>
 
@@ -136,8 +236,8 @@ const UserDetail = () => {
                     )
                 }
                 <div className="w-[135px] sm:w-full h-[40px]   mt-5 sm:mt-9">
-                    <ButtonMain btFunction={openModal}>
-                        ذخیره
+                    <ButtonMain btFunction={handleSave} disabled={saving}>
+                        {saving ? "در حال ذخیره..." : "ذخیره"}
                     </ButtonMain>
                 </div>
                 {

@@ -5,10 +5,10 @@ import React, { useState } from 'react';
 import { PieChart, Pie, Sector, ResponsiveContainer } from 'recharts';
 
 const data = [
-  { name: 'تلگرام', value: 100,fill: '#00aced' },
-  { name: 'اینستاگرام', value: 200,fill: '#dd4b39' },
-  { name: 'توئیتر', value: 300,fill: '#000' },
- 
+  { name: 'تلگرام', value: 100, fill: '#00aced' },
+  { name: 'اینستاگرام', value: 200, fill: '#dd4b39' },
+  { name: 'توئیتر', value: 300, fill: '#000' },
+
 ];
 
 const renderActiveShape = (props) => {
@@ -59,22 +59,22 @@ const renderActiveShape = (props) => {
         stroke="#ccc" // رنگ حاشیه
         rx="5" // گوشه‌های گرد
         ry="5"
-        style={{ boxShadow: '0 2px 5px rgba(0,0,0,0.2)',zIndex:'1000',backgroundColor:'#fff' }} 
+        style={{ boxShadow: '0 2px 5px rgba(0,0,0,0.2)', zIndex: '1000', backgroundColor: '#fff' }}
       />
-      <text x={ex + (cos >= 0 ? 1 : -0.5) * 52} y={ey - (cos >= 0 ? 0 : -25)} textAnchor={textAnchor} fill="#000" style={{ fontSize: '14px',fontFamily:'IRANYekanBold' }}>{` ${(percent * 100).toFixed(2)} % `}</text>
-      <text x={ex + (cos >= 0 ? 1 : -0.5) * 42} y={ey - (cos >= 0 ? 0 : -25)} dy={18} textAnchor={textAnchor} fill="#c1c1c1" style={{ fontFamily:'IRANYekanBold',fontSize: '10px' }}>
+      <text x={ex + (cos >= 0 ? 1 : -0.5) * 52} y={ey - (cos >= 0 ? 0 : -25)} textAnchor={textAnchor} fill="#000" style={{ fontSize: '14px', fontFamily: 'IRANYekanBold' }}>{` ${(percent * 100).toFixed(2)} % `}</text>
+      <text x={ex + (cos >= 0 ? 1 : -0.5) * 42} y={ey - (cos >= 0 ? 0 : -25)} dy={18} textAnchor={textAnchor} fill="#c1c1c1" style={{ fontFamily: 'IRANYekanBold', fontSize: '10px' }}>
         {` ${value} نفر `}
-      </text> 
+      </text>
     </g>
   );
 };
 const SourceBox = () => {
-    const [activeIndex, setActiveIndex] = useState(2);
+  const [activeIndex, setActiveIndex] = useState(2);
 
-    const onPieEnter = (_, index) => {
-      setActiveIndex(index);
-    };
-    const colors = ['#FFb921', '#00FF00', '#0000FF', '#FFFF00'];
+  const onPieEnter = (_, index) => {
+    setActiveIndex(index);
+  };
+  const colors = ['#FFb921', '#00FF00', '#0000FF', '#FFFF00'];
 
 
   const [isTimeDropdownOpen, setIsTimeDropdownOpen] = useState(false);
@@ -138,12 +138,12 @@ const SourceBox = () => {
                   >
                     30 روز گذشته
                   </li>
-                  <li
+                  {/* <li
                     onClick={() => handleTimeRangeSelect("سال گذشته")}
                     className="px-3 py-2 hover:bg-gray-200 cursor-pointer font-IRANYekanMedium text-[12px]"
                   >
                     سال گذشته
-                  </li>
+                  </li> */}
                   <li
                     onClick={() => handleTimeRangeSelect("بازه دلخواه")}
                     className="px-3 py-2 hover:bg-gray-200 cursor-pointer font-IRANYekanMedium text-[12px]"
@@ -158,45 +158,45 @@ const SourceBox = () => {
       </div>
 
       <div className="grid grid-cols-2 mt-[20px] px-[10px]">
-      
-         <div className="col-span-1 flex items-center my-1">
+
+        <div className="col-span-1 flex items-center my-1">
           <div className="w-[13px] h-[13px] bg-[#00aced] rounded-full ml-1">
 
           </div>
           <span className="font-IRANYekanBold text-[#00aced]">تلگرام</span>
-         </div>
-         <div className="col-span-1 flex items-center my-1">
+        </div>
+        <div className="col-span-1 flex items-center my-1">
           <div className="w-[13px] h-[13px] bg-[#dd4b39] rounded-full ml-1">
 
           </div>
           <span className="font-IRANYekanBold text-[#dd4b39]">اینستاگرام</span>
-         </div>
-         <div className="col-span-1 flex items-center my-1">
+        </div>
+        <div className="col-span-1 flex items-center my-1">
           <div className="w-[13px] h-[13px] bg-[#000] rounded-full ml-1">
 
           </div>
           <span className="font-IRANYekanBold text-[#000]">توئیتر</span>
-         </div>
-        
-        
+        </div>
+
+
       </div>
-      <div style={{ height: '350px', width: '100%',fontFamily:'IRANYekan',marginTop:'-8%' }}>
-      <ResponsiveContainer>
-        <PieChart>
-          <Pie
-         activeIndex={activeIndex}
-         activeShape={renderActiveShape}
-         data={data}
-         cx="50%"
-         cy="50%"
-         innerRadius={50}
-         outerRadius={80}
-         dataKey="value"
-         onMouseEnter={onPieEnter}
-          />
-        </PieChart>
-      </ResponsiveContainer>
-    </div>
+      <div style={{ height: '350px', width: '100%', fontFamily: 'IRANYekan', marginTop: '-8%' }}>
+        <ResponsiveContainer>
+          <PieChart>
+            <Pie
+              activeIndex={activeIndex}
+              activeShape={renderActiveShape}
+              data={data}
+              cx="50%"
+              cy="50%"
+              innerRadius={50}
+              outerRadius={80}
+              dataKey="value"
+              onMouseEnter={onPieEnter}
+            />
+          </PieChart>
+        </ResponsiveContainer>
+      </div>
     </>
   );
 };

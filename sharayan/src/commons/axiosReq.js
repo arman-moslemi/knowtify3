@@ -3,12 +3,12 @@ import { apiUrl } from "./inFormTypes";
 import Cookies from 'universal-cookie';
 import { useNavigate } from "react-router-dom";
 
-export const axiosReq = async (url,kind, params, type) => {
-    
+export const axiosReq = async (url, kind, params, type) => {
+
     const cookies = new Cookies();
-    
+
     // let navigate = useNavigate();
-    if (kind=="post") {
+    if (kind == "post") {
         try {
             const response = await axios.post(apiUrl + url, params, {
                 headers: {
@@ -23,20 +23,20 @@ export const axiosReq = async (url,kind, params, type) => {
             })
             console.log(777)
             console.log(response)
-            if (response.status == 200 || response.status == 201 ||response.status == 204 ) {
+            if (response.status == 200 || response.status == 201 || response.status == 204) {
                 console.log(777)
 
                 const items = response
                 return items
             }
             else if (response.status == 401 || response.status == 403) {
-                   cookies.remove("role")
+                cookies.remove("role")
                 cookies.remove("token")
                 console.log(555)
                 console.log(response)
 
                 alert("نشست شما به اتمام رسیده است. لطفا دوباره وارد شوید.")
-                window.location.href="/admin";
+                window.location.href = "/admin";
             }
             else {
 
@@ -46,10 +46,10 @@ export const axiosReq = async (url,kind, params, type) => {
         catch (err) {
             if (err.response.status == 401 || err.response.status == 403) {
                 cookies.remove("Role")
-                 cookies.remove("token")
+                cookies.remove("token")
                 alert("نشست شما به اتمام رسیده است. لطفا دوباره وارد شوید.")
                 console.log(222)
-                window.location.href="/admin";
+                window.location.href = "/admin";
                 console.log(err)
             }
             else {
@@ -59,7 +59,7 @@ export const axiosReq = async (url,kind, params, type) => {
             }
         }
     }
-    else if(kind=="get"){
+    else if (kind == "get") {
         try {
 
             const response = await axios.get(apiUrl + url,
@@ -81,11 +81,11 @@ export const axiosReq = async (url,kind, params, type) => {
                 const items = response
                 return items
             }
-  else if (response.status == 401 || response.status == 403) {
-                   cookies.remove("role")
+            else if (response.status == 401 || response.status == 403) {
+                cookies.remove("role")
                 cookies.remove("token")
                 alert("نشست شما به اتمام رسیده است. لطفا دوباره وارد شوید.")
-                window.location.href="/admin";
+                window.location.href = "/admin";
             }
             else {
 
@@ -95,10 +95,10 @@ export const axiosReq = async (url,kind, params, type) => {
         } catch (err) {
             if (err.response.status == 401 || err.response.status == 403) {
                 cookies.remove("Role")
-                 cookies.remove("token")
+                cookies.remove("token")
                 alert("نشست شما به اتمام رسیده است. لطفا دوباره وارد شوید.")
                 console.log(222)
-                window.location.href="/admin";
+                window.location.href = "/admin";
                 console.log(err)
             }
             else {
@@ -110,7 +110,7 @@ export const axiosReq = async (url,kind, params, type) => {
         }
 
     }
-    else if(kind=="delete"){
+    else if (kind == "delete") {
         try {
             const response = await axios.delete(apiUrl + url, {
                 headers: {
@@ -124,16 +124,16 @@ export const axiosReq = async (url,kind, params, type) => {
                 }
             })
             console.log(response)
-            if (response.status == 200 || response.status == 201 ||response.status == 204 ) {
+            if (response.status == 200 || response.status == 201 || response.status == 204) {
                 const items = response
                 return items
             }
             else if (response.status == 401 || response.status == 403) {
                 cookies.remove("role")
-             cookies.remove("token")
-             alert("نشست شما به اتمام رسیده است. لطفا دوباره وارد شوید.")
-             window.location.href="/admin";
-         }
+                cookies.remove("token")
+                alert("نشست شما به اتمام رسیده است. لطفا دوباره وارد شوید.")
+                window.location.href = "/admin";
+            }
             else {
 
                 return "BadRequest"
@@ -145,9 +145,9 @@ export const axiosReq = async (url,kind, params, type) => {
         }
 
     }
-    else if(kind=="put"){
+    else if (kind == "put") {
         try {
-           const  response = await axios.put(apiUrl + url, params, {
+            const response = await axios.put(apiUrl + url, params, {
                 headers: {
                     Authorization: `${cookies.get('token')}`,
                     "Content-Type": type ? type : "application/json",
@@ -159,18 +159,18 @@ export const axiosReq = async (url,kind, params, type) => {
                 }
             })
             console.log(response)
-            if (response.status == 200 || response.status == 201 ||response.status == 204 ) {
+            if (response.status == 200 || response.status == 201 || response.status == 204) {
                 const items = response
                 return items
             }
             else if (response.status == 401 || response.status == 403) {
                 cookies.remove("role")
-             cookies.remove("token")
-             console.log(response)
+                cookies.remove("token")
+                console.log(response)
 
-             alert("نشست شما به اتمام رسیده است. لطفا دوباره وارد شوید.")
-             window.location.href="/admin";
-         }
+                alert("نشست شما به اتمام رسیده است. لطفا دوباره وارد شوید.")
+                window.location.href = "/admin";
+            }
             else {
                 return response
             }

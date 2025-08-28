@@ -4,16 +4,16 @@ import { FaCaretDown } from "react-icons/fa";
 
 // داده های ابر کلمات
 const wordCloud = [
-    { word: '#اخبار', size: 'text-2xl', font: 'font-IRANYekanMedium' },
-    { word: '#طلا', size: 'text-xl', font: 'font-IRANYekanMedium' },
-    { word: '#خبر', size: 'text-3xl', font: 'font-IRANYekanExtra' },
-    { word: '#خبرفوری', size: 'text-lg', font: 'font-IRANYekanMedium' },
-    { word: '#پزشکیان', size: 'text-4xl', font: 'font-IRANYekanExtra' },
-   { word: '#ایران', size: 'text-4xl', font: 'font-IRANYekanExtra' },
-     { word: '#فیلترینگ', size: 'text-2xl', font: 'font-IRANYekanExtra' },
-     { word: '#رئیس_جمهور', size: 'text-4xl', font: 'font-IRANYekanExtra' },
-  
-    ];
+  { word: '#اخبار', size: 'text-2xl', font: 'font-IRANYekanMedium' },
+  { word: '#طلا', size: 'text-xl', font: 'font-IRANYekanMedium' },
+  { word: '#خبر', size: 'text-3xl', font: 'font-IRANYekanExtra' },
+  { word: '#خبرفوری', size: 'text-lg', font: 'font-IRANYekanMedium' },
+  { word: '#پزشکیان', size: 'text-4xl', font: 'font-IRANYekanExtra' },
+  { word: '#ایران', size: 'text-4xl', font: 'font-IRANYekanExtra' },
+  { word: '#فیلترینگ', size: 'text-2xl', font: 'font-IRANYekanExtra' },
+  { word: '#رئیس_جمهور', size: 'text-4xl', font: 'font-IRANYekanExtra' },
+
+];
 
 // تابع برای تصادفی کردن ترتیب کلمات
 const shuffleArray = (array) => {
@@ -88,12 +88,12 @@ const TrendingHashtags = () => {
                   >
                     30 روز گذشته
                   </li>
-                  <li
+                  {/* <li
                     onClick={() => handleTimeRangeSelect("سال گذشته")}
                     className="px-3 py-2 hover:bg-gray-200 cursor-pointer font-IRANYekanMedium text-[12px]"
                   >
                     سال گذشته
-                  </li>
+                  </li> */}
                   <li
                     onClick={() => handleTimeRangeSelect("بازه دلخواه")}
                     className="px-3 py-2 hover:bg-gray-200 cursor-pointer font-IRANYekanMedium text-[12px]"

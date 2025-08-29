@@ -19,7 +19,7 @@ const MainAdminNavbar = ({ onMenuClick }) => {
   const [showDetailBox, setShowDetailBox] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false); // State برای کنترل باز یا بسته بودن منو
   const cookies = new Cookies();
-  const fullName = cookies.get('name'); 
+  const fullName = cookies.get('name');
   useEffect(() => {
     // تابع برای گرفتن زمان و تاریخ
     const updateTime = () => {
@@ -55,7 +55,7 @@ const MainAdminNavbar = ({ onMenuClick }) => {
   };
 
   const handleMenuClickSmall = () => {
-    setOpenMenu(!openMenu);  
+    setOpenMenu(!openMenu);
   };
 
   return (
@@ -87,7 +87,7 @@ const MainAdminNavbar = ({ onMenuClick }) => {
               <span className="text-sm font-IRANYekanExtra text-white">ادمین اصلی</span>
             </div>
             <span className="font-IRANYekanBold text-base text-adminColor ml-4">
-            {fullName} 
+              {fullName}
             </span>
 
             <div onClick={() => setShowDetailBox(!showDetailBox)} className="hover:cursor-pointer">
@@ -96,8 +96,8 @@ const MainAdminNavbar = ({ onMenuClick }) => {
           </div>
           {showDetailBox ? (
             <div className="bg-white w-[200px] h-[58px] absolute flex justify-center items-center left-[50px] top-[55px] rounded-xl" id="detailBox">
-              
-              <Link to="/loginAdmin" className="px-[10px] flex items-center justify-start">
+
+              <Link to="/login" className="px-[10px] flex items-center justify-start">
                 <ExitIcon />
                 <span className="font-IRANYekanBold text-sm text-black mr-2">خروج از حساب کاربری</span>
               </Link>
@@ -131,7 +131,7 @@ const MainAdminNavbar = ({ onMenuClick }) => {
               <span className="text-sm font-IRANYekanExtra text-white">A</span>
             </div>
             <span className="font-IRANYekanBold text-base h800:text-sm text-adminColor ml-4 h800:ml-2">
-            ادمین اصلی
+              ادمین اصلی
             </span>
 
             <div onClick={() => setShowDetailBox(!showDetailBox)} className="hover:cursor-pointer">
@@ -149,14 +149,14 @@ const MainAdminNavbar = ({ onMenuClick }) => {
                 </div>
                 <img src={StarImg} className="w-[32px]" />
               </div>
-              <Link to="" className="px-[10px] pt-[10px] pb-[10px] flex items-center justify-start">
+              <Link to="login" className="px-[10px] pt-[10px] pb-[10px] flex items-center justify-start">
                 <ExitIcon />
                 <span className="font-IRANYekanBold text-sm text-black mr-2">خروج از حساب کاربری</span>
               </Link>
             </div>
           ) : null}
         </div>
-        {openMenu ? <MainAdminSidebarSmall setShowModal={setOpenMenu} /> : null} 
+        {openMenu ? <MainAdminSidebarSmall setShowModal={setOpenMenu} /> : null}
       </div>
     </>
   );

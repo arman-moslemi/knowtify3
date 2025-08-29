@@ -20,6 +20,7 @@ const MentionCard = ({
     comment,
     like,
     tags,
+    mainText,
     share,
     onDelete,
     isSelected, onSelect, commentLink, isLikeds, id, recheck, setRecheck
@@ -31,6 +32,10 @@ const MentionCard = ({
     const [tagss, setTags] = useState(tags ? tags : []);
     const [tag, setTag] = useState();
     const tagBoxRef = useRef(null);
+    const [showDetailModal, setShowDetailModal] = useState(false);
+    const detailModalFunction = () => {
+        setShowDetailModal(false);
+    }
     const toggleTagBox = () => {
         setIsTagBoxVisible(prev => !prev);
     };
@@ -53,12 +58,9 @@ const MentionCard = ({
             });
             console.log(response)
 
-            // if (response?.status === 200 || response?.status === 204) {
-            //     // var ss = [];
-            //     // ss.push(response.data)
-            //     setLoading(false)
-            //     setData(response.data);
-            // }
+            if (response?.status === 200 || response?.status === 204) {
+                setRecheck(!recheck)
+            }
 
         } catch (error) {
             console.error("Error fetching user data:", error);
@@ -181,9 +183,10 @@ const MentionCard = ({
                 </div>
                 <div className="flex items-center">
                     {/* تغییر آیکون قلب به پر یا خالی بر اساس وضعیت لایک */}
+
                     <div className="cursor-pointer" onClick={handleLikeClick}>
 
-                        {isLiked ? (
+                        {isLikeds ? (
                             <FillHeart />  // اگر لایک شده بود، قلب پر قرمز
                         ) : (
                             <EmptyHeart />  // اگر لایک نشده بود، قلب خالی
@@ -196,7 +199,7 @@ const MentionCard = ({
                     </div>
                 </div>
             </div>
-            <div className="p-4 md:p-3 border-dashed border-b border-[#e6e6e6]">
+            <div onClick={() => setShowDetailModal(true)} className="p-4 md:p-3 border-dashed border-b border-[#e6e6e6]">
                 <p className="font-IRANYekanMedium text-black text-justify text-sm leading-6">{text}</p>
             </div>
             <div className="flex items-center justify-between p-4 md:p-2">
@@ -337,6 +340,14 @@ const MentionCard = ({
                     </div>
                 </MainModal>
             )}
+
+
+            {
+                showDetailModal ?
+                    <MainModal w={'22%'} title={''} buttonName={'close'} setShowModal={setShowDetailModal} modalFunction={detailModalFunction}><p>{mainText}</p></MainModal>
+                    :
+                    null
+            }
         </div>
     );
 };

@@ -11,7 +11,7 @@ import DatePicker from "react-multi-date-picker"
 // نکته: این کامپوننت انتظار دارد از والد، props های زیر بیاید:
 // setFilters: تابع ست‌کردن استیت فیلترها در والد
 // filter: شیء فیلتر فعلی والد
-const Filter = ({ onToggleFilter, setFilters, filters, tagss }) => {
+const Filter = ({ onToggleFilter, setFilters, filters, tagss, recheck, setRecheck }) => {
   const [isTextVisible, setIsTextVisible] = useState(true);
   const [isTimeDropdownOpen, setIsTimeDropdownOpen] = useState(false);
   const [selectedTimeRange, setSelectedTimeRange] = useState("7 روز گذشته");
@@ -264,7 +264,20 @@ const Filter = ({ onToggleFilter, setFilters, filters, tagss }) => {
         </div>
         <div className="flex items-center">
           <div className=" h-[40px] ml-3" onClick={clearFilters}>
-            <ButtonMain color="white">
+            <ButtonMain btFunction={() => {
+              window.location.reload()
+              // setFilters({
+              //   started_at: "",
+              //   finished_at: "",
+              //   sources: ["twitter", "telegram", "instagram"],
+              //   sentiment: [-1, 0, 1],
+              //   tags: [],
+              //   author_score_min: 0,
+              //   author_score_max: 100,
+              //   sort: "published_at",
+              //   favourite: null
+              // }); setRecheck(!recheck)
+            }} color="white">
               <p className="text-mainColor">
                 حذف فیلترها
               </p>

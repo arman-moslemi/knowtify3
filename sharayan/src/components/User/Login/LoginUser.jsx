@@ -13,9 +13,9 @@ import axios from "axios";
 const generateSecurityCode = () => Math.floor(100000 + Math.random() * 900000);
 const normalizeDigits = (s = "") =>
   s.replace(/[۰-۹]/g, d => "0123456789"["۰۱۲۳۴۵۶۷۸۹".indexOf(d)]);
-const guessNameFromEmail = (email="") => {
+const guessNameFromEmail = (email = "") => {
   const local = email.split("@")[0];
-  return local.split(/[._-]+/).filter(Boolean).map(s => s[0]?.toUpperCase()+s.slice(1)).join(" ");
+  return local.split(/[._-]+/).filter(Boolean).map(s => s[0]?.toUpperCase() + s.slice(1)).join(" ");
 };
 const LoginUser = () => {
   const [email, setEmail] = useState("");
@@ -33,7 +33,7 @@ const LoginUser = () => {
     password: "",
     securityCode: "",
   });
-  const ensureBearer = (t="") => t?.startsWith("Bearer ") ? t : (t ? `Bearer ${t}` : "");
+  const ensureBearer = (t = "") => t?.startsWith("Bearer ") ? t : (t ? `Bearer ${t}` : "");
   const handleRefreshCode = () => setGeneratedCode(generateSecurityCode());
 
   const handleEmailChange = (e) => {
@@ -166,7 +166,7 @@ const LoginUser = () => {
         if (profile.company) cookies.set("company", profile.company, cookieOpts);
         if (profile.phoneNumber) cookies.set("phoneNumber", profile.phoneNumber, cookieOpts);
         setSnipper(false);
-        navigate("/setUpProject");
+        navigate("/dashboard/projects");
       } else {
         setSnipper(false);
       }
@@ -185,10 +185,10 @@ const LoginUser = () => {
     <div className="flex justify-between items-center">
       <form onSubmit={handleSubmit} className="w-[40%] ml-[10%] xl:w-[100%] xl:ml-0">
         <div className="w-full flex justify-between items-start">
-        <h1 className="font-IRANYekanExtra text-xl text-secondColor mb-3">
-          ورود به سامانه
-        </h1>
-        <div className="hidden xl:flex items-center mb-3 mt-1">
+          <h1 className="font-IRANYekanExtra text-xl text-secondColor mb-3">
+            ورود به سامانه
+          </h1>
+          <div className="hidden xl:flex items-center mb-3 mt-1">
             <Link
               to="/"
               className="text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor"
@@ -197,7 +197,7 @@ const LoginUser = () => {
             </Link>
             <MinimalLeftIcon />
           </div>
-        
+
         </div>
 
         <InputWithIcon
@@ -244,9 +244,8 @@ const LoginUser = () => {
             error={errors.securityCode}
           />
 
-          <div className={`text-sm font-extrabold text-gray-500 bg-verifyBg h-[40px] w-[30%] rounded-md flex justify-center items-center ${
-                errors.securityCode ? "mt-[10px]" : "mt-[28px]"
-              } mr-4`}>
+          <div className={`text-sm font-extrabold text-gray-500 bg-verifyBg h-[40px] w-[30%] rounded-md flex justify-center items-center ${errors.securityCode ? "mt-[10px]" : "mt-[28px]"
+            } mr-4`}>
             {generatedCode}
           </div>
 
@@ -280,17 +279,17 @@ const LoginUser = () => {
           </ButtonMain>
         </div>
         <div className="flex items-center justify-start mt-2">
-            <p className="text-xs font-IRANYekanMedium ml-2">
-             رمز عبور خود را فراموش کرده اید ؟
-            </p>
+          <p className="text-xs font-IRANYekanMedium ml-2">
+            رمز عبور خود را فراموش کرده اید ؟
+          </p>
           <div className="flex items-center">
-          <Link to="/forgetPassword" className="text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor">
+            <Link to="/forgetPassword" className="text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor">
               فراموشی رمز عبور
             </Link>
-           <MinimalLeftIcon/>
+            <MinimalLeftIcon />
           </div>
-          </div>
-          <div className="hidden xl:flex items-center justify-start mt-2">
+        </div>
+        <div className="hidden xl:flex items-center justify-start mt-2">
           <p className="text-xs font-IRANYekanMedium ml-2">
             حساب کاربری ندارید ؟
           </p>
@@ -322,7 +321,7 @@ const LoginUser = () => {
             <MinimalLeftIcon />
           </div>
         </div>
-        
+
         <LoginImg />
         <div className="flex items-center justify-end mt-2">
           <div className="flex items-center">

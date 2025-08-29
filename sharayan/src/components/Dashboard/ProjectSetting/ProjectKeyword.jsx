@@ -92,6 +92,8 @@ const ProjectKeyword = ({ updateData, onUpdate, setUpdateData }) => {
       setTags((prevTags) =>
         prevTags.filter((tag, index) => index !== selectedTagIndex)
       );
+      const newTags = tags.filter((tag, index) => index !== selectedTagIndex)
+      setUpdateData({ ...updateData, required_key_words: newTags })
       closeDeleteModal();
     }
   };

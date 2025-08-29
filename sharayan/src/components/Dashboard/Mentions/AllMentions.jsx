@@ -344,7 +344,7 @@ const AllMentions = ({ data, recheck, setRecheck, setFilters, filters }) => {
       </div>
 
 
-      {currentData?.map((mention, index) => (
+      {currentData ? currentData?.map((mention, index) => (
         <MentionCard
           id={mention.id}
           recheck={recheck} setRecheck={setRecheck}
@@ -358,6 +358,7 @@ const AllMentions = ({ data, recheck, setRecheck, setFilters, filters }) => {
           time={mention["published_at"]?.split("T")[1].substring(0, 5)}
           emotion={mention["sentiment"]}
           text={mention["short_description"]}
+          mainText={mention["description"]}
           comment={mention["comments_count"]}
           like={mention.likes}
           share={mention.shares}
@@ -371,7 +372,7 @@ const AllMentions = ({ data, recheck, setRecheck, setFilters, filters }) => {
           tags={mention.tags}
         // tags={["سیاسی"]}
         />
-      ))}
+      )) : null}
       <div className="shadow-medium-shadow py-2 px-3 rounded-md flex justify-between items-center">
         <div className="flex item-center">
           <span className="text-secondColor mr-1 font-IRANYekanBold text-sm md:text-xs">

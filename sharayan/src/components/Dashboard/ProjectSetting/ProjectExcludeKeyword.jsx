@@ -94,6 +94,8 @@ const ProjectExcludeKeyword = ({ updateData, setAlertData, setUpdateData }) => {
       setTags((prevTags) =>
         prevTags.filter((tag, index) => index !== selectedTagIndex)
       );
+      const newTags = tags.filter((tag, index) => index !== selectedTagIndex)
+      setUpdateData({ ...updateData, excluded_key_words: newTags })
       closeDeleteModal();
     }
   };

@@ -88,6 +88,9 @@ const ProjectIncludeKeyword = ({ updateData, onUpdateIncludedKeywords, setUpdate
       setTags((prevTags) =>
         prevTags.filter((tag, index) => index !== selectedTagIndex)
       );
+      const newTags = tags.filter((tag, index) => index !== selectedTagIndex)
+      setUpdateData({ ...updateData, included_key_words: newTags })
+
       closeDeleteModal();
     }
   };

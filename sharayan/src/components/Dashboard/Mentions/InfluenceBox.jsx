@@ -2,7 +2,7 @@ import RangeSlider from 'react-range-slider-input';
 import 'react-range-slider-input/dist/style.css';
 import { useState } from 'react';
 const InfluenceBox = ({ filters, setFilters }) => {
-  const [range, setRange] = useState([0, 10]); // مقدار اولیه برای بازه
+  const [range, setRange] = useState([0, 100]); // مقدار اولیه برای بازه
 
   const min = 0;
   const max = 100;

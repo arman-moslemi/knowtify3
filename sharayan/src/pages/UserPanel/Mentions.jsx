@@ -64,38 +64,50 @@ const Mentions = () => {
   }, [data /*, state?.project?.id */]);
   const getMentions = async () => {
     try {
-      console.log(state)
-      const cookies = new Cookies();
-      // const response = await axiosReq("mention/" + state?.project?.id + "/340", "get");
-      const response = await axiosReq("mentions/" + cookies.get("projectId"), "post", {
 
-        // started_at: "2025-08-26 00:00:00.000",
-        started_at: filters.started_at + " " + "00:00:00.000",
-        finished_at: filters.finished_at + " " + "00:00:00.000",
-        sources: filters.sources,
-        sentiment: filters.sentiment,
-        tags: filters.tags,
-        author_score_min: filters?.author_score_min,
-        author_score_max: filters?.author_score_max,
-        sort: filters?.sort,
-        favourite: filters?.favourite
+      console.log(filters)
+      if (filters.sources == [] || filters.sentiment == [] || filters.author_score_min == filters.author_score_max) {
+        console.log(88)
+        setData([])
+      }
+      else {
+        console.log(state)
+        const cookies = new Cookies();
+        // const response = await axiosReq("mention/" + state?.project?.id + "/340", "get");
+        const response = await axiosReq("mentions/" + cookies.get("projectId"), "post", {
 
-      });
-      console.log(response)
+          // started_at: "2025-08-26 00:00:00.000",
+          started_at: filters.started_at + " " + "00:00:00.000",
+          finished_at: filters.finished_at + " " + "00:00:00.000",
+          sources: filters.sources,
+          sentiment: filters.sentiment,
+          tags: filters.tags,
+          author_score_min: filters?.author_score_min,
+          author_score_max: filters?.author_score_max,
+          sort: filters?.sort,
+          favourite: filters?.favourite
 
-      if ((response?.status === 200 || response?.status === 204) && response?.data) {
-        // var ss = [];
-        // ss.push(response.data)
-        setLoading(false)
-        setData(response.data);
-        const response2 = await axiosReq("alert/tags/" + cookies.get("projectId"), "get")
-        setTags(response2?.data?.tags)
+        });
+        console.log(response)
+
+        if ((response?.status === 200 || response?.status === 204)) {
+          // var ss = [];
+          // ss.push(response.data)
+          setLoading(false)
+          setData(response.data);
+          const response2 = await axiosReq("alert/tags/" + cookies.get("projectId"), "get")
+          setTags(response2?.data?.tags)
+        }
       }
     } catch (error) {
       console.error("Error fetching user data:", error);
     }
   };
   useEffect(() => {
+    if (filters.sources == [] || filters.sentiment == [] || filters.author_score_min == filters.author_score_max) {
+      console.log(88)
+      setData([])
+    }
     getMentions();
   }, [filters, recheck]);
   // const getFilters = async () => {
@@ -233,7 +245,7 @@ const Mentions = () => {
           className={`bg-white rounded-xl transition-all duration-300 ${filterOpen ? "col-span-2" : "col-span-1"
             }`}
         >
-          <Filter onToggleFilter={toggleFilter} setFilters={setFilters} filters={filters} tagss={tags} />
+          <Filter onToggleFilter={toggleFilter} setFilters={setFilters} filters={filters} tagss={tags} recheck={recheck} setRecheck={setRecheck} />
         </div>
       </div>
     </>

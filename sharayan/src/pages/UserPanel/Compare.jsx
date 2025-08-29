@@ -102,7 +102,7 @@ const Compare = ({
           <span className="font-IRANYekanExtra text-mainColor text-[15px] mr-[10px]">
             {/* مسعود پزشکیان */}
           </span>
-          <span className="font-IRANYekanExtra text-secondColor mx-2">/</span>
+          <span className="font-IRANYekanExtra text-secondColor mx-2"></span>
           <span className="font-IRANYekanExtra text-mainColor text-[15px]">
             {/* سعید جلیلی */}
           </span>
@@ -175,8 +175,8 @@ const Compare = ({
           </p>
         </div>
         <div className="w-[90px] h-[40px]">
-          <ButtonMain>
-            <Link to={"/dashboard/chatbotMentions"}>شروع !</Link>
+          <ButtonMain btFunction={() => navigate("/dashboard/chatbotCompare", { state: { ids: selectedProjectId } })}>
+            <p >شروع !</p>
           </ButtonMain>
         </div>
       </div>

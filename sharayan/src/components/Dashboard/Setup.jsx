@@ -89,11 +89,12 @@ const Setup = () => {
     e.preventDefault();
     if (validateForm()) {
       setLoading(true); // شروع لودینگ
+      console.log(keywords)
 
       const payload = {
         name: name,
         description: "",
-        "required-key-words": keywords,
+        required_key_words: keywords,
       };
 
       const response = await axiosReq("alert", "post", payload);
@@ -101,6 +102,7 @@ const Setup = () => {
       setLoading(false); // پایان لودینگ
 
       if (response?.status === 200 || response?.status === 201) {
+      
         console.log("پروژه با موفقیت ایجاد شد", response.data);
         const cookies = new Cookies();
 

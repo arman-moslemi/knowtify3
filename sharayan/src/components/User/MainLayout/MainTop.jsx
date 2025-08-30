@@ -10,7 +10,7 @@ const MainTop = () => {
     return(
         <div className="pt-[57px] px-[78px] pb-[100px] h800:pb-[60px] md:pt-[40px] md:px-[30px] ">
             <div className="hidden xl:flex flex-col items-center mx-[60px] mb-12 h800:mb-7 h800:mx-1">
-                <p className="text-[30px] md:text-[22px] md:xs:text-[18px] text-textColor font-IRANYekanExtra mb-[24px]">پلتفرم افاکرسنجی نوتیفای</p>
+                <p className="text-[30px] md:text-[22px] md:xs:text-[18px] text-textColor font-IRANYekanExtra mb-[24px]">پلتفرم افکارسنجی نوتیفای</p>
                 <div className=" xs:hidden "><MainTopPic size={'438'}/></div>
                 <div className=" hidden xs:flex "><MainTopPic size={'300'}/></div>
             </div>

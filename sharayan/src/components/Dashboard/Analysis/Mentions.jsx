@@ -7,7 +7,7 @@ import { axiosReq } from "../../../commons/axiosReq";
 import DatePicker from "react-multi-date-picker"
 
 
-const Mentions = () => {
+const Mentions = ({ id }) => {
 
   const toggleTimeDropdown = () => {
     setIsTimeDropdownOpen(!isTimeDropdownOpen);
@@ -24,7 +24,7 @@ const Mentions = () => {
   const [data, setData] = useState("");
   const [showToPicker, setShowToPicker] = useState(false);
 
-  const projectId = cookies.get("projectId");
+  const projectId = id ? id : cookies.get("projectId");
 
   const [filters, setFilters] = useState({
     started_at: "",
@@ -59,7 +59,7 @@ const Mentions = () => {
 
           prot.push({
             name: item?.date.split('T')[0],
-            منشن: item?.count,
+            mention: item?.count,
 
           })
         })
@@ -424,7 +424,7 @@ const Mentions = () => {
             <YAxis tickMargin={40} />
             <Tooltip />
             <Legend />
-            <Line type="monotone" dataKey="منشن" stroke="#ffc727" activeDot={{ r: 8 }} />
+            <Line type="monotone" dataKey="mention" stroke="#ffc727" activeDot={{ r: 8 }} />
 
           </LineChart>
         </ResponsiveContainer>

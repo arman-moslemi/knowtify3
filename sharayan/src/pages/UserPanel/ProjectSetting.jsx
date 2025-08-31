@@ -1,31 +1,33 @@
-import {ProjectName, ProjectKeyword, ProjectIncludeKeyword, ProjectExcludeKeyword, ProjectSelectSource} from "../../components/Dashboard";
-import {useEffect, useState} from "react";
-import {useLocation} from "react-router-dom";
-import {axiosReq} from "../../commons/axiosReq";
-import {ButtonMain} from "../../components";
+import { ProjectName, ProjectKeyword, ProjectIncludeKeyword, ProjectExcludeKeyword, ProjectSelectSource } from "../../components/Dashboard";
+import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
+import { axiosReq } from "../../commons/axiosReq";
+import { ButtonMain } from "../../components";
+import Cookies from "universal-cookie";
 // ✅ Inline ButtonMain component so it supports onClick
 
 const ProjectSetting = () => {
     const location = useLocation();
-    const alertId = location
-        ?.state
-            ?.id;
+    // const alertId = location
+    //     ?.state
+    //         ?.id;
 
     const [alertData,
         setAlertData] = useState(null);
     const [updateData,
         setUpdateData] = useState({
-        name: "",
-        description: "",
-        "required-key-words": [],
-        "included-key-words": [],
-        "excluded-key-words": [],
-        languages: []
-    });
+            name: "",
+            description: "",
+            required_key_words: [],
+            included_key_words: [],
+            excluded_key_words: [],
+            languages: []
+        });
 
-    const fetchAlertById = async() => {
+    const fetchAlertById = async () => {
         try {
-            const res = await axiosReq(`alert/${alertId}`, "get");
+            const cookies = new Cookies();
+            const res = await axiosReq(`alert/${cookies.get("projectId")}`, "get");
             if (res
                 ?.status === 200) {
                 setAlertData(res.data);
@@ -38,9 +40,11 @@ const ProjectSetting = () => {
         }
     };
 
-    const handleUpdate = async() => {
+    const handleUpdate = async () => {
         try {
-            const res = await axiosReq(`alert/${alertId}`, "put", updateData);
+            const cookies = new Cookies();
+            console.log(updateData)
+            const res = await axiosReq(`alert/${cookies.get("projectId")}`, "put", updateData);
             if (res
                 ?.status === 200) {
                 alert("با موفقیت به‌روزرسانی شد!");
@@ -54,52 +58,52 @@ const ProjectSetting = () => {
     };
 
     useEffect(() => {
-        if (alertId) {
-            fetchAlertById();
-        }
-    }, [alertId]);
+
+        fetchAlertById();
+
+    }, []);
 
     return (
         <div className="w-[60%] xl:w-[98%] mx-auto">
             <div className="w-[120px] mr-auto mb-4 h-[40px]">
-                <ButtonMain onClick={handleUpdate}>
-                  <div className="flex items-center justify-center">
-                    
-                  <svg
-                        width="24px"
-                        height="24px"
-                        viewBox="0 0 1024 1024"
-                        class="icon"
-                        xmlns="http://www.w3.org/2000/svg"><path
-                        fill="#fff"
-                        d="M771.776 794.88A384 384 0 01128 512h64a320 320 0 00555.712 216.448H654.72a32 32 0 110-64h149.056a32 32 0 0132 32v148.928a32 32 0 11-64 0v-50.56zM276.288 295.616h92.992a32 32 0 010 64H220.16a32 32 0 01-32-32V178.56a32 32 0 0164 0v50.56A384 384 0 01896.128 512h-64a320 320 0 00-555.776-216.384z"/></svg>
-                    <p className="mr-1">به روزرسانی</p>
-                  </div>
+                <ButtonMain btFunction={handleUpdate}>
+                    <div className="flex items-center justify-center">
+
+                        <svg
+                            width="24px"
+                            height="24px"
+                            viewBox="0 0 1024 1024"
+                            class="icon"
+                            xmlns="http://www.w3.org/2000/svg"><path
+                                fill="#fff"
+                                d="M771.776 794.88A384 384 0 01128 512h64a320 320 0 00555.712 216.448H654.72a32 32 0 110-64h149.056a32 32 0 0132 32v148.928a32 32 0 11-64 0v-50.56zM276.288 295.616h92.992a32 32 0 010 64H220.16a32 32 0 01-32-32V178.56a32 32 0 0164 0v50.56A384 384 0 01896.128 512h-64a320 320 0 00-555.776-216.384z" /></svg>
+                        <p className="mr-1">به روزرسانی</p>
+                    </div>
                 </ButtonMain>
             </div>
 
-            {alertData && ( <> 
-            <ProjectName updateData={updateData} setUpdateData={setUpdateData}/>
-             < ProjectKeyword updateData = {
-                updateData
-            }
-            setUpdateData = {
-                setUpdateData
-            } />
-             <ProjectIncludeKeyword updateData={updateData} setUpdateData={setUpdateData}/> 
-             < ProjectExcludeKeyword updateData = {
-                updateData
-            }
-            alertData={alertData}
-            setAlertData={setAlertData}
-            setUpdateData = {
-                setUpdateData
-            } /> 
-            
-            {/* <ProjectSelectSource updateData={updateData} setUpdateData={setUpdateData}/> */}
-            
-             </>
-      )}
+            {alertData && (<>
+                <ProjectName updateData={updateData} setUpdateData={setUpdateData} />
+                < ProjectKeyword updateData={
+                    updateData
+                }
+                    setUpdateData={
+                        setUpdateData
+                    } />
+                <ProjectIncludeKeyword updateData={updateData} setUpdateData={setUpdateData} />
+                < ProjectExcludeKeyword updateData={
+                    updateData
+                }
+                    alertData={alertData}
+                    setAlertData={setAlertData}
+                    setUpdateData={
+                        setUpdateData
+                    } />
+
+                {/* <ProjectSelectSource updateData={updateData} setUpdateData={setUpdateData}/> */}
+
+            </>
+            )}
         </div>
     );
 };

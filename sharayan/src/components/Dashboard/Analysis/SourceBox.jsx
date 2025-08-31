@@ -64,12 +64,12 @@ const renderActiveShape = (props) => {
       />
       <text x={ex + (cos >= 0 ? 1 : -0.5) * 52} y={ey - (cos >= 0 ? 0 : -25)} textAnchor={textAnchor} fill="#000" style={{ fontSize: '14px', fontFamily: 'IRANYekanBold' }}>{` ${(percent * 100).toFixed(2)} % `}</text>
       <text x={ex + (cos >= 0 ? 1 : -0.5) * 42} y={ey - (cos >= 0 ? 0 : -25)} dy={18} textAnchor={textAnchor} fill="#c1c1c1" style={{ fontFamily: 'IRANYekanBold', fontSize: '10px' }}>
-        {` ${value} نفر `}
+        {/* {` ${value} نفر `} */}
       </text>
     </g>
   );
 };
-const SourceBox = () => {
+const SourceBox = ({ id }) => {
   const [activeIndex, setActiveIndex] = useState(2);
 
   const onPieEnter = (_, index) => {
@@ -99,7 +99,7 @@ const SourceBox = () => {
   const [data, setData] = useState([]);
   const [showToPicker, setShowToPicker] = useState(false);
 
-  const projectId = cookies.get("projectId");
+  const projectId = id ? id : cookies.get("projectId");
 
   const [filters, setFilters] = useState({
     started_at: "",

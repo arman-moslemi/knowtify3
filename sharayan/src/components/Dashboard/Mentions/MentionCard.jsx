@@ -5,6 +5,8 @@ import { FillHeart, EmptyHeart } from "../../../assets/icon/index"
 import MainModal from "../../../components/General/MainModal"
 import { InputWithIcon } from "../../General";
 import { Link } from "react-router-dom";
+import { axiosReq } from "../../../commons/axiosReq";
+import Cookies from "universal-cookie";
 const MentionCard = ({
     imageSrc,
     title,
@@ -17,25 +19,98 @@ const MentionCard = ({
     emotion,
     comment,
     like,
+    tags,
+    mainText,
     share,
     onDelete,
-    isSelected, onSelect, commentLink
+    isSelected, onSelect, commentLink, isLikeds, id, recheck, setRecheck
 }) => {
     // وضعیت لایک
-    const [isLiked, setIsLiked] = useState(false);
+    const [isLiked, setIsLiked] = useState(isLikeds);
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isTagBoxVisible, setIsTagBoxVisible] = useState(false);
+    const [tagss, setTags] = useState(tags ? tags : []);
+    const [tag, setTag] = useState();
     const tagBoxRef = useRef(null);
+    const [showDetailModal, setShowDetailModal] = useState(false);
+    const detailModalFunction = () => {
+        setShowDetailModal(false);
+    }
     const toggleTagBox = () => {
         setIsTagBoxVisible(prev => !prev);
     };
     // تغییر وضعیت لایک
     const handleLikeClick = () => {
+        favouriteSet()
+
         setIsLiked((prev) => !prev); // تغییر وضعیت لایک (خالی یا پر)
     };
+    const favouriteSet = async () => {
+        try {
+            const cookies = new Cookies();
+            // const response = await axiosReq("mention/" + state?.project?.id + "/340", "get");
+            const response = await axiosReq("mention/" + cookies.get("projectId") + "/" + id, "put", {
 
+                // started_at: "2025-08-26 00:00:00.000",
+                favourite: !isLiked,
+                tags: tags
+
+            });
+            console.log(response)
+
+            if (response?.status === 200 || response?.status === 204) {
+                setRecheck(!recheck)
+            }
+
+        } catch (error) {
+            console.error("Error fetching user data:", error);
+        }
+    };
+    const tagSet = async (namess) => {
+        try {
+            const cookies = new Cookies();
+            // setTags([...tags, namess])
+            console.log(namess)
+            var ss = [...tagss, namess]
+            // const response = await axiosReq("mention/" + state?.project?.id + "/340", "get");
+            const response = await axiosReq("mention/" + cookies.get("projectId") + "/" + id, "put", {
+
+                // started_at: "2025-08-26 00:00:00.000",
+                favourite: isLiked,
+                tags: ss,
+
+
+
+            });
+            console.log(response)
+
+            if (response?.status === 200 || response?.status === 204) {
+                setRecheck(!recheck)
+                setIsTagBoxVisible(false)
+            }
+
+        } catch (error) {
+            console.error("Error fetching user data:", error);
+        }
+    };
+
+    const deleteMention = async () => {
+        try {
+            const cookies = new Cookies();
+            // const response = await axiosReq("mention/" + state?.project?.id + "/340", "get");
+            const response = await axiosReq("mention/" + cookies.get("projectId") + "/" + id, "delete");
+            console.log(response)
+
+            if (response?.status === 200 || response?.status === 204) {
+                setRecheck(!recheck)
+            }
+
+        } catch (error) {
+            console.error("Error fetching user data:", error);
+        }
+    };
     // تنظیم رنگ پس‌زمینه بر اساس مقدار emotion
-    const emotionColor = emotion === "مثبت" ? "bg-[#0f9d26]" : emotion === "منفی" ? "bg-red" : "bg-midGray";
+    const emotionColor = emotion === "positive" ? "bg-[#0f9d26]" : emotion === "negative" ? "bg-red" : "bg-midGray";
     const openModal = () => {
         setIsModalOpen(true);
     };
@@ -47,7 +122,7 @@ const MentionCard = ({
 
     // تایید حذف
     const confirmDelete = () => {
-        onDelete(); // فراخوانی تابع حذف منشن
+        deleteMention(); // فراخوانی تابع حذف منشن
         closeModal(); // بستن modal
     };
     useEffect(() => {
@@ -108,8 +183,10 @@ const MentionCard = ({
                 </div>
                 <div className="flex items-center">
                     {/* تغییر آیکون قلب به پر یا خالی بر اساس وضعیت لایک */}
+
                     <div className="cursor-pointer" onClick={handleLikeClick}>
-                        {isLiked ? (
+
+                        {isLikeds ? (
                             <FillHeart />  // اگر لایک شده بود، قلب پر قرمز
                         ) : (
                             <EmptyHeart />  // اگر لایک نشده بود، قلب خالی
@@ -117,12 +194,12 @@ const MentionCard = ({
                     </div>
                     <div className={`w-[70px] h-[25px] rounded-full ${emotionColor} flex items-center justify-center mr-3`}>
                         <span className="font-IRANYekanBold text-sm text-white">
-                            {emotion == "neutral" ? "خنثی" : emotion == "postitive" ? "مثبت" : "منفی"}
+                            {emotion == "neutral" ? "خنثی" : emotion == "positive" ? "مثبت" : "منفی"}
                         </span>
                     </div>
                 </div>
             </div>
-            <div className="p-4 md:p-3 border-dashed border-b border-[#e6e6e6]">
+            <div onClick={() => setShowDetailModal(true)} className="p-4 md:p-3 border-dashed border-b border-[#e6e6e6]">
                 <p className="font-IRANYekanMedium text-black text-justify text-sm leading-6">{text}</p>
             </div>
             <div className="flex items-center justify-between p-4 md:p-2">
@@ -185,20 +262,25 @@ const MentionCard = ({
                         {isTagBoxVisible && (
                             <div ref={tagBoxRef} className="w-[250px] py-2 bg-white absolute rounded-md shadow-medium-shadow z-10 top-6 left-0 xs:left-[-90px]">
                                 <div className="flex flex-wrap px-1 border-b border-dashed border-b-borderGray">
-                                    <div className="py-1 px-3 mb-2  bg-lightYellow  rounded-full flex items-center justify-center mx-1">
-                                        <span className="text-[10px] text-mainColor font-IRANYekanBold">سیاسی</span>
-                                    </div>
-                                    <div className="py-1 px-3 mb-2  bg-lightYellow  rounded-full flex items-center justify-center mx-1">
-                                        <span className="text-[10px] text-mainColor font-IRANYekanBold">اقتصادی </span>
-                                    </div>
+                                    {
+                                        tags?.map((item) => {
+                                            return (
+
+                                                <div className="py-1 px-3 mb-2  bg-lightYellow  rounded-full flex items-center justify-center mx-1">
+                                                    <span className="text-[10px] text-mainColor font-IRANYekanBold">{item} </span>
+                                                </div>
+                                            )
+                                        })
+                                    }
 
                                 </div>
                                 <div className="flex items-center p-3">
 
-                                    <InputWithIcon placeholder="افزودن تگ جدید" width="80%" height="20px" />
+                                    <InputWithIcon onChange={(e) => setTag(e.target.value)} placeholder="افزودن تگ جدید" width="80%" height="20px" />
                                     <button
                                         // اضافه کردن تگ به لیست
                                         className="bg-mainColor mr-2 min-w-[40px] w-[40px] h-[40px] hover:cursor-pointer rounded-lg shadow-smallyellow flex justify-center items-center"
+                                        onClick={() => tagSet(tag)}
                                     >
                                         <FaPlus fill="#fff" fontSize={20} />
                                     </button>
@@ -213,7 +295,7 @@ const MentionCard = ({
                         </span>
 
                     </div>
-                    <div className="flex items-center mr-4 md:mr-3">
+                    {/* <div className="flex items-center mr-4 md:mr-3">
                         <input
                             checked={isSelected}
                             onChange={(e) => onSelect(e.target.checked)}
@@ -227,7 +309,7 @@ const MentionCard = ({
                                 انتخاب
                             </span>
                         </label>
-                    </div>
+                    </div> */}
                 </div>
             </div>
             {/* Modal تایید حذف */}
@@ -258,6 +340,14 @@ const MentionCard = ({
                     </div>
                 </MainModal>
             )}
+
+
+            {
+                showDetailModal ?
+                    <MainModal w={'40%'} title={'متن کامل پیام'}  setShowModal={setShowDetailModal} modalFunction={detailModalFunction}><p className="font-IRANYekanMedium text-[14px]">{mainText}</p></MainModal>
+                    :
+                    null
+            }
         </div>
     );
 };

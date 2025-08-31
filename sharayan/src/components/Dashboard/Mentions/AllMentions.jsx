@@ -6,7 +6,7 @@ import { Link } from "react-router-dom";
 import Cookies from 'universal-cookie';
 import Chatbot from "../../../assets/img/robot.gif"
 
-const AllMentions = ({ data }) => {
+const AllMentions = ({ data, recheck, setRecheck, setFilters, filters }) => {
   const [isSortDropdownOpen, setIsSortDropdownOpen] = useState(false); // وضعیت باز و بسته شدن دراپ‌داون مرتب‌سازی
   const [isStatusDropdownOpen, setIsStatusDropdownOpen] = useState(false); // وضعیت باز و بسته شدن دراپ‌داون وضعیت خواندن
   const [selectedSortOption, setSelectedSortOption] = useState("جدیدترین"); // مقدار پیش‌فرض مرتب‌سازی
@@ -22,11 +22,42 @@ const AllMentions = ({ data }) => {
 
   const handleSelectSortOption = (option) => {
     setSelectedSortOption(option); // ذخیره مقدار انتخاب‌شده مرتب‌سازی
+    console.log(option)
+    if (option == "جدیدترین") {
+      setFilters((prev) => {
+
+        return { ...prev, sort: "published_at" };
+      });
+    }
+    else {
+      setFilters((prev) => {
+
+        return { ...prev, sort: "score" };
+      });
+    }
     setIsSortDropdownOpen(false); // بستن دراپ‌داون پس از انتخاب
   };
 
   const handleSelectStatusOption = (option) => {
     setSelectedStatusOption(option); // ذخیره مقدار انتخاب‌شده وضعیت خواندن
+    if (option == "لایک شده") {
+      setFilters((prev) => {
+
+        return { ...prev, favourite: true };
+      });
+    }
+    else if (option == "لایک نشده") {
+      setFilters((prev) => {
+
+        return { ...prev, favourite: false };
+      });
+    }
+    else {
+      setFilters((prev) => {
+
+        return { ...prev, favourite: null };
+      });
+    }
     setIsStatusDropdownOpen(false); // بستن دراپ‌داون پس از انتخاب
   };
   const handleDelete = (mentionId) => {
@@ -35,14 +66,14 @@ const AllMentions = ({ data }) => {
   };
   const sortOptions = [
     "جدیدترین",
-    "قدیمی‌ترین",
-    "محبوب‌ترین",
+
+    "میزان نفوذ",
 
   ]; // مقادیر مرتب‌سازی
 
   const statusOptions = [
-    "خوانده شده",
-    "خوانده نشده",
+    "لایک شده",
+    "لایک نشده",
     "همه",
   ]; // مقادیر وضعیت خواندن
   const [mentionsData, setMentionsData] = useState([
@@ -171,17 +202,17 @@ const AllMentions = ({ data }) => {
 
   ]);
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 4; // تعداد آیتم‌ها در هر صفحه
+  const itemsPerPage = 10; // تعداد آیتم‌ها در هر صفحه
   const pagesPerGroup = 10; // تعداد صفحات برای نمایش در هر گروه (گام)
 
   // محاسبه داده‌های مربوط به صفحه فعلی
-  const currentData = mentionsData.slice(
+  const currentData = data?.slice(
     (currentPage - 1) * itemsPerPage,
     currentPage * itemsPerPage
   );
 
   // محاسبه تعداد صفحات
-  const totalPages = Math.ceil(mentionsData.length / itemsPerPage);
+  const totalPages = Math.ceil(data?.length / itemsPerPage);
 
   // تغییر صفحه به صفحه بعدی
   const handleNextPage = () => {
@@ -202,7 +233,7 @@ const AllMentions = ({ data }) => {
   const handleSelectAll = (e) => {
     const isChecked = e.target.checked;
     const updatedSelections = {};
-    mentionsData.forEach((mention) => {
+    data.forEach((mention) => {
       updatedSelections[mention.id] = isChecked;
     });
     setSelectedMentions(updatedSelections);
@@ -218,8 +249,8 @@ const AllMentions = ({ data }) => {
 
   // بررسی آیا همه انتخاب شده‌اند
   const areAllSelected =
-    mentionsData.length > 0 &&
-    mentionsData.every((mention) => selectedMentions[mention.id]);
+    data?.length > 0 &&
+    data.every((mention) => selectedMentions[mention.id]);
   const cookies = new Cookies();
   return (
     <>
@@ -228,9 +259,9 @@ const AllMentions = ({ data }) => {
         <div className="flex items-center md:mb-4">
           <MentionsIcon width="25px" height="25px" fill="#2e3f59" />
           <span className="pageTitle">منشن‌ها</span>
-          <span className="font-IRANYekanExtra text-secondColor ml-2">/</span>
+          <span className="font-IRANYekanExtra text-secondColor ml-2"></span>
           <span className="font-IRANYekanExtra text-mainColor text-[15px]">
-            مسعود پزشکیان
+            {/* مسعود پزشکیان */}
           </span>
         </div>
 
@@ -255,7 +286,7 @@ const AllMentions = ({ data }) => {
                 {isSortDropdownOpen && (
                   <div className="absolute right-0 mt-1 w-[120px] bg-white rounded-md shadow-dropbox-shadow z-10">
                     <ul>
-                      {sortOptions.map((option, index) => (
+                      {sortOptions?.map((option, index) => (
                         <li
                           key={index}
                           onClick={() => handleSelectSortOption(option)}
@@ -286,7 +317,7 @@ const AllMentions = ({ data }) => {
                 {isStatusDropdownOpen && (
                   <div className="absolute right-0 mt-1 w-[120px] bg-white rounded-md shadow-dropbox-shadow z-10">
                     <ul>
-                      {statusOptions.map((option, index) => (
+                      {statusOptions?.map((option, index) => (
                         <li
                           key={index}
                           onClick={() => handleSelectStatusOption(option)}
@@ -313,19 +344,21 @@ const AllMentions = ({ data }) => {
       </div>
 
 
-      {data.map((mention, index) => (
+      {currentData ? currentData?.map((mention, index) => (
         <MentionCard
           id={mention.id}
+          recheck={recheck} setRecheck={setRecheck}
           key={index}
-          imageSrc={mention["source-type"]}
-          title={mention.title}
-          socialName={mention["source-type"]}
-          follower={mention["author-followers"]}
-          influence={"میزان نفوذ " + mention["author-score"]}
-          date={mention["published-at"]?.split("T")[0]}
-          time={mention["published-at"]?.split("T")[1].substring(0, 5)}
+          imageSrc={mention["source_type"]}
+          title={mention["source_name"]}
+          socialName={mention["source_type"]}
+          follower={mention["author_followers"]}
+          influence={"میزان نفوذ " + mention["author_score"]}
+          date={mention["published_at"]?.split("T")[0]}
+          time={mention["published_at"]?.split("T")[1].substring(0, 5)}
           emotion={mention["sentiment"]}
-          text={mention["short-description"]}
+          text={mention["short_description"]}
+          mainText={mention["description"]}
           comment={mention["comments_count"]}
           like={mention.likes}
           share={mention.shares}
@@ -335,8 +368,11 @@ const AllMentions = ({ data }) => {
             handleSelectSingle(mention.id, isChecked)
           }
           commentLink={mention.commentLink}
+          isLikeds={mention.favourite}
+          tags={mention.tags}
+        // tags={["سیاسی"]}
         />
-      ))}
+      )) : null}
       <div className="shadow-medium-shadow py-2 px-3 rounded-md flex justify-between items-center">
         <div className="flex item-center">
           <span className="text-secondColor mr-1 font-IRANYekanBold text-sm md:text-xs">
@@ -346,7 +382,7 @@ const AllMentions = ({ data }) => {
             className="border border-midGray rounded-[5px] w-[40px] h-[25px] font-IRANYekanMedium text-midGray px-[5px] flex items-center justify-between cursor-pointer mr-2"
 
           >
-            <span className="text-midGray text-[10px]">5</span>
+            <span className="text-midGray text-[10px]">10</span>
             <FaCaretDown fill="#c1c1c1" fontSize={10} />
           </div>
         </div>

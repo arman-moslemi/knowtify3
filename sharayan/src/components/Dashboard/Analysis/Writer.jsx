@@ -15,7 +15,7 @@ import { axiosReq } from "../../../commons/axiosReq";
 import DatePicker from "react-multi-date-picker"
 import Cookies from "universal-cookie";
 
-const Writer = () => {
+const Writer = ({ id }) => {
 
 
     const toggleTimeDropdown = () => {
@@ -33,7 +33,7 @@ const Writer = () => {
     const [data, setData] = useState([]);
     const [showToPicker, setShowToPicker] = useState(false);
 
-    const projectId = cookies.get("projectId");
+    const projectId = id ? id : cookies.get("projectId");
 
     const [filters, setFilters] = useState({
         started_at: "",

@@ -1,5 +1,5 @@
 import { CompareIcon } from "../../assets/icon";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { FaCaretDown } from "react-icons/fa";
 import {
   CompareEmotions,
@@ -8,6 +8,9 @@ import {
   CompareAge,
   CompareWriter,
   SourceBox,
+  Emotions,
+  Mentions,
+  Writer,
 } from "../../components/Dashboard";
 // import CompareAge2 from "../../components/Dashboard/Compare/CompareAge2";
 // import CompareEmotions2 from "../../components/Dashboard/Compare/CompareEmotions2";
@@ -18,6 +21,8 @@ import { ButtonMain } from "../../components";
 import { useNavigate } from "react-router-dom";
 import Gif from "../../assets/img/robot.gif";
 import { Link } from "react-router-dom";
+import { axiosReq } from "../../commons/axiosReq";
+
 const Compare = ({
   props,
   isSecondaryProject: isSecondaryProjectProp, // دیگه پیش‌فرض نذار
@@ -25,6 +30,26 @@ const Compare = ({
   onSelectSecondaryProject,
 }) => {
   const [isSecondaryProjectDev, setIsSecondaryProjectDev] = useState(false);
+  const [data, setData] = useState([]);
+
+  const fetchAlerts = async () => {
+    try {
+      const res = await axiosReq("alerts", "get");
+      if (res?.status === 200 && Array.isArray(res.data)) {
+        const parsedData = res.data;
+
+        setData(parsedData);
+      } else {
+        console.warn("Unexpected API structure:", res);
+      }
+    } catch (err) {
+      console.error("❌ Error fetching alerts:", err);
+    }
+  };
+
+  useEffect(() => {
+    fetchAlerts();
+  }, []);
   const projects = projectsProp.length
     ? projectsProp
     : [
@@ -75,11 +100,11 @@ const Compare = ({
             مقایسه
           </span>
           <span className="font-IRANYekanExtra text-mainColor text-[15px] mr-[10px]">
-            مسعود پزشکیان
+            {/* مسعود پزشکیان */}
           </span>
-          <span className="font-IRANYekanExtra text-secondColor mx-2">/</span>
+          <span className="font-IRANYekanExtra text-secondColor mx-2"></span>
           <span className="font-IRANYekanExtra text-mainColor text-[15px]">
-            سعید جلیلی
+            {/* سعید جلیلی */}
           </span>
         </div>
         <div className="flex items-center">
@@ -150,8 +175,8 @@ const Compare = ({
           </p>
         </div>
         <div className="w-[90px] h-[40px]">
-          <ButtonMain>
-            <Link to={"/dashboard/chatbotMentions"}>شروع !</Link>
+          <ButtonMain btFunction={() => navigate("/dashboard/chatbotCompare", { state: { ids: selectedProjectId } })}>
+            <p >شروع !</p>
           </ButtonMain>
         </div>
       </div>
@@ -159,23 +184,25 @@ const Compare = ({
         <div className="col-span-1">
           <div className="bg-white rounded-xl p-[20px] xs:px-0 my-[10px]">
             <div className="border xs:border-0 border-midGray rounded-md">
-              <CompareEmotions />
+              {/* <CompareEmotions /> */}
+              <Emotions />
             </div>
           </div>
           <div className="bg-white rounded-xl p-[20px] xs:px-0 my-[10px]">
             <div className="border border-midGray xs:border-0 rounded-md">
-              <CompareMentions />
+              <Mentions />
             </div>
           </div>
 
           <div className="bg-white rounded-xl p-[20px] my-[10px]">
             <div className="border border-midGray rounded-md">
+              {/* <SourceBox /> */}
               <SourceBox />
             </div>
           </div>
           <div className="bg-white rounded-xl p-[20px] my-[10px]">
             <div className="border border-midGray rounded-md">
-              <CompareWriter />
+              <Writer />
             </div>
           </div>
         </div>
@@ -212,7 +239,7 @@ const Compare = ({
                     className="w-full h-[42px] border border-midGray rounded-[8px] px-3 text-[13px] font-IRANYekanMedium focus:outline-none focus:ring-2 focus:ring-mainColor bg-white"
                   >
                     <option value="" disabled>یک پروژه را انتخاب کنید...</option>
-                    {projects.map((p) => (
+                    {data?.map((p) => (
                       <option key={p.id} value={p.id}>{p.name}</option>
                     ))}
                   </select>
@@ -242,23 +269,23 @@ const Compare = ({
             <div className="col-span-1">
               <div className="bg-white rounded-xl p-[20px] xs:px-0 my-[10px]">
                 <div className="border xs:border-0 border-midGray rounded-md">
-                  <CompareEmotions />
+                  <Emotions id={selectedProjectId} />
                 </div>
               </div>
               <div className="bg-white rounded-xl p-[20px] xs:px-0 my-[10px]">
                 <div className="border border-midGray xs:border-0 rounded-md">
-                  <CompareMentions />
+                  <Mentions id={selectedProjectId} />
                 </div>
               </div>
               <div className="bg-white rounded-xl p-[20px] my-[10px]">
                 <div className="border border-midGray rounded-md">
-                  <SourceBox />
+                  <SourceBox id={selectedProjectId} />
                 </div>
               </div>
 
               <div className="bg-white rounded-xl p-[20px] my-[10px]">
                 <div className="border border-midGray rounded-md">
-                  <CompareWriter />
+                  <Writer id={selectedProjectId} />
                 </div>
               </div>
             </div>

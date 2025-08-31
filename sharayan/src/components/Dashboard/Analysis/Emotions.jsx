@@ -7,7 +7,7 @@ import { FaCaretDown } from "react-icons/fa";
 
 import DatePicker from "react-multi-date-picker"
 
-const Emotions = () => {
+const Emotions = ({ id }) => {
   const [isTextVisible, setIsTextVisible] = useState(true);
   const [isTimeDropdownOpen, setIsTimeDropdownOpen] = useState(false);
   const [selectedTimeRange, setSelectedTimeRange] = useState("7 روز گذشته");
@@ -20,7 +20,7 @@ const Emotions = () => {
   const [data, setData] = useState("");
   const [showToPicker, setShowToPicker] = useState(false);
 
-  const projectId = cookies.get("projectId");
+  const projectId = id ? id : cookies.get("projectId");
 
   // const handleTimeRangeSelect = (timeRange) => {
   //   setSelectedTimeRange(timeRange);

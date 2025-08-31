@@ -26,6 +26,7 @@ import Compare from "../pages/UserPanel/Compare";
 import Comments from "../pages/UserPanel/Comments";
 /********chatbot******** */
 import ChatbotMentions from "../pages/Chatbot/ChatbotMentions";
+import ChatbotCompare from "../pages/Chatbot/ChatbotCompare";
 export const router = createBrowserRouter([
     {
         path: "/",
@@ -140,7 +141,9 @@ export const router = createBrowserRouter([
 
             { path: 'comments/:id', element: <Comments /> },
             { path: 'chatbotMentions', element: <ChatbotMentions /> },
-            { path: 'chatbotMentions/:sessionId', element: <ChatbotMentions /> }
+            { path: 'chatbotMentions/:sessionId', element: <ChatbotMentions /> },
+            { path: 'chatbotCompare', element: <ChatbotCompare /> },
+
         ]
     },
     {

@@ -1,16 +1,16 @@
-import {FaCog, FaCaretDown} from "react-icons/fa";
-import {InputWithIcon} from "../../General";
-import {useEffect, useState} from "react";
+import { FaCog, FaCaretDown } from "react-icons/fa";
+import { InputWithIcon } from "../../General";
+import { useEffect, useState } from "react";
 
-const ProjectName = ({alertData, updateData, setUpdateData}) => {
+const ProjectName = ({ alertData, updateData, setUpdateData }) => {
     const [inputValue,
-        setInputValue] = useState("");
+        setInputValue] = useState(updateData.name);
     const [selectedLanguage,
         setSelectedLanguage] = useState("فارسی");
     const [languageDropdown,
         setLanguageDropdown] = useState(false);
     const [description,
-        setDescription] = useState("");
+        setDescription] = useState(updateData.description);
     useEffect(() => {
         if (alertData
             ?.name) {
@@ -22,7 +22,7 @@ const ProjectName = ({alertData, updateData, setUpdateData}) => {
         }
         if (alertData
             ?.languages
-                ?.length) {
+            ?.length) {
             const lang = alertData
                 .languages
                 .includes("fa")
@@ -74,14 +74,14 @@ const ProjectName = ({alertData, updateData, setUpdateData}) => {
         <div className="bg-white rounded-xl">
             <div
                 className="flex items-center p-[20px] border-b border-dashed border-filterGray">
-                <FaCog fill="#2e3f59" fontSize={25}/>
+                <FaCog fill="#2e3f59" fontSize={25} />
                 <div className="flex flex-col mr-2">
                     <span className="font-IRANYekanExtra text-[15px] text-secondColor">
                         تنظیمات پروژه
                         <span className="text-mainColor mx-1">{inputValue}</span>
                     </span>
                     <span className="text-[#929292] font-IRANYekanMedium text-xs mt-1">
-                        ساخته شده در تاریخ : 1403/07/25
+                        {/* ساخته شده در تاریخ : 1403/07/25 */}
                     </span>
                 </div>
             </div>
@@ -91,9 +91,9 @@ const ProjectName = ({alertData, updateData, setUpdateData}) => {
                 <div className="col-span-4">
                     <InputWithIcon
                         placeholder="عنوان پروژه"
-                        label={<> عنوان پروژه < span className = "text-red" >*</span> </>}
+                        label={<> عنوان پروژه < span className="text-red" >*</span> </>}
                         value={inputValue}
-                        onChange={handleNameChange}/>
+                        onChange={handleNameChange} />
                 </div>
 
                 <div className="col-span-2 md:col-span-3">
@@ -105,7 +105,7 @@ const ProjectName = ({alertData, updateData, setUpdateData}) => {
                             onClick={() => setLanguageDropdown(!languageDropdown)}
                             className="border border-inputBorder rounded-[5px] w-full h-[40px] font-IRANYekanMedium text-midGray px-[10px] flex items-center justify-between cursor-pointer mt-1">
                             <span className="text-midGray">{selectedLanguage}</span>
-                            <FaCaretDown fill="#c1c1c1"/>
+                            <FaCaretDown fill="#c1c1c1" />
                         </div>
 
                         {languageDropdown && (
@@ -146,7 +146,7 @@ const ProjectName = ({alertData, updateData, setUpdateData}) => {
                          ">
 
                             <textarea value={description} onChange={handleDescriptionChange} // Set value and onChange handler
-                                placeholder="توضیحات پروژه" className="border-none min-h-[150px] outline-none font-IRANYekanNormal text-sm w-full"/>
+                                placeholder="توضیحات پروژه" className="border-none min-h-[150px] outline-none font-IRANYekanNormal text-sm w-full" />
 
                         </div>
 

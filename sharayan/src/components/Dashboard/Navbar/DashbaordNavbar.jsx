@@ -3,7 +3,7 @@ import { Menu, ClockIcon, SettingIcon, Calendar, ExitIcon } from "../../../asset
 import { InputWithIcon } from "../../General";
 import { FaSearch, FaCaretDown } from "react-icons/fa";
 import StarImg from "../../../assets/img/StarImg.png";
-import { Link,useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import DashboardSidebarSmall from "../Sidebar/DashboardSidebarSmall";
 import Cookies from "universal-cookie";
 import axios from "axios";
@@ -166,7 +166,7 @@ const DashbaordNavbar = ({ onMenuClick }) => {
                 </div>
                 <img src={StarImg} className="w-[32px]" />
               </div>
-              <Link to="" className="px-[10px] pt-[10px] pb-[10px] flex items-center justify-start">
+              <Link to="/login" className="px-[10px] pt-[10px] pb-[10px] flex items-center justify-start">
                 <ExitIcon />
                 <span className="font-IRANYekanBold text-sm text-black mr-2">خروج از حساب کاربری</span>
               </Link>
@@ -176,25 +176,25 @@ const DashbaordNavbar = ({ onMenuClick }) => {
       </div>
       <div
         className="bg-white hidden h-[70px] z940:h-[102px] z940:sm:h-[142px] w-full py-[20px] pl-[50px] xl:pl-[25px] xl:pr-[25px] xl:flex items-center justify-between z940:flex-wrap"
-        
+
       >
         <div className="flex items-center ml-2 z940:w-full z940:ml-0 z940:justify-between">
           <div className="ml-4 hover:cursor-pointer" onClick={handleMenuClickSmall}>
             <Menu width="28px" height="20px" fill="#929292" />
           </div>
           <div className="flex items-center">
-          <div className="flex items-center ml-4">
-            <Calendar width="21px" height="20px" fill="#929292" />
-            <span className="text-sm font-IRANYekanMedium text-navbarGray mr-2">
-              {currentDate}
-            </span>
-          </div>
-          <div className="flex items-center border-r border-r-navbarGray pr-2">
-            <ClockIcon width="20px" height="20px" fill="#929292" />
-            <span className="text-sm font-IRANYekanMedium text-navbarGray mr-2">
-              {currentTime}
-            </span>
-          </div>
+            <div className="flex items-center ml-4">
+              <Calendar width="21px" height="20px" fill="#929292" />
+              <span className="text-sm font-IRANYekanMedium text-navbarGray mr-2">
+                {currentDate}
+              </span>
+            </div>
+            <div className="flex items-center border-r border-r-navbarGray pr-2">
+              <ClockIcon width="20px" height="20px" fill="#929292" />
+              <span className="text-sm font-IRANYekanMedium text-navbarGray mr-2">
+                {currentTime}
+              </span>
+            </div>
           </div>
         </div>
         <div className="flex items-center z940:w-full z940:mt-4 z940:justify-between sm:flex-col-reverse">
@@ -204,26 +204,26 @@ const DashbaordNavbar = ({ onMenuClick }) => {
               placeholder="جستجو کنید ..."
               type="text"
               width="300px"
-              
+
               iconColor="#ced6e3"
             />
           </div>
           <div className="flex sm:w-[100%] sm:justify-between sm:mb-3 items-center">
-          <Link to="/dashboard/userSetting" className="mx-4 sm:mx-0">
-            <SettingIcon width="30px" height="30px" fill="#929292" />
-          </Link>
-          <div className="flex items-center relative">
-            <div className="bg-secondColor w-[30px] h-[30px] min-h-[30px] min-w-[30px] rounded-full flex items-center justify-center ml-3">
-              <span className="text-sm font-IRANYekanExtra text-white">{avatarLetter}</span>
-            </div>
-            <span className="font-IRANYekanBold text-base text-secondColor ml-4">
-            {displayName}
-            </span>
+            <Link to="/dashboard/userSetting" className="mx-4 sm:mx-0">
+              <SettingIcon width="30px" height="30px" fill="#929292" />
+            </Link>
+            <div className="flex items-center relative">
+              <div className="bg-secondColor w-[30px] h-[30px] min-h-[30px] min-w-[30px] rounded-full flex items-center justify-center ml-3">
+                <span className="text-sm font-IRANYekanExtra text-white">{avatarLetter}</span>
+              </div>
+              <span className="font-IRANYekanBold text-base text-secondColor ml-4">
+                {displayName}
+              </span>
 
-            <div onClick={() => setShowDetailBox(!showDetailBox)} className="hover:cursor-pointer">
-              <FaCaretDown fill="#2e3f59" fontSize="25px" />
+              <div onClick={() => setShowDetailBox(!showDetailBox)} className="hover:cursor-pointer">
+                <FaCaretDown fill="#2e3f59" fontSize="25px" />
+              </div>
             </div>
-          </div>
           </div>
           {showDetailBox ? (
             <div className="bg-white w-[260px] h-[120px] absolute left-[50px] top-[55px] rounded-xl" id="detailBox">
@@ -244,7 +244,7 @@ const DashbaordNavbar = ({ onMenuClick }) => {
           ) : null}
         </div>
 
-        {menuOpen ? <DashboardSidebarSmall setShowModal={setMenuOpen} /> : null} 
+        {menuOpen ? <DashboardSidebarSmall setShowModal={setMenuOpen} /> : null}
       </div>
     </>
   );

@@ -242,11 +242,22 @@ return "http://portal.knowtify.ir/"+cookies.get('email')
                 </li>
             </ul>
             <hr className="border-b border-b-borderGray mb-4"/>
-            <div className="flex justify-between items-center px-4">
-            <Link to={'/dashboard/projects'} className="font-IRANYekanBold  text-mainColor">
-            بازگشت به لیست پروژه ها
-            </Link>
-            <FaChevronLeft className="text-mainColor"/>
+            <div className="flex justify-between items-center w-full">
+            <Link
+                       to={'/dashboard/projects'}
+                       className="relative flex items-center my-[10px] pr-6 py-4">
+                                               <ProjectIcon fill="#f7ba34" width="25px" height="25px"/>
+
+                        <span
+                            className={`font-IRANYekanBold  text-mainColor mr-4 ${sideBarOpen
+                            ? "block"
+                            : "hidden"}`}>
+                           بازگشت به لیست پروژه ها
+                        </span>
+                        <FaChevronLeft className="text-mainColor"/>
+                    </Link>
+           
+           
             </div>
         </div>
     );

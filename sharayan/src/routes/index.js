@@ -14,6 +14,7 @@ import Verify from "../pages/Login/Verify";
 import SetPassword from "../pages/Login/SetPassword";
 import SignUp from "../pages/Login/SignUp";
 import SetupProject from "../pages/UserPanel/SetupProject";
+import VerifyEmail from "../pages/Login/VerifyEmail";
 import DashboardLayout from "../layout/DashboardLayout";
 import Projects from "../pages/UserPanel/Projects";
 import Mentions from "../pages/UserPanel/Mentions";
@@ -99,6 +100,11 @@ export const router = createBrowserRouter([
             {
                 path: '/verify',
                 element: <Verify />,
+
+            },
+            {
+                path: '/verifyEmail',
+                element: <VerifyEmail />,
 
             },
             {

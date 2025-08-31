@@ -130,7 +130,7 @@ const DashbaordNavbar = ({ onMenuClick }) => {
           </div>
         </div>
         <div className="flex items-center">
-          <div id="myRounded">
+          {/* <div id="myRounded">
             <InputWithIcon
               icon={<FaSearch />}
               placeholder="جستجو کنید ..."
@@ -139,7 +139,7 @@ const DashbaordNavbar = ({ onMenuClick }) => {
               marginBlock="20px"
               iconColor="#ced6e3"
             />
-          </div>
+          </div> */}
           <Link to="/dashboard/userSetting" className="mx-4">
             <SettingIcon width="30px" height="30px" fill="#929292" />
           </Link>

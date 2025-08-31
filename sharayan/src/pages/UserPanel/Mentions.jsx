@@ -221,15 +221,15 @@ const Mentions = () => {
           className={`transition-all duration-300 ${filterOpen ? "col-span-5" : "col-span-11"
             }`}
         >
-          <div className="bg-lightYellow border-r-[5px] mb-4 items-center border-mainColor rounded-xl w-full px-[15px] h-[70px] flex flex-wrap justify-between">
-            <div className="flex items-center w-[80%]">
-              <img src={Gif} alt="" className="w-[60px]" />
+          <div className="bg-lightYellow border-r-[5px] md:pb-4 mb-4 items-center border-mainColor md:block rounded-xl w-full px-[15px] min-h-[70px] flex flex-wrap justify-between">
+            <div className="flex items-center w-[80%] md:w-[100%] md:mx-auto md:justify-center xs:block">
+              <img src={Gif} alt="" className="w-[60px] xs:w-[30%] xs:mx-auto" />
               <p className="font-IRANYekanBold text-[14px] text-secondColor">
                 دستیار هوشمند ما اینجاست تا خلاصه پیام‌ها را راحت و سریع به شما
                 نمایش بدهد!
               </p>
             </div>
-            <div className="w-[90px] h-[40px]">
+            <div className="w-[90px] h-[40px] md:mx-auto xs:mt-5">
               <ButtonMain>
                 <Link to={"/dashboard/chatbotMentions"}>شروع !</Link>
               </ButtonMain>

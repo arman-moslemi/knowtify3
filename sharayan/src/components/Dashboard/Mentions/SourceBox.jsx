@@ -17,7 +17,7 @@ const SourceBox = ({ filters, setFilters }) => {
     };
 
     return (
-        <div className="b1115:flex b1115:justify-start b1115:items-center b1115:mr-4 b1115:ml-8 md:flex-wrap">
+        <div className="b1115:flex b1115:justify-start b1115:items-center b1115:mr-4 b1115:ml-0 md:flex-wrap">
             <div className="grid grid-cols-3 gap-3 mb-6 b1115:mb-1 b1115:ml-3 xs:flex xs:flex-wrap">
                 {/* Telegram */}
                 <div className="col-span-1 flex items-center">

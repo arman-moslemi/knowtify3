@@ -54,7 +54,7 @@ const navto=()=>{
 return "http://portal.knowtify.ir/"+cookies.get('email')
 }
     return (
-        <div className="">
+        <div className="h-auto">
             <div className="flex items-center justify-between p-4">
                 <img
                     src={WhiteLogo}
@@ -76,7 +76,7 @@ return "http://portal.knowtify.ir/"+cookies.get('email')
                     </ButtonMain>
                 </div>
             </div>
-            <ul className="mt-20">
+            <ul className="mt-3">
                 <li>
 
                     <div

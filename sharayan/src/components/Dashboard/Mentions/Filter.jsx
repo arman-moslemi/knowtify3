@@ -252,7 +252,7 @@ const Filter = ({ onToggleFilter, setFilters, filters, tagss, recheck, setRechec
   };
 
   return (
-    <div className="py-5 b1115:py-3 px-3 b1115:flex b1115:flex-wrap">
+    <div className="py-5 b1115:py-3 px-3 b1115:block b1115:flex-wrap">
       <div className={`flex b1115:w-full items-center ${isTextVisible ? "justify-between" : "justify-center"} border-b border-b-filterGray pb-3 relative`}>
         <div className="flex items-center">
           <FilterIcon fill={isTextVisible ? "#c1c1c1" : "#FFC727"} />
@@ -298,7 +298,7 @@ const Filter = ({ onToggleFilter, setFilters, filters, tagss, recheck, setRechec
       </div>
 
       {/* بازه زمانی */}
-      <div className={`flex items-center b1115:justify-start b1115:ml-8 ${isTextVisible ? "justify-between" : "justify-center"} my-5 b1115:my-3`}>
+      <div className={`flex items-center b1115:justify-between b1115:w-full  b1115:ml-0 ${isTextVisible ? "justify-between" : "justify-center"} my-5 b1115:my-3`}>
         <div className="flex items-center b1115:ml-4 ml-2">
           <TimeIcon fill={isTextVisible ? "#c1c1c1" : "#FFC727"} />
           {isTextVisible && (
@@ -437,7 +437,7 @@ const Filter = ({ onToggleFilter, setFilters, filters, tagss, recheck, setRechec
       </div>
 
       {/* سایر فیلترها */}
-      <div className="b1115:flex b1115:justify-start b1115:items-center">
+      <div className="b1115:flex b1115:justify-between b1115:w-full b1115:items-center">
         <div className={`flex items-center b1115:justify-start ${isTextVisible ? "justify-between" : "justify-center"} my-5 b1115:my-3`}>
           <div className="flex items-center">
             <SourceIcon fill={isTextVisible ? "#c1c1c1" : "#FFC727"} />
@@ -447,8 +447,8 @@ const Filter = ({ onToggleFilter, setFilters, filters, tagss, recheck, setRechec
         {isTextVisible && <SourcBox filters={filters} setFilters={setFilters} />}
       </div>
 
-      <div className="b1115:flex b1115:justify-start b1115:items-center">
-        <div className={`flex items-center b1115:ml-4 b1115:justify-start ${isTextVisible ? "justify-between" : "justify-center"}  ${isTextVisible ? "mt-12" : "my-5"} mb-5 b1115:my-3`}>
+      <div className="b1115:flex b1115:justify-between b1115:w-full b1115:items-center">
+        <div className={`flex items-center b1115:ml-0 b1115:justify-start ${isTextVisible ? "justify-between" : "justify-center"}  ${isTextVisible ? "mt-12" : "my-5"} mb-5 b1115:my-3`}>
           <div className="flex items-center">
             <EmotionIcon fill={isTextVisible ? "#c1c1c1" : "#FFC727"} />
             {isTextVisible && <span className="font-IRANYekanBold text-base text-black mr-2 ">احساسات</span>}
@@ -457,8 +457,8 @@ const Filter = ({ onToggleFilter, setFilters, filters, tagss, recheck, setRechec
         {isTextVisible && <EmotionBox filters={filters} setFilters={setFilters} />}
       </div>
 
-      <div className="b1115:flex b1115:justify-start b1115:items-center b1115:min-w-[370px] b1115:md:min-w-[310px] md:flex-col md:items-start ">
-        <div className={`flex items-center b1115:ml-4 b1115:justify-start md:w/full  ${isTextVisible ? "justify-between" : "justify-center"} ${isTextVisible ? "mt-12" : "my-5"} mb-5 b1115:my-3`}>
+      <div className="b1115:flex b1115:justify-between b1115:w-full b1115:items-center b1115:min-w-[370px] b1115:md:min-w-[310px] md:flex-col md:items-start ">
+        <div className={`flex items-center b1115:ml-0 b1115:justify-start md:w-full  ${isTextVisible ? "justify-between" : "justify-center"} ${isTextVisible ? "mt-12" : "my-5"} mb-5 b1115:my-3`}>
           <div className="flex items-center md:w-full md:justify-start">
             <InfluenceIcon fill={isTextVisible ? "#c1c1c1" : "#FFC727"} />
             {isTextVisible && <span className="font-IRANYekanBold text-base b1115:min-w-[74px] text-black mr-2">میزان نفوذ</span>}
@@ -502,7 +502,7 @@ const Filter = ({ onToggleFilter, setFilters, filters, tagss, recheck, setRechec
 
 
       {/* تگ‌ها */}
-      <div className="b1115:flex b1115:justify-start b1115:items-center b1115:mt-2">
+      <div className="b1115:flex b1115:justify-between b1115:w-full  b1115:items-center b1115:mt-2">
         <div className={`flex items-center b1115:ml-3 b1115:justify-start ${isTextVisible ? "justify-between" : "justify-center"} ${isTextVisible ? "mt-12" : "my-5"} mb-5 b1115:my-3`}>
           <div className={`flex items-center ${isTextVisible ? "justify-between" : "justify-center"} w-full`}>
             <div className="flex b1115:ml-3">

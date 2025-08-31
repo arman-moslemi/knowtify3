@@ -344,7 +344,7 @@ const MentionCard = ({
 
             {
                 showDetailModal ?
-                    <MainModal w={'22%'} title={''} buttonName={'close'} setShowModal={setShowDetailModal} modalFunction={detailModalFunction}><p>{mainText}</p></MainModal>
+                    <MainModal w={'40%'} title={'متن کامل پیام'}  setShowModal={setShowDetailModal} modalFunction={detailModalFunction}><p className="font-IRANYekanMedium text-[14px]">{mainText}</p></MainModal>
                     :
                     null
             }

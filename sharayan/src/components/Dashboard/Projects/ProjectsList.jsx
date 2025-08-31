@@ -139,7 +139,7 @@ const ProjectsList = () => {
             <tr className="w-full">
               <th className="border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-right text-base font-IRANYekanExtra text-secondColor">ردیف</th>
               <th className="border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-right text-base font-IRANYekanExtra text-secondColor">عنوان پروژه</th>
-              <th className="border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-right text-base font-IRANYekanExtra text-secondColor">کلمات کلیدی</th>
+              {/* <th className="border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-right text-base font-IRANYekanExtra text-secondColor">کلمات کلیدی</th> */}
               <th className="border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-center text-base font-IRANYekanExtra text-secondColor">عملیات</th>
               <th className="border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-center text-base font-IRANYekanExtra text-secondColor">دستیار هوشمند</th>
 
@@ -154,7 +154,7 @@ const ProjectsList = () => {
               >
                 <td className="px-4 py-[20px] text-right text-sm font-IRANYekanMedium">{row.listNumber}</td>
                 <td className="px-4 py-[20px] text-right text-sm font-IRANYekanMedium">{row.projectName}</td>
-                <td className="px-4 py-[20px] text-right text-sm font-IRANYekanMedium">{row.keyWord}</td>
+                {/* <td className="px-4 py-[20px] text-right text-sm font-IRANYekanMedium">{row.keyWord}</td> */}
                 <td className="px-4 py-[20px] text-center text-sm font-IRANYekanMedium">{row.action}</td>
                 <td className="px-4 py-[20px] text-center text-sm font-IRANYekanMedium flex justify-center">
                   {row.chatbot}

@@ -263,7 +263,7 @@ const Filter = ({ onToggleFilter, setFilters, filters, tagss, recheck, setRechec
           )}
         </div>
         <div className="flex items-center">
-          <div className=" h-[40px] ml-3" onClick={clearFilters}>
+          <div className={` h-[40px] ml-3 ${isTextVisible ? "block" : "hidden"}`} onClick={clearFilters}>
             <ButtonMain btFunction={() => {
               window.location.reload()
               // setFilters({

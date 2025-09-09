@@ -88,7 +88,7 @@ const TagsBox = () => {
   };
   const [isTextVisible, setIsTextVisible] = useState(true);
   const [isTimeDropdownOpen, setIsTimeDropdownOpen] = useState(false);
-  const [selectedTimeRange, setSelectedTimeRange] = useState("7 روز گذشته");
+  const [selectedTimeRange, setSelectedTimeRange] = useState("30 روز گذشته");
   const [isLocationDropDown, setIsLocationDropDown] = useState(false);
   const cookies = new Cookies();
   const [isCustomOpen, setIsCustomOpen] = useState(false);
@@ -161,10 +161,10 @@ const TagsBox = () => {
   };
   useEffect(() => {
     // set default range = 7 days ago until today
-    const range = getPredefinedRange("7 روز گذشته");
+    const range = getPredefinedRange("30 روز گذشته");
     if (range) {
       applyRangeToFilter(range.start, range.end);
-      setSelectedTimeRange("7 روز گذشته");
+      setSelectedTimeRange("30 روز گذشته");
     }
   }, []); // run only once when component mounts
   useEffect(() => {

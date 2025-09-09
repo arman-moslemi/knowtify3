@@ -4,6 +4,7 @@ import { FaUser, FaLock, FaRedo } from "react-icons/fa";
 import { ImSpinner8 } from "react-icons/im"; // آیکون اسپینر
 import LoginImg from "../../../assets/icon/login/loginImg";
 import { InputWithIcon } from "../../General";
+
 import ButtonMain from "../../General/ButtonMain";
 import { Link } from "react-router-dom";
 import { axiosReq } from "../../../commons/axiosReq";
@@ -205,6 +206,7 @@ const SignUpForm = () => {
         console.log(response);
 
         if (response?.status === 200 || response?.status === 204) {
+
 
           navigate("/verifyEmail", {
             state: { email, name, phoneNumber, companyName, password }

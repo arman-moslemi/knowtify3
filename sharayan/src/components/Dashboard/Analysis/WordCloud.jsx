@@ -44,7 +44,7 @@ const WordCloudComponent = () => {
   };
   const [isTextVisible, setIsTextVisible] = useState(true);
   const [isTimeDropdownOpen, setIsTimeDropdownOpen] = useState(false);
-  const [selectedTimeRange, setSelectedTimeRange] = useState("7 روز گذشته");
+  const [selectedTimeRange, setSelectedTimeRange] = useState("30 روز گذشته");
   const [isLocationDropDown, setIsLocationDropDown] = useState(false);
   const cookies = new Cookies();
   const [isCustomOpen, setIsCustomOpen] = useState(false);
@@ -83,21 +83,40 @@ const WordCloudComponent = () => {
       console.log(response);
 
       if (response?.status === 200 || response?.status === 204) {
-        var prot = []
+        const scores = response?.data?.map(item => item?.score) || [];
+        scores.sort((a, b) => a - b);
 
-        response?.data?.map((item, index) => {
-          console.log(88)
+        const lower = scores[Math.floor(scores.length * 0.1)];
+        const upper = scores[Math.floor(scores.length * 0.9)];
+        const step = (upper - lower) / 4;
 
-          prot.push({
+        const prot = response?.data?.map(item => {
+          const score = item?.score ?? 0;
+
+          let size, font;
+          if (score <= lower + step) {
+            size = "text-xl";
+            font = "font-IRANYekanMedium";
+          } else if (score <= lower + 2 * step) {
+            size = "text-2xl";
+            font = "font-IRANYekanExtra";
+          } else if (score <= lower + 3 * step) {
+            size = "text-3xl";
+            font = "font-IRANYekanExtra";
+          } else {
+            size = "text-4xl";
+            font = "font-IRANYekanExtra";
+          }
+
+          return {
             word: item.word,
-            size: item?.score <= 30 ? 'text-xl' : item?.score > 30 && item?.score <= 50 ? 'text-2xl' : item?.score > 50 && item?.score <= 70 ? 'text-3xl' : item?.score > 70 ? 'text-4xl' : 'text-xl',
-            font: item?.score <= 30 ? 'font-IRANYekanMedium' : item?.score > 30 && item?.score <= 50 ? 'font-IRANYekanExtra' : item?.score > 50 && item?.score <= 70 ? 'font-IRANYekanExtra' : item?.score > 70 ? 'font-IRANYekanExtra' : 'font-IRANYekanMedium',
-            color: 'text-midGray',
-          })
-        })
+            size,
+            font,
+            color: "text-midGray",
+          };
+        });
+
         setData(prot);
-        // const data = response?.data || [];
-        // setData(data);
       }
 
     } catch (error) {
@@ -106,10 +125,10 @@ const WordCloudComponent = () => {
   };
   useEffect(() => {
     // set default range = 7 days ago until today
-    const range = getPredefinedRange("7 روز گذشته");
+    const range = getPredefinedRange("30 روز گذشته");
     if (range) {
       applyRangeToFilter(range.start, range.end);
-      setSelectedTimeRange("7 روز گذشته");
+      setSelectedTimeRange("30 روز گذشته");
     }
   }, []); // run only once when component mounts
   useEffect(() => {

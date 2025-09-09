@@ -7,14 +7,14 @@ import { axiosReq } from "../../../commons/axiosReq";
 import DatePicker from "react-multi-date-picker"
 
 
-const Mentions = ({ id }) => {
+const Mentions = ({ id, stDate, enDate, timeRange }) => {
 
   const toggleTimeDropdown = () => {
     setIsTimeDropdownOpen(!isTimeDropdownOpen);
   };
   const [isTextVisible, setIsTextVisible] = useState(true);
   const [isTimeDropdownOpen, setIsTimeDropdownOpen] = useState(false);
-  const [selectedTimeRange, setSelectedTimeRange] = useState("7 روز گذشته");
+  const [selectedTimeRange, setSelectedTimeRange] = useState("30 روز گذشته");
   const [isLocationDropDown, setIsLocationDropDown] = useState(false);
   const cookies = new Cookies();
   const [isCustomOpen, setIsCustomOpen] = useState(false);
@@ -27,8 +27,8 @@ const Mentions = ({ id }) => {
   const projectId = id ? id : cookies.get("projectId");
 
   const [filters, setFilters] = useState({
-    started_at: "",
-    finished_at: "",
+    started_at: stDate ? stDate : "",
+    finished_at: enDate ? enDate : "",
     sources: [],
     sentiment: [],
     tags: [],
@@ -36,7 +36,7 @@ const Mentions = ({ id }) => {
     author_score_max: 0,
     sort: ""
   });
-  const getData = async () => {
+  const getData = async (start, end) => {
     console.log(55);
 
     console.log(filters.started_at);
@@ -44,8 +44,8 @@ const Mentions = ({ id }) => {
     try {
       const response = await axiosReq(`analysis/mentions-count/${projectId}`, "post",
         {
-          start_date: filters.started_at + " " + "00:00:00.000",
-          finish_date: filters.finished_at + " " + "23:59:59.000",
+          start_date: start ? start : filters.started_at + " " + "00:00:00.000",
+          finish_date: end ? end : filters.finished_at + " " + "23:59:59.000",
         }
       );
       console.log("Response from API2:");
@@ -74,15 +74,23 @@ const Mentions = ({ id }) => {
   };
   useEffect(() => {
     // set default range = 7 days ago until today
-    const range = getPredefinedRange("7 روز گذشته");
+    const range = getPredefinedRange("30 روز گذشته");
     if (range) {
       applyRangeToFilter(range.start, range.end);
-      setSelectedTimeRange("7 روز گذشته");
+      setSelectedTimeRange("30 روز گذشته");
     }
   }, []); // run only once when component mounts
   useEffect(() => {
     getData();
   }, [filters]);
+
+  useEffect(() => {
+    getData(stDate, enDate);
+    if (timeRange) {
+      setSelectedTimeRange(timeRange);
+    }
+  }, [stDate, enDate]);
+
   // const data = [
   //   {
   //     name: '29 آذر',

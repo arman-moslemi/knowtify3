@@ -113,9 +113,11 @@ const DashbaordNavbar = ({ onMenuClick }) => {
         style={{ paddingRight: shouldReducePadding ? "50px" : isMenuOpen ? "120px" : "300px" }}
       >
         <div className="flex items-center">
-          <div className="ml-4 hover:cursor-pointer" onClick={handleMenuClick}>
-            <Menu width="28px" height="20px" fill="#929292" />
-          </div>
+          {!location.pathname.includes("/dashboard/projects") && (
+            <div className="ml-4 hover:cursor-pointer" onClick={handleMenuClick}>
+              <Menu width="28px" height="20px" fill="#929292" />
+            </div>
+          )}
           <div className="flex items-center ml-4">
             <Calendar width="21px" height="20px" fill="#929292" />
             <span className="text-sm font-IRANYekanMedium text-navbarGray mr-2">

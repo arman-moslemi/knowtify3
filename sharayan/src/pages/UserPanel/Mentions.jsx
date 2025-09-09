@@ -5,12 +5,17 @@ import { useLocation, Link } from "react-router-dom";
 import Cookies from "universal-cookie";
 import Gif from "../../assets/img/robot.gif";
 import { axiosReq } from "../../commons/axiosReq";
+import { useNavigate } from "react-router-dom";
 
 const Mentions = () => {
   const [filterOpen, setFilterOpen] = useState(true);
   const [recheck, setRecheck] = useState(true);
   const [loading, setLoading] = useState(true); // وضعیت لودینگ
   const { state } = useLocation();
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const navigate = useNavigate();
+
 
   const cookies = new Cookies();
 
@@ -109,6 +114,7 @@ const Mentions = () => {
       setData([])
     }
     getMentions();
+    setCurrentPage(1);
   }, [filters, recheck]);
   // const getFilters = async () => {
   //   try {
@@ -230,14 +236,14 @@ const Mentions = () => {
               </p>
             </div>
             <div className="w-[90px] h-[40px] md:mx-auto xs:mt-5">
-              <ButtonMain>
-                <Link to={"/dashboard/chatbotMentions"}>شروع !</Link>
+              <ButtonMain btFunction={() => navigate("/dashboard/chatbotMentions")}>
+                شروع !
               </ButtonMain>
             </div>
           </div>
 
           <div className="bg-white rounded-xl p-[20px]">
-            <AllMentions data={data} recheck={recheck} setRecheck={setRecheck} setFilters={setFilters} filters={filters} />
+            <AllMentions data={data} recheck={recheck} setRecheck={setRecheck} setFilters={setFilters} filters={filters} currentPage={currentPage} setCurrentPage={setCurrentPage} />
           </div>
         </div>
 

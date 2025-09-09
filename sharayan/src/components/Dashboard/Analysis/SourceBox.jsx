@@ -69,7 +69,7 @@ const renderActiveShape = (props) => {
     </g>
   );
 };
-const SourceBox = ({ id }) => {
+const SourceBox = ({ id, stDate, enDate, timeRange }) => {
   const [activeIndex, setActiveIndex] = useState(2);
 
   const onPieEnter = (_, index) => {
@@ -89,7 +89,7 @@ const SourceBox = ({ id }) => {
   };
   const [isTextVisible, setIsTextVisible] = useState(true);
   const [isTimeDropdownOpen, setIsTimeDropdownOpen] = useState(false);
-  const [selectedTimeRange, setSelectedTimeRange] = useState("7 روز گذشته");
+  const [selectedTimeRange, setSelectedTimeRange] = useState("30 روز گذشته");
   const [isLocationDropDown, setIsLocationDropDown] = useState(false);
   const cookies = new Cookies();
   const [isCustomOpen, setIsCustomOpen] = useState(false);
@@ -102,8 +102,8 @@ const SourceBox = ({ id }) => {
   const projectId = id ? id : cookies.get("projectId");
 
   const [filters, setFilters] = useState({
-    started_at: "",
-    finished_at: "",
+    started_at: stDate ? stDate : "",
+    finished_at: enDate ? enDate : "",
     sources: [],
     sentiment: [],
     tags: [],
@@ -111,7 +111,7 @@ const SourceBox = ({ id }) => {
     author_score_max: 0,
     sort: ""
   });
-  const getData = async () => {
+  const getData = async (start, end) => {
     console.log(55);
 
     console.log(filters.started_at);
@@ -119,8 +119,8 @@ const SourceBox = ({ id }) => {
     try {
       const response = await axiosReq(`analysis/sources-count/${projectId}`, "post",
         {
-          start_date: filters.started_at + " " + "00:00:00.000",
-          finish_date: filters.finished_at + " " + "23:59:59.000",
+          start_date: start ? start : filters.started_at + " " + "00:00:00.000",
+          finish_date: end ? end : filters.finished_at + " " + "23:59:59.000",
         }
       );
       console.log("Response from API7:");
@@ -149,15 +149,23 @@ const SourceBox = ({ id }) => {
   };
   useEffect(() => {
     // set default range = 7 days ago until today
-    const range = getPredefinedRange("7 روز گذشته");
+    const range = getPredefinedRange("30 روز گذشته");
     if (range) {
       applyRangeToFilter(range.start, range.end);
-      setSelectedTimeRange("7 روز گذشته");
+      setSelectedTimeRange("30 روز گذشته");
     }
   }, []); // run only once when component mounts
   useEffect(() => {
     getData();
   }, [filters]);
+
+  useEffect(() => {
+    getData(stDate, enDate);
+    if (timeRange) {
+      setSelectedTimeRange(timeRange);
+    }
+  }, [stDate, enDate]);
+
 
 
 

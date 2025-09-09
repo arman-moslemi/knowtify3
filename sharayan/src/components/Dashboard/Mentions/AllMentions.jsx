@@ -6,7 +6,7 @@ import { Link } from "react-router-dom";
 import Cookies from 'universal-cookie';
 import Chatbot from "../../../assets/img/robot.gif"
 
-const AllMentions = ({ data, recheck, setRecheck, setFilters, filters }) => {
+const AllMentions = ({ data, recheck, setRecheck, setFilters, filters, currentPage, setCurrentPage }) => {
   const [isSortDropdownOpen, setIsSortDropdownOpen] = useState(false); // وضعیت باز و بسته شدن دراپ‌داون مرتب‌سازی
   const [isStatusDropdownOpen, setIsStatusDropdownOpen] = useState(false); // وضعیت باز و بسته شدن دراپ‌داون وضعیت خواندن
   const [selectedSortOption, setSelectedSortOption] = useState("جدیدترین"); // مقدار پیش‌فرض مرتب‌سازی
@@ -201,7 +201,6 @@ const AllMentions = ({ data, recheck, setRecheck, setFilters, filters }) => {
     },
 
   ]);
-  const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 10; // تعداد آیتم‌ها در هر صفحه
   const pagesPerGroup = 10; // تعداد صفحات برای نمایش در هر گروه (گام)
 
@@ -374,7 +373,7 @@ const AllMentions = ({ data, recheck, setRecheck, setFilters, filters }) => {
         />
       )) : null}
       <div className="shadow-medium-shadow py-2 px-3 rounded-md flex justify-between items-center">
-        <div className="flex item-center">
+        {/* <div className="flex item-center">
           <span className="text-secondColor mr-1 font-IRANYekanBold text-sm md:text-xs">
             تعداد نمایش در هر صفحه :
           </span>
@@ -385,8 +384,8 @@ const AllMentions = ({ data, recheck, setRecheck, setFilters, filters }) => {
             <span className="text-midGray text-[10px]">10</span>
             <FaCaretDown fill="#c1c1c1" fontSize={10} />
           </div>
-        </div>
-        <div className="flex justify-center flex-row-reverse">
+        </div> */}
+        <div className="flex w-full justify-center flex-row-reverse">
           <button
             onClick={handlePreviousPage}
             disabled={currentPage === 1}
@@ -412,7 +411,7 @@ const AllMentions = ({ data, recheck, setRecheck, setFilters, filters }) => {
             <FaArrowRight fill={"#c1c1c1"} fontSize={12} />
           </button>
         </div>
-        <div className="flex items-center mr-4">
+        {/* <div className="flex items-center mr-4">
           <input
             checked={areAllSelected}
             onChange={handleSelectAll}
@@ -426,7 +425,7 @@ const AllMentions = ({ data, recheck, setRecheck, setFilters, filters }) => {
               انتخاب همه
             </span>
           </label>
-        </div>
+        </div> */}
 
       </div>
     </>

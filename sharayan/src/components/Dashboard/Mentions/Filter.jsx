@@ -14,7 +14,7 @@ import DatePicker from "react-multi-date-picker"
 const Filter = ({ onToggleFilter, setFilters, filters, tagss, recheck, setRecheck }) => {
   const [isTextVisible, setIsTextVisible] = useState(true);
   const [isTimeDropdownOpen, setIsTimeDropdownOpen] = useState(false);
-  const [selectedTimeRange, setSelectedTimeRange] = useState("7 روز گذشته");
+  const [selectedTimeRange, setSelectedTimeRange] = useState("30 روز گذشته");
   const [isLocationDropDown, setIsLocationDropDown] = useState(false);
   const [isCustomOpen, setIsCustomOpen] = useState(false);
   const [fromDate, setFromDate] = useState(null); // Date | null
@@ -213,7 +213,7 @@ const Filter = ({ onToggleFilter, setFilters, filters, tagss, recheck, setRechec
 
   // ریست فیلترها (دکمه «حذف فیلترها»)
   const clearFilters = () => {
-    setSelectedTimeRange("7 روز گذشته");
+    setSelectedTimeRange("30 روز گذشته");
     setFromDate(null);
     setToDate(null);
     setIsCustomOpen(false);
@@ -235,10 +235,10 @@ const Filter = ({ onToggleFilter, setFilters, filters, tagss, recheck, setRechec
 
   useEffect(() => {
     // set default range = 7 days ago until today
-    const range = getPredefinedRange("7 روز گذشته");
+    const range = getPredefinedRange("30 روز گذشته");
     if (range) {
       applyRangeToFilter(range.start, range.end);
-      setSelectedTimeRange("7 روز گذشته");
+      setSelectedTimeRange("30 روز گذشته");
     }
   }, []);
   const toggleTag = (tag) => {

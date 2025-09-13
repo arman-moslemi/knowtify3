@@ -1,0 +1,17 @@
+{
+    "loading": {
+      "title": "⏳ Fetching data, please wait...",
+      "subtitle": "We’ll let you know once everything is ready."
+    },
+    "banner": {
+      "text": "Our smart assistant is here to quickly summarize mentions for you!",
+      "cta": "Start!"
+    },
+    "ranges": {
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "last7": "Last 7 days",
+      "last30": "Last 30 days"
+    }
+  }
+  

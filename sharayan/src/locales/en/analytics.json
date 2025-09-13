@@ -1,0 +1,55 @@
+{
+    "title": "Sentiments",
+    "title2": "Mentions",
+    "title3": "Sources",
+    "title4": "Tags",
+    "title5":"Content Creators",
+    "title6": "Trending hashtags",
+    "title7": "Word Cloud",
+    "pick.label": "Select time range",
+    "ranges": {
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "last7": "Last 7 days",
+      "last30": "Last 30 days",
+      "custom": "Custom range"
+    },
+    "custom": {
+      "title": "Choose custom range",
+      "from": "From",
+      "to": "To",
+      "apply": "Apply",
+      "cancel": "Cancel"
+    },
+    "series": {
+      "positive": "Positive",
+      "negative": "Negative",
+      "neutral": "Neutral"
+    },
+    "series2": {
+    "mentions": "Mentions"
+  },
+  "legend": {
+    "telegram": "Telegram",
+    "instagram": "Instagram",
+    "twitter": "Twitter",
+    "other": "Other"
+  },
+  "chart": {
+    "percent": "{{val}} %"
+  },
+  "chart2": {
+    "mentionsUnit": "mentions",
+    "percent": "{{val}} %"
+  },"table": {
+    "row": "Row",
+    "author": "Author",
+    "mentions": "Mentions",
+    "influence": "Influence"
+  },
+  "cta": { "load_more": "Load more" },
+  "fallback": {
+    "empty": "No items found."
+  }
+  }
+  

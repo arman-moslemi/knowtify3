@@ -3,86 +3,93 @@ import { useMediaQuery } from 'react-responsive';
 import Pic1 from "../../../assets/icon/User/MainCenterPic1";
 import Pic2 from "../../../assets/icon/User/MainCenterPic2";
 import Pic3 from "../../../assets/icon/User/MainCenterPic3";
-import Icon1 from "../../../assets/icon/User/MainCenterIcon1";
+import Icon1 from "../../../assets/icon/User/AnalysMsg";
 import Icon2 from "../../../assets/icon/User/MainCenterIcon2";
 import Icon3 from "../../../assets/icon/User/MainCenterIcon3";
 import Icon4 from "../../../assets/icon/User/MainCenterIcon4";
-
+import Sentiment from "../../../assets/icon/User/Sentiment";
+import Hashtag  from "../../../assets/icon/User/Hashtag";
+import Chatbot from "../../../assets/icon/User/Chatbot";
+import Diagram from "../../../assets/icon/User/Diagram";
+import { useTranslation } from "react-i18next";
 const MainCenter = () => {
-
+ const { t, i18n } = useTranslation("mainCenter");
+    const isFA = (i18n.language || "fa").startsWith("fa");
+    const dir = isFA ? "rtl" : "ltr";
     const isSmallScreen = useMediaQuery({ query: '(max-width: 800px)' });
     const isSmallerScreen = useMediaQuery({ query: '(max-width: 400px)' });
-
-
+    const s1 = t("blocks.stay_informed",{returnObjects:true});
+    const s2 =t("blocks.deep_understanding",{returnObjects:true});
+    const s3 =t("blocks.smart_decisions",{returnObjects:true});
     const Collection1 = [
         {
-            title: "رصد لحظه‌ای پیام‌ها",
-            text: "گفت‌وگوهای مرتبط با برندتان را از شبکه‌های اجتماعی، به‌صورت زنده دریافت کنید.",
+            title: s1.items[0].title,
+            text: s1.items[0].text,
             icon: <Icon1 />
         },
         {
-            title: "فیلترهای هوشمند",
-            text: "داده‌ها را براساس پلتفرم، زمان یا موضوع دلخواه خود، سریع‌تر و هدفمندتر ببینید.",
+            title: s1.items[1].title,
+            text: s1.items[1].text,
             icon: <Icon2 />
         },
 
     ];
     const Collection2 = [
         {
-            title: "تحلیل احساسات کاربران",
-            text: "از احساسات مثبت، منفی یا خنثی کاربران درباره موضوعات مختلف باخبر شوید.",
-            icon: <Icon1 />
+            title: s2.items[0].title,
+            text: s2.items[0].text,
+            icon: <Sentiment />
         },
         {
-            title: "مشاهده ابرکلمات و هشتگ‌های پرتکرار",
-            text: "پرتکرارترین کلمات و هشتگ‌ها را شناسایی کنید تا از مهم‌ترین دغدغه های کاربران مطلع شوید.",
-            icon: <Icon2 />
+            title: s2.items[0].title,
+            text: s2.items[0].text,
+            icon: <Hashtag />
         },
         {
-            title: "گزارش‌های آماری عددی و تصویری",
-            text: "با استفاده از نمودارها و جداول قابل‌فهم، داده‌ها را دقیق‌تر بررسی کنید و تصویر واضح‌تری از وضعیت برندتان به‌دست آورید.",
+            title: s2.items[0].title,
+            text: s2.items[0].text,
             icon: <Icon2 />
         },
     ];
     const Collection3 = [
         {
-            title: "چت‌ بات تحلیلی",
-            text: "بدون نیاز به دانش تخصصی، با چت‌بات گفتگو کنید و بر اساس داده‌های واقعی، بینش‌هایی کاربردی برای برای انتخاب بهترین اقدام در برابر شرایط بازار دریافت کنید.",
-            icon: <Icon3 />
+            title: s3.items[0].title,
+            text: s3.items[0].text,
+            icon: <Chatbot />
         },
         {
-            title: "مقایسه با رقبا",
-            text: "جایگاه برندتان را در مقایسه با رقبا ببینید و نقاط قوت و ضعف خود را دقیق‌تر ارزیابی کنید.",
-            icon: <Icon4 />
+            title: s3.items[0].title,
+            text: s3.items[0].text,
+            icon: <Diagram />
         },
         {
-            title: "نظرسنجی هوشمند",
-            text: "دیدگاه مستقیم مخاطبان را با طراحی سریع و هدفمند نظرسنجی جمع‌آوری کنید و بازخوردهای کاربردی بگیرید.",
+            title: s3.items[0].title,
+            text: s3.items[0].text,
             icon: <Icon4 />
         },
     ];
 
     return (
-        <div className="px-[50px] md:px-[20px]">
+        <div dir={dir} className="px-[50px] md:px-[20px]">
             <div className="bg-bgGray rounded-[50px] mb-[57px]"><GroupNews
                 link={'/service'}
-                title={"همیشه در جریان بمانید"}
-                text={"بازار همیشه در حال صحبت است. با رصد لحظه‌ای شبکه‌های اجتماعی، نگذارید هیچ سیگنالی از نگاه‌تان دور بماند."}
+                title={t('blocks.stay_informed.title')}
+                text={t('blocks.stay_informed.text')}
                 pic={<Pic1 width={isSmallScreen ? '300' : '582'} height={isSmallScreen ? '300' : '565'} />}
                 collection={Collection1}
             /></div>
             <div className="mb-[38px]"><GroupNews
                 link={'/service'}
-                title={"درک عمیق تری از مخاطبان خود داشته باشید "}
-                text={"داده ها زمانی ارزشمندند که تحلیل شوند. پلتفرم ما به شما کمک می‌کند لایه‌های پنهان گفت‌وگوهای اجتماعی را بشکافید، احساسات مخاطبان را بفهمید و به تصویری واضح‌تر از ذهنیت بازار برسید."}
+                title={t('blocks.deep_understanding.title')}
+                text={t('blocks.deep_understanding.text')}
                 pic={<Pic2 width={isSmallScreen ? '300' : '594'} height={isSmallScreen ? '300' : '563'} />}
                 collection={Collection2}
                 left={true}
             /></div>
             <div className="bg-bgGray rounded-[50px]"><GroupNews
                 link={'/service'}
-                title={"داده ها را به تصمیم های هوشمندانه تبدیل کنید "}
-                text={"تحلیل داده‌ها کافی نیست بلکه باید بتوانید بر اساس آن‌ها تصمیم بگیرید. پلتفرم ما به شما کمک می‌کند از داده‌های بدست آمده، اقدامات مناسب برای بهبود عملکرد برندتان را پیدا کنید."}
+                title={t('blocks.smart_decisions.title')}
+                text={t('blocks.smart_decisions.text')}
                 pic={<Pic3 width={isSmallerScreen ? '300' : isSmallScreen ? '400' : '674'} height={isSmallScreen ? '300' : '450'} />}
                 collection={Collection3}
             /></div>

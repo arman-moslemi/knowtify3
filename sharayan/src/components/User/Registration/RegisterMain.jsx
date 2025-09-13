@@ -6,9 +6,11 @@ import { useNavigate } from "react-router-dom"; // ⬅️ add this
 import { axiosReq } from "../../../commons/axiosReq";
 import { RegisterRowTitles, RegisterRowOrder, RegisterRowSpecialOrder, MainModal, RegisterRowOrderModal, RegisterRowSpecialModal } from "../../../components";
 import Thing10 from "../../../assets/icon/User/Thing10";
-
+import { useTranslation } from "react-i18next";
 const RegisterMain = () => {
-
+ const { t, i18n } = useTranslation("registerTable");
+    const isFA = (i18n.language || "fa").startsWith("fa");
+    const dir = isFA ? "rtl" : "ltr";
     const navigate = useNavigate(); // ⬅️ to redirect user
 
     const [showBronzeModal, setShowBronzeModal] = useState(false);
@@ -21,82 +23,80 @@ const RegisterMain = () => {
 
     const collection = [
         {
-            title: "برنزی",
-            monthlyPrice: "1.5 میلیون",
-            numberOfContents: "2",
-            numberOfReports: "3",
-            numberOfKeywords: "3000",
-            numberOfTopics: "5",
-            updateTime: "هر 6 ساعت",
-            comparisonWithCompetitors: true,
-            chatbot: "10",
-            hashtagAnalysis: true,
-            sentimentAnalysis: false,
-            bigWords: true,
-            similarComments: true,
-            influencerAnalysis: true,
-            locationAnalysis: true,
-            personalization: true,
-            marketResponseWithAI: true,
-            smartAnalys: true,
+            title: "bronze",
+           // monthlyPrice: "1.5 میلیون",
+            topicNumber: "2",
+            keywordNumber: "3",
+            mentionNumber: "3000",
+            reportNumber: "5",
+            mentionsUpdateTime: isFA ? "هر 6 ساعت" : "Every 6 hours",
+            chatbotAnswers: "10",
+            chartAnalysis: true,
+            smartAnalysis:false,
+            platformFiltering: true,
+            dateFiltering:true,
+            sentimentFiltering: true,
+            sentimentAnalysis: true,
+            hashtagCloud: true,
+            wordCloud: true,
+            competitorsComparison: false,
+            similarMentions: false,
+            intelligentPoll: false,
+            authorAnalysis: false,
 
-            filterByPlatformAndDate: false,
-            filterByEmotionType: false,
-            filterByLocationAndGender: false,
-            report: false,
+            reportCustomization: false,
+            
             modal: setShowBronzeModal,
 
         },
         {
-            title: "نقره ای",
-            monthlyPrice: "3.5 میلیون",
-            numberOfContents: "4",
-            numberOfReports: "5",
-            numberOfKeywords: "6000",
-            numberOfTopics: "10",
-            updateTime: "هر 1 ساعت",
-            comparisonWithCompetitors: true,
-            chatbot: "30",
-            hashtagAnalysis: true,
-            sentimentAnalysis: false,
-            bigWords: true,
-            similarComments: true,
-            influencerAnalysis: true,
-            locationAnalysis: true,
-            personalization: true,
-            marketResponseWithAI: true,
-            smartAnalys: true,
+            title: "silver",
+           // monthlyPrice: "3.5 میلیون",
+            topicNumber: "4",
+            keywordNumber: "5",
+            mentionNumber: "6000",
+            reportNumber: "10",
+            mentionsUpdateTime: isFA ? "هر 1 ساعت" : "Every 1 hours",
+            chatbotAnswers: "50",
+            chartAnalysis: true,
+            smartAnalysis:false,
+            platformFiltering: true,
+            dateFiltering:true,
+            sentimentFiltering: true,
+            sentimentAnalysis: true,
+            hashtagCloud: true,
+            wordCloud: true,
+            competitorsComparison: true,
+            similarMentions: true,
+            intelligentPoll: false,
+            authorAnalysis: false,
 
-            filterByPlatformAndDate: true,
-            filterByEmotionType: false,
-            filterByLocationAndGender: false,
-            report: false,
+            reportCustomization: false,
             modal: setShowSilverModal,
         },
         {
-            title: "طلایی",
-            monthlyPrice: "6 میلیون",
-            numberOfContents: "6",
-            numberOfReports: "10",
-            numberOfKeywords: "12000",
-            numberOfTopics: "20",
-            updateTime: "لحظه‌ای",
-            comparisonWithCompetitors: true,
-            chatbot: "50",
-            hashtagAnalysis: true,
+            title: "gold",
+           // monthlyPrice: "6 میلیون",
+            topicNumber: "6",
+            keywordNumber: "10",
+            mentionNumber: "12000",
+            reportNumber: "20",
+            mentionsUpdateTime: isFA ? "لحظه‌ای" : "Real-time",
+            chatbotAnswers: "150",
+            chartAnalysis: true,
+            smartAnalysis:true,
+            platformFiltering: true,
+            dateFiltering:true,
+            sentimentFiltering:true ,
             sentimentAnalysis: true,
-            bigWords: true,
-            similarComments: true,
-            influencerAnalysis: true,
-            locationAnalysis: true,
-            personalization: true,
-            marketResponseWithAI: true,
-            smartAnalys: true,
+            hashtagCloud: true,
+            wordCloud: true,
+            competitorsComparison: true,
+            similarMentions: true,
+            intelligentPoll: true,
+            authorAnalysis: true,
 
-            filterByPlatformAndDate: true,
-            filterByEmotionType: true,
-            filterByLocationAndGender: true,
-            report: true,
+            reportCustomization: true,
             modal: setShowGoldModal,
         },
 
@@ -130,7 +130,7 @@ const RegisterMain = () => {
 
             } catch (err) {
                 console.error(err);
-                alert("مشکلی پیش آمد، لطفا دوباره تلاش کنید.");
+                alert(t('error'));
             }
         }
     };
@@ -160,7 +160,7 @@ const RegisterMain = () => {
 
             } catch (err) {
                 console.error(err);
-                alert("مشکلی پیش آمد، لطفا دوباره تلاش کنید.");
+                alert(t('error'));
             }
         }
     };
@@ -190,7 +190,7 @@ const RegisterMain = () => {
 
             } catch (err) {
                 console.error(err);
-                alert("مشکلی پیش آمد، لطفا دوباره تلاش کنید.");
+                alert(t('error'));
             }
         }
     };
@@ -249,10 +249,10 @@ const RegisterMain = () => {
 
 
     return (
-        <div className="relative pt-[46px] md:pt-[35px] px-[50px] md:px-[15px] pb-[300px] md:pb-[100px] bg-ThingPic3-bg bg-no-repeat bg-[left_bottom_8rem] ">
+        <div dir={dir } className="relative pt-[46px] md:pt-[35px] px-[50px] md:px-[15px] pb-[300px] md:pb-[100px] bg-ThingPic3-bg bg-no-repeat bg-[left_bottom_8rem] ">
             <div className="mb-[32px] md:mb-0">
-                <p className="font-IRANYekanExtra text-[20px] mb-[10px]">ثبت نام</p>
-                <p className="font-IRANYekanBold text-[18px]">ابتدا با توجه به نوع نیاز خود اشتراک مورد نظر خود را انتخاب کنید و یا ویژگی های دلخواه خود را در اشتراک ویژه شخصی سازی کنید.</p>
+                <p className={` text-[20px] mb-[10px] ${isFA ? "font-IRANYekanExtra" : "font-EnglishTitle"}`}>{t('page.title')}</p>
+                <p className={`${isFA ? "font-IRANYekanBold" : "font-EnglishFont"} text-[18px]`}>{t('page.subtitle')}</p>
             </div>
             <div className="flex xs:justify-between">
                 <div className="w-[320px] minxl:w-[318px] minxl:md:w-[310px] minxl:md:xs:w-[340px] minxl:mt-[72px] minxl:sm:mt-[88px] minxl:sm:xs:mt-[328px] minxl:sm:xs:y408:mt-[318px] minxl:sm:xs:y408:u390:mt-[302px] minxl:sm:xs:y408:u390:q339:mt-[240px] ml-[2%]">
@@ -262,14 +262,14 @@ const RegisterMain = () => {
                 <div className="w-[74%] xs:w-[120px] mt-[78px]">
                     <div className="w-[100%] mb-10 sm:mb-14 sm:xs:mb-8 hidden minxl:flex justify-end">
                         <div className={` ${personalization ? 'hidden' : 'flex'} xs:flex-col items-center`}>
-                            <button onClick={() => setPersonalization(true)} className="w-[120px] hidden sm:flex justify-center items-center text-white rounded-md font-IRANYekanBold text-[16px] h-[43px] ml-[12px] xs:ml-0 xs:mb-4 bg-gradient-to-l from-speciale to-specials">شخصی سازی</button>
+                            <button onClick={() => setPersonalization(true)} className="w-[120px] hidden sm:flex justify-center items-center text-white rounded-md font-IRANYekanBold text-[16px] h-[43px] ml-[12px] xs:ml-0 xs:mb-4 bg-gradient-to-l from-speciale to-specials">{t('buttons.personalize')}</button>
                             <div className="flex">
                                 <div className="w-[43px] h-[43px] ml-[6px]"><ButtonMain btFunction={handlePrev} ><div className="flex justify-center"><Right /></div></ButtonMain></div>
                                 <div className="w-[43px] h-[43px]"><ButtonMain btFunction={handleNext} color={"secondColor"}><div className="flex justify-center"><Left /></div></ButtonMain></div>
                             </div>
                         </div>
                         <div className={` ${personalization ? 'flex' : ' hidden '}`}>
-                            <button onClick={() => setPersonalization(false)} className="w-[120px] hidden sm:flex justify-center items-center text-white rounded-md font-IRANYekanBold text-[16px] h-[43px] ml-[12px] bg-mainColor">اشتراک ها</button>
+                            <button onClick={() => setPersonalization(false)} className="w-[120px] hidden sm:flex justify-center items-center text-white rounded-md font-IRANYekanBold text-[16px] h-[43px] ml-[12px] bg-mainColor">{t('buttons.plans')}</button>
                         </div>
                     </div>
                     <div className="flex justify-center pl-4 xs:justify-end ">
@@ -293,10 +293,12 @@ const RegisterMain = () => {
                 </div>
             </div>
 
-            {showBronzeModal ? <MainModal w={'22%'} title={'خرید اشتراک برنزی'} buttonName={'خرید اشتراک'} setShowModal={setShowBronzeModal} modalFunction={buySubscriptionBronze}><RegisterRowOrderModal setDays={setDays} /></MainModal> : null}
-            {showSilverModal ? <MainModal w={'22%'} title={'خرید اشتراک نقره ای'} buttonName={'خرید اشتراک'} setShowModal={setShowSilverModal} modalFunction={buySubscriptionSilver} ><RegisterRowOrderModal setDays={setDays} /></MainModal> : null}
-            {showGoldModal ? <MainModal w={'22%'} title={'خرید اشتراک طلایی'} buttonName={'خرید اشتراک'} setShowModal={setShowGoldModal} modalFunction={buySubscriptionGold} ><RegisterRowOrderModal setDays={setDays} /></MainModal> : null}
-            {showSpecialModal ? <MainModal w={'22%'} title={'خرید اشتراک ویژه'} buttonName={'ثبت درخواست'} setShowModal={setShowSpecialModal} modalFunction={buySubscriptionSpecial} ><RegisterRowSpecialModal /></MainModal> : null}
+            {showBronzeModal ?
+             <MainModal w={'22%'} title={t('modals.buy_title1')} buttonName={t('buttons.buy')} setShowModal={setShowBronzeModal}
+              modalFunction={buySubscriptionBronze}><RegisterRowOrderModal setDays={setDays} /></MainModal> : null}
+            {showSilverModal ? <MainModal w={'22%'} title={t('modals.buy_title2')} buttonName={t('buttons.buy')} setShowModal={setShowSilverModal} modalFunction={buySubscriptionSilver} ><RegisterRowOrderModal setDays={setDays} /></MainModal> : null}
+            {showGoldModal ? <MainModal w={'22%'} title={t('modals.buy_title3')} buttonName={t('buttons.buy')} setShowModal={setShowGoldModal} modalFunction={buySubscriptionGold} ><RegisterRowOrderModal setDays={setDays} /></MainModal> : null}
+            {showSpecialModal ? <MainModal w={'22%'} title={t('modals.special_title')} buttonName={t('buttons.submit_request')} setShowModal={setShowSpecialModal} modalFunction={buySubscriptionSpecial} ><RegisterRowSpecialModal /></MainModal> : null}
 
         </div>
     )

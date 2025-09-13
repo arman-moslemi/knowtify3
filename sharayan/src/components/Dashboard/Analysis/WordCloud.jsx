@@ -4,7 +4,7 @@ import { FaCaretDown } from "react-icons/fa";
 import { axiosReq } from "../../../commons/axiosReq";
 import DatePicker from "react-multi-date-picker"
 import Cookies from "universal-cookie";
-
+import { useTranslation } from "react-i18next";
 // داده های ابر کلمات
 const wordCloud = [
   { word: "قانون تجارت الکترونیک", size: 'text-xl', font: 'font-IRANYekanMedium', color: 'text-midGray' },
@@ -38,13 +38,15 @@ const shuffleArray = (array) => {
 
 const WordCloudComponent = () => {
 
-
+  const { t, i18n } = useTranslation("analytics");
+   const isFA = (i18n.language || "fa").startsWith("fa");
+   const dir = isFA ? "rtl" : "ltr";
   const toggleTimeDropdown = () => {
     setIsTimeDropdownOpen(!isTimeDropdownOpen);
   };
   const [isTextVisible, setIsTextVisible] = useState(true);
   const [isTimeDropdownOpen, setIsTimeDropdownOpen] = useState(false);
-  const [selectedTimeRange, setSelectedTimeRange] = useState("7 روز گذشته");
+  const [selectedTimeRange, setSelectedTimeRange] = useState(t("ranges.last7"));
   const [isLocationDropDown, setIsLocationDropDown] = useState(false);
   const cookies = new Cookies();
   const [isCustomOpen, setIsCustomOpen] = useState(false);
@@ -169,55 +171,51 @@ const WordCloudComponent = () => {
 
 
   // بازه‌های از پیش تعریف‌شده
-  const getPredefinedRange = (label) => {
+  const getPredefinedRange = (key) => {
     const now = new Date();
-    switch (label) {
-      case "امروز": {
+    switch (key) {
+      case "today":
         return { start: startOfDay(now), end: endOfDay(now) };
-      }
-      case "روز گذشته": {
+      case "yesterday": {
         const y = new Date(now);
         y.setDate(y.getDate() - 1);
         return { start: startOfDay(y), end: endOfDay(y) };
       }
-      case "7 روز گذشته": {
-        // شامل امروز: ۷ روز کامل تا پایان امروز
+      case "last7": {
         const s = new Date(now);
         s.setDate(s.getDate() - 6);
         return { start: startOfDay(s), end: endOfDay(now) };
       }
-      case "30 روز گذشته": {
+      case "last30": {
         const s = new Date(now);
         s.setDate(s.getDate() - 29);
         return { start: startOfDay(s), end: endOfDay(now) };
       }
-      // case "سال گذشته": {
-      //   const s = new Date(now);
-      //   s.setFullYear(s.getFullYear() - 1);
-      //   return { start: startOfDay(s), end: endOfDay(now) };
-      // }
       default:
         return null;
     }
   };
-
+   useEffect(() => {
+      const range = getPredefinedRange("last7");
+      if (range) {
+        applyRangeToFilter(range.start, range.end);
+        setSelectedTimeRange(t("ranges.last7"));
+      }
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
   // انتخاب بازه آماده/دلخواه
-  const handleTimeRangeSelect = (label) => {
-    if (label !== "بازه دلخواه") {
-      setSelectedTimeRange(label);
+  const handleTimeRangeSelect = (key) => {
+    if (key !== "custom") {
+      setSelectedTimeRange(t(`ranges.${key}`));
       setIsCustomOpen(false);
       setShowFromPicker(false);
       setShowToPicker(false);
       setIsTimeDropdownOpen(false);
-
-      const range = getPredefinedRange(label);
-      if (range) {
-        applyRangeToFilter(range.start, range.end);
-      }
+      const range = getPredefinedRange(key);
+      if (range) applyRangeToFilter(range.start, range.end);
       return;
     }
-
-    // بازه دلخواه
+    // custom
     setIsCustomOpen(true);
     setIsTimeDropdownOpen(true);
     setShowFromPicker(true);
@@ -256,146 +254,96 @@ const WordCloudComponent = () => {
       <div className="flex justify-between items-center border-b border-dashed border-[#e6e6e6] p-[10px]">
         <div className="flex items-center">
           <CloudIcon fill="#c1c1c1" />
-          <span className="font-IRANYekanExtra text-[15px] text-secondColor mr-2">
-            ابر کلمات
-          </span>
+          <span className={`font-IRANYekanExtra text-[15px] text-secondColor ${isFA ? "mr-2" : "ml-2"}`}>
+  {t("title7")}
+</span>
         </div>
 
         <div className={`flex items-center b1115:justify-start b1115:ml-8 ${isTextVisible ? "justify-between" : "justify-center"}  `}>
           <div className="flex items-center b1115:ml-4 ml-2">
             <TimeIcon fill={isTextVisible ? "#c1c1c1" : "#FFC727"} />
             {isTextVisible && (
-              <span className="font-IRANYekanBold text-base text-black mr-2">
-                انتخاب بازه زمانی
-              </span>
-            )}
+  <span className={`font-IRANYekanBold text-base text-black ${isFA ? "mr-2" : "ml-2"}`}>
+    {t("pick.label")}
+  </span>
+)}
           </div>
 
           {isTextVisible && (
-            <div className="relative">
-              {/* دکمه انتخاب بازه */}
-              <div
-                className="border border-midGray rounded-[5px] min-w-[145px] w-auto h-[35px] font-IRANYekanMedium text-midGray px-[10px] flex items-center justify-between cursor-pointer bg-white"
-                onClick={toggleTimeDropdown}
-              >
-                <span className="text-midGray ">{selectedTimeRange}</span>
-                <FaCaretDown fill="#c1c1c1" />
-              </div>
-
-              {/* لیست بازه‌ها */}
-              {isTimeDropdownOpen && (
-                <div className="absolute left-0 mt-0 w-[220px] bg-white rounded-md shadow-dropbox-shadow z-50">
-                  <ul className="max-h-[240px] overflow-auto">
-                    <li onClick={() => handleTimeRangeSelect("امروز")} className="px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm font-IRANYekanMedium">امروز</li>
-                    <li onClick={() => handleTimeRangeSelect("روز گذشته")} className="px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm font-IRANYekanMedium">روز گذشته</li>
-                    <li onClick={() => handleTimeRangeSelect("7 روز گذشته")} className="px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm font-IRANYekanMedium">7 روز گذشته</li>
-                    <li onClick={() => handleTimeRangeSelect("30 روز گذشته")} className="px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm font-IRANYekanMedium">30 روز گذشته</li>
-                    {/* <li onClick={() => handleTimeRangeSelect("سال گذشته")} className="px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm font-IRANYekanMedium">سال گذشته</li> */}
-
-                    {/* گزینه‌ی بازه دلخواه */}
-                    <li
-                      onClick={() => handleTimeRangeSelect("بازه دلخواه")}
-                      className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm font-IRANYekanMedium ${isCustomOpen ? "bg-gray-50" : ""}`}
-                    >
-                      بازه دلخواه
-                    </li>
-                  </ul>
-
-                  {/* ساب‌منو: باکس سفید سمت راست دراپ‌دان */}
-                  {isCustomOpen && (
-                    <div className="absolute top-0 left-[calc(100%+8px)] w-[360px] bg-white rounded-md shadow-xl z-50 p-4">
-                      {/* فلش کوچیک */}
-                      <div className="absolute top-3 -left-2 w-0 h-0 border-y-[8px] border-y-transparent border-r-[8px] border-r-white drop-shadow" />
-
-                      <div className="font-IRANYekanBold text-gray-500 mb-2">انتخاب بازه دلخواه</div>
-
-                      <div className="flex items-center gap-3">
-                        {/* از تاریخ */}
-                        <div className="flex-1">
-                          <label className="block text-[12px] font-IRANYekanBold text-gray-500 mb-1">از تاریخ</label>
-                          {/* <DatePicker
-                            show={showFromPicker}
-                            position="center"
-                            direction="rtl"
-                            locale="fa"
-                            defaultValue={fromDate || undefined}
-                            inputClass="w-full h-[38px] border border-gray-300 font-IRANYekanMedium rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]"
-                            inputAttributes={{ placeholder: "از تاریخ" }}
-                            onChange={(e) => {
-                              const d = new Date(e.value);
-                              setFromDate(d);
-                              setShowFromPicker(false);
-                              setShowToPicker(true);
-                            }}
-                          /> */}
-                          <DatePicker
-                            show={showFromPicker}
-                            onChange={(dateObject) => {
-                              if (!dateObject) return;
-                              const formatted = dateObject.format("YYYY-MM-DD");
-                              setFromDate(formatted); // ← اینو مستقیم برای API بفرست
-                              setShowFromPicker(false);
-                              setShowToPicker(true);
-                            }}
-
-                            inputAttributes={{ placeholder: "از تاریخ" }}
-                            inputClass="w-full h-[38px] border border-gray-300 font-IRANYekanMedium rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]"
-                          />
-                        </div>
-
-                        {/* تا تاریخ */}
-                        <div className="flex-1">
-                          <label className="block text-[12px] font-IRANYekanBold text-gray-500 mb-1">تا تاریخ</label>
-                          {/* <DatePicker
-                            show={showToPicker}
-                            position="center"
-                            direction="rtl"
-                            locale="fa"
-                            defaultValue={toDate || undefined}
-                            inputClass="w-full h-[38px] border font-IRANYekanMedium border-gray-300 rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]"
-                            inputAttributes={{ placeholder: "تا تاریخ" }}
-                            onChange={(e) => {
-                              const d = new Date(e.value);
-                              setToDate(d);
-                              setShowToPicker(false);
-                            }}
-                          /> */}
-                          <DatePicker
-                            onChange={(dateObject) => {
-                              if (!dateObject) return;
-                              const formatted = dateObject.format("YYYY-MM-DD");
-                              setToDate(formatted);
-                              setShowToPicker(false);
-                            }}
-
-                            inputAttributes={{ placeholder: "تا تاریخ" }}
-                            inputClass="w-full h-[38px] border border-gray-300 font-IRANYekanMedium rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]"
-
-                          />
-                        </div>
-                      </div>
-
-                      <div className="flex justify-end gap-2 mt-4">
-                        <button
-                          onClick={applyCustomRange}
-                          disabled={!fromDate || !toDate}
-                          className="px-3 py-1.5 rounded-md text-sm bg-mainColor font-IRANYekanBold hover:bg-bronzs text-white disabled:opacity-50"
-                        >
-                          اعمال بازه
-                        </button>
-                        <button
-                          onClick={cancelCustomRange}
-                          className="px-3 py-1.5 rounded-md text-sm bg-gray-200 font-IRANYekanBold text-gray-700"
-                        >
-                          انصراف
-                        </button>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
-          )}
+                     <div className="relative">
+                       {/* دکمه انتخاب بازه */}
+                       <div
+                         className="border border-midGray rounded-[5px] min-w-[145px] w-auto h-[35px] font-IRANYekanMedium text-midGray px-[10px] flex items-center justify-between cursor-pointer bg-white"
+                         onClick={toggleTimeDropdown}
+                       >
+                         <span className="text-midGray ">{selectedTimeRange}</span>
+                         <FaCaretDown fill="#c1c1c1" />
+                       </div>
+         
+                       {/* لیست بازه‌ها */}
+                       {isTimeDropdownOpen && (
+                          <div className="absolute left-0 mt-0 w-[220px] bg-white rounded-md shadow-dropbox-shadow z-50">
+                          <ul className="max-h-[240px] overflow-auto">
+              <li onClick={() => handleTimeRangeSelect("today")}     className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"}`}>{t("ranges.today")}</li>
+              <li onClick={() => handleTimeRangeSelect("yesterday")} className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"}`}>{t("ranges.yesterday")}</li>
+              <li onClick={() => handleTimeRangeSelect("last7")}     className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"}`}>{t("ranges.last7")}</li>
+              <li onClick={() => handleTimeRangeSelect("last30")}    className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"}`}>{t("ranges.last30")}</li>
+              <li onClick={() => handleTimeRangeSelect("custom")}    className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"} ${isCustomOpen ? "bg-gray-50" : ""}`}>{t("ranges.custom")}</li>
+            </ul>
+         
+                           {/* ساب‌منو: باکس سفید سمت راست دراپ‌دان */}
+                             {isCustomOpen && (
+                                                                         <div className={`absolute top-0 ${isFA? "left-[calc(100%+8px)]": "right-[calc(100%+8px)]"} w-[360px] bg-white rounded-md shadow-xl z-50 p-4`}>
+                                                                           <div className="absolute top-3 -left-2 w-0 h-0 border-y-[8px] border-y-transparent border-r-[8px] border-r-white drop-shadow" />
+                                                                           <div className="font-IRANYekanBold text-gray-500 mb-2">{t("custom.title")}</div>
+                                                     
+                                                                           <div className="flex items-center gap-3">
+                                                                             <div className="flex-1">
+                                                                               <label className="block text-[12px] font-IRANYekanBold text-gray-500 mb-1">{t("custom.from")}</label>
+                                                                               <DatePicker
+                                                                                 show={showFromPicker}
+                                                                                 onChange={(d) => {
+                                                                                   if (!d) return;
+                                                                                   const f = d.format("YYYY-MM-DD");
+                                                                                   setFromDate(f);
+                                                                                   setShowFromPicker(false);
+                                                                                   setShowToPicker(true);
+                                                                                 }}
+                                                                                 inputAttributes={{ placeholder: t("custom.from") }}
+                                                                                 inputClass={`w-full h-[38px] border border-gray-300 ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"} rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]`}
+                                                                               />
+                                                                             </div>
+                                                     
+                                                                             <div className="flex-1">
+                                                                               <label className="block text-[12px] font-IRANYekanBold text-gray-500 mb-1">{t("custom.to")}</label>
+                                                                               <DatePicker
+                                                                                 show={showToPicker}
+                                                                                 onChange={(d) => {
+                                                                                   if (!d) return;
+                                                                                   const f = d.format("YYYY-MM-DD");
+                                                                                   setToDate(f);
+                                                                                   setShowToPicker(false);
+                                                                                 }}
+                                                                                 inputAttributes={{ placeholder: t("custom.to") }}
+                                                                                 inputClass={`w-full h-[38px] border border-gray-300 ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"} rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]`}
+                                                                               />
+                                                                             </div>
+                                                                           </div>
+                                                     
+                                                                           <div className="flex justify-end gap-2 mt-4">
+                                                                             <button onClick={applyCustomRange} disabled={!fromDate || !toDate} className="px-3 py-1.5 rounded-md text-sm bg-mainColor font-IRANYekanBold hover:bg-bronzs text-white disabled:opacity-50">
+                                                                               {t("custom.apply")}
+                                                                             </button>
+                                                                             <button onClick={cancelCustomRange} className="px-3 py-1.5 rounded-md text-sm bg-gray-200 font-IRANYekanBold text-gray-700">
+                                                                               {t("custom.cancel")}
+                                                                             </button>
+                                                                           </div>
+                                                                         </div>
+                                                                       )}
+                         </div>
+                       )}
+                     </div>
+                   )}
         </div>
       </div>
 

@@ -86,6 +86,8 @@ module.exports = {
       IRANYekanLight :["IRANYekanLight","sans-serif"],
       IRANYekanNormal :["IRANYekanNormal","sans-serif"],
       TimesNewRoman :["TimesNewRoman","sans-serif"],
+      EnglishFont : ["englishFont"],
+      EnglishTitle : ["englishTitle"]
     },
     extend: {
       boxShadow: {

@@ -1,0 +1,54 @@
+{
+    "title": "احساسات",
+    "title2": "منشن",
+"title3": "منابع",
+"title4": "تگ‌ها",
+"title5":"تولیدکنندگان محتوا",
+"title6": "هشتگ‌های ترند شده",
+ "title7": "ابر کلمات",
+    "pick.label": "انتخاب بازه زمانی",
+    "ranges": {
+      "today": "امروز",
+      "yesterday": "روز گذشته",
+      "last7": "7 روز گذشته",
+      "last30": "30 روز گذشته",
+      "custom": "بازه دلخواه"
+    },
+    "custom": {
+      "title": "انتخاب بازه دلخواه",
+      "from": "از تاریخ",
+      "to": "تا تاریخ",
+      "apply": "اعمال بازه",
+      "cancel": "انصراف"
+    },
+    "series": {
+      "positive": "مثبت",
+      "negative": "منفی",
+      "neutral": "خنثی"
+    },
+    "series2": {
+    "mentions": "منشن ها"
+  },"legend": {
+    "telegram": "تلگرام",
+    "instagram": "اینستاگرام",
+    "twitter": "توئیتر",
+    "other": "سایر"
+  },
+  "chart": {
+    "percent": "% {{val}}"
+  },
+  "chart2": {
+    "mentionsUnit": "منشن",
+    "percent": "{{val}} %"
+  }, "table": {
+    "row": "ردیف",
+    "author": "نویسنده",
+    "mentions": "منشن ها",
+    "influence": "ضریب نفوذ"
+  },
+  "cta": { "load_more": "Load more" },
+  "fallback": {
+    "empty": "موردی یافت نشد."
+  }
+  }
+  

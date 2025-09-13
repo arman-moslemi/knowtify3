@@ -8,10 +8,15 @@ import ButtonMain from "../../General/ButtonMain";
 import { Link } from "react-router-dom";
 import { axiosReq } from "../../../commons/axiosReq";
 import MinimalLeftIcon from "../../../assets/icon/login/minimalLeft";
+import MinimalRightIcon from "../../../assets/icon/login/minimalRight";
+import { useTranslation } from "react-i18next";
+
 
 const generateSecurityCode = () => Math.floor(100000 + Math.random() * 900000);
 
 const SignUpForm = () => {
+  const { t, i18n } = useTranslation("signup");
+
   const navigate = useNavigate(); // ⬅️ to redirect user
   const [name, setName] = useState("");
   const [phoneNumber, setPhoneNumber] = useState("");
@@ -40,9 +45,9 @@ const SignUpForm = () => {
     setEmail(value);
 
     if (!value) {
-      setErrors((prevErrors) => ({ ...prevErrors, email: "ایمیل نباید خالی باشد !" }));
+      setErrors((prevErrors) => ({ ...prevErrors, email: t("errors.email_required") }));
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-      setErrors((prevErrors) => ({ ...prevErrors, email: "فرمت ایمیل معتبر نیست !" }));
+      setErrors((prevErrors) => ({ ...prevErrors, email: t("errors.email_invalid") }));
     } else {
       setErrors((prevErrors) => ({ ...prevErrors, email: "" }));
     }
@@ -55,7 +60,7 @@ const SignUpForm = () => {
     if (!value) {
       setErrors((prevErrors) => ({
         ...prevErrors,
-        name: "نام و نام خانوادگی نباید خالی باشد !"
+        name: t("errors.name_required")
       }))
     }
     else {
@@ -72,7 +77,7 @@ const SignUpForm = () => {
     if (!value) {
       setErrors((prevErrors) => ({
         ...prevErrors,
-        companyName: "نام و نام خانوادگی نباید خالی باشد !"
+        companyName:t("errors.company_required")
       }))
     }
     else {
@@ -90,12 +95,12 @@ const SignUpForm = () => {
     if (!value) {
       setErrors((prevErrors) => ({
         ...prevErrors,
-        phoneNumber: "شماره موبایل نباید خالی باشد !"
+        phoneNumber: t("errors.phone_required")
       }));
     } else if (!/^0[0-9]{10}$/.test(value)) {
       setErrors((prevErrors) => ({
         ...prevErrors,
-        phoneNumber: "شماره موبایل باید با 0 شروع شده و 11 رقم باشد !"
+        phoneNumber: t("errors.phone_format")
       }));
     } else {
       setErrors((prevErrors) => ({
@@ -109,9 +114,9 @@ const SignUpForm = () => {
     setPassword(value);
 
     if (!value) {
-      setErrors((prevErrors) => ({ ...prevErrors, password: "رمز عبور نباید خالی باشد !" }));
+      setErrors((prevErrors) => ({ ...prevErrors, password: t("errors.password_required") }));
     } else if (value.length < 6) {
-      setErrors((prevErrors) => ({ ...prevErrors, password: "رمز عبور باید حداقل 6 کاراکتر باشد !" }));
+      setErrors((prevErrors) => ({ ...prevErrors, password: t("errors.password_min") }));
     } else {
       setErrors((prevErrors) => ({ ...prevErrors, password: "" }));
     }
@@ -122,9 +127,9 @@ const SignUpForm = () => {
     setSecurityCode(value);
 
     if (!value) {
-      setErrors((prevErrors) => ({ ...prevErrors, securityCode: "کد امنیتی نباید خالی باشد !" }));
+      setErrors((prevErrors) => ({ ...prevErrors, securityCode: t("errors.captcha_required") }));
     } else if (value !== generatedCode.toString()) {
-      setErrors((prevErrors) => ({ ...prevErrors, securityCode: "کد امنیتی اشتباه است !" }));
+      setErrors((prevErrors) => ({ ...prevErrors, securityCode: t("errors.captcha_invalid")}));
     } else {
       setErrors((prevErrors) => ({ ...prevErrors, securityCode: "" }));
     }
@@ -134,11 +139,11 @@ const SignUpForm = () => {
     setCheckPassword(value);
 
     if (!value) {
-      setErrors((prevErrors) => ({ ...prevErrors, checkPassword: "رمز عبور نباید خالی باشد !" }));
+      setErrors((prevErrors) => ({ ...prevErrors, checkPassword:t( "errors.password_required") }));
     } else if (value.length < 6) {
-      setErrors((prevErrors) => ({ ...prevErrors, checkPassword: "رمز عبور باید حداقل 6 کاراکتر باشد !" }));
+      setErrors((prevErrors) => ({ ...prevErrors, checkPassword: t("errors.confirm_min") }));
     } else if (value !== password) {
-      setErrors((prevErrors) => ({ ...prevErrors, checkPassword: "رمز عبور و تکرار آن یکسان نیستند !" }));
+      setErrors((prevErrors) => ({ ...prevErrors, checkPassword: t("errors.confirm_mismatch") }));
     } else {
       setErrors((prevErrors) => ({ ...prevErrors, checkPassword: "" }));
     }
@@ -154,33 +159,33 @@ const SignUpForm = () => {
       securityCode: "",
     };
     if (!phoneNumber) {
-      newErrors.phoneNumber = "شماره موبایل نباید خالی باشد !";
+      newErrors.phoneNumber = t("errors.phone_required");
     } else if (!/^0[0-9]{10}$/.test(phoneNumber)) {
-      newErrors.phoneNumber = "شماره موبایل باید با 0 شروع شده و 11 رقم باشد !";
+      newErrors.phoneNumber = t("errors.phone_format");
     }
     if (!email) {
-      newErrors.email = "!ایمیل نباید خالی باشد.";
+      newErrors.email = t("errors.email_required");
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      newErrors.email = "ایمیل نا معتبر";
+      newErrors.email = t( "errors.email_invalid");
     }
 
     if (!password) {
-      newErrors.password = "!رمز عبور نباید خالی باشد";
+      newErrors.password = t("errors.password_required");
     } else if (password.length < 6) {
-      newErrors.password = "!رمز عبور باید حداقل ۶ کاراکتر باشد";
+      newErrors.password = t("errors.password_min");
     }
 
     if (!checkPassword) {
-      newErrors.checkPassword = "!تکرار رمز عبور نباید خالی باشد";
+      newErrors.checkPassword = t("errors.confirm_required");
     } else if (checkPassword.length < 6) {
-      newErrors.checkPassword = "!تکرار رمز عبور باید حداقل ۶ کاراکتر باشد";
+      newErrors.checkPassword = t("errors.confirm_min");
     } else if (password !== checkPassword) {
-      newErrors.checkPassword = "!رمز عبور و تکرار آن یکسان نیستند";
+      newErrors.checkPassword = t("errors.confirm_mismatch");
     }
     if (!securityCode) {
-      newErrors.securityCode = "!کد امنیتی نباید خالی باشد.";
+      newErrors.securityCode = t("errors.captcha_required");
     } else if (securityCode !== generatedCode.toString()) {
-      newErrors.securityCode = "!کد امنیتی اشتباه است.";
+      newErrors.securityCode = t("errors.captcha_invalid");
     }
 
     setErrors(newErrors);
@@ -222,29 +227,31 @@ const SignUpForm = () => {
 
 
       catch (err) {
-        console.error("خطا در ارسال ایمیل:", err);
-        alert("مشکلی پیش آمده. لطفا دوباره تلاش کنید.");
+        console.error(t("errors.sendFail"), err);
+        alert(t("errors.generic"));
       } finally {
         setLoading(false);
       }
     }
   };
-
+  const isFA = (i18n.language || "fa").startsWith("fa");
+  const dir = isFA ? "rtl" : "ltr";
   return (
-    <div className="flex justify-between items-center">
+    <div dir={dir} className="flex justify-between items-center">
       <form onSubmit={handleSubmit} className="w-[60%] xl:w-[100%]">
         <div className="w-[100%] flex justify-between items-start">
           <h1 className="font-IRANYekanExtra text-xl text-secondColor mb-3">
-            ثبت نام در سامانه
+          {t("signup_title")}
           </h1>
           <div className="hidden xl:flex items-center mb-3 mt-1">
             <Link
               to="/"
               className="text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor"
             >
-              بازگشت به سایت
-            </Link>
-            <MinimalLeftIcon />
+  {t("back_to_site")}
+  </Link>
+  {isFA ? <MinimalLeftIcon /> : <MinimalRightIcon />}
+
           </div>
         </div>
         <div className="flex flex-wrap justify-between">
@@ -252,11 +259,12 @@ const SignUpForm = () => {
             <InputWithIcon
               label={
                 <>
-                  نام و نام خانوادگی <span className="text-red">*</span>
+                 {t("name")}
+                 <span className="text-red">*</span>
                 </>
               }
               icon={<FaUser />}
-              placeholder="نام و نام خانوادگی"
+              placeholder={t("name")}
               type="text"
               value={name}
               onChange={handleNameChange}
@@ -265,16 +273,18 @@ const SignUpForm = () => {
               iconColor="#ced6e3"
               errorIcon="#dc313d"
               error={errors.name}
+              rtl={isFA}
             /></div>
           <div className="w-[49%] z940:w-[100%]">
             <InputWithIcon
               label={
                 <>
-                  شماره تماس <span className="text-red">*</span>
+                  {t("phone")}
+                  <span className="text-red">*</span>
                 </>
               }
               icon={<FaLock />}
-              placeholder="شماره تماس"
+              placeholder={t("phone")}
               type="number"
               value={phoneNumber}
               onChange={handlePhoneNumberChange}
@@ -283,6 +293,7 @@ const SignUpForm = () => {
               iconColor="#ced6e3"
               errorIcon="#dc313d"
               error={errors.phoneNumber}
+              rtl={isFA}
             /></div>
         </div>
         <div className="flex flex-wrap justify-between">
@@ -290,11 +301,12 @@ const SignUpForm = () => {
             <InputWithIcon
               label={
                 <>
-                  ایمیل <span className="text-red">*</span>
+                  {t('email')}
+                  <span className="text-red">*</span>
                 </>
               }
               icon={<FaUser />}
-              placeholder="ایمیل"
+              placeholder={t('email')}
               type="email"
               value={email}
               onChange={handleEmailChange}
@@ -303,12 +315,13 @@ const SignUpForm = () => {
               iconColor="#ced6e3"
               errorIcon="#dc313d"
               error={errors.email}
+              rtl={isFA}
             /></div>
           <div className="w-[49%] z940:w-[100%]">
             <InputWithIcon
-              label="نام شرکت"
+              label={t("company")}
               icon={<FaLock />}
-              placeholder="نام شرکت"
+              placeholder={t("company")}
               type="text"
               value={companyName}
               onChange={handleCompanyNameChange}
@@ -317,6 +330,7 @@ const SignUpForm = () => {
               iconColor="#ced6e3"
               errorIcon="#dc313d"
               error={errors.companyName}
+              rtl={isFA}
             /></div>
         </div>
         <div className="flex flex-wrap justify-between">
@@ -324,11 +338,12 @@ const SignUpForm = () => {
             <InputWithIcon
               label={
                 <>
-                  رمز عبور <span className="text-red">*</span>
+                 {t('password')}
+                 <span className="text-red">*</span>
                 </>
               }
               icon={<FaUser />}
-              placeholder="رمز عبور"
+              placeholder={t('password')}
               type="password"
               value={password}
               onChange={handlePasswordChange}
@@ -337,16 +352,18 @@ const SignUpForm = () => {
               iconColor="#ced6e3"
               errorIcon="#dc313d"
               error={errors.password}
+              rtl={isFA}
             /></div>
           <div className="w-[49%] z940:w-[100%]">
             <InputWithIcon
               label={
                 <>
-                  تکرار رمز عبور <span className="text-red">*</span>
+                  {t('confirm_password')}
+                  <span className="text-red">*</span>
                 </>
               }
               icon={<FaLock />}
-              placeholder="تکرار رمز عبور"
+              placeholder= {t('confirm_password')}
               type="password"
               value={checkPassword}
               onChange={handleCheckPasswordChange}
@@ -355,14 +372,15 @@ const SignUpForm = () => {
               iconColor="#ced6e3"
               errorIcon="#dc313d"
               error={errors.checkPassword}
+              rtl={isFA}
             /></div>
         </div>
         <div className="flex w-[100%] flex-col justify-center items-center">
           <div className="flex w-[60%] xl:w-[80%] xl:z940:w-[100%] items-center ">
             <InputWithIcon
-              label="کد امنیتی"
+              label= {t('security_code')}
               icon={<FaLock />}
-              placeholder="کد امنیتی"
+              placeholder={t('security_code')}
               type="text"
               value={securityCode}
               onChange={handleSecurityCodeChange}
@@ -372,10 +390,11 @@ const SignUpForm = () => {
               iconColor="#ced6e3"
               errorIcon="#dc313d"
               error={errors.securityCode}
+              rtl={isFA}
             />
 
-            <div className={`text-sm font-extrabold text-gray-500 bg-verifyBg h-[40px] w-[30%] rounded-md flex justify-center items-center ${errors.securityCode ? "mt-[10px]" : "mt-[28px]"
-              } mr-4`}>
+            <div className={`${isFA ? "mr-2" : "ml-4"} text-sm font-extrabold text-gray-500 bg-verifyBg h-[40px] w-[30%] rounded-md flex justify-center items-center ${errors.securityCode ? "mt-[10px]" : "mt-[28px]"
+              } `}>
               {generatedCode}
             </div>
 
@@ -390,23 +409,24 @@ const SignUpForm = () => {
 
           <div className="hidden xl:flex w-[60%] xl:w-[80%] xl:z940:w-[100%] items-center justify-start mb-1 mt-2">
             <p className="text-xs font-IRANYekanMedium ml-2">
-              حساب کاربری دارید ؟
+              {t("have_account_q")}
             </p>
             <div className="flex items-center">
               <Link
                 to="/login"
-                className="text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor"
+                className={`text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor ${isFA ? "ml-2" : "mr-2"}`}
               >
-                وارد شوید
+                {t("login_link")}
 
               </Link>
-              <MinimalLeftIcon />
+              {isFA ? <MinimalLeftIcon /> : <MinimalRightIcon />}
+
             </div>
           </div>
 
           <div className="w-[60%] xl:w-[80%] xl:z940:w-[100%] h-[40px] mt-4">
             <ButtonMain type="submit" disabled={loading}>
-              {loading ? <ImSpinner8 className="animate-spin" size={16} /> : "ثبت نام"}
+              {loading ? <ImSpinner8 className="animate-spin" size={16} /> : t('signup_btn')}
             </ButtonMain>
           </div>
         </div>
@@ -415,17 +435,18 @@ const SignUpForm = () => {
       <div className="w-[40%] xl:hidden">
         <div className="flex items-center justify-end mb-2">
           <p className="text-xs font-IRANYekanMedium ml-2">
-            حساب کاربری دارید ؟
+            {t('have_account_q')}
           </p>
           <div className="flex items-center">
             <Link
               to="/login"
-              className="text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor"
+              className={`text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor ${isFA ? "ml-2" : "mr-2"}`}
             >
-              وارد شوید
+              {t("login_link")}
 
             </Link>
-            <MinimalLeftIcon />
+            {isFA ? <MinimalLeftIcon /> : <MinimalRightIcon />}
+
           </div>
         </div>
 
@@ -434,11 +455,12 @@ const SignUpForm = () => {
           <div className="flex items-center">
             <Link
               to="/"
-              className="text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor"
+              className={`text-xs font-IRANYekanBold ${isFA ? "ml-2" : "mr-2"} pb-1 text-mainColor border-b border-dashed border-mainColor`}
             >
-              بازگشت به سایت
+              {t("back_to_site")}
             </Link>
-            <MinimalLeftIcon />
+            {isFA ? <MinimalLeftIcon /> : <MinimalRightIcon />}
+
           </div>
         </div>
       </div>

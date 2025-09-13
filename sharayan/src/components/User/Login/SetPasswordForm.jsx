@@ -6,10 +6,12 @@ import { InputWithIcon } from "../../General";
 import ButtonMain from "../../General/ButtonMain";
 import { Link } from "react-router-dom";
 import MinimalLeftIcon from "../../../assets/icon/login/minimalLeft";
-
+import MinimalRightIcon from "../../../assets/icon/login/minimalRight";
+import { useTranslation } from "react-i18next";
 const generateSecurityCode = () => Math.floor(100000 + Math.random() * 900000);
 
 const SetPasswordForm = () => {
+  const { t, i18n } = useTranslation("signup");
   const [checkPassword, setCheckPassword] = useState("");
   const [password, setPassword] = useState("");
   const [securityCode, setSecurityCode] = useState("");
@@ -31,9 +33,9 @@ const SetPasswordForm = () => {
     setPassword(value);
 
     if (!value) {
-      setErrors((prevErrors) => ({ ...prevErrors, password: "رمز عبور نباید خالی باشد !" }));
+      setErrors((prevErrors) => ({ ...prevErrors, password: t('errors.password_required')}));
     } else if (value.length < 6) {
-      setErrors((prevErrors) => ({ ...prevErrors, password: "رمز عبور باید حداقل 6 کاراکتر باشد !" }));
+      setErrors((prevErrors) => ({ ...prevErrors, password: t('errors.password_min') }));
     } else {
       setErrors((prevErrors) => ({ ...prevErrors, password: "" }));
     }
@@ -43,11 +45,11 @@ const SetPasswordForm = () => {
     setCheckPassword(value);
   
     if (!value) {
-      setErrors((prevErrors) => ({ ...prevErrors, checkPassword: "رمز عبور نباید خالی باشد !" }));
+      setErrors((prevErrors) => ({ ...prevErrors, checkPassword: t('errors.password_required') }));
     } else if (value.length < 6) {
-      setErrors((prevErrors) => ({ ...prevErrors, checkPassword: "رمز عبور باید حداقل 6 کاراکتر باشد !" }));
+      setErrors((prevErrors) => ({ ...prevErrors, checkPassword: t('errors.confirm_min') }));
     } else if (value !== password) {
-      setErrors((prevErrors) => ({ ...prevErrors, checkPassword: "رمز عبور و تکرار آن یکسان نیستند !" }));
+      setErrors((prevErrors) => ({ ...prevErrors, checkPassword: t('errors.confirm_mismatch') }));
     } else {
       setErrors((prevErrors) => ({ ...prevErrors, checkPassword: "" }));
     }
@@ -58,9 +60,9 @@ const SetPasswordForm = () => {
     setSecurityCode(value);
 
     if (!value) {
-      setErrors((prevErrors) => ({ ...prevErrors, securityCode: "کد امنیتی نباید خالی باشد !" }));
+      setErrors((prevErrors) => ({ ...prevErrors, securityCode: t('errors.captcha_required') }));
     } else if (value !== generatedCode.toString()) {
-      setErrors((prevErrors) => ({ ...prevErrors, securityCode: "کد امنیتی اشتباه است !" }));
+      setErrors((prevErrors) => ({ ...prevErrors, securityCode: t('errors.captcha_invalid')}));
     } else {
       setErrors((prevErrors) => ({ ...prevErrors, securityCode: "" }));
     }
@@ -74,23 +76,23 @@ const SetPasswordForm = () => {
     };
   
     if (!password) {
-      newErrors.password = "!رمز عبور نباید خالی باشد";
+      newErrors.password = t('errors.password_required');
     } else if (password.length < 6) {
-      newErrors.password = "!رمز عبور باید حداقل ۶ کاراکتر باشد";
+      newErrors.password = t('errors.password_min');
     }
   
     if (!checkPassword) {
-      newErrors.checkPassword = "!تکرار رمز عبور نباید خالی باشد";
+      newErrors.checkPassword = t('errors.confirm_required');
     } else if (checkPassword.length < 6) {
-      newErrors.checkPassword = "!تکرار رمز عبور باید حداقل ۶ کاراکتر باشد";
+      newErrors.checkPassword = t('errors.password_min');
     } else if (password !== checkPassword) {
-      newErrors.checkPassword = "!رمز عبور و تکرار آن یکسان نیستند";
+      newErrors.checkPassword = t('errors.confirm_mismatch');
     }
   
     if (!securityCode) {
-      newErrors.securityCode = "!کد امنیتی نباید خالی باشد";
+      newErrors.securityCode = t('errors.captcha_required');
     } else if (securityCode !== generatedCode.toString()) {
-      newErrors.securityCode = "!کد امنیتی اشتباه است";
+      newErrors.securityCode = t('errors.captcha_invalid');
     }
   
     setErrors(newErrors);
@@ -104,34 +106,35 @@ const SetPasswordForm = () => {
     if (validateForm()) {
       setLoading(true);
       setTimeout(() => {
-        console.log("فرم با موفقیت ارسال شد:", { password, checkPassword, securityCode });
+        console.log(t("errors.submitSuccessful"), { password, checkPassword, securityCode });
         setLoading(false);
       }, 2000);
     }
   };
-
+  const isFA = (i18n.language || "fa").startsWith("fa");
+    const dir = isFA ? "rtl" : "ltr";
   return (
-    <div className="flex justify-between items-center">
-      <form onSubmit={handleSubmit} className="w-[40%] ml-[10%] xl:w-[100%] xl:ml-0">
+    <div dir={dir} className="flex justify-between items-center">
+      <form onSubmit={handleSubmit} className={`w-[40%] ${isFA ? "ml-[10%]": "mr-[10%"}  xl:w-[100%] xl:ml-0`}>
         <div className="w-[100%] flex justify-between items-start">
         <h1 className="font-IRANYekanExtra text-xl text-secondColor mb-6">
-          رمز عبور جدید
+         {t('newPassword')}
         </h1>
         <div className="hidden xl:flex items-center mt-1">
             <Link
               to="/"
-              className="text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor"
-            >
-              بازگشت به سایت
+              className={`text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor ${isFA ? "ml-2" : "mr-2"}`}
+              >
+              {t('back_to_site')}
             </Link>
-            <MinimalLeftIcon />
+            {isFA ? <MinimalLeftIcon /> : <MinimalRightIcon />}
           </div>
         </div>
 
         <InputWithIcon
-          label="رمز عبور"
+          label={t('newPassword')}
           icon={<FaLock />}
-          placeholder="رمز عبور خود را وارد کنید"
+          placeholder={t('password')}
           type="password"
           value={password}
           onChange={handlePasswordChange}
@@ -140,12 +143,13 @@ const SetPasswordForm = () => {
           iconColor="#ced6e3"
           errorIcon="#dc313d"
           error={errors.password}
+          rtl={isFA}
         />
 
         <InputWithIcon
-          label="تکرار رمز عبور"
+          label={t('newPasswordAgain')}
           icon={<FaLock />}
-          placeholder="رمز عبور خود را مجددا وارد کنید"
+          placeholder={t('placeholders.password')}
           type="password"
           value={checkPassword}
           onChange={handleCheckPasswordChange}
@@ -154,13 +158,14 @@ const SetPasswordForm = () => {
           iconColor="#ced6e3"
           errorIcon="#dc313d"
           error={errors.checkPassword}
+          rtl={isFA}
         />
 
         <div className="flex items-center w-[100%]">
           <InputWithIcon
-            label="کد امنیتی"
+            label={t('security_code')}
             icon={<FaLock />}
-            placeholder="کد امنیتی"
+            placeholder={t('placeholders.security_code')}
             type="text"
             value={securityCode}
             onChange={handleSecurityCodeChange}
@@ -170,11 +175,12 @@ const SetPasswordForm = () => {
             iconColor="#ced6e3"
             errorIcon="#dc313d"
             error={errors.securityCode}
+            rtl={isFA}
           />
 
           <div className={`text-sm font-extrabold text-gray-500 bg-verifyBg h-[40px] w-[30%] rounded-md flex justify-center items-center ${
                 errors.securityCode ? "mt-[10px]" : "mt-[28px]"
-              } mr-4`}>
+              } ${isFA ? "mr-4" : "ml-4"}`}>
             {generatedCode}
           </div>
 
@@ -189,22 +195,22 @@ const SetPasswordForm = () => {
 
         <div className="hidden xl:flex w-[100%] items-center justify-start mt-5">
           <p className="text-xs font-IRANYekanMedium ml-2">
-            حساب کاربری ندارید ؟
+           {t('havnt_account')}
           </p>
           <div className="flex items-center">
             <Link
               to="/signup"
-              className="text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor"
-            >
-              ثبت نام کنید
+              className={`text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor ${isFA ? "ml-2" : "mr-2"}`}
+              >
+             {t('register')}
             </Link>
-            <MinimalLeftIcon />
+            {isFA ? <MinimalLeftIcon /> : <MinimalRightIcon />}
           </div>
         </div>
 
         <div className="w-[100%] h-[40px] mt-4">
           <ButtonMain type="submit" disabled={loading}>
-            {loading ? <ImSpinner8 className="animate-spin" size={16} /> : "ورود"}
+            {loading ? <ImSpinner8 className="animate-spin" size={16} /> : t('login')}
           </ButtonMain>
         </div>
       </form>
@@ -212,16 +218,16 @@ const SetPasswordForm = () => {
       <div className="w-[50%] xl:hidden">
         <div className="flex items-center justify-end mb-2">
           <p className="text-xs font-IRANYekanMedium ml-2">
-            حساب کاربری ندارید ؟
+            {t('havnt_account')}
           </p>
           <div className="flex items-center">
             <Link
               to="/signup"
-              className="text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor"
-            >
-              ثبت نام کنید
+              className={`text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor ${isFA ? "ml-2" : "mr-2"}`}
+              >
+              {t('register')}
             </Link>
-            <MinimalLeftIcon />
+            {isFA ? <MinimalLeftIcon /> : <MinimalRightIcon />}
           </div>
         </div>
 
@@ -230,11 +236,11 @@ const SetPasswordForm = () => {
           <div className="flex items-center">
             <Link
               to="/"
-              className="text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor"
-            >
-              بازگشت به سایت
+              className={`text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor ${isFA ? "ml-2" : "mr-2"}`}
+              >
+              {t('back_to_site')}
             </Link>
-            <MinimalLeftIcon />
+            {isFA ? <MinimalLeftIcon /> : <MinimalRightIcon />}
           </div>
         </div>
       </div>

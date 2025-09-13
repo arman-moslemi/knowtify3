@@ -1,0 +1,25 @@
+{
+    "page": {
+      "title": "Projects"
+    },
+    "cta": {
+      "new_project": "+ New project"
+    },
+
+      "headers": {
+        "row": "Row",
+        "project": "Project title",
+        "actions": "Actions",
+        "assistant": "AI Assistant"
+      },
+  
+    "modal": {
+      "delete": {
+        "title": "Confirm deletion",
+        "message": "Are you sure you want to delete this row?",
+        "confirm": "Delete",
+        "cancel": "Cancel"
+      }
+    }
+  }
+  

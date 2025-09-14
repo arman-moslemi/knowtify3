@@ -418,8 +418,15 @@ const isFA = (i18n.language || "fa").startsWith("fa");
             <CartesianGrid strokeDasharray="3 3" />
             <XAxis dataKey="name" />
             <YAxis tickMargin={40} />
-            <Tooltip  style={{ fontSize: '14px', fontFamily: isFA ? 'IRANYekanBold' : 'Times New Roman' }} />
-            <Legend />
+            <Tooltip
+        contentStyle={{
+          fontSize: 14,
+          fontFamily: isFA ? "IRANYekanBold" : "Times New Roman",
+        }}
+      />            <Legend  wrapperStyle={{
+        fontSize: 14,
+        fontFamily: isFA ? "IRANYekanBold" : "Times New Roman",
+      }} />
             <Line type="monotone" dataKey="positive"  style={{ fontSize: '14px', fontFamily: isFA ? 'IRANYekanBold' : 'Times New Roman' }} name={t("series.positive")} stroke="#11b36d" activeDot={{ r: 8 }} />
 <Line type="monotone" dataKey="negative" name={t("series.negative")} stroke="#f42332"  style={{ fontSize: '14px', fontFamily: isFA ? 'IRANYekanBold' : 'Times New Roman' }} />
 <Line type="monotone" dataKey="neutral"  name={t("series.neutral")}  stroke="#c1c1c1"   style={{ fontSize: '14px', fontFamily: isFA ? 'IRANYekanBold' : 'Times New Roman' }}/>

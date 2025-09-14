@@ -11,7 +11,8 @@
     "today": "Today",
     "yesterday": "Yesterday",
     "last7": "Last 7 days",
-    "last30": "Last 30 days"
+    "last30": "Last 30 days",
+    "custom": "Custom range"
   },
   "title": "Mentions",
   "sort": {

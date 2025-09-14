@@ -12,7 +12,7 @@ const Emotions = ({ id, stDate, enDate, timeRange}) => {
 const isFA = (i18n.language || "fa").startsWith("fa");
   const [isTextVisible, setIsTextVisible] = useState(true);
   const [isTimeDropdownOpen, setIsTimeDropdownOpen] = useState(false);
-  const [selectedTimeRange, setSelectedTimeRange] = useState(t("ranges.last7"));
+  const [selectedTimeRange, setSelectedTimeRange] = useState(t("ranges.last30"));
   const [isLocationDropDown, setIsLocationDropDown] = useState(false);
   const cookies = new Cookies();
   const [isCustomOpen, setIsCustomOpen] = useState(false);
@@ -217,10 +217,10 @@ const isFA = (i18n.language || "fa").startsWith("fa");
     }
   };
   useEffect(() => {
-    const range = getPredefinedRange("last7");
+    const range = getPredefinedRange("last30");
     if (range) {
       applyRangeToFilter(range.start, range.end);
-      setSelectedTimeRange(t("ranges.last7"));
+      setSelectedTimeRange(t("ranges.last30"));
     }
   }, []);
   // انتخاب بازه آماده/دلخواه
@@ -327,8 +327,7 @@ const isFA = (i18n.language || "fa").startsWith("fa");
                             direction="rtl"
                             locale="fa"
                             defaultValue={fromDate || undefined}
-                            inputClass="w-full h-[38px] border border-gray-300 font-IRANYekanMedium rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]"
-                            inputAttributes={{ placeholder: "از تاریخ" }}
+                          inputClass={`w-full h-[38px] border border-gray-300 ${isFA? "font-IRANYekanMedium" : "font-TimesNewRoman"} rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]`}                            inputAttributes={{ placeholder: "از تاریخ" }}
                             onChange={(e) => {
                               const d = new Date(e.value);
                               setFromDate(d);
@@ -405,7 +404,7 @@ const isFA = (i18n.language || "fa").startsWith("fa");
           )}
         </div>
       </div>
-      <div className="p-[10px] xs:p-0 my-[30px]" style={{ width: "100%", height: "300px" }}>
+      <div className="p-[10px] xs:p-0 my-[30px]" style={{ width: "100%", height: "300px",fontFamily: isFA ? 'IRANYekanBold' : 'Times New Roman' }}>
         <ResponsiveContainer width="100%" height="100%">
           <LineChart
             data={data}
@@ -419,11 +418,11 @@ const isFA = (i18n.language || "fa").startsWith("fa");
             <CartesianGrid strokeDasharray="3 3" />
             <XAxis dataKey="name" />
             <YAxis tickMargin={40} />
-            <Tooltip />
+            <Tooltip  style={{ fontSize: '14px', fontFamily: isFA ? 'IRANYekanBold' : 'Times New Roman' }} />
             <Legend />
-            <Line type="monotone" dataKey="positive" name={t("series.positive")} stroke="#11b36d" activeDot={{ r: 8 }} />
-<Line type="monotone" dataKey="negative" name={t("series.negative")} stroke="#f42332" />
-<Line type="monotone" dataKey="neutral"  name={t("series.neutral")}  stroke="#c1c1c1" />
+            <Line type="monotone" dataKey="positive"  style={{ fontSize: '14px', fontFamily: isFA ? 'IRANYekanBold' : 'Times New Roman' }} name={t("series.positive")} stroke="#11b36d" activeDot={{ r: 8 }} />
+<Line type="monotone" dataKey="negative" name={t("series.negative")} stroke="#f42332"  style={{ fontSize: '14px', fontFamily: isFA ? 'IRANYekanBold' : 'Times New Roman' }} />
+<Line type="monotone" dataKey="neutral"  name={t("series.neutral")}  stroke="#c1c1c1"   style={{ fontSize: '14px', fontFamily: isFA ? 'IRANYekanBold' : 'Times New Roman' }}/>
 
           </LineChart>
         </ResponsiveContainer>

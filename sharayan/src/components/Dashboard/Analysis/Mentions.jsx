@@ -16,7 +16,7 @@ const Mentions = ({ id, stDate, enDate, timeRange }) => {
   };
   const [isTextVisible, setIsTextVisible] = useState(true);
   const [isTimeDropdownOpen, setIsTimeDropdownOpen] = useState(false);
-  const [selectedTimeRange, setSelectedTimeRange] = useState("30 روز گذشته");
+  const [selectedTimeRange, setSelectedTimeRange] = useState(t('ranges.last30'));
   const [isLocationDropDown, setIsLocationDropDown] = useState(false);
   const cookies = new Cookies();
   const [isCustomOpen, setIsCustomOpen] = useState(false);
@@ -201,10 +201,10 @@ const Mentions = ({ id, stDate, enDate, timeRange }) => {
     }
   };
   useEffect(() => {
-    const range = getPredefinedRange("last7");
+    const range = getPredefinedRange("last30");
     if (range) {
       applyRangeToFilter(range.start, range.end);
-      setSelectedTimeRange(t("ranges.last7"));
+      setSelectedTimeRange(t("ranges.last30"));
     }
   }, []);
   
@@ -322,8 +322,7 @@ const Mentions = ({ id, stDate, enDate, timeRange }) => {
                             direction="rtl"
                             locale="fa"
                             defaultValue={fromDate || undefined}
-                            inputClass="w-full h-[38px] border border-gray-300 font-IRANYekanMedium rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]"
-                            inputAttributes={{ placeholder: "از تاریخ" }}
+                          inputClass={`w-full h-[38px] border border-gray-300 ${isFA? "font-IRANYekanMedium" : "font-TimesNewRoman"} rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]`}                            inputAttributes={{ placeholder: "از تاریخ" }}
                             onChange={(e) => {
                               const d = new Date(e.value);
                               setFromDate(d);

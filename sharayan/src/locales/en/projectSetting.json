@@ -59,7 +59,7 @@
       },
       "keywordsInclude": {
         "title": "Must include these words",
-        "help": "Additional keywords — all of these words must appear simultaneously for the data to be collected.",
+        "help": "Supplementary keywords – all of these keywords must appear simultaneously for the desired information to be collected!",
         "addButton": "Add",
         "modal": {
           "add": {
@@ -90,7 +90,7 @@
       },
       "keywordsExclude": {
         "title": "Must not include these words",
-        "help": "Additional negative keywords — none of these words must appear for the data to be collected.",
+        "help": "Supplementary keywords – none of these keywords must be present for the desired information to be collected!",
         "addButton": "Add",
         "modal": {
           "add": {

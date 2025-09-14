@@ -46,7 +46,7 @@ const WordCloudComponent = () => {
   };
   const [isTextVisible, setIsTextVisible] = useState(true);
   const [isTimeDropdownOpen, setIsTimeDropdownOpen] = useState(false);
-  const [selectedTimeRange, setSelectedTimeRange] = useState(t("ranges.last7"));
+  const [selectedTimeRange, setSelectedTimeRange] = useState(t("ranges.last30"));
   const [isLocationDropDown, setIsLocationDropDown] = useState(false);
   const cookies = new Cookies();
   const [isCustomOpen, setIsCustomOpen] = useState(false);
@@ -215,10 +215,10 @@ const WordCloudComponent = () => {
     }
   };
    useEffect(() => {
-      const range = getPredefinedRange("last7");
+      const range = getPredefinedRange("last30");
       if (range) {
         applyRangeToFilter(range.start, range.end);
-        setSelectedTimeRange(t("ranges.last7"));
+        setSelectedTimeRange(t("ranges.last30"));
       }
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
@@ -292,8 +292,8 @@ const WordCloudComponent = () => {
                      <div className="relative">
                        {/* دکمه انتخاب بازه */}
                        <div
-                         className="border border-midGray rounded-[5px] min-w-[145px] w-auto h-[35px] font-IRANYekanMedium text-midGray px-[10px] flex items-center justify-between cursor-pointer bg-white"
-                         onClick={toggleTimeDropdown}
+                className={`border border-midGray rounded-[5px] min-w-[145px] w-auto h-[35px] ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"} text-midGray px-[10px] flex items-center justify-between cursor-pointer bg-white`}
+                onClick={toggleTimeDropdown}
                        >
                          <span className="text-midGray ">{selectedTimeRange}</span>
                          <FaCaretDown fill="#c1c1c1" />

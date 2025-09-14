@@ -26,7 +26,7 @@ const Setup = () => {
     if (!value) {
       setErrors((prevErrors) => ({
         ...prevErrors,
-        name: "نام پروژه نباید خالی باشد!",
+        name: t('errors.name_required'),
       }));
     } else {
       setErrors((prevErrors) => ({
@@ -70,10 +70,10 @@ const Setup = () => {
       keyword: "",
     };
     if (!name) {
-      newErrors.name = "نام پروژه نباید خالی باشد!";
+      newErrors.name =t('errors.name_required');
     }
     if (keywords.length === 0) {
-      newErrors.keyword = "حداقل یک کلمه کلیدی وارد کنید!";
+      newErrors.keyword = t('errors.keywords_required');
     }
     setErrors(newErrors);
     return !Object.values(newErrors).some((error) => error);
@@ -107,14 +107,14 @@ const Setup = () => {
 
       if (response?.status === 200 || response?.status === 201) {
       
-        console.log("پروژه با موفقیت ایجاد شد", response.data);
+        console.log(t('toast.create_success'), response.data);
         const cookies = new Cookies();
 
         cookies.set("projectId", response.data["alert_id"], { path: "/" });
         cookies.set("projectName", name, { path: "/" });
         navigate("../dashboard/mentions", { state: { id: response.data["alert_id"] } });
       } else {
-        alert("خطا در ایجاد پروژه. لطفاً دوباره تلاش کنید.");
+        alert(t('toast.create_error'));
         console.log("API error", response);
       }
     }
@@ -137,7 +137,7 @@ const Setup = () => {
               error={errors.name} // پیام خطا
             />
             <div>
-              <label className="block mb-2 text-sm font-medium text-black font-IRANYekanExtra">
+              <label className="block mb-2 text-sm font-medium text-black font-IRANYekanBold">
               {t('form.name_placeholder')}
               </label>
               <div

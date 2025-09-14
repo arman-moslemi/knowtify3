@@ -171,8 +171,8 @@ const ChatbotMentions = () => {
       );
 
     } catch (e) {
-      console.error("خطا در دریافت پیام ها", e);
-      setMessages([{ text: "خطا در دریافت پیام‌ها.", sender: "assistant" }]); // آرایه بماند
+      console.error(t('messages.error'), e);
+      setMessages([{ text: t('messages.error'), sender: "assistant" }]); // آرایه بماند
       setMentions([]);
     } finally {
       setMessagesLoading(false);

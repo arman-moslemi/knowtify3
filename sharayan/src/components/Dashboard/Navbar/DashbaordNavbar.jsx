@@ -146,14 +146,12 @@ const DashbaordNavbar = ({ onMenuClick }) => {
   }}
 >
         <div className="flex items-center">
-        <button
-            aria-label={t("a11y.open_menu")}
-            className="ml-4 hover:cursor-pointer"
-            onClick={handleMenuClick}
-          >
-            <Menu width="28px" height="20px" fill="#929292" />
-          </button>
-          <div className={`flex items-center ${isFA ? "ml-4": "mr-4 ml-4"}`}>
+          {!location.pathname.includes("/dashboard/projects") && (
+            <div className="ml-4 hover:cursor-pointer" onClick={handleMenuClick}>
+              <Menu width="28px" height="20px" fill="#929292" />
+            </div>
+          )}
+         <div className={`flex items-center ${isFA ? "ml-4": "mr-4 ml-4"}`}>
             <Calendar width="21px" height="20px" fill="#929292" />
             <span className={`text-sm  text-navbarGray ${isFA ? "mr-2 font-IRANYekanMedium" : "ml-2 font-EnglishFont"}`}>
               {currentDate}

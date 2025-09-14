@@ -76,21 +76,42 @@ const TrendingHashtags = () => {
       console.log(response);
 
       if (response?.status === 200 || response?.status === 204) {
-        var prot = []
+        const counts = response?.data?.map(item => item?.count ?? 0) || [];
+        counts.sort((a, b) => a - b);
 
-        response?.data?.map((item, index) => {
-          console.log(88)
+        // Find 10th and 90th percentiles → ~80% of values
+        const lower = counts[Math.floor(counts.length * 0.1)];
+        const upper = counts[Math.floor(counts.length * 0.9)];
 
-          prot.push({
+        // Avoid division by zero
+        const step = (upper - lower) > 0 ? (upper - lower) / 4 : 1;
+
+        const prot = response?.data?.map(item => {
+          const count = item?.count ?? 0;
+
+          let size, font;
+          if (count <= lower + step) {
+            size = "text-xl";
+            font = "font-IRANYekanMedium";
+          } else if (count <= lower + 2 * step) {
+            size = "text-2xl";
+            font = "font-IRANYekanExtra";
+          } else if (count <= lower + 3 * step) {
+            size = "text-3xl";
+            font = "font-IRANYekanExtra";
+          } else {
+            size = "text-4xl";
+            font = "font-IRANYekanExtra";
+          }
+
+          return {
             word: `#${item.hashtag}`,
-            size: item?.count === 1 ? 'text-xl' : item?.count === 2 ? 'text-2xl' : item?.count === 3 ? 'text-3xl' : item?.count > 3 ? 'text-4xl' : 'text-xl',
-            font: item?.count === 1 ? 'font-IRANYekanMedium' : item?.count === 2 ? 'font-IRANYekanExtra' : item?.count === 3 ? 'font-IRANYekanExtra' : item?.count > 3 ? 'font-IRANYekanExtra' : 'font-IRANYekanMedium',
+            size,
+            font,
+          };
+        });
 
-          })
-        })
         setData(prot);
-        // const data = response?.data || [];
-        // setData(data);
       }
 
     } catch (error) {
@@ -99,10 +120,10 @@ const TrendingHashtags = () => {
   };
   useEffect(() => {
     // set default range = 7 days ago until today
-    const range = getPredefinedRange("7 روز گذشته");
+    const range = getPredefinedRange("30 روز گذشته");
     if (range) {
       applyRangeToFilter(range.start, range.end);
-      setSelectedTimeRange("7 روز گذشته");
+      setSelectedTimeRange("30 روز گذشته");
     }
   }, []); // run only once when component mounts
   useEffect(() => {

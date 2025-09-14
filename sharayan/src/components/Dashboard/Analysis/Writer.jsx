@@ -15,7 +15,7 @@ import { axiosReq } from "../../../commons/axiosReq";
 import DatePicker from "react-multi-date-picker"
 import Cookies from "universal-cookie";
 import { useTranslation } from "react-i18next";
-const Writer = ({ id }) => {
+const Writer = ({ id,stDate, enDate, timeRange }) => {
 
     const { t, i18n } = useTranslation("analytics");
     const isFA = (i18n.language || "fa").startsWith("fa");
@@ -37,8 +37,8 @@ const Writer = ({ id }) => {
     const projectId = id ? id : cookies.get("projectId");
 
     const [filters, setFilters] = useState({
-        started_at: "",
-        finished_at: "",
+        started_at: stDate ? stDate : "",
+        finished_at: enDate ? enDate : "",
         sources: [],
         sentiment: [],
         tags: [],
@@ -47,7 +47,7 @@ const Writer = ({ id }) => {
         sort: ""
     });
 
-    const getData = async () => {
+    const getData = async (start, end) => {
         console.log(55);
 
         console.log(filters.started_at);
@@ -55,8 +55,8 @@ const Writer = ({ id }) => {
         try {
             const response = await axiosReq(`analysis/authors-list/${projectId}`, "post",
                 {
-                    start_date: filters.started_at + " " + "00:00:00.000",
-                    finish_date: filters.finished_at + " " + "23:59:59.000",
+                    start_date: start ? start : filters.started_at + " " + "00:00:00.000",
+                    finish_date: end ? end : filters.finished_at + " " + "23:59:59.000",
                 }
             );
             console.log("Response from API3:");
@@ -97,6 +97,14 @@ const Writer = ({ id }) => {
     useEffect(() => {
         getData();
     }, [filters]);
+
+    useEffect(() => {
+        getData(stDate, enDate);
+        if (timeRange) {
+            setSelectedTimeRange(timeRange);
+        }
+    }, [stDate, enDate]);
+
 
     const [tableData,
         setTableData] = useState([

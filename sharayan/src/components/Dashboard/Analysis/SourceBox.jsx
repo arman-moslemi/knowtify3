@@ -16,52 +16,54 @@ import { useTranslation } from "react-i18next";
 
 
 
-const SourceBox = ({ id }) => {
+
+
+const SourceBox = ({ id, stDate, enDate, timeRange }) => {
   const { t, i18n } = useTranslation("analytics");
-const isFA = (i18n.language || "fa").startsWith("fa");
-const renderActiveShape = (props) => {
+  const isFA = (i18n.language || "fa").startsWith("fa");
+  const renderActiveShape = (props) => {
+    
   
-
-  const RADIAN = Math.PI / 180;
-  const { cx, cy, midAngle, innerRadius, outerRadius, startAngle, endAngle, fill, payload, percent } = props;
-  const sin = Math.sin(-RADIAN * midAngle);
-  const cos = Math.cos(-RADIAN * midAngle);
-  const sx = cx + (outerRadius + 10) * cos;
-  const sy = cy + (outerRadius + 10) * sin;
-  const mx = cx + (outerRadius + 30) * cos;
-  const my = cy + (outerRadius + 30) * sin;
-  const ex = mx + (cos >= 0 ? 1 : -1) * 22;
-  const ey = my;
-  const textAnchor = cos >= 0 ? 'start' : 'end';
-
-  const label = payload.displayName || payload.name; // name را قبلاً لوکال کرده‌ایم
-  const percentText = t("chart.percent", { val: (percent * 100).toFixed(2) });
-
-  return (
-    <g>
-      <text x={cx} y={cy} dy={8} textAnchor="middle" fill={fill} style={{ fontSize: '14px', fontWeight: 'bold' }}>
-        {label}
-      </text>
-      <Sector cx={cx} cy={cy} innerRadius={innerRadius} outerRadius={outerRadius} startAngle={startAngle} endAngle={endAngle} fill={fill}/>
-      <Sector cx={cx} cy={cy} startAngle={startAngle} endAngle={endAngle} innerRadius={outerRadius + 6} outerRadius={outerRadius + 10} fill={fill}/>
-      <path d={`M${sx},${sy}L${mx},${my}L${ex},${ey}`} stroke={fill} fill="none" />
-      <circle cx={ex} cy={ey} r={2} fill={fill} stroke="none" />
-      <rect
-        x={ex - (cos >= 0 ? 0 : 60)}
-        y={ey - (cos >= 0 ? 20 : -5)}
-        width={90 - (cos >= 0 ? 10 : 0)}
-        height="50"
-        fill="#f9f9f9"
-        stroke="#ccc"
-        rx="5"
-        ry="5"
-      />
-      <text x={ex + (cos >= 0 ? 1 : -0.5) * 52} y={ey - (cos >= 0 ? 0 : -25)} textAnchor={textAnchor} fill="#000" style={{ fontSize: '14px', fontFamily: isFA ? 'IRANYekanBold' : 'Times New Roman' }}>
-        {percentText}
-      </text>
-    </g>
-  );
-};
+    const RADIAN = Math.PI / 180;
+    const { cx, cy, midAngle, innerRadius, outerRadius, startAngle, endAngle, fill, payload, percent } = props;
+    const sin = Math.sin(-RADIAN * midAngle);
+    const cos = Math.cos(-RADIAN * midAngle);
+    const sx = cx + (outerRadius + 10) * cos;
+    const sy = cy + (outerRadius + 10) * sin;
+    const mx = cx + (outerRadius + 30) * cos;
+    const my = cy + (outerRadius + 30) * sin;
+    const ex = mx + (cos >= 0 ? 1 : -1) * 22;
+    const ey = my;
+    const textAnchor = cos >= 0 ? 'start' : 'end';
+  
+    const label = payload.displayName || payload.name; // name را قبلاً لوکال کرده‌ایم
+    const percentText = t("chart.percent", { val: (percent * 100).toFixed(2) });
+  
+    return (
+      <g>
+        <text x={cx} y={cy} dy={8} textAnchor="middle" fill={fill} style={{ fontSize: '14px', fontWeight: 'bold' }}>
+          {label}
+        </text>
+        <Sector cx={cx} cy={cy} innerRadius={innerRadius} outerRadius={outerRadius} startAngle={startAngle} endAngle={endAngle} fill={fill}/>
+        <Sector cx={cx} cy={cy} startAngle={startAngle} endAngle={endAngle} innerRadius={outerRadius + 6} outerRadius={outerRadius + 10} fill={fill}/>
+        <path d={`M${sx},${sy}L${mx},${my}L${ex},${ey}`} stroke={fill} fill="none" />
+        <circle cx={ex} cy={ey} r={2} fill={fill} stroke="none" />
+        <rect
+          x={ex - (cos >= 0 ? 0 : 60)}
+          y={ey - (cos >= 0 ? 20 : -5)}
+          width={90 - (cos >= 0 ? 10 : 0)}
+          height="50"
+          fill="#f9f9f9"
+          stroke="#ccc"
+          rx="5"
+          ry="5"
+        />
+        <text x={ex + (cos >= 0 ? 1 : -0.5) * 52} y={ey - (cos >= 0 ? 0 : -25)} textAnchor={textAnchor} fill="#000" style={{ fontSize: '14px', fontFamily: isFA ? 'IRANYekanBold' : 'Times New Roman' }}>
+          {percentText}
+        </text>
+      </g>
+    );
+  };
   const [activeIndex, setActiveIndex] = useState(2);
 
   const onPieEnter = (_, index) => {
@@ -94,8 +96,8 @@ const renderActiveShape = (props) => {
   const projectId = id ? id : cookies.get("projectId");
 
   const [filters, setFilters] = useState({
-    started_at: "",
-    finished_at: "",
+    started_at: stDate ? stDate : "",
+    finished_at: enDate ? enDate : "",
     sources: [],
     sentiment: [],
     tags: [],
@@ -103,7 +105,7 @@ const renderActiveShape = (props) => {
     author_score_max: 0,
     sort: ""
   });
-  const getData = async () => {
+  const getData = async (start, end) => {
     console.log(55);
 
     console.log(filters.started_at);
@@ -111,8 +113,8 @@ const renderActiveShape = (props) => {
     try {
       const response = await axiosReq(`analysis/sources-count/${projectId}`, "post",
         {
-          start_date: filters.started_at + " " + "00:00:00.000",
-          finish_date: filters.finished_at + " " + "23:59:59.000",
+          start_date: start ? start : filters.started_at + " " + "00:00:00.000",
+          finish_date: end ? end : filters.finished_at + " " + "23:59:59.000",
         }
       );
       console.log("Response from API7:");
@@ -141,15 +143,23 @@ const renderActiveShape = (props) => {
   };
   useEffect(() => {
     // set default range = 7 days ago until today
-    const range = getPredefinedRange("7 روز گذشته");
+    const range = getPredefinedRange("30 روز گذشته");
     if (range) {
       applyRangeToFilter(range.start, range.end);
-      setSelectedTimeRange("7 روز گذشته");
+      setSelectedTimeRange("30 روز گذشته");
     }
   }, []); // run only once when component mounts
   useEffect(() => {
     getData();
   }, [filters]);
+
+  useEffect(() => {
+    getData(stDate, enDate);
+    if (timeRange) {
+      setSelectedTimeRange(timeRange);
+    }
+  }, [stDate, enDate]);
+
 
 
 

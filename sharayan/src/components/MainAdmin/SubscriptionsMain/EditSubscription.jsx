@@ -15,28 +15,28 @@ const EditSubscription = (props) => {
   const [showEnterModal, setShowEnterModal] = useState(false);
   const [type, setType] = useState("");
   const [data, setData] = useState({
-    "topics-number": "",
-    "key-words-number": "",
-    "mentions-number": "",
-    "reports-number": "",
-    "mentions-update-time": "",
-    "chat-bot-answers": "",
-    "chart-analysis": false,
-    "ai-driven-features": false,
-    "platform-filtering": false,
-    "date-filtering": false,
-    "sentiment-filtering": false,
-    "sentiment-analysis": false,
-    "hashtag-cloud": false,
-    "words-cloud": false,
-    "competitors-comparison": false,
-    "similar-mentions": false,
-    "intelligent-polling": false,
-    "author-analysis": false,
-    "report-customization": false,
-    "monthly-cost": "",
-    "three-months-discount": "",
-    "yearly-discount": "",
+    "topics_number": "",
+    "key_words_number": "",
+    "mentions_number": "",
+    "reports_number": "",
+    "mentions_update_time": "",
+    "chat_bot_answers": "",
+    "chart_analysis": false,
+    "ai_driven_features": false,
+    "platform_filtering": false,
+    "date_filtering": false,
+    "sentiment_filtering": false,
+    "sentiment_analysis": false,
+    "hashtag_cloud": false,
+    "words_cloud": false,
+    "competitors_comparison": false,
+    "similar_mentions": false,
+    "intelligent_polling": false,
+    "author_analysis": false,
+    "report_customization": false,
+    "monthly_cost": "",
+    "three_months_discount": "",
+    "yearly_discount": "",
   });
 
   const chekType = () => {
@@ -57,7 +57,8 @@ const EditSubscription = (props) => {
   const getData = async (type) => {
     try {
       const response = await axiosReq(`account/type/${type}`, "get");
-      console.log(response.data)
+      console.log('888');
+      console.log(response.data);
       if (response?.status === 200 || response?.status === 204) {
         const normalized = normalizeBooleans(response?.data || {});
         setData((prev) => ({ ...prev, ...normalized }));
@@ -141,23 +142,21 @@ const EditSubscription = (props) => {
 
             {/* Right content */}
             <div
-              className={`w-[190px] c550:w-[150px] ${
-                props?.title === "ویژه" ? "h-[374px]" : "h-[1135px]"
-              } rounded-[10px] bg-white shadow-row flex flex-col items-center`}
+              className={`w-[190px] c550:w-[150px] ${props?.title === "ویژه" ? "h-[374px]" : "h-[1135px]"
+                } rounded-[10px] bg-white shadow-row flex flex-col items-center`}
             >
               {/* Title */}
               <div
-                className={`w-[154px] relative h-[89px] rounded-[10px] flex justify-center items-center -mt-[18px] ${
-                  props?.title === "برنزی"
-                    ? "bg-gradient-to-l from-bronze to-bronzs"
-                    : props?.title === "نقره ای"
+                className={`w-[154px] relative h-[89px] rounded-[10px] flex justify-center items-center -mt-[18px] ${props?.title === "برنزی"
+                  ? "bg-gradient-to-l from-bronze to-bronzs"
+                  : props?.title === "نقره ای"
                     ? "bg-gradient-to-l from-silvere to-silvers"
                     : props?.title === "طلایی"
-                    ? "bg-gradient-to-l from-golde to-golds"
-                    : props?.title === "الماسی"
-                    ? "bg-gradient-to-l from-diamonde to-diamonds"
-                    : "bg-gradient-to-l from-speciale to-specials"
-                }`}
+                      ? "bg-gradient-to-l from-golde to-golds"
+                      : props?.title === "الماسی"
+                        ? "bg-gradient-to-l from-diamonde to-diamonds"
+                        : "bg-gradient-to-l from-speciale to-specials"
+                  }`}
               >
                 <p className="text-[30px] font-IRANYekanExtra text-white">
                   {props?.title}
@@ -173,25 +172,25 @@ const EditSubscription = (props) => {
 
                 {/* Topics number */}
                 <div className="h-[70px] w-full mt-[20px] flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                  
-                    <InputWithIcon
-                      value={data["topics-number"]}
-                      placeholder={"تایپ کنید"}
-                      width="110px"
-                      h="27"
-                      onChange={(e) =>
-                        handleInputChange("topics-number", e.target.value)
-                      }
-                    />
-                  
+
+                  <InputWithIcon
+                    value={data["topics_number"]}
+                    placeholder={"تایپ کنید"}
+                    width="110px"
+                    h="27"
+                    onChange={(e) =>
+                      handleInputChange("topics_number", e.target.value)
+                    }
+                  />
+
                 </div>
-                
+
 
                 {/* Numbers */}
                 {[
-                  "key-words-number",
-                  "mentions-number",
-                  "reports-number",
+                  "key_words_number",
+                  "mentions_number",
+                  "reports_number",
                 ].map((key) => (
                   <div
                     key={key}
@@ -210,52 +209,52 @@ const EditSubscription = (props) => {
                 ))}
 
                 <div className="h-[54px] w-full  flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                    <p className="font-IRANYekanMedium text-[14px] ml-1">هر</p>
-                    <InputWithIcon
-                      value={data["mentions-update-time"]}
-                      placeholder={"تایپ کنید"}
-                      width="60px"
-                      h="27"
-                      onChange={(e) =>
-                        handleInputChange("topics-number", e.target.value)
-                      }
-                    />
-                    <p className="font-IRANYekanMedium text-[14px] mr-1">ساعت</p>
-                  
+                  <p className="font-IRANYekanMedium text-[14px] ml-1">هر</p>
+                  <InputWithIcon
+                    value={data["mentions_update_time"]}
+                    placeholder={"تایپ کنید"}
+                    width="60px"
+                    h="27"
+                    onChange={(e) =>
+                      handleInputChange("mentions_update_time", e.target.value)
+                    }
+                  />
+                  <p className="font-IRANYekanMedium text-[14px] mr-1">ساعت</p>
+
                 </div>
 
                 <div className="h-[54px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                  
-                    <InputWithIcon
-                      value={data["chat-bot-answers"]}
-                      placeholder={"تایپ کنید"}
-                      width="110px"
-                      h="27"
-                      onChange={(e) =>
-                        handleInputChange("topics-number", e.target.value)
-                      }
-                    />
-                  
+
+                  <InputWithIcon
+                    value={data["chat_bot_answers"]}
+                    placeholder={"تایپ کنید"}
+                    width="110px"
+                    h="27"
+                    onChange={(e) =>
+                      handleInputChange("chat_bot_answers", e.target.value)
+                    }
+                  />
+
                 </div>
 
                 {/* Radios */}
 
                 {
                   [
-                    { name: "chart-analysis", key: "competitors-comparison" },
-                    { name: "ai-driven-features", key: "competitors-comparison" },
-                    { name: "platform-filtering", key: "hashtag-cloud" },
-                    { name: "date-filtering", key: "words-cloud" },
-                    { name: "sentiment-filtering", key: "sentiment-analysis" },
-                    { name: "sentiment-analysis", key: "similar-mentions" },
-                    { name: "hashtag-cloud", key: "author-analysis" },
-                    { name: "words-cloud", key: "report-customization" },
-                    { name: "competitors-comparison", key: "intelligent-polling" },
-                    { name: "similar-mentions", key: "ai-driven-answers" },
-                    { name: "intelligent-polling", key: "platform-filtering" },
-                    { name: "author-analysis", key: "date-filtering" },
-                    { name: "report-customization", key: "sentiment-filtering" },
-                  ].map((radio,index) => (
+                    { name: "a", key: "chart_analysis" },
+                    { name: "b", key: "ai_driven_features" },
+                    { name: "c", key: "platform_filtering" },
+                    { name: "d", key: "date_filtering" },
+                    { name: "e", key: "sentiment_filtering" },
+                    { name: "f", key: "sentiment_analysis" },
+                    { name: "g", key: "hashtag_cloud" },
+                    { name: "h", key: "words_cloud" },
+                    { name: "i", key: "competitors_comparison" },
+                    { name: "j", key: "similar_mentions" },
+                    { name: "k", key: "intelligent_polling" },
+                    { name: "l", key: "author_analysis" },
+                    { name: "m", key: "report_customization" },
+                  ].map((radio, index) => (
                     <div
                       // key={radio.key}
                       className="h-[54px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray"
@@ -266,8 +265,8 @@ const EditSubscription = (props) => {
                             className="w-[15px] h-[15px] ml-[5px]"
                             type="radio"
                             //  name={index+"T"}
-                             value={true}
-                            checked={ data[radio.key] == true}
+                            value={true}
+                            checked={data[radio.key] == true}
                             onChange={() =>
                               handleRadioChange(radio.key, true)
                               // alert(data[radio.key] )
@@ -303,9 +302,9 @@ const EditSubscription = (props) => {
           {props?.title !== "ویژه" && (
             <div className="mr-[70px] b1115:mr-0 b1115:mt-[40px] mt-[95px]">
               {[
-                { label: "هزینه خرید اشتراک یک ماهه", key: "monthly-cost" },
-                { label: "درصد تخفیف اشتراک سه ماهه", key: "three-months-discount" },
-                { label: "درصد تخفیف اشتراک سالانه", key: "yearly-discount" },
+                { label: "هزینه خرید اشتراک یک ماهه", key: "monthly_cost" },
+                { label: "درصد تخفیف اشتراک سه ماهه", key: "three_months_discount" },
+                { label: "درصد تخفیف اشتراک سالانه", key: "yearly_discount" },
               ].map((item) => (
                 <div key={item.key} className="flex items-center mb-[32px]">
                   <p className="font-IRANYekanExtra text-[17px] w-[226px] ml-2">

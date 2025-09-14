@@ -6,7 +6,7 @@ import { Link } from "react-router-dom";
 import Cookies from 'universal-cookie';
 import Chatbot from "../../../assets/img/robot.gif"
 import { useTranslation } from "react-i18next";
-const AllMentions = ({ data, recheck, setRecheck, setFilters, filters }) => {
+const AllMentions = ({ data, recheck, setRecheck, setFilters, filters,currentPage, setCurrentPage }) => {
   const { t, i18n } = useTranslation("mention");
   const isFA = (i18n.language || "fa").startsWith("fa");
 const dir = isFA ? "rtl" : "ltr";
@@ -181,7 +181,6 @@ const dir = isFA ? "rtl" : "ltr";
     },
 
   ]);
-  const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 10; // تعداد آیتم‌ها در هر صفحه
   const pagesPerGroup = 10; // تعداد صفحات برای نمایش در هر گروه (گام)
 
@@ -355,7 +354,7 @@ const dir = isFA ? "rtl" : "ltr";
         />
       )) : null}
       <div className="shadow-medium-shadow py-2 px-3 rounded-md flex justify-between items-center">
-        <div className="flex item-center">
+        {/* <div className="flex item-center">
           <span className="text-secondColor mr-1 font-IRANYekanBold text-sm md:text-xs">
           {t("pagination.perPageLabel")}
           </span>
@@ -366,8 +365,8 @@ const dir = isFA ? "rtl" : "ltr";
             <span className={`text-midGray text-[10px] ${isFA ? "font-IRANYekanMedium" : "font-EnglishFont"}`}>10</span>
             <FaCaretDown fill="#c1c1c1" fontSize={10} />
           </div>
-        </div>
-        <div className="flex justify-center flex-row-reverse">
+        </div> */}
+        <div className="flex w-full justify-center flex-row-reverse">
           <button
             onClick={handlePreviousPage}
             disabled={currentPage === 1}
@@ -393,7 +392,7 @@ const dir = isFA ? "rtl" : "ltr";
                         {isFA?<FaArrowRight fill={"#c1c1c1"} fontSize={12} /> :  <FaArrowLeft fill={"#c1c1c1"} fontSize={12} />}
                         </button>
         </div>
-        <div className="flex items-center mr-4">
+        {/* <div className="flex items-center mr-4">
           <input
             checked={areAllSelected}
             onChange={handleSelectAll}
@@ -407,7 +406,7 @@ const dir = isFA ? "rtl" : "ltr";
             {t("pagination.selectAll")}
             </span>
           </label>
-        </div>
+        </div> */}
 
       </div>
     </>

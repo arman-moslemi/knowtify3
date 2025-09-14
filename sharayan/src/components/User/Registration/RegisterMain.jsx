@@ -124,7 +124,7 @@ const RegisterMain = () => {
                     console.log('okkkkk');
                     setDays(null);
                     setShowBronzeModal(false);
-                    navigate("/dashboard/projects");
+                    navigate("/setUpProject");
 
                 }
 
@@ -154,7 +154,7 @@ const RegisterMain = () => {
                     console.log('okkkkk');
                     setDays(null);
                     setShowSilverModal(false);
-                    navigate("/dashboard/projects");
+                    navigate("/setUpProject");
 
                 }
 
@@ -184,7 +184,7 @@ const RegisterMain = () => {
                     console.log('okkkkk');
                     setDays(null);
                     setShowGoldModal(false);
-                    navigate("/dashboard/projects");
+                    navigate("/setUpProject");
 
                 }
 

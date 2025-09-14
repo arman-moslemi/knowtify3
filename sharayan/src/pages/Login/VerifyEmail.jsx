@@ -3,6 +3,7 @@ import { useLocation, useNavigate, Link } from "react-router-dom";
 import { FaLock, FaRedo } from "react-icons/fa";
 import LoginImg from "../../assets/icon/login/loginImg";
 // import { InputWithIcon } from "../General";
+import Cookies from 'universal-cookie';
 import { InputWithIcon } from "../../components";
 // import ButtonMain from "../General/ButtonMain";
 import ButtonMain from "../../components/General/ButtonMain";
@@ -119,7 +120,22 @@ const VerifyEmail = () => {
 
                 if (response?.status === 200 || response?.status === 204) {
 
+                    const cookies = new Cookies();
+
+                    // اگر «مرا به خاطر بسپار» روشن باشد، کوکی‌ها ماندگارتر شوند
+                    // const cookieOpts = rememberMe
+                    //   ? { path: "/", maxAge: 60 * 60 * 24 * 7 } // 7 روز
+                    //   : { path: "/" };
+
+                    const token = response.headers.authorization; // مثلا "Bearer xxxxxx"
+                    console.log('ok1');
+                    console.log(response.headers.authorization);
+                    cookies.set("token", token);
+                    // cookies.set("email", normalizedEmail, cookieOpts);
+
+
                     console.log('okkkkk');
+
                     navigate("/registration");
 
                     // const data = response?.data || [];

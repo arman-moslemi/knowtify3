@@ -122,7 +122,7 @@ const ProjectName = ({ alertData, updateData, setUpdateData }) => {
                                     <li
                                         onClick={() => handleLanguageSelect("انگلیسی")}
                                         className="px-3 py-2 hover:bg-gray-200 cursor-pointer font-IRANYekanMedium text-sm">
-                                      {t('project.settings.languages.options.fa')}
+                                      {t('project.settings.languages.options.en')}
                                     </li>
                                 
                                 </ul>

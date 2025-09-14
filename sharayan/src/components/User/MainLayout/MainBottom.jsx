@@ -3,16 +3,13 @@ import StarBig from "../../../assets/icon/User/StarBig";
 import StarMedium from "../../../assets/icon/User/StarMedium";
 import StarSmall from "../../../assets/icon/User/StarSmall";
 import Thing1 from "../../../assets/icon/User/Thing1";
-import Thing2 from "../../../assets/icon/User/Thing2";
 import Thing3 from "../../../assets/icon/User/Thing3";
 import Thing4 from "../../../assets/icon/User/Thing4";
 import Thing5 from "../../../assets/icon/User/Thing5";
 import Thing6 from "../../../assets/icon/User/Thing6";
-import Thing7 from "../../../assets/icon/User/Thing7";
-import Thing8 from "../../../assets/icon/User/Thing8";
-import Thing9 from "../../../assets/icon/User/Thing9";
 
 const MainBottom = () => {
+   
     return(
         <div className="pb-[17px] pt-[70px] relative bg-ThingPic1-bg bg-no-repeat bg-[right_top_4rem] ">
             

@@ -5,6 +5,7 @@ import { useLocation, Link } from "react-router-dom";
 import Cookies from "universal-cookie";
 import Gif from "../../assets/img/robot.gif";
 import { axiosReq } from "../../commons/axiosReq";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
 const Mentions = () => {
@@ -202,15 +203,17 @@ const Mentions = () => {
     }
   }, []);
 
+  const { t } = useTranslation("mention");
+
   if (loading) {
     return (
       <div className="w-full h-screen flex items-center justify-center bg-white">
         <div className="text-center">
           <p className="text-lg font-IRANYekanExtra text-secondColor mb-4">
-            ⏳ در حال استخراج اطلاعات، لطفا صبور باشید...
+            {t("loading.title")}
           </p>
           <p className="text-sm text-gray-500 font-IRANYekanBold">
-            پس از آماده شدن اطلاعات به شما اطلاع می‌دهیم.
+            {t("loading.subtitle")}
           </p>
         </div>
       </div>
@@ -231,13 +234,12 @@ const Mentions = () => {
             <div className="flex items-center w-[80%] md:w-[100%] md:mx-auto md:justify-center xs:block">
               <img src={Gif} alt="" className="w-[60px] xs:w-[30%] xs:mx-auto" />
               <p className="font-IRANYekanBold text-[14px] text-secondColor">
-                دستیار هوشمند ما اینجاست تا خلاصه پیام‌ها را راحت و سریع به شما
-                نمایش بدهد!
-              </p>
+  {t("banner.text")}
+</p>
             </div>
             <div className="w-[90px] h-[40px] md:mx-auto xs:mt-5">
               <ButtonMain btFunction={() => navigate("/dashboard/chatbotMentions")}>
-                شروع !
+              {t("banner.cta")}
               </ButtonMain>
             </div>
           </div>

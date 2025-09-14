@@ -3,8 +3,10 @@ import { ButtonMain, MainModal } from "../../../components";
 import { useState, useEffect } from "react";
 import { FaPen, FaTrash } from "react-icons/fa";
 import { InputWithIcon } from "../../General";
-
+import { useTranslation } from "react-i18next";
 const ProjectKeyword = ({ updateData, onUpdate, setUpdateData }) => {
+  const { t, i18n } = useTranslation("projectSetting");
+  const isFA = (i18n.language || "fa").startsWith("fa");
   const [tags, setTags] = useState([]);
   const [newTag, setNewTag] = useState("");
 
@@ -104,18 +106,20 @@ const ProjectKeyword = ({ updateData, onUpdate, setUpdateData }) => {
         <div className="flex items-center justify-between p-[20px] border-b border-dashed border-filterGray">
           <div className="flex items-center">
             <Keyword />
-            <span className="font-IRANYekanExtra text-[15px] text-secondColor mr-2">
-              کلمات کلیدی اصلی
+            <span className={`font-IRANYekanExtra text-[15px] text-secondColor ${isFA? "mr-2" : "ml-2"} `}>
+            {t('project.keywordsMain.title')}
             </span>
           </div>
           <div className="w-[85px] h-[40px]">
             <ButtonMain btFunction={openAddModal}>
-              <p className="text-[16px]">+ افزودن</p>
+              <p className="text-[16px]"> +
+              {t('project.keywordsMain.addButton')}
+              </p>
             </ButtonMain>
           </div>
         </div>
         <p className="font-IRANYekanMedium text-sm leading-6 text-black p-[20px] text-justify">
-          کلمات کلیدی اصلی کلمات یا عبارتی است که پروژه شما به‌طور خاص برای آن داده‌ها یا اطلاعات را جمع‌آوری می‌کند. این کلمه یا عبارت معمولاً نمایانگر موضوع اصلی یا محتوای خاصی است که شما می‌خواهید در طول پروژه‌تان به‌طور متمرکز روی آن کار کنید.
+        {t('project.keywordsMain.help')}
         </p>
         <div className="flex flex-wrap p-[20px]">
           {tags.map((tag, index) => (
@@ -145,7 +149,7 @@ const ProjectKeyword = ({ updateData, onUpdate, setUpdateData }) => {
 
       {/* Add Modal */}
       {addModalOpen && (
-        <MainModal w={"22%"} title={"افزودن کلمه کلیدی"} setShowModal={setAddModalOpen}>
+        <MainModal w={"22%"} title={t('project.keywordsMain.modal.add.title')} setShowModal={setAddModalOpen}>
           <div className="text-center">
             <InputWithIcon
               value={newTag}
@@ -154,21 +158,21 @@ const ProjectKeyword = ({ updateData, onUpdate, setUpdateData }) => {
                 if (error) setError(false);
               }}
               marginBlock="10px"
-              placeholder="کلمه کلیدی را اینجا بنویسید"
-              error={error ? "لطفا کلمه کلیدی خود را وارد کنید" : ""}
+              placeholder={t('project.keywordsMain.modal.add.placeholder')}
+              error={error ? t('project.keywordsMain.errors.required') : ""}
             />
             <div className="flex justify-center mt-6 items-center">
               <button
                 onClick={handleAddTag}
                 className="bg-mainColor text-white px-4 py-1 rounded-md font-IRANYekanBold mx-2 h-[30px] shadow-yellowShadow"
               >
-                افزودن
+               {t('project.keywordsMain.modal.add.confirm')}
               </button>
               <button
                 className="bg-gray-300 text-black px-4 py-1 rounded-md font-IRANYekanBold mx-2 h-[30px]"
                 onClick={closeAddModal}
               >
-                بستن
+                 {t('project.keywordsMain.modal.add.cancel')}
               </button>
             </div>
           </div>
@@ -177,26 +181,26 @@ const ProjectKeyword = ({ updateData, onUpdate, setUpdateData }) => {
 
       {/* Edit Modal */}
       {editModalOpen && (
-        <MainModal w={"22%"} title={"ویرایش کلمه کلیدی انتخاب شده"} setShowModal={setEditModalOpen}>
+        <MainModal w={"22%"} title={t('project.keywordsMain.modal.edit.title')} setShowModal={setEditModalOpen}>
           <div className="text-center">
             <InputWithIcon
               value={newTag}
               onChange={(e) => setNewTag(e.target.value)}
               marginBlock="10px"
-              placeholder="کلمه کلیدی را اینجا بنویسید"
+              placeholder={t('project.keywordsMain.modal.edit.placeholder')}
             />
             <div className="flex justify-center mt-6 items-center">
               <button
                 onClick={handleEditTag}
                 className="bg-mainColor text-white px-4 py-1 rounded-md font-IRANYekanBold mx-2 h-[30px] shadow-yellowShadow"
               >
-                ویرایش
+              {t('project.keywordsMain.modal.edit.confirm')}
               </button>
               <button
                 className="bg-gray-300 text-black px-4 py-1 rounded-md font-IRANYekanBold mx-2 h-[30px]"
                 onClick={closeEditModal}
               >
-                بستن
+                {t('project.keywordsMain.modal.edit.cancel')}
               </button>
             </div>
           </div>
@@ -205,21 +209,21 @@ const ProjectKeyword = ({ updateData, onUpdate, setUpdateData }) => {
 
       {/* Delete Confirmation Modal */}
       {deleteModalOpen && (
-        <MainModal w={"22%"} title={""} setShowModal={setDeleteModalOpen}>
+        <MainModal w={"22%"} title={t('project.keywordsMain.modal.delete.question')} setShowModal={setDeleteModalOpen}>
           <div className="text-center">
-            <p className="text-black font-IRANYekanMedium my-4">آیا از حذف این کلمه کلیدی اطمینان دارید؟</p>
+            <p className="text-black font-IRANYekanMedium my-4">{t('project.keywordsMain.modal.delete.title')}  </p>
             <div className="flex justify-center mt-6 items-center">
               <button
                 onClick={handleDeleteTag}
                 className="bg-buttonRed text-white px-4 py-1 rounded-md font-IRANYekanBold mx-2 h-[30px] shadow-redShadow"
               >
-                بله
+                {t('project.keywordsMain.modal.delete.yes')}
               </button>
               <button
                 className="bg-gray-300 text-black px-4 py-1 rounded-md font-IRANYekanBold mx-2 h-[30px]"
                 onClick={closeDeleteModal}
               >
-                خیر
+                {t('project.keywordsMain.modal.delete.no')}
               </button>
             </div>
           </div>
@@ -230,12 +234,12 @@ const ProjectKeyword = ({ updateData, onUpdate, setUpdateData }) => {
       {successAddModal && (
         <MainModal w={"22%"} title={""} setShowModal={setSuccessAddModal}>
           <div className="text-center">
-            <p className="text-black font-IRANYekanMedium my-4">افزودن کلمه کلیدی با موفقیت انجام شد!</p>
+            <p className="text-black font-IRANYekanMedium my-4">{t('project.keywordsMain.modal.add.success')}</p>
             <button
               onClick={() => setSuccessAddModal(false)}
               className="bg-green text-white px-4 py-2 rounded-md font-IRANYekanBold mx-2"
             >
-              ادامه
+            {t('project.keywordsMain.modal.continue')}
             </button>
           </div>
         </MainModal>
@@ -244,12 +248,12 @@ const ProjectKeyword = ({ updateData, onUpdate, setUpdateData }) => {
       {successEditModal && (
         <MainModal w={"22%"} title={""} setShowModal={setSuccessEditModal}>
           <div className="text-center">
-            <p className="text-black font-IRANYekanMedium my-4">ویرایش کلمه کلیدی با موفقیت انجام شد!</p>
+            <p className="text-black font-IRANYekanMedium my-4">{t('project.keywordsMain.modal.edit.success')}</p>
             <button
               onClick={() => setSuccessEditModal(false)}
               className="bg-green text-white px-4 py-2 rounded-md font-IRANYekanBold mx-2"
             >
-              ادامه
+             {t('project.keywordsMain.modal.continue')}
             </button>
           </div>
         </MainModal>

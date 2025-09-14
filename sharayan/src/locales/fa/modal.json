@@ -1,0 +1,16 @@
+{
+    "common": {
+      "close": "بستن"
+    },
+    "actions": {
+      "buy": "خرید اشتراک",
+      "submit_request": "ثبت درخواست",
+      "delete": "حذف",
+      "close": "بستن"
+    },
+    "aria": {
+      "dialog_label": "پنجره محاوره‌ای",
+      "close_button": "بستن مودال"
+    }
+  }
+  

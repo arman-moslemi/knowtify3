@@ -1,0 +1,17 @@
+{
+    "brandAlt": "Knowtify",
+  
+       "label1": "Home", 
+      "label2": "Blog", 
+       "label3": "Contact us", 
+      "label4": "About us", 
+       "label5": "Pricing",
+
+    "services_label": "Services",
+    "cta": {
+      "demo": "Live demo",
+      "signup": "Sign up",
+      "login": "Login"
+    }
+  }
+  

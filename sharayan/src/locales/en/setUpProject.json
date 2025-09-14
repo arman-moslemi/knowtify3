@@ -1,0 +1,25 @@
+{
+    "page": {
+      "title": "Create a New Project",
+      "image_alt": "Earth illustration"
+    },
+    "form": {
+      "name_label": "Project name",
+      "name_placeholder": "Enter the project name",
+      "keywords_label": "Add your keywords",
+      "keywords_placeholder": "Type a keyword",
+      "keywords_hint": "Use a comma (,) after each keyword to add it.",
+      "submit": "Create project",
+      "submitting": "Creating..."
+    },
+    "errors": {
+      "name_required": "Project name must not be empty!",
+      "keywords_required": "Enter at least one keyword!"
+    },
+    "toast": {
+      "create_success": "Project created successfully.",
+      "create_error": "Could not create the project. Please try again."
+    },
+    "return" : "Return to dashboard"
+  }
+  

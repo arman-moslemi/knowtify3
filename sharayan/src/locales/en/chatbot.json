@@ -1,0 +1,44 @@
+{
+    "title": "Mentions Chatbot",
+    "intro": {
+      "assistantGreeting": "Hi! Here you can see a summary of users’ messages and chat with the bot 😊"
+    },
+    "loading": {
+      "page": {
+        "title": "⏳ Loading…",
+        "subtitle": "Please wait."
+      },
+      "messages": "… Loading messages",
+      "mentions": "… Loading mentions"
+    },
+    "summary": {
+      "label": "Summary",
+      "pinTitle": "Summary of people’s opinions so far",
+      "goToMessage": "Jump to message",
+      "none": "No summary has been recorded yet."
+    },
+    "modal": {
+      "mentionsTitle": "View messages",
+      "countLabel": " items",
+      "empty": "There is nothing to show.",
+      "close": "Close"
+    },
+    "buttons": {
+      "viewMentions": "View messages",
+      "close": "Close",
+      "send": "Send"
+    },
+    "nav": {
+      "back": "Go back"
+    },
+    "chat": {
+      "inputPlaceholder": "Type your message…"
+    },
+    "messages": {
+      "empty": "No messages yet!",
+      "serverError": "A server error occurred{{status}}.",
+      "noResponse": "No response received."
+    },
+     "influence": "Influence Score"
+  }
+  

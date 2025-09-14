@@ -1,0 +1,16 @@
+{
+    "common": {
+      "close": "Close"
+    },
+    "actions": {
+      "buy": "Buy subscription",
+      "submit_request": "Submit request",
+      "delete": "Delete",
+      "close": "Close"
+    },
+    "aria": {
+      "dialog_label": "Dialog window",
+      "close_button": "Close modal"
+    }
+  }
+  

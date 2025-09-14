@@ -24,19 +24,22 @@ import Gif from "../../assets/img/robot.gif";
 import { Link } from "react-router-dom";
 import { axiosReq } from "../../commons/axiosReq";
 import Cookies from "universal-cookie";
-
+import { useTranslation } from "react-i18next";
 const Compare = ({
   props,
   isSecondaryProject: isSecondaryProjectProp, // دیگه پیش‌فرض نذار
   projects: projectsProp = [],
   onSelectSecondaryProject,
 }) => {
+  const { t, i18n } = useTranslation("compare");
+  const isFA = (i18n.language || "fa").startsWith("fa"); // ⬅️ برای راست‌چین
+  const dir = isFA ? "rtl" : "ltr";
   const [isSecondaryProjectDev, setIsSecondaryProjectDev] = useState(false);
   const [data, setData] = useState([]);
 
   const [isTextVisible, setIsTextVisible] = useState(true);
   const [isTimeDropdownOpen, setIsTimeDropdownOpen] = useState(false);
-  const [selectedTimeRange, setSelectedTimeRange] = useState("30 روز گذشته");
+  const [selectedTimeRange, setSelectedTimeRange] = useState(t("ranges.last7"));
   const [isLocationDropDown, setIsLocationDropDown] = useState(false);
 
   const [isCustomOpen, setIsCustomOpen] = useState(false);
@@ -185,55 +188,33 @@ const Compare = ({
 
 
   // بازه‌های از پیش تعریف‌شده
-  const getPredefinedRange = (label) => {
+  const getPredefinedRange = (key) => {
     const now = new Date();
-    switch (label) {
-      case "امروز": {
-        return { start: startOfDay(now), end: endOfDay(now) };
-      }
-      case "روز گذشته": {
-        const y = new Date(now);
-        y.setDate(y.getDate() - 1);
-        return { start: startOfDay(y), end: endOfDay(y) };
-      }
-      case "7 روز گذشته": {
-        // شامل امروز: ۷ روز کامل تا پایان امروز
-        const s = new Date(now);
-        s.setDate(s.getDate() - 6);
-        return { start: startOfDay(s), end: endOfDay(now) };
-      }
-      case "30 روز گذشته": {
-        const s = new Date(now);
-        s.setDate(s.getDate() - 29);
-        return { start: startOfDay(s), end: endOfDay(now) };
-      }
-      // case "سال گذشته": {
-      //   const s = new Date(now);
-      //   s.setFullYear(s.getFullYear() - 1);
-      //   return { start: startOfDay(s), end: endOfDay(now) };
-      // }
-      default:
-        return null;
+    switch (key) {
+      case "today":      return { start: startOfDay(now), end: endOfDay(now) };
+      case "yesterday":  { const y = new Date(now); y.setDate(y.getDate()-1); return { start: startOfDay(y), end: endOfDay(y) }; }
+      case "last7":      { const s = new Date(now); s.setDate(s.getDate()-6); return { start: startOfDay(s), end: endOfDay(now) }; }
+      case "last30":     { const s = new Date(now); s.setDate(s.getDate()-29); return { start: startOfDay(s), end: endOfDay(now) }; }
+      default: return null;
     }
   };
+  useEffect(() => {
+    const range = getPredefinedRange("last7");
+    if (range) {
+      applyRangeToFilter(range.start, range.end);
+      setSelectedTimeRange(t("ranges.last7"));
+    }
+  }, []);
 
   // انتخاب بازه آماده/دلخواه
-  const handleTimeRangeSelect = (label) => {
-    if (label !== "بازه دلخواه") {
-      setSelectedTimeRange(label);
-      setIsCustomOpen(false);
-      setShowFromPicker(false);
-      setShowToPicker(false);
-      setIsTimeDropdownOpen(false);
-
-      const range = getPredefinedRange(label);
-      if (range) {
-        applyRangeToFilter(range.start, range.end);
-      }
+  const handleTimeRangeSelect = (key) => {
+    if (key !== "custom") {
+      setSelectedTimeRange(t(`ranges.${key}`));
+      setIsCustomOpen(false); setShowFromPicker(false); setShowToPicker(false); setIsTimeDropdownOpen(false);
+      const range = getPredefinedRange(key);
+      if (range) applyRangeToFilter(range.start, range.end);
       return;
     }
-
-    // بازه دلخواه
     setIsCustomOpen(true);
     setIsTimeDropdownOpen(true);
     setShowFromPicker(true);
@@ -279,8 +260,8 @@ const Compare = ({
       <div className="flex md:flex-col md:items-start justify-between items-center mb-2">
         <div className="flex md:mb-6 items-center">
           <CompareIcon fill="#2E3F59" width="30px" height="30px" />
-          <span className="font-IRANYekanExtra text-[15px] text-secondColor mr-2">
-            مقایسه
+          <span className={`font-IRANYekanExtra text-[15px] text-secondColor ${isFA ? "mr-2" : "ml-2"}`}>
+         {t('title')}
           </span>
           <span className="font-IRANYekanExtra text-mainColor text-[15px] mr-[10px]">
             {/* مسعود پزشکیان */}
@@ -294,8 +275,8 @@ const Compare = ({
           <div className="flex items-center b1115:ml-4 ml-2">
             <TimeIcon fill={isTextVisible ? "#c1c1c1" : "#FFC727"} />
             {isTextVisible && (
-              <span className="font-IRANYekanBold text-base text-black mr-2">
-                انتخاب بازه زمانی
+              <span className={`font-IRANYekanBold text-base text-black ${isFA? "mr-2" : "mx-2"}`}>
+                {t('pick.label')}
               </span>
             )}
           </div>
@@ -304,10 +285,10 @@ const Compare = ({
             <div className="relative">
               {/* دکمه انتخاب بازه */}
               <div
-                className="border border-midGray rounded-[5px] min-w-[145px] w-auto h-[35px] font-IRANYekanMedium text-midGray px-[10px] flex items-center justify-between cursor-pointer bg-white"
+                className={`border border-midGray rounded-[5px] min-w-[145px] w-auto h-[35px] ${isFA? "font-IRANYekanMedium" : "font-TimesNewRoman"} text-midGray px-[10px] flex items-center justify-between cursor-pointer bg-white`}
                 onClick={toggleTimeDropdown}
               >
-                <span className="text-midGray ">{selectedTimeRange}</span>
+                <span className={`${isFA? "font-IRANYekanMedium" : "font-TimesNewRoman"}text-midGray `}>{selectedTimeRange}</span>
                 <FaCaretDown fill="#c1c1c1" />
               </div>
 
@@ -315,18 +296,18 @@ const Compare = ({
               {isTimeDropdownOpen && (
                 <div className="absolute left-0 mt-0 w-[220px] bg-white rounded-md shadow-dropbox-shadow z-50">
                   <ul className="max-h-[240px] overflow-auto">
-                    <li onClick={() => handleTimeRangeSelect("امروز")} className="px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm font-IRANYekanMedium">امروز</li>
-                    <li onClick={() => handleTimeRangeSelect("روز گذشته")} className="px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm font-IRANYekanMedium">روز گذشته</li>
-                    <li onClick={() => handleTimeRangeSelect("7 روز گذشته")} className="px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm font-IRANYekanMedium">7 روز گذشته</li>
-                    <li onClick={() => handleTimeRangeSelect("30 روز گذشته")} className="px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm font-IRANYekanMedium">30 روز گذشته</li>
+                    <li onClick={() => handleTimeRangeSelect("today")} className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"}`}>{t('ranges.today')}</li>
+                    <li onClick={() => handleTimeRangeSelect("yesterday")} className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"}`}>{t('ranges.yesterday')}</li>
+                    <li onClick={() => handleTimeRangeSelect("last7")} className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"}`}>{t('ranges.last7')}</li>
+                    <li onClick={() => handleTimeRangeSelect("last30")} className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"}`}>{t('ranges.last30')}</li>
                     {/* <li onClick={() => handleTimeRangeSelect("سال گذشته")} className="px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm font-IRANYekanMedium">سال گذشته</li> */}
 
                     {/* گزینه‌ی بازه دلخواه */}
                     <li
-                      onClick={() => handleTimeRangeSelect("بازه دلخواه")}
-                      className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm font-IRANYekanMedium ${isCustomOpen ? "bg-gray-50" : ""}`}
+                      onClick={() => handleTimeRangeSelect("custom")}
+                      className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm font-IRANYekanMedium ${isCustomOpen ? "bg-gray-50" : ""} ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"}`}
                     >
-                      بازه دلخواه
+                      {t('ranges.custom')}
                     </li>
                   </ul>
 
@@ -336,12 +317,12 @@ const Compare = ({
                       {/* فلش کوچیک */}
                       <div className="absolute top-3 -left-2 w-0 h-0 border-y-[8px] border-y-transparent border-r-[8px] border-r-white drop-shadow" />
 
-                      <div className="font-IRANYekanBold text-gray-500 mb-2">انتخاب بازه دلخواه</div>
+                      <div className="font-IRANYekanBold text-gray-500 mb-2">{t('custom.title')}</div>
 
                       <div className="flex items-center gap-3">
                         {/* از تاریخ */}
                         <div className="flex-1">
-                          <label className="block text-[12px] font-IRANYekanBold text-gray-500 mb-1">از تاریخ</label>
+                          <label className="block text-[12px] font-IRANYekanBold text-gray-500 mb-1">{t('custom.from')}</label>
                           {/* <DatePicker
                             show={showFromPicker}
                             position="center"
@@ -367,14 +348,14 @@ const Compare = ({
                               setShowToPicker(true);
                             }}
 
-                            inputAttributes={{ placeholder: "از تاریخ" }}
+                            inputAttributes={{ placeholder:t('custom.from') }}
                             inputClass="w-full h-[38px] border border-gray-300 font-IRANYekanMedium rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]"
                           />
                         </div>
 
                         {/* تا تاریخ */}
                         <div className="flex-1">
-                          <label className="block text-[12px] font-IRANYekanBold text-gray-500 mb-1">تا تاریخ</label>
+                          <label className="block text-[12px] font-IRANYekanBold text-gray-500 mb-1">{t('custom.to')}</label>
                           {/* <DatePicker
                             show={showToPicker}
                             position="center"
@@ -397,7 +378,7 @@ const Compare = ({
                               setShowToPicker(false);
                             }}
 
-                            inputAttributes={{ placeholder: "تا تاریخ" }}
+                            inputAttributes={{ placeholder:t('custom.to')}}
                             inputClass="w-full h-[38px] border border-gray-300 font-IRANYekanMedium rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]"
 
                           />
@@ -410,13 +391,13 @@ const Compare = ({
                           disabled={!fromDate || !toDate}
                           className="px-3 py-1.5 rounded-md text-sm bg-mainColor font-IRANYekanBold hover:bg-bronzs text-white disabled:opacity-50"
                         >
-                          اعمال بازه
+                          {t('custom.apply')}
                         </button>
                         <button
                           onClick={cancelCustomRange}
                           className="px-3 py-1.5 rounded-md text-sm bg-gray-200 font-IRANYekanBold text-gray-700"
                         >
-                          انصراف
+                          {t('custom.cancel')}
                         </button>
                       </div>
                     </div>
@@ -431,12 +412,14 @@ const Compare = ({
         <div className="flex items-center w-[80%]">
           <img src={Gif} alt="" className="w-[60px]" />
           <p className="font-IRANYekanBold text-[14px] text-secondColor">
-            دستیار هوشمند ما اینجاست تا در مقایسه به شما کمک کند.ابتدا پروژه دوم جهت مقایسه را انتخاب کنید!
+            {t('banner.helper')}
           </p>
         </div>
         <div className="w-[90px] h-[40px]">
           <ButtonMain btFunction={() => navigate("/dashboard/chatbotCompare", { state: { ids: selectedProjectId } })}>
-            <p >شروع !</p>
+            <p >
+            {t('banner.cta')}
+            </p>
           </ButtonMain>
         </div>
       </div>
@@ -476,19 +459,19 @@ const Compare = ({
             // حالت 1: هیچ پروژه دومی نداریم
             <div className="bg-white rounded-xl p-[20px] text-center min-h-[446px] flex flex-col justify-start">
               <p className="text-secondColor text-[16px] font-IRANYekanBold mb-4">
-                برای مقایسه نیاز به تعریف یک پروژه‌ی دیگر دارید.
+              {t('empty.noProjectsTitle')}
                 <br />
-                لطفاً یک پروژه جدید ایجاد کنید.
+                {t('empty.noProjectsDesc')}
               </p>
               <div className="w-[140px] h-[40px] mx-auto">
-                <ButtonMain btFunction={handleAddClick}>تعریف پروژه</ButtonMain>
+                <ButtonMain btFunction={handleAddClick}>{t('actions.createProject')}</ButtonMain>
               </div>
             </div>
           ) : !isSecondaryProject ? (
             // حالت 2: پروژه‌ها هستند ولی هنوز انتخاب نشده → دراپ‌داون انتخاب
             <div className="bg-white rounded-xl p-[20px] min-h-[446px] flex flex-col justify-start">
               <h3 className="text-[16px] text-secondColor font-IRANYekanBold mb-4 text-center">
-                از بین پروژه‌های زیر یکی را برای مقایسه انتخاب کنید
+              {t('select.label')}
               </h3>
 
               <div className="max-w-[360px] w-full mx-auto">
@@ -501,7 +484,7 @@ const Compare = ({
                     onChange={handleChange}
                     className="w-full h-[42px] border border-midGray rounded-[8px] px-3 text-[13px] font-IRANYekanMedium focus:outline-none focus:ring-2 focus:ring-mainColor bg-white"
                   >
-                    <option value="" disabled>یک پروژه را انتخاب کنید...</option>
+                    <option value="" disabled>{t('select.placeholder')}</option>
                     {data?.map((p) => (
                       <option key={p.id} value={p.id}>{p.name}</option>
                     ))}
@@ -531,7 +514,7 @@ const Compare = ({
                     }}
                     disabled={!selectedProjectId}
                   >
-                    شروع مقایسه
+                    {t('actions.startCompare')}
                   </ButtonMain>
 
                 </div>
@@ -572,3 +555,4 @@ const Compare = ({
 };
 
 export default Compare;
+

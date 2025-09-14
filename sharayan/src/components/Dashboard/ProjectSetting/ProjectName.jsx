@@ -1,12 +1,14 @@
 import { FaCog, FaCaretDown } from "react-icons/fa";
 import { InputWithIcon } from "../../General";
 import { useEffect, useState } from "react";
-
+import { useTranslation } from "react-i18next";
 const ProjectName = ({ alertData, updateData, setUpdateData }) => {
+    const { t, i18n } = useTranslation("projectSetting");
+  const isFA = (i18n.language || "fa").startsWith("fa");
     const [inputValue,
         setInputValue] = useState(updateData.name);
     const [selectedLanguage,
-        setSelectedLanguage] = useState("فارسی");
+        setSelectedLanguage] = useState(t('project.settings.languages.options.fa'));
     const [languageDropdown,
         setLanguageDropdown] = useState(false);
     const [description,
@@ -26,12 +28,12 @@ const ProjectName = ({ alertData, updateData, setUpdateData }) => {
             const lang = alertData
                 .languages
                 .includes("fa")
-                ? "فارسی"
+                ? t('project.setting.languages.options.fa')
                 : alertData
                     .languages
                     .includes("en")
-                    ? "انگلیسی"
-                    : "همه";
+                    ? t('project.settings.languages.options.en')
+                    : t('project.settings.languages.options.all');
             setSelectedLanguage(lang);
             setUpdateData((prev) => ({
                 ...prev,
@@ -51,9 +53,9 @@ const ProjectName = ({ alertData, updateData, setUpdateData }) => {
 
     const handleLanguageSelect = (lang) => {
         setSelectedLanguage(lang);
-        const langCode = lang === "فارسی"
+        const langCode = lang === t('project.settings.languages.options.fa')
             ? ["fa"]
-            : lang === "انگلیسی"
+            : lang === t('project.settings.languages.options.en')
                 ? ["en"]
                 : ["fa", "en"];
         setUpdateData((prev) => ({
@@ -76,8 +78,8 @@ const ProjectName = ({ alertData, updateData, setUpdateData }) => {
                 className="flex items-center p-[20px] border-b border-dashed border-filterGray">
                 <FaCog fill="#2e3f59" fontSize={25} />
                 <div className="flex flex-col mr-2">
-                    <span className="font-IRANYekanExtra text-[15px] text-secondColor">
-                        تنظیمات پروژه
+                <span className={`font-IRANYekanExtra text-[15px] text-secondColor ${isFA? "mr-2" : "ml-2"} `}>
+                    {t('project.settings.title')}
                         <span className="text-mainColor mx-1">{inputValue}</span>
                     </span>
                     <span className="text-[#929292] font-IRANYekanMedium text-xs mt-1">
@@ -90,15 +92,15 @@ const ProjectName = ({ alertData, updateData, setUpdateData }) => {
                 className="py-[30px] grid grid-cols-7 md:grid-cols-4 gap-5 px-[20px] items-end">
                 <div className="col-span-4">
                     <InputWithIcon
-                        placeholder="عنوان پروژه"
-                        label={<> عنوان پروژه < span className="text-red" >*</span> </>}
+                        placeholder={t('project.settings.name.label')}
+                        label={<> {t('project.settings.name.label')}< span className="text-red" >*</span> </>}
                         value={inputValue}
                         onChange={handleNameChange} />
                 </div>
 
                 <div className="col-span-2 md:col-span-3">
                     <span className="mb-2 text-sm font-medium text-black font-IRANYekanExtra">
-                        انتخاب زبان<span className="text-red">*</span>
+                    {t('project.settings.languages.label')}<span className="text-red">*</span>
                     </span>
                     <div className="relative">
                         <div
@@ -115,18 +117,14 @@ const ProjectName = ({ alertData, updateData, setUpdateData }) => {
                                     <li
                                         onClick={() => handleLanguageSelect("فارسی")}
                                         className="px-3 py-2 hover:bg-gray-200 cursor-pointer font-IRANYekanMedium text-sm">
-                                        فارسی
+                                        {t('project.settings.languages.options.fa')}
                                     </li>
                                     <li
                                         onClick={() => handleLanguageSelect("انگلیسی")}
                                         className="px-3 py-2 hover:bg-gray-200 cursor-pointer font-IRANYekanMedium text-sm">
-                                        انگلیسی
+                                      {t('project.settings.languages.options.en')}
                                     </li>
-                                    <li
-                                        onClick={() => handleLanguageSelect("همه")}
-                                        className="px-3 py-2 hover:bg-gray-200 cursor-pointer font-IRANYekanMedium text-sm">
-                                        همه
-                                    </li>
+                                
                                 </ul>
                             </div>
                         )}
@@ -137,7 +135,7 @@ const ProjectName = ({ alertData, updateData, setUpdateData }) => {
 
                         <label
                             className="block mb-2 text-sm font-medium text-black font-IRANYekanExtra">
-                            توضیحات پروژه
+                          {t('project.settings.description.label')}
                         </label>
 
                         <div
@@ -146,7 +144,7 @@ const ProjectName = ({ alertData, updateData, setUpdateData }) => {
                          ">
 
                             <textarea value={description} onChange={handleDescriptionChange} // Set value and onChange handler
-                                placeholder="توضیحات پروژه" className="border-none min-h-[150px] outline-none font-IRANYekanNormal text-sm w-full" />
+                                placeholder={t('project.settings.description.label')} className="border-none min-h-[150px] outline-none font-IRANYekanNormal text-sm w-full" />
 
                         </div>
 

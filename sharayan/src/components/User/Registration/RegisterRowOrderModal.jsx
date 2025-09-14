@@ -1,69 +1,85 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 const RegisterRowOrderModal = ({ setDays }) => {
 
+ 
+    const { t, i18n } = useTranslation("registerTable");
+    const isFA = (i18n.language || "fa").startsWith("fa");
+  
     const handleChange = (value) => {
-        if (value === "monthly") setDays(30);
-        if (value === "quarterly") setDays(90);
-        if (value === "yearly") setDays(365);
+      if (value === "monthly") setDays(30);
+      if (value === "quarterly") setDays(90);
+      if (value === "yearly") setDays(365);
     };
-
+  
+    const P = t("purchase_modal.prices", { returnObjects: true });
+    const L = t("purchase_modal.plan_options", { returnObjects: true });
     return (
         <div className="px-[20px] pb-[24px] pt-[26px]">
             <div className="flex justify-between items-center mb-5">
-                <label className="flex items-center justify-center font-IRANYekanBold text-[15px]">
+                <label className={`flex items-center justify-center ${isFA ? "font-IRANYekanBold" : "font-EnglishFont"} text-[15px]`}>
                     <input
-                        className="w-[15px] h-[15px] ml-[15px]"
+                        className={`w-[15px] h-[15px] ${isFA ? "ml-[15px]" : "mr-[15px]"}`}
                         type="radio"
                         name="plan"
                         value="monthly"
                         onChange={(e) => handleChange(e.target.value)}
                     />
-                    ماهیانه
+                    {L.monthly}
                 </label>
                 <div>
-                    <p className="font-IRANYekanBold text-[15px]">125000 تومان</p>
+                <p className={`${isFA ? "font-IRANYekanBold" : "font-EnglishFont"} text-[15px]`}>
+            {P.monthly} {P.currency_suffix}
+          </p>
                 </div>
             </div>
 
             <div className="flex justify-between items-center mb-5">
-                <label className="flex items-center justify-center font-IRANYekanBold text-[15px]">
+            <label className={`flex items-center justify-center ${isFA ? "font-IRANYekanBold" : "font-EnglishFont"} text-[15px]`}>
+         
                     <input
-                        className="w-[15px] h-[15px] ml-[15px]"
+                       className={`w-[15px] h-[15px] ${isFA ? "ml-[15px]" : "mr-[15px]"}`}
                         type="radio"
                         name="plan"
                         value="quarterly"
                         onChange={(e) => handleChange(e.target.value)}
                     />
-                    سه ماهه
+                   {L.quarterly}
                 </label>
                 <div>
-                    <p className="font-IRANYekanBold text-[15px]">225000 تومان</p>
+                <p className={`${isFA ? "font-IRANYekanBold" : "font-EnglishFont"} text-[15px]`}>
+            {P.quarterly} {P.currency_suffix}
+          </p>
                 </div>
             </div>
 
             <div className="flex justify-between items-center">
-                <label className="flex items-center justify-center font-IRANYekanBold text-[15px]">
+            <label className={`flex items-center justify-center ${isFA ? "font-IRANYekanBold" : "font-EnglishFont"} text-[15px]`}>
+            
                     <input
-                        className="w-[15px] h-[15px] ml-[15px]"
-                        type="radio"
+                       className={`w-[15px] h-[15px] ${isFA ? "ml-[15px]" : "mr-[15px]"}`}
+                       type="radio"
                         name="plan"
                         value="yearly"
                         onChange={(e) => handleChange(e.target.value)}
                     />
-                    سالیانه
+                            {L.yearly}
+
                 </label>
                 <div className="flex flex-col items-end">
-                    <div className="flex -mb-[5px]">
-                        <div className="w-[29px] h-[17px] bg-redBg rounded-[50px] flex items-center justify-center ml-[3px]">
-                            <p className="text-[12px] font-IRANYekanBold text-white">20%</p>
-                        </div>
-                        <p className="text-gray2 text-[14px] line-through font-IRANYekanBold">
-                            225000 تومان
-                        </p>
-                    </div>
-                    <p className="font-IRANYekanBold text-[15px]">225000 تومان</p>
-                </div>
+          <div className={`flex -mb-[5px] ${isFA ? "" : "justify-end w-full"}`}>
+            <div className="w-auto px-2 h-[17px] bg-redBg rounded-[50px] flex items-center justify-center ml-[3px]">
+              <p className={`${isFA ? "font-IRANYekanBold" : "font-EnglishFont"} text-[12px] text-white`}>{P.discount_badge}</p>
+            </div>
+            <p className={`text-gray2 text-[14px] line-through ${isFA ? "font-IRANYekanBold" : "font-EnglishFont ml-[10px]"}`}>
+              {P.old_yearly} {P.currency_suffix}
+            </p>
+          </div>
+          <p className={`${isFA ? "font-IRANYekanBold" : "font-EnglishFont"} text-[15px]`}>
+            {P.yearly} {P.currency_suffix}
+          </p>
+        </div>
             </div>
 
             {/* debug: show selected days */}

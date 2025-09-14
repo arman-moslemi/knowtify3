@@ -1,0 +1,21 @@
+{
+    "buttons": {
+      "upgrade": "ارتقا"
+    },
+    "project": {
+      "name_placeholder": "نام پروژه"
+    },
+    "menu": {
+      "mentions": "منشن‌ها",
+      "analysis": "آنالیزها",
+      "compare": "مقایسه",
+      "project_setting": "تنظیمات پروژه",
+      "pdf_report": "گزارش با فرمت PDF",
+      "excel_report": "گزارش با فرمت Excel",
+      "back_to_projects": "بازگشت به لیست پروژه ها"
+    },
+    "sections": {
+      "reports": "گزارش‌ها"
+    }
+  }
+  

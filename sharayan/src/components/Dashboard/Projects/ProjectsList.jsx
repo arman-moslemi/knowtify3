@@ -5,8 +5,11 @@ import { useState, useEffect } from "react";
 import { axiosReq } from "../../../commons/axiosReq";
 import { useNavigate } from "react-router-dom";
 import Cookies from "universal-cookie";
-
+import { useTranslation } from "react-i18next";
 const ProjectsList = () => {
+  const { t, i18n } = useTranslation("dashboardProjectList");
+  const isFA = (i18n.language || "fa").startsWith("fa"); // ⬅️ برای راست‌چین
+  const dir = isFA ? "rtl" : "ltr";
   const navigate = useNavigate();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedRowIndex, setSelectedRowIndex] = useState(null);
@@ -120,15 +123,15 @@ const ProjectsList = () => {
     }
   };
   return (
-    <div className="flex w-full flex-col items-center justify-start">
+    <div dir={dir} className="flex w-full flex-col items-center justify-start">
       <div className="flex w-full items-center justify-between p-[20px] border-b border-b-filterGray border-dashed">
         <div className="flex items-center">
           <ProjectIcon width="25px" height="25px" fill="#2e3f59" />
-          <span className="pageTitle">پروژه‌ها</span>
+          <span className="pageTitle">{t('page.title')}</span>
         </div>
         <div className="w-[145px] h-[35px]">
           <ButtonMain btFunction={() => navigate("/setUpProject")}>
-            <p className="text-[16px]">+ تعریف پروژه</p>
+            <p className="text-[16px]">{t('cta.new_project')}</p>
           </ButtonMain>
         </div>
       </div>
@@ -137,11 +140,11 @@ const ProjectsList = () => {
         <table className="w-full min-w-[600px]">
           <thead>
             <tr className="w-full">
-              <th className="border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-right text-base font-IRANYekanExtra text-secondColor">ردیف</th>
-              <th className="border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-right text-base font-IRANYekanExtra text-secondColor">عنوان پروژه</th>
+              <th className={`border-b border-dashed border-[#f1f1f3] px-4 py-[20px] ${isFA ? "text-right": "text-left" } text-base font-IRANYekanExtra text-secondColor`}>{t('headers.row')}</th>
+              <th className={`border-b border-dashed border-[#f1f1f3] px-4 py-[20px] ${isFA ? "text-right": "text-left" } text-base font-IRANYekanExtra text-secondColor`}>{t('headers.project')}</th>
               {/* <th className="border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-right text-base font-IRANYekanExtra text-secondColor">کلمات کلیدی</th> */}
-              <th className="border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-center text-base font-IRANYekanExtra text-secondColor">عملیات</th>
-              <th className="border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-center text-base font-IRANYekanExtra text-secondColor">دستیار هوشمند</th>
+              <th className="border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-center text-base font-IRANYekanExtra text-secondColor">{t('headers.actions')}</th>
+              <th className="border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-center text-base font-IRANYekanExtra text-secondColor">{t('headers.assistant')}</th>
 
             </tr>
           </thead>
@@ -152,8 +155,8 @@ const ProjectsList = () => {
                 className={`${index % 2 === 0 ? "bg-white" : "bg-gray-50"
                   } last:border-b-0 border-b w-full border-dashed border-[#f1f1f3]`}
               >
-                <td className="px-4 py-[20px] text-right text-sm font-IRANYekanMedium">{row.listNumber}</td>
-                <td className="px-4 py-[20px] text-right text-sm font-IRANYekanMedium">{row.projectName}</td>
+                <td className={`px-4 py-[20px]   ${isFA ? "text-right font-IRANYekanMedium text-sm" : "text-left font-TimesNewRoman text-[16px]"} `}>{row.listNumber}</td>
+                <td className={`px-4 py-[20px]   ${isFA ? "text-right font-IRANYekanMedium text-sm" : "text-left font-TimesNewRoman text-[16px]"} `}>{row.projectName}</td>
                 {/* <td className="px-4 py-[20px] text-right text-sm font-IRANYekanMedium">{row.keyWord}</td> */}
                 <td className="px-4 py-[20px] text-center text-sm font-IRANYekanMedium">{row.action}</td>
                 <td className="px-4 py-[20px] text-center text-sm font-IRANYekanMedium flex justify-center">
@@ -169,26 +172,27 @@ const ProjectsList = () => {
       {isModalOpen && (
         <MainModal
           w={"22%"}
-          title={"تأیید حذف"}
+          title={t("modal.delete.title")}
           setShowModal={setIsModalOpen}
           buttonName={null}
         >
           <div className="text-center">
             <p className="text-center text-black font-IRANYekanMedium my-4">
-              آیا مطمئن هستید که می‌خواهید این ردیف را حذف کنید؟
+            {t("modal.delete.message")}
             </p>
             <div className="flex justify-center space-x-4">
               <button
                 className="bg-redBg text-white px-4 py-2 rounded-md font-IRANYekanBold mx-2"
                 onClick={deleteRow}
               >
-                حذف
+               {t("modal.delete.confirm")}
               </button>
               <button
                 className="bg-gray-300 text-black px-4 py-2 rounded-md font-IRANYekanBold mx-2"
                 onClick={closeModal}
               >
-                لغو
+                {t("modal.delete.cancel")}
+
               </button>
             </div>
           </div>

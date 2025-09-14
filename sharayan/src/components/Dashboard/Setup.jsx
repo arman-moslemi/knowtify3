@@ -6,7 +6,11 @@ import { axiosReq } from "../../../src/commons/axiosReq"
 import { ImSpinner8 } from "react-icons/im"; // آیکون اسپینر
 import { useNavigate } from "react-router-dom";
 import Cookies from "universal-cookie";
+import { useTranslation } from "react-i18next";
 const Setup = () => {
+  const { t, i18n } = useTranslation("setUpProject");
+  const isFA = (i18n.language || "fa").startsWith("fa");
+  const dir = isFA ? "rtl" : "ltr";
   const [name, setName] = useState("");
   const [keywordInput, setKeywordInput] = useState("");
   const [keywords, setKeywords] = useState([]);
@@ -118,22 +122,23 @@ const Setup = () => {
 
   return (
     <>
-      <div className="bg-white rounded-md w-[60%] xl:w-[95%] mx-auto p-[40px] xs:p-[20px] xs:pt-0 mt-[40px] flex items-center justify-between">
+      <div dir={dir} className="bg-white rounded-md w-[60%] xl:w-[95%] mx-auto p-[40px] xs:p-[20px] xs:pt-0 mt-[40px] flex items-center justify-between">
         <div className="w-1/2 md:w-full">
           <form onSubmit={handleSubmit}>
             <InputWithIcon
-              label="نام پروژه"
-              placeholder="نام پروژه را بنویسید"
+              label={t('form.name_label')}
+              placeholder={t('form.name_placeholder')}
               type="text"
               value={name}
               onChange={handleNameChange}
               width="100%"
               marginBlock="30px"
+              rtl={isFA}
               error={errors.name} // پیام خطا
             />
             <div>
               <label className="block mb-2 text-sm font-medium text-black font-IRANYekanExtra">
-                کلمات کلیدی خود را بنویسید
+              {t('form.name_placeholder')}
               </label>
               <div
                 className="scrollable  flex overflow-y-hidden overflow-x-auto  items-center border rounded-md px-2 py-1  w-[100%] h-auto
@@ -160,7 +165,7 @@ const Setup = () => {
                   value={keywordInput}
                   onChange={handleKeywordInputChange}
                   onKeyDown={handleKeywordKeyDown} // اتصال تابع برای Backspace
-                  placeholder={keywords.length === 0 ? "کلمه کلیدی را تایپ کنید" : ""}
+                  placeholder={keywords.length === 0 ? t('form.keywords_placeholder') : ""}
                   className="outline-none border-none flex-grow font-IRANYekanNormal text-sm"
                   style={{ Width: "100%" }}
                 />
@@ -171,7 +176,7 @@ const Setup = () => {
                 </p>
               )}
               <p className="text-xs text-gray2 font-IRANYekanMedium mt-1">
-                بعد از هر کلمه برای جداسازی کلمات، از ویرگول (,) استفاده کنید.
+                {t('form.keywords_hint')}
               </p>
             </div>
 
@@ -182,7 +187,7 @@ const Setup = () => {
                 {loading ? (
                   <ImSpinner8 className="animate-spin" size={16} />
                 ) : (
-                  "ایجاد پروژه"
+                  t('form.submit')
                 )}
               </ButtonMain>
             </div>

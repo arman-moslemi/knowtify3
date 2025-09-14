@@ -1,0 +1,72 @@
+{
+    "form": {
+      "labels": {
+        "full_name": "Full name",
+        "email": "Change email address",
+        "phone": "Change phone number",
+        "company": "Change company name"
+      },
+      "placeholders": {
+        "email": "info@yahoo.com",
+        "phone": "09120760632",
+        "company": "Verna Intelligent Development Co.",
+        "new_password": "12@Nm@09",
+        "repeat_password": "12@NM@09"
+      }
+    },
+    "buttons": {
+      "change_password": "Change password",
+      "save": "Save",
+      "saving": "Saving...",
+      "continue": "Continue"
+    },
+    "password_modal": {
+      "title": "Change password",
+      "new_password": "New password",
+      "repeat_password": "Repeat new password",
+      "save": "Save"
+    },
+    "save_modal": {
+      "title": "",
+      "success_message": "Your changes have been saved successfully!",
+      "continue": "Continue"
+    },
+    "errors": {
+      "token_missing": "Login token not found. Please sign in again.",
+      "save_failed_generic": "Saving failed. Please try again."
+    },
+    "tabs": {
+      "account_info": "Account Information",
+      "payment_history": "Payment History",
+      "subscription": "Subscription"
+    },
+    "payments": {
+        "page_title": "Payment History",
+        "headers": {
+          "invoice": "Invoice Num",
+          "title": "Title",
+          "date": "Paid on",
+          "amount": "Amount"
+        },
+        "empty": "No payments yet.",
+        "samples": {
+          "renew_bronze_quarterly": "Bronze subscription renewal — Quarterly"
+        },
+        "currency_prefix": "$"
+      },
+      
+        "subscription": {
+          "current": "Your current plan: {{plan}}",
+          "days_left": "Days remaining: {{days}} days",
+          "renew": "Renew subscription",
+          "plans": {
+            "bronze": "Bronze",
+            "silver": "Silver",
+            "gold": "Gold",
+            "diamond": "Diamond"
+          }
+        }
+      
+      
+  }
+  

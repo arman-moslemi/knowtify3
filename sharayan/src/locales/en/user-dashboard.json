@@ -1,0 +1,18 @@
+{
+    "search": {
+      "placeholder": "Search..."
+    },
+    "subscription": {
+      "days_left_title": "Days remaining in subscription",
+      "days_left_value": "{{count}} days"
+    },
+    "auth": {
+      "logout": "Log out"
+    },
+    "a11y": {
+      "open_menu": "Open menu",
+      "settings": "Settings",
+      "avatar": "User avatar"
+    }
+  }
+  

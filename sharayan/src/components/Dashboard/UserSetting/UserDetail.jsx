@@ -5,12 +5,15 @@ import { useState, useEffect } from "react";
 import Cookies from "universal-cookie";
 import axios from "axios";
 import { apiUrl } from "../../../commons/inFormTypes";
-
+import { useTranslation } from "react-i18next";
 
 
 
 
 const UserDetail = () => {
+    const { t, i18n } = useTranslation("userSetting");
+    const isFA = (i18n.language || "fa").startsWith("fa");
+  const dir = isFA ? "rtl" : "ltr";
     const toStr = (x) => (x == null ? "" : String(x));
     const [showModal, setShowModal] = useState(false);
     const [showPasswordModal, setShowPasswordModal] = useState(false);
@@ -141,84 +144,88 @@ const UserDetail = () => {
             <div className="grid grid-cols-3 sm:grid-cols-1 gap-4">
                 <div className="col-span-1 mt-2">
                     <InputWithIcon
-                        label="نام و نام خانوادگی"
+                        label={t('form.labels.full_name')}
                         icon={<FaUser />}
                         iconColor="#ced6e3"
                         type="text"
                         value={form.fullName}
                         onChange={onChange("fullName")}
+                        rtl={isFA}
                     />
                 </div>
                 <div className="col-span-1 mt-2">
                     <InputWithIcon
-                        label="تغییر آدرس ایمیل"
+                        label={t('form.labels.email')}
                         icon={<FaEnvelope />}
                         iconColor="#ced6e3"
                         type="email"
-                        placeholder="info@yahoo.com"
+                        placeholder={t('form.placeholders.email')}
                         value={form.email}
                         onChange={onChange("email")}
+                        rtl={isFA}
                     />
                 </div>
                 <div className="col-span-1 mt-2">
                     <InputWithIcon
-                        label="تغییر شماره تماس"
+                        label={t('form.labels.phone')}
                         icon={<FaMobileAlt />}
                         iconColor="#ced6e3"
                         type="text"
-                        placeholder="09120760632"
+                        placeholder={t('form.placeholders.phone')}
                         value={form.phoneNumber}
                         onChange={onChange("phoneNumber")}
+                        rtl={isFA}
                     />
                 </div>
                 <div className="col-span-1 mt-2">
                     <InputWithIcon
-                        label="تغییر نام شرکت"
+                        label={t('form.labels.company')}
                         icon={<FaBuilding />}
                         iconColor="#ced6e3"
                         type="text"
-                        placeholder="شرکت توسعه هوشمند ورنا ایرانیان"
+                        placeholder={t('form.placeholders.company')}
                         value={form.company}
                         onChange={onChange("company")}
+                        rtl={isFA}
                     />
                 </div>
 
             </div>
             <div className="flex items-center justify-end">
-                <div className="w-[135px] sm:w-full h-[40px]  mt-5 sm:mt-9 ml-4">
+                <div className={`w-[135px] sm:w-full h-[40px]  mt-5 sm:mt-9 ${isFA ? "ml-4":"mr-4"}`}>
                     <ButtonMain btFunction={openPasswordModal}>
-                        تغییر رمزعبور
+                    {t('buttons.change_password')}
                     </ButtonMain>
                 </div>
                 {
                     showPasswordModal && (
                         <MainModal
                             w={"22%"}
-                            title={"تغییر رمزعبور"}
+                            title={t('buttons.change_password')}
                             setShowModal={setShowPasswordModal}
                             buttonName={null}>
                             <div className="border-t border-t-bgGray mt-2">
 
-                                <div className="text-right mb-2 mt-4">
+                                <div className={`${isFA ? "text-right" : "text-left"} mb-2 mt-4`}>
                                     <InputWithIcon
-                                        label="رمزعبور جدید"
+                                        label={t('password_modal.new_password')}
                                         icon={<FaLock />}
                                         iconColor="#ced6e3"
                                         type="password"
-                                        placeholder="12@Nm@09"
-
+                                        placeholder={t('password_modal.new_password')}
+                                        rtl={isFA}
                                     />
                                 </div>
 
 
-                                <div className="text-right my-2">
+                                <div className={`${isFA ? "text-right" : "text-left"} my-2`}>
                                     <InputWithIcon
-                                        label="تکرار رمزعبور جدید"
+                                        label={t('password_modal.repeat_password')}
                                         icon={<FaLock />}
                                         iconColor="#ced6e3"
                                         type="password"
-                                        placeholder="12@NM@09"
-
+                                        placeholder={t('password_modal.repeat_password')}
+                                        rtl={isFA}
                                     />
                                 </div>
 
@@ -227,7 +234,7 @@ const UserDetail = () => {
                                     <button
                                         onClick={() => setShowPasswordModal(false)}
                                         className="bg-green text-white px-4 py-2 rounded-md font-IRANYekanBold mx-2">
-                                        ذخیره
+                                       {t('buttons.save')}
                                     </button>
 
                                 </div>
@@ -237,7 +244,7 @@ const UserDetail = () => {
                 }
                 <div className="w-[135px] sm:w-full h-[40px]   mt-5 sm:mt-9">
                     <ButtonMain btFunction={handleSave} disabled={saving}>
-                        {saving ? "در حال ذخیره..." : "ذخیره"}
+                        {saving ? t('buttons.saving') : t('buttons.save')}
                     </ButtonMain>
                 </div>
                 {
@@ -249,14 +256,14 @@ const UserDetail = () => {
                             buttonName={null}>
                             <div className="text-center">
                                 <p className="text-center text-black font-IRANYekanMedium my-4">
-                                    تغییرات شما با موفقیت ذخیره شد !
+                                    {t('save_modal.success_message')}
                                 </p>
 
                                 <div className="flex justify-center space-x-4">
                                     <button
                                         onClick={() => setShowModal(false)}
                                         className="bg-green text-white px-4 py-2 rounded-md font-IRANYekanBold mx-2">
-                                        ادامه
+                                      {t('save_modal.continue')}
                                     </button>
 
                                 </div>

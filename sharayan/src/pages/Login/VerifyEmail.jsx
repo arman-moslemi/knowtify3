@@ -10,10 +10,13 @@ import ButtonMain from "../../components/General/ButtonMain";
 import { axiosReq } from "../../commons/axiosReq";
 import MinimalLeftIcon from "../../assets/icon/login/minimalLeft";
 import { ImSpinner8 } from "react-icons/im"; // آیکون اسپینر
+import MinimalRightIcon from "../../assets/icon/login/minimalRight";
+import { useTranslation } from "react-i18next";
 // تابع تولید کد امنیتی (6 رقمی)
 const generateSecurityCode = () => Math.floor(100000 + Math.random() * 900000);
 
 const VerifyEmail = () => {
+    const { t, i18n } = useTranslation("signup");
     const location = useLocation();
     const navigate = useNavigate();
     // استیت‌ها
@@ -155,31 +158,32 @@ const VerifyEmail = () => {
             }
         }
     };
-
+    const isFA = (i18n.language || "fa").startsWith("fa");
+    const dir = isFA ? "rtl" : "ltr";
     return (
-        <div className="flex justify-between items-center">
+        <div dir={dir} className="flex justify-between items-center">
             {/* فرم ورود */}
             <form onSubmit={handleSubmit} className="w-[40%] ml-[10%] xl:ml-0 xl:w-[100%]">
                 <div className="w-[100%] flex justify-between items-start">
                     <h1 className="font-IRANYekanExtra text-xl z940:text-base text-secondColor mb-6">
-                        کد ارسال شده به ایمیل را وارد کنید
+                        {t("verify_email_title")}
                     </h1>
                     <div className="hidden xl:flex items-center mt-1">
                         <Link
                             to="/"
-                            className="text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor"
-                        >
-                            بازگشت به سایت
+                            className={`text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor ${isFA ? "ml-2" : "mr-2"}`}
+                            >
+                          {t("back_to_site")}
                         </Link>
-                        <MinimalLeftIcon />
+                        {isFA ? <MinimalLeftIcon /> : <MinimalRightIcon />}
                     </div>
                 </div>
 
                 {/* فیلد موبایل */}
                 <InputWithIcon
-                    label="کد تایید"
+                    label={t('verifyCode')}
                     icon={<FaLock />}
-                    placeholder="کد ارسال شده را وارد کنید"
+                    placeholder={t("setPass")}
                     type="number"
                     value={verifyCode}
                     onChange={handleVerifyChange}
@@ -188,15 +192,16 @@ const VerifyEmail = () => {
                     iconColor="#ced6e3"
                     errorIcon="#dc313d"
                     error={errors.verifyCode} // نمایش پیام خطا
+                    rtl={isFA}
                 />
 
                 {/* کد امنیتی */}
                 <div className="flex items-center w-[100%]">
                     {/* فیلد وارد کردن کد */}
                     <InputWithIcon
-                        label="کد امنیتی"
+                        label={t("security_code")}
                         icon={<FaLock />}
-                        placeholder="کد امنیتی"
+                        placeholder={t("placeholders.security_code")}
                         type="text"
                         value={securityCode}
                         onChange={handleSecurityCodeChange}
@@ -206,12 +211,13 @@ const VerifyEmail = () => {
                         iconColor="#ced6e3"
                         errorIcon="#dc313d"
                         error={errors.securityCode} // نمایش پیام خطا
+                        rtl={isFA}
                     />
 
                     {/* نمایش کد تولید شده */}
                     <div
                         className={`text-sm font-extrabold text-gray-500 bg-verifyBg h-[40px] w-[30%] rounded-md flex justify-center items-center ${errors.securityCode ? "mt-[10px]" : "mt-[28px]"
-                            } mr-4`}
+                            } ${isFA ? "mr-4": "ml-4"}`}
                     >
                         {generatedCode}
                     </div>
@@ -229,23 +235,23 @@ const VerifyEmail = () => {
 
                 <div className="hidden xl:flex w-[100%] items-center justify-start mt-5 ">
                     <p className="text-xs font-IRANYekanMedium ml-2">
-                        حساب کاربری ندارید ؟
+                        {t("havnt_account")}
                     </p>
                     <div className="flex items-center">
                         <Link
                             to="/signup"
-                            className="text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor"
-                        >
-                            ثبت نام کنید
+                            className={`text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor ${isFA ? "ml-2" : "mr-2"}`}
+                            >
+                            {t("register")}
                         </Link>
-                        <MinimalLeftIcon />
+                        {isFA ? <MinimalLeftIcon /> : <MinimalRightIcon />}
                     </div>
                 </div>
 
                 <div className="w-[100%] h-[40px] mt-4">
 
                     <ButtonMain type="submit" disabled={loading}>
-                        {loading ? <ImSpinner8 className="animate-spin" size={16} /> : "ورود"}
+                        {loading ? <ImSpinner8 className="animate-spin" size={16} /> : t("login")}
                     </ButtonMain>
 
                 </div>
@@ -255,16 +261,16 @@ const VerifyEmail = () => {
             <div className="w-[50%] xl:hidden">
                 <div className="flex items-center justify-end mb-2">
                     <p className="text-xs font-IRANYekanMedium ml-2">
-                        حساب کاربری ندارید ؟
+                        {t("havnt_account")}
                     </p>
                     <div className="flex items-center">
                         <Link
                             to="/signup"
-                            className="text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor"
-                        >
-                            ثبت نام کنید
+                            className={`text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor ${isFA ? "ml-2" : "mr-2"}`}
+                            >
+                            {t("register")}
                         </Link>
-                        <MinimalLeftIcon />
+                        {isFA ? <MinimalLeftIcon /> : <MinimalRightIcon />}
                     </div>
                 </div>
 
@@ -273,11 +279,11 @@ const VerifyEmail = () => {
                     <div className="flex items-center">
                         <Link
                             to="/"
-                            className="text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor"
-                        >
-                            بازگشت به سایت
+                            className={`text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor ${isFA ? "ml-2" : "mr-2"}`}
+                            >
+                          {t("back_to_site")}
                         </Link>
-                        <MinimalLeftIcon />
+                        {isFA ? <MinimalLeftIcon /> : <MinimalRightIcon />}
                     </div>
                 </div>
             </div>

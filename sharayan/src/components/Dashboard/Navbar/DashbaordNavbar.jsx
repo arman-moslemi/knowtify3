@@ -3,12 +3,17 @@ import { Menu, ClockIcon, SettingIcon, Calendar, ExitIcon } from "../../../asset
 import { InputWithIcon } from "../../General";
 import { FaSearch, FaCaretDown } from "react-icons/fa";
 import StarImg from "../../../assets/img/StarImg.png";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import DashboardSidebarSmall from "../Sidebar/DashboardSidebarSmall";
 import Cookies from "universal-cookie";
 import axios from "axios";
 import { apiUrl } from "../../../commons/inFormTypes";
+import { useTranslation } from "react-i18next";
 const DashbaordNavbar = ({ onMenuClick }) => {
+  const { t, i18n } = useTranslation("userDashboard");
+  const isFA = (i18n.language || "fa").startsWith("fa"); // ⬅️ برای راست‌چین
+  const dir = isFA ? "rtl" : "ltr";
+  const navigate = useNavigate();
   const [currentTime, setCurrentTime] = useState("");
   const [currentDate, setCurrentDate] = useState("");
   const [showDetailBox, setShowDetailBox] = useState(false);
@@ -75,13 +80,15 @@ const DashbaordNavbar = ({ onMenuClick }) => {
   useEffect(() => {
     const updateTime = () => {
       const now = new Date();
-      const options = { timeZone: "Asia/Tehran", hour12: false };
-      const timeFormatter = new Intl.DateTimeFormat("fa-IR", {
+      
+      const locale = isFA ? "fa-IR" : "en-US";
+      const options = { timeZone: "Asia/Tehran", hour12: !isFA };
+      const timeFormatter = new Intl.DateTimeFormat(locale, {
         ...options,
         hour: "2-digit",
         minute: "2-digit",
       });
-      const dateFormatter = new Intl.DateTimeFormat("fa-IR", {
+      const dateFormatter = new Intl.DateTimeFormat(locale, {
         ...options,
         year: "numeric",
         month: "2-digit",
@@ -94,7 +101,7 @@ const DashbaordNavbar = ({ onMenuClick }) => {
     updateTime();
     const intervalId = setInterval(updateTime, 1000);
     return () => clearInterval(intervalId);
-  }, []);
+  }, [isFA]);
 
   const handleMenuClick = () => {
     setIsMenuOpen((v) => !v);
@@ -105,28 +112,54 @@ const DashbaordNavbar = ({ onMenuClick }) => {
 
   const location = useLocation();
   const shouldReducePadding = location.pathname.includes("projects");
-
+  const handleLogout = async (e) => {
+        e?.preventDefault?.();
+        setShowDetailBox(false);
+        const token = cookies.get("token");
+        // تلاش برای اطلاع به سرور (اختیاری؛ خطا را نادیده بگیر)
+        try {
+          if (token) {
+            const auth = token.startsWith("Bearer") ? token : `Bearer ${token}`;
+            await axios.post(apiUrl + "sign-out", {}, { headers: { Authorization: auth } });
+          }
+        } catch (_) {}
+        // پاک‌سازی کوکی‌ها
+        ["token","email","user","displayName","company","phoneNumber"].forEach(k =>
+          cookies.remove(k, { path: "/" })
+        );
+        // اگر جایی هدر پیش‌فرض ست کردی، پاک کن (احتیاطی)
+        try { delete axios.defaults.headers.common.Authorization; } catch {}
+        // رفتن به لاگین
+        navigate("/login", { replace: true });
+     };
+     const padValue =
+  shouldReducePadding ? "50px" : isMenuOpen ? "120px" : "300px";
   return (
     <>
       <div
-        className="bg-white h-[70px] xl:hidden w-full py-[20px] pl-[50px]  flex items-center justify-between"
-        style={{ paddingRight: shouldReducePadding ? "50px" : isMenuOpen ? "120px" : "300px" }}
-      >
+  dir={dir}
+  className="bg-white h-[70px] xl:hidden w-full py-[20px] pl-[50px] flex items-center justify-between"
+  style={{
+    ...(dir === "rtl"
+      ? { paddingRight: padValue }
+      : { paddingLeft: padValue }),
+  }}
+>
         <div className="flex items-center">
           {!location.pathname.includes("/dashboard/projects") && (
             <div className="ml-4 hover:cursor-pointer" onClick={handleMenuClick}>
               <Menu width="28px" height="20px" fill="#929292" />
             </div>
           )}
-          <div className="flex items-center ml-4">
+         <div className={`flex items-center ${isFA ? "ml-4": "mr-4 ml-4"}`}>
             <Calendar width="21px" height="20px" fill="#929292" />
-            <span className="text-sm font-IRANYekanMedium text-navbarGray mr-2">
+            <span className={`text-sm  text-navbarGray ${isFA ? "mr-2 font-IRANYekanMedium" : "ml-2 font-EnglishFont"}`}>
               {currentDate}
             </span>
           </div>
-          <div className="flex items-center border-r border-r-navbarGray pr-2">
+          <div className={`flex items-center  ${isFA ? "pr-2 border-r border-r-navbarGray" : "pl-2 border-l border-l-navbarGray"} `}>
             <ClockIcon width="20px" height="20px" fill="#929292" />
-            <span className="text-sm font-IRANYekanMedium text-navbarGray mr-2">
+            <span className={`text-sm  text-navbarGray ${isFA ? "mr-2 font-IRANYekanMedium" : "ml-2 font-EnglishFont"}`}>
               {currentTime}
             </span>
           </div>
@@ -158,19 +191,23 @@ const DashbaordNavbar = ({ onMenuClick }) => {
             </div>
           </div>
           {showDetailBox ? (
-            <div className="bg-white w-[260px] h-[120px] absolute left-[50px] top-[55px] rounded-xl" id="detailBox">
-              <div className="px-[10px] pt-[20px] pb-[10px] border-b border-b-[#e6e6e6] flex items-center justify-between">
+            <div className={`bg-white w-[260px] h-[120px] absolute ${isFA ? "left-[50px]" : "right-[50px]" } top-[55px] rounded-xl`} id="detailBox">
+              <div className={`px-[10px] pt-[20px] pb-[10px] border-b border-b-[#e6e6e6] flex ${isFA ? "flex-row" : "flex-row-reverse"} items-center justify-between`}>
                 <div className="flex flex-col">
                   <span className="font-IRANYekanBold text-sm text-black">
-                    روزهای باقی‌مانده از اشتراک
+                  {t("subscription.days_left_title")}
                   </span>
-                  <span className="font-IRANYekanMedium text-[10px] text-black">12 روز</span>
+                  <span className={`${isFA ? "font-IRANYekanMedium  text-[10px]" : "font-EnglishFont  text-[14px]"}  text-black`}>
+                  {t("subscription.days_left_value", { count: 12 })}
+                  </span>
                 </div>
-                <img src={StarImg} className="w-[32px]" />
+                <img src={StarImg} className="w-[32px]" alt="" />
               </div>
-              <Link to="/login" className="px-[10px] pt-[10px] pb-[10px] flex items-center justify-start">
+              <Link to="/login" onClick={handleLogout} className="px-[10px] pt-[10px] pb-[10px] flex items-center justify-start">
                 <ExitIcon />
-                <span className="font-IRANYekanBold text-sm text-black mr-2">خروج از حساب کاربری</span>
+                <span className="font-IRANYekanBold text-sm text-black mr-2">
+                {t("auth.logout")}
+                </span>
               </Link>
             </div>
           ) : null}
@@ -238,7 +275,7 @@ const DashbaordNavbar = ({ onMenuClick }) => {
                 </div>
                 <img src={StarImg} className="w-[32px]" />
               </div>
-              <Link to="" className="px-[10px] pt-[10px] pb-[10px] flex items-center justify-start">
+              <Link to="/login" onClick={handleLogout} className="px-[10px] pt-[10px] pb-[10px] flex items-center justify-start">
                 <ExitIcon />
                 <span className="font-IRANYekanBold text-sm text-black mr-2">خروج از حساب کاربری</span>
               </Link>

@@ -14,10 +14,14 @@ import {
 } from "../../../assets/icon";
 import Cookies from 'universal-cookie';
 import { FaChevronLeft } from "react-icons/fa";
-
+import { FaChevronRight } from "react-icons/fa";
 import { useEffect, useState } from "react";
 import { axiosReq } from "../../../commons/axiosReq";
+import { useTranslation } from "react-i18next";
 const Sidebar = ({sideBarOpen, props}) => {
+    const { t, i18n } = useTranslation("sideBar");
+  const isFA = (i18n.language || "fa").startsWith("fa");
+const dir = isFA ? "rtl" : "ltr";
     const location = useLocation(); // دریافت مسیر فعلی
 
     const isActive = (path) => location.pathname === path; // بررسی لینک فعال
@@ -70,7 +74,7 @@ return "http://portal.knowtify.ir/"+cookies.get('email')
                         <div className="flex items-center justify-center">
                             <UpIcon/>
                             <p className="text-[16px]">
-                            ارتقا
+                            {t('buttons.upgrade')}
                             </p>
                         </div>
                     </ButtonMain>
@@ -80,7 +84,7 @@ return "http://portal.knowtify.ir/"+cookies.get('email')
                 <li>
 
                     <div
-                        className="relative flex items-center my-[10px] pr-6 py-4">
+                        className={`relative flex items-center my-[10px]  ${isFA ? "pr-6" : "pl-6" } py-4`}>
                         {isActive("/dashboard/projects") && (
                             <span
                                 className="absolute right-0 top-0 h-full w-[8px] bg-mainColor rounded-l-[20px]"
@@ -90,17 +94,17 @@ return "http://portal.knowtify.ir/"+cookies.get('email')
                         )}
                         <ProjectIcon fill="#fff" width="25px" height="25px"/>
                         <span
-                            className={`text-white font-IRANYekanMedium mr-4 ${sideBarOpen
+                            className={`text-white font-IRANYekanMedium   ${isFA ? "mr-4" : "ml-4" } ${sideBarOpen
                             ? "block"
                             : "hidden"}`}>
-                           {projectName || "نام پروژه"}
+                           {projectName || t('project.name_placeholder')}
                         </span>
                     </div>
                 </li>
                 <li>
                 <Link
                         to="/dashboard/mentions"
-                        className="relative flex items-center my-[10px] pr-6 py-4">
+                        className={`relative flex items-center my-[10px]  ${isFA ? "pr-6" : "pl-6" } py-4`}>
                         {isActive("/dashboard/mentions") && (
                             <span
                                 className="absolute right-0 top-0 h-full w-[8px] bg-mainColor rounded-l-[20px]"
@@ -110,17 +114,17 @@ return "http://portal.knowtify.ir/"+cookies.get('email')
                         )}
                         <MentionsIcon fill="#fff" width="25px" height="25px"/>
                         <span
-                            className={`text-white font-IRANYekanMedium mr-4 ${sideBarOpen
+                            className={`text-white font-IRANYekanMedium ${isFA ? "mr-4" : "ml-4" }  ${sideBarOpen
                             ? "block"
                             : "hidden"}`}>
-                            منشن‌ها
+                            {t('menu.mentions')}
                         </span>
                     </Link>
                 </li>
                 <li>
                 <Link
                         to="/dashboard/analysis"
-                        className="relative flex items-center my-[10px] pr-6 py-4">
+                        className={`relative flex items-center my-[10px]  ${isFA ? "pr-6" : "pl-6" } py-4`}>
                         {isActive("/dashboard/analysis") && (
                             <span
                                 className="absolute right-0 top-0 h-full w-[8px] bg-mainColor rounded-l-[20px]"
@@ -130,17 +134,17 @@ return "http://portal.knowtify.ir/"+cookies.get('email')
                         )}
                         <AnalysisIcon fill="#fff" width="25px" height="25px"/>
                         <span
-                            className={`text-white font-IRANYekanMedium mr-4 ${sideBarOpen
+                            className={`text-white font-IRANYekanMedium ${isFA ? "mr-4" : "ml-4" }  ${sideBarOpen
                             ? "block"
                             : "hidden"}`}>
-                            آنالیزها
+                             {t('menu.analysis')}
                         </span>
                     </Link>
                 </li>
                 <li>
                 <Link
                         to="/dashboard/compare"
-                        className="relative flex items-center my-[10px] pr-6 py-4">
+                        className={`relative flex items-center my-[10px]  ${isFA ? "pr-6" : "pl-6" } py-4`}>
                         {isActive("/dashboard/compare") && (
                             <span
                                 className="absolute right-0 top-0 h-full w-[8px] bg-mainColor rounded-l-[20px]"
@@ -150,17 +154,17 @@ return "http://portal.knowtify.ir/"+cookies.get('email')
                         )}
                         <CompareIcon fill="#fff" width="25px" height="25px"/>
                         <span
-                            className={`text-white font-IRANYekanMedium mr-4 ${sideBarOpen
+                            className={`text-white font-IRANYekanMedium ${isFA ? "mr-4" : "ml-4" }  ${sideBarOpen
                             ? "block"
                             : "hidden"}`}>
-                            مقایسه
+                         {t('menu.compare')}
                         </span>
                     </Link>
                 </li>
                 <li>
                 <Link
                         to="/dashboard/projectSetting"
-                        className="relative flex items-center my-[10px] pr-6 py-4">
+                        className={`relative flex items-center my-[10px]  ${isFA ? "pr-6" : "pl-6" } py-4`}>
                         {isActive("/dashboard/projectSetting") && (
                             <span
                                 className="absolute right-0 top-0 h-full w-[8px] bg-mainColor rounded-l-[20px]"
@@ -170,10 +174,10 @@ return "http://portal.knowtify.ir/"+cookies.get('email')
                         )}
                         <SettingIcon fill="#fff" width="25px" height="25px"/>
                         <span
-                            className={`text-white font-IRANYekanMedium mr-4 ${sideBarOpen
+                            className={`text-white font-IRANYekanMedium ${isFA ? "mr-4" : "ml-4" }  ${sideBarOpen
                             ? "block"
                             : "hidden"}`}>
-                            تنظیمات پروژه
+                            {t('menu.project_setting')}
                         </span>
                     </Link>
                 </li>
@@ -197,13 +201,13 @@ return "http://portal.knowtify.ir/"+cookies.get('email')
                 className={`text-white font-IRANYekanBold mt-4 mx-4 ${sideBarOpen
                 ? "block"
                 : "hidden"}`}>
-                گزارش‌ها
+               {t('sections.reports')}
             </span>
             <ul className="">
                 <li>
                 <Link
                         to="/dashboard/pdf"
-                        className="relative flex items-center my-[10px] pr-6 py-4">
+                        className={`relative flex items-center my-[10px]  ${isFA ? "pr-6" : "pl-6" } py-4`}>
                         {isActive("/dashboard/pdfReport") && (
                             <span
                                 className="absolute right-0 top-0 h-full w-[8px] bg-mainColor rounded-l-[20px]"
@@ -213,17 +217,17 @@ return "http://portal.knowtify.ir/"+cookies.get('email')
                         )}
                         <PdfIcon fill="#fff" width="25px" height="25px"/>
                         <span
-                            className={`text-white font-IRANYekanMedium mr-4 ${sideBarOpen
+                            className={`text-white font-IRANYekanMedium ${isFA ? "mr-4" : "ml-4" }  ${sideBarOpen
                             ? "block"
                             : "hidden"}`}>
-                            گزارش با فرمت PDF
+                            {t('menu.pdf_report')}
                         </span>
                     </Link>
                 </li>
                 <li>
                 <Link
                         to="/dashboard/excel"
-                        className="relative flex items-center my-[10px] pr-6 py-4">
+                        className={`relative flex items-center my-[10px]  ${isFA ? "pr-6" : "pl-6" } py-4`}>
                         {isActive("/dashboard/excel") && (
                             <span
                                 className="absolute right-0 top-0 h-full w-[8px] bg-mainColor rounded-l-[20px]"
@@ -233,10 +237,10 @@ return "http://portal.knowtify.ir/"+cookies.get('email')
                         )}
                         <ExcelIcon fill="#fff" width="25px" height="25px"/>
                         <span
-                            className={`text-white font-IRANYekanMedium mr-4 ${sideBarOpen
+                            className={`text-white font-IRANYekanMedium ${isFA ? "mr-4" : "ml-4" }  ${sideBarOpen
                             ? "block"
                             : "hidden"}`}>
-                            گزارش با فرمت Excel
+                             {t('menu.excel_report')}
                         </span>
                     </Link>
                 </li>
@@ -245,16 +249,16 @@ return "http://portal.knowtify.ir/"+cookies.get('email')
             <div className="flex justify-between items-center w-full">
             <Link
                        to={'/dashboard/projects'}
-                       className="relative flex items-center my-[10px] pr-6 py-4">
+                       className={`relative flex items-center my-[10px]  ${isFA ? "pr-6" : "pl-6" } py-4`}>
                                                <ProjectIcon fill="#f7ba34" width="25px" height="25px"/>
 
                         <span
-                            className={`font-IRANYekanBold  text-mainColor mr-4 ${sideBarOpen
+                            className={`font-IRANYekanBold  text-mainColor ${isFA ? "mr-4" : "ml-4" }  ${sideBarOpen
                             ? "block"
                             : "hidden"}`}>
-                           بازگشت به لیست پروژه ها
+                            {t('menu.back_to_projects')}
                         </span>
-                        <FaChevronLeft className="text-mainColor"/>
+                       {isFA ? <FaChevronLeft className="text-mainColor"/> : <FaChevronRight className="text-mainColor"/> } 
                     </Link>
            
            

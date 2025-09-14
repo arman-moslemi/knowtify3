@@ -6,10 +6,13 @@ import ButtonMain from "../../General/ButtonMain";
 import {Link} from "react-router-dom";
 import MinimalLeftIcon from "../../../assets/icon/login/minimalLeft";
 import {ImSpinner8} from "react-icons/im"; // آیکون اسپینر
+import MinimalRightIcon from "../../../assets/icon/login/minimalRight";
+import { useTranslation } from "react-i18next";
 // تابع تولید کد امنیتی (6 رقمی)
 const generateSecurityCode = () => Math.floor(100000 + Math.random() * 900000);
 
 const ForgetPassword = () => {
+    const { t, i18n } = useTranslation("signup");
     // استیت‌ها
     const [phoneNumber,
         setPhoneNumber] = useState("");
@@ -37,12 +40,12 @@ const ForgetPassword = () => {
         if (!value) {
             setErrors((prevErrors) => ({
                 ...prevErrors,
-                phoneNumber: "شماره موبایل نباید خالی باشد !"
+                phoneNumber: t('errors.phone_required')
             }));
         } else if (!/^0[0-9]{10}$/.test(value)) {
             setErrors((prevErrors) => ({
                 ...prevErrors,
-                phoneNumber: "شماره موبایل باید با 0 شروع شده و 11 رقم باشد !"
+                phoneNumber: t("errors.phone_format")
             }));
         } else {
             setErrors((prevErrors) => ({
@@ -61,12 +64,12 @@ const ForgetPassword = () => {
         if (!value) {
             setErrors((prevErrors) => ({
                 ...prevErrors,
-                securityCode: "کد امنیتی نباید خالی باشد !"
+                securityCode: t('errors.captcha_required')
             }));
         } else if (value !== generatedCode.toString()) {
             setErrors((prevErrors) => ({
                 ...prevErrors,
-                securityCode: "کد امنیتی اشتباه است !"
+                securityCode: t('errors.captcha_invalid')
             }));
         } else {
             setErrors((prevErrors) => ({
@@ -84,15 +87,15 @@ const ForgetPassword = () => {
         };
 
         if (!phoneNumber) {
-            newErrors.phoneNumber = "شماره موبایل نباید خالی باشد !";
+            newErrors.phoneNumber = t("errors.phone_required");
         } else if (!/^0[0-9]{10}$/.test(phoneNumber)) {
-            newErrors.phoneNumber = "شماره موبایل باید با 0 شروع شده و 11 رقم باشد !";
+            newErrors.phoneNumber = t("errors.phone_format");
         }
 
         if (!securityCode) {
-            newErrors.securityCode = "کد امنیتی نباید خالی باشد !";
+            newErrors.securityCode = t('errors.captcha_required');
         } else if (securityCode !== generatedCode.toString()) {
-            newErrors.securityCode = "کد امنیتی اشتباه است !";
+            newErrors.securityCode = t('errors.captcha_invalid');
         }
 
         setErrors(newErrors);
@@ -113,45 +116,52 @@ const ForgetPassword = () => {
             try {
                 // شبیه‌سازی عملیات ارسال
                 setTimeout(() => {
-                    console.log("فرم با موفقیت ارسال شد:", {phoneNumber, securityCode});
+                    console.log(t('errors.submitSuccessful'), {phoneNumber, securityCode});
                     setLoading(false); // غیرفعال کردن لودینگ
                 }, 2000);
             } catch (error) {
-                console.error("خطا در ارسال فرم:", error);
+                console.error(t('errors.failForm'), error);
                 setLoading(false); // غیرفعال کردن لودینگ حتی در صورت بروز خطا
             }
         }
     };
-
+    const isFA = (i18n.language || "fa").startsWith("fa");
+    const dir = isFA ? "rtl" : "ltr";
     return (
-        <div className="flex justify-between items-center">
+        <div dir={dir} className="flex justify-between items-center">
             {/* فرم ورود */}
-            <form onSubmit={handleSubmit} className="w-[40%] ml-[10%] xl:w-[100%]">
+            <form onSubmit={handleSubmit} className={`w-[40%] ${isFA ? "ml-[10%] md:ml-[0%]":"mr-[10%] md:mr-0" }  xl:w-[100%]`}>
                 <div className="flex justify-between items-start">
                 <h1 className="font-IRANYekanExtra text-xl z940:text-lg text-secondColor mb-6">
-                    فراموشی رمز عبور
+                    {t('forgetpassword_title')}
                 </h1>
                 <div className="hidden xl:flex items-center mt-1">
                         <Link
                             to="/"
-                            className="text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor">
-                            بازگشت به سایت
+                            className={`text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor ${isFA ? "ml-2" : "mr-2"}`}>
+                            {t('back_to_site')}
                         </Link>
-                        <MinimalLeftIcon/>
+                        {isFA ? <MinimalLeftIcon/> : <MinimalRightIcon/>}
                     </div>
                 </div>
 
                 {/* فیلد موبایل */}
-                <InputWithIcon label="شماره موبایل" icon={< FaMobileAlt />} placeholder="شماره موبایل خود را وارد کنید" type="number" value={phoneNumber} onChange={handlePhoneNumberChange} width="100%" marginBlock="20px" iconColor="#ced6e3" errorIcon="#dc313d" error={errors.phoneNumber} // نمایش پیام خطا
+                <InputWithIcon
+                rtl={isFA}
+                label={t("mobile")} icon={< FaMobileAlt />} placeholder={t('placeholders.enterPhone')} type="number" value={phoneNumber} onChange={handlePhoneNumberChange} width="100%" marginBlock="20px" iconColor="#ced6e3" errorIcon="#dc313d" error={errors.phoneNumber} // نمایش پیام خطا
                 /> {/* کد امنیتی */}
                 <div className="flex items-center w-[100%]">
                     {/* فیلد وارد کردن کد */}
-                    <InputWithIcon label="کد امنیتی" icon={< FaLock />} placeholder="کد امنیتی" type="text" value={securityCode} onChange={handleSecurityCodeChange} maxLength={6} width="50%" marginBlock="0px" iconColor="#ced6e3" errorIcon="#dc313d" error={errors.securityCode} // نمایش پیام خطا
+                    <InputWithIcon label={t('security_code')}
+                    rtl={isFA}
+                    icon={< FaLock />} placeholder={t('placeholders.security_code')} type="text" value={securityCode} onChange={handleSecurityCodeChange} maxLength={6} width="50%" marginBlock="0px" iconColor="#ced6e3" errorIcon="#dc313d" error={errors.securityCode} // نمایش پیام خطا
                     /> {/* نمایش کد تولید شده */}
                     <div
                         className={`text-sm font-extrabold text-gray-500 bg-verifyBg h-[40px] w-[30%] rounded-md flex justify-center items-center ${errors.securityCode
                         ? "mt-[10px]"
-                        : "mt-[28px]"} mr-4`}>
+                        : "mt-[28px]"} 
+                        ${isFA ? "mr-4" : "ml-4"}
+                        `}>
                         {generatedCode}
                     </div>
 
@@ -169,15 +179,15 @@ const ForgetPassword = () => {
                 {/* چک‌باکس "مرا به خاطر بسپار" */}
                 <div className="hidden xl:flex items-center justify-start mt-4 mb-[-10px]">
                     <p className="text-xs font-IRANYekanMedium ml-2">
-                        حساب کاربری دارید ؟
+                        {t('have_account_q')}
                     </p>
                     <div className="flex items-center">
                         <Link
                             to="/login"
                             className="text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor">
-                            وارد شوید
+                           {t("login_link")}
                         </Link>
-                        <MinimalLeftIcon/>
+                        {isFA ? <MinimalLeftIcon /> : <MinimalRightIcon />}
                     </div>
                 </div>
 
@@ -186,7 +196,7 @@ const ForgetPassword = () => {
                     <ButtonMain type="submit" disabled={loading}>
                         {loading
                             ? <ImSpinner8 className="animate-spin" size={16}/>
-                            : "ارسال کد تایید"}
+                            : t('sendCode')}
                     </ButtonMain>
                     </Link>
                 </div>
@@ -197,15 +207,15 @@ const ForgetPassword = () => {
             <div className="w-[50%] xl:hidden">
                 <div className="flex items-center justify-end mb-2">
                     <p className="text-xs font-IRANYekanMedium ml-2">
-                        حساب کاربری دارید ؟
+                       {t('have_account_q')}
                     </p>
                     <div className="flex items-center">
                         <Link
                             to="/login"
-                            className="text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor">
-                            وارد شوید
+                            className={`text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor ${isFA ? "ml-2" : "mr-2"}`}>
+                            {t('login_link')}
                         </Link>
-                        <MinimalLeftIcon/>
+                        {isFA ? <MinimalLeftIcon /> : <MinimalRightIcon />}
                     </div>
                 </div>
 
@@ -214,10 +224,10 @@ const ForgetPassword = () => {
                     <div className="flex items-center">
                         <Link
                             to="/"
-                            className="text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor">
-                            بازگشت به سایت
+                            className={`text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor ${isFA ? "ml-2" : "mr-2"}`}>
+                            {t('back_to_site')}
                         </Link>
-                        <MinimalLeftIcon/>
+                        {isFA ? <MinimalLeftIcon /> : <MinimalRightIcon />}
                     </div>
                 </div>
             </div>

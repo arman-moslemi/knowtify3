@@ -77,7 +77,7 @@ export {default as GroupNews} from "./General/GroupNews";
 export {default as WhyNews} from "./General/WhyNews";
 export {default as TableMain} from "./General/TableMain";
 export {default as InputWithIcon} from "./General/InputWithIcon";
-
+export {default as LocaleLink} from "./General/LocaleLink";
 //login
 export {default as LoginUser} from "./User/Login/LoginUser";
 export {default as ForgetPassword} from "./User/Login/ForgetPassword";

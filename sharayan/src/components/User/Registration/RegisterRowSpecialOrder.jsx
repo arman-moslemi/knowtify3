@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import {  Listbox, ListboxButton, ListboxOption, ListboxOptions } from '@headlessui/react'
-
+import { useTranslation } from "react-i18next";
 import SelectBoxIcon from '../../../assets/icon/User/SelectBoxIcon'
 
-const numberOfContents = [
+const topicNumber = [
     {
       id: 1,
       name: '10000',
@@ -21,7 +21,7 @@ const numberOfContents = [
       name: '60000',
       },
 ]
-const numberOfReports = [
+const keywordNumber = [
     {
       id: 1,
       name: '25',
@@ -39,7 +39,7 @@ const numberOfReports = [
       name: '200',
       },
 ]
-const numberOfKeywords = [
+const mentionNumber = [
     {
       id: 1,
       name: '10',
@@ -57,7 +57,7 @@ const numberOfKeywords = [
       name: '100',
       },
 ]
-const numberOfTopics = [
+const reportNumber = [
     {
       id: 1,
       name: '5',
@@ -75,7 +75,7 @@ const numberOfTopics = [
       name: '20',
       },
 ]
-const updateTime = [
+const mentionUpdateTime = [
     {
       id: 1,
       name: 'هر 3 ساعت',
@@ -93,38 +93,67 @@ const updateTime = [
       name: 'لحظه ای',
       },
 ]
-  
+const chatbot = [
+  {
+    id: 1,
+    name: '5',
+    },
+  {
+    id: 2,
+    name: '10',
+   },
+  {
+    id: 3,
+    name: '15',
+    },
+  {
+    id: 4,
+    name: '20',
+    },
+]
 
 const RegisterRowSpecialOrder = (props) => {
 
-   const [selectedNumberOfContents, setSelectedNumberOfContents] = useState("")
-   const [selectedNumberOfReports, setSelectedNumberOfReports] = useState("")
-   const [selectedNumberOfKeywords, setSelectedNumberOfKeywords] = useState("")
-   const [selectedNumberOfTopics, setSelectedNumberOfTopics] = useState("")
+   const [selectedTopicNumber, setSelectedTopicNumber] = useState("")
+   const [selectedKeywordNumber, setSelectedKeywordNumber] = useState("")
+   const [selectedMentionNumber, setSelectedMentionNumber] = useState("")
+   const [selectedreportNumber, setSelectedReportNumber] = useState("")
    const [selectedUpdateTime, setSelectedUpdateTime] = useState("")
-    
+   const [selectedChatbot , setSelectedChatbot] = useState("") 
+   const { t, i18n } = useTranslation("registerTable");
+  const isFA = (i18n.language || "fa").startsWith("fa");
+  const dir = isFA ? "rtl" : "ltr";
+
+  const opts = t("special.options", { returnObjects: true }) || {};
+  const toList = (arr) => (arr || []).map((name, idx) => ({ id: idx + 1, name }));
+   const topicNumber = toList(opts.topicNumber);
+ const keywordNumber = toList(opts.keywordNumber);
+ const mentionNumber = toList(opts.mentionNumber);
+ const reportNumber = toList(opts.reportNumber);
+ const mentionUpdateTime = toList(opts.mentionUpdateTime);
+ const chatbot = toList(opts.chatbot);
     return(
-        <div className="w-full h-[1190px] rounded-[10px] bg-white shadow-row flex flex-col items-center">
+        <div dir={dir} className="w-full h-[1190px] rounded-[10px] bg-white shadow-row flex flex-col items-center">
             <div className=" w-[154px] xs:w-[110px] relative h-[89px] rounded-[10px] flex justify-center items-center -mt-[18px] bg-gradient-to-l from-speciale to-specials ">
-                <p className="text-[30px] xs:text-[20px] font-IRANYekanExtra text-white">ویژه</p>
+            <p className={`text-[30px] xs:text-[20px] ${isFA ? "font-IRANYekanExtra" : "font-EnglishTitle"} text-white`}>
+         {t("special.badgeTitle")}
+       </p>
                 <div className=" w-4 h-4 bg-transparent right-0 -mb-[40.5px] shadow-4xl  absolute rounded-br-[12px]"></div>
                 <div className=" w-4 h-4 bg-transparent left-0 -mb-[40.5px] shadow-4xl2  absolute rounded-bl-[12px]"></div>
                 <div className="absolute bg-white w-[78px] h-[18px] -mb-[7px] bottom-0 right-0 -skew-y-12 "></div>
                 <div className="absolute bg-white w-[78px] h-[18px] -mb-[7px] bottom-0 left-0 skew-y-12 "></div>
             </div>
             <div className="w-full">
-                <div className="h-[70px] w-full mt-[12px] flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                <Listbox value={selectedNumberOfContents} onChange={setSelectedNumberOfContents}>
+                <div className="h-[70px] w-full mt-[20px] flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
+                <Listbox value={selectedTopicNumber} onChange={setSelectedTopicNumber}>
                     {/* <Label className="block text-sm/6 font-medium text-gray-900">Assigned to</Label> */}
                     <div className="relative">
                     <ListboxButton className="relative w-[114px] h-[30px] cursor-default rounded-md bg-white py-1 pl-3 pr-2 text-right  ring-[1px] ring-inset ring-gray2 focus:outline-none focus:ring-2 focus:ring-indigo-500 sm:text-sm/6">
                         <span className="flex items-center">
-                        {selectedNumberOfContents.name ?
-                        <span className="ml-3 block truncate font-IRANYekanMedium text-[12px]">{selectedNumberOfContents.name}</span>
-                    
-                    : 
-                    <span className="ml-3 block truncate font-IRANYekanMedium text-[12px] text-gray2">انتخاب کنید</span>
-                    }    
+                        {selectedTopicNumber.name
+           ? <span className="ml-3 block truncate font-IRANYekanMedium text-[12px]">{selectedTopicNumber.name}</span>
+           : <span className="ml-3 block truncate font-IRANYekanMedium text-[12px] text-gray2">{t("special.select_placeholder")}</span>}
+        
                             
                         </span>
                         <span className="pointer-events-none absolute inset-y-0 left-0 ml-3 flex items-center pr-2">
@@ -136,7 +165,7 @@ const RegisterRowSpecialOrder = (props) => {
           transition
           className="absolute z-10 mt-1 max-h-56 w-full overflow-auto rounded-md bg-white  text-base shadow-lg ring-1 ring-black/5 focus:outline-none data-[closed]:data-[leave]:opacity-0 data-[leave]:transition data-[leave]:duration-100 data-[leave]:ease-in sm:text-sm"
         >
-          {numberOfContents.map((item) => (
+          {topicNumber.map((item) => (
             <ListboxOption
               key={item.id}
               value={item}
@@ -154,17 +183,15 @@ const RegisterRowSpecialOrder = (props) => {
                 </Listbox>
                 </div>
                 <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                <Listbox value={selectedNumberOfReports} onChange={setSelectedNumberOfReports}>
+                <Listbox value={selectedKeywordNumber} onChange={setSelectedKeywordNumber}>
                     {/* <Label className="block text-sm/6 font-medium text-gray-900">Assigned to</Label> */}
                     <div className="relative">
                     <ListboxButton className="relative w-[114px] h-[30px] cursor-default rounded-md bg-white py-1 pl-3 pr-2 text-right  ring-[1px] ring-inset ring-gray2 focus:outline-none focus:ring-2 focus:ring-indigo-500 sm:text-sm/6">
                         <span className="flex items-center">
-                        {selectedNumberOfReports.name ?
-                        <span className="ml-3 block truncate font-IRANYekanMedium text-[12px]">{selectedNumberOfReports.name}</span>
-                    
-                    : 
-                    <span className="ml-3 block truncate font-IRANYekanMedium text-[12px] text-gray2">انتخاب کنید</span>
-                    }    
+                        {selectedKeywordNumber.name
+           ? <span className="ml-3 block truncate font-IRANYekanMedium text-[12px]">{selectedKeywordNumber.name}</span>
+           : <span className="ml-3 block truncate font-IRANYekanMedium text-[12px] text-gray2">{t("special.select_placeholder")}</span>}
+        
                             
                         </span>
                         <span className="pointer-events-none absolute inset-y-0 left-0 ml-3 flex items-center pr-2">
@@ -176,7 +203,7 @@ const RegisterRowSpecialOrder = (props) => {
           transition
           className="absolute z-10 mt-1 max-h-56 w-full overflow-auto rounded-md bg-white  text-base shadow-lg ring-1 ring-black/5 focus:outline-none data-[closed]:data-[leave]:opacity-0 data-[leave]:transition data-[leave]:duration-100 data-[leave]:ease-in sm:text-sm"
         >
-          {numberOfReports.map((item) => (
+          {keywordNumber.map((item) => (
             <ListboxOption
               key={item.id}
               value={item}
@@ -194,17 +221,15 @@ const RegisterRowSpecialOrder = (props) => {
                 </Listbox>
                 </div>
                 <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                <Listbox value={selectedNumberOfKeywords} onChange={setSelectedNumberOfKeywords}>
+                <Listbox value={selectedMentionNumber} onChange={setSelectedMentionNumber}>
                     {/* <Label className="block text-sm/6 font-medium text-gray-900">Assigned to</Label> */}
                     <div className="relative">
                     <ListboxButton className="relative w-[114px] h-[30px] cursor-default rounded-md bg-white py-1 pl-3 pr-2 text-right  ring-[1px] ring-inset ring-gray2 focus:outline-none focus:ring-2 focus:ring-indigo-500 sm:text-sm/6">
                         <span className="flex items-center">
-                        {selectedNumberOfKeywords.name ?
-                        <span className="ml-3 block truncate font-IRANYekanMedium text-[12px]">{selectedNumberOfKeywords.name}</span>
-                    
-                    : 
-                    <span className="ml-3 block truncate font-IRANYekanMedium text-[12px] text-gray2">انتخاب کنید</span>
-                    }    
+                        {selectedMentionNumber.name
+           ? <span className="ml-3 block truncate font-IRANYekanMedium text-[12px]">{selectedMentionNumber.name}</span>
+           : <span className="ml-3 block truncate font-IRANYekanMedium text-[12px] text-gray2">{t("special.select_placeholder")}</span>}
+         
                             
                         </span>
                         <span className="pointer-events-none absolute inset-y-0 left-0 ml-3 flex items-center pr-2">
@@ -216,7 +241,7 @@ const RegisterRowSpecialOrder = (props) => {
           transition
           className="absolute z-10 mt-1 max-h-56 w-full overflow-auto rounded-md bg-white  text-base shadow-lg ring-1 ring-black/5 focus:outline-none data-[closed]:data-[leave]:opacity-0 data-[leave]:transition data-[leave]:duration-100 data-[leave]:ease-in sm:text-sm"
         >
-          {numberOfKeywords.map((item) => (
+          {mentionNumber.map((item) => (
             <ListboxOption
               key={item.id}
               value={item}
@@ -234,17 +259,15 @@ const RegisterRowSpecialOrder = (props) => {
                 </Listbox>
                 </div>
                 <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                <Listbox value={selectedNumberOfTopics} onChange={setSelectedNumberOfTopics}>
+                <Listbox value={selectedreportNumber} onChange={setSelectedReportNumber}>
                     {/* <Label className="block text-sm/6 font-medium text-gray-900">Assigned to</Label> */}
                     <div className="relative">
                     <ListboxButton className="relative w-[114px] h-[30px] cursor-default rounded-md bg-white py-1 pl-3 pr-2 text-right  ring-[1px] ring-inset ring-gray2 focus:outline-none focus:ring-2 focus:ring-indigo-500 sm:text-sm/6">
                         <span className="flex items-center">
-                        {selectedNumberOfTopics.name ?
-                        <span className="ml-3 block truncate font-IRANYekanMedium text-[12px]">{selectedNumberOfTopics.name}</span>
-                    
-                    : 
-                    <span className="ml-3 block truncate font-IRANYekanMedium text-[12px] text-gray2">انتخاب کنید</span>
-                    }    
+                        {selectedreportNumber.name
+           ? <span className="ml-3 block truncate font-IRANYekanMedium text-[12px]">{selectedreportNumber.name}</span>
+           : <span className="ml-3 block truncate font-IRANYekanMedium text-[12px] text-gray2">{t("special.select_placeholder")}</span>}
+        
                             
                         </span>
                         <span className="pointer-events-none absolute inset-y-0 left-0 ml-3 flex items-center pr-2">
@@ -256,47 +279,7 @@ const RegisterRowSpecialOrder = (props) => {
           transition
           className="absolute z-10 mt-1 max-h-56 w-full overflow-auto rounded-md bg-white  text-base shadow-lg ring-1 ring-black/5 focus:outline-none data-[closed]:data-[leave]:opacity-0 data-[leave]:transition data-[leave]:duration-100 data-[leave]:ease-in sm:text-sm"
         >
-          {numberOfTopics.map((item) => (
-            <ListboxOption
-              key={item.id}
-              value={item}
-              className="group relative cursor-default select-none py-1 px-3 text-gray-900 border-b-[1px] border-black/5 text-[12px] data-[focus]:bg-bgGray"
-            >
-              <div className="flex items-center">
-                <span className="ml-3 block truncate font-IRANYekanMedium text-[12px] group-data-[selected]:font-IRANYekanBold">
-                  {item.name}
-                </span>
-              </div>
-            </ListboxOption>
-          ))}
-                    </ListboxOptions>
-                    </div>
-                </Listbox>
-                </div>
-                <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                <Listbox value={selectedUpdateTime} onChange={setSelectedUpdateTime}>
-                    {/* <Label className="block text-sm/6 font-medium text-gray-900">Assigned to</Label> */}
-                    <div className="relative">
-                    <ListboxButton className="relative w-[114px] h-[30px] cursor-default rounded-md bg-white py-1 pl-3 pr-2 text-right  ring-[1px] ring-inset ring-gray2 focus:outline-none focus:ring-2 focus:ring-indigo-500 sm:text-sm/6">
-                        <span className="flex items-center">
-                        {selectedUpdateTime.name ?
-                        <span className="ml-3 block truncate font-IRANYekanMedium text-[12px]">{selectedUpdateTime.name}</span>
-                    
-                    : 
-                    <span className="ml-3 block truncate font-IRANYekanMedium text-[12px] text-gray2">انتخاب کنید</span>
-                    }    
-                            
-                        </span>
-                        <span className="pointer-events-none absolute inset-y-0 left-0 ml-3 flex items-center pr-2">
-                            <SelectBoxIcon aria-hidden="true"/>
-                        </span>
-                    </ListboxButton>
-
-                    <ListboxOptions
-          transition
-          className="absolute z-10 mt-1 max-h-56 w-full overflow-auto rounded-md bg-white  text-base shadow-lg ring-1 ring-black/5 focus:outline-none data-[closed]:data-[leave]:opacity-0 data-[leave]:transition data-[leave]:duration-100 data-[leave]:ease-in sm:text-sm"
-        >
-          {updateTime.map((item) => (
+          {reportNumber.map((item) => (
             <ListboxOption
               key={item.id}
               value={item}
@@ -319,12 +302,10 @@ const RegisterRowSpecialOrder = (props) => {
                     <div className="relative">
                     <ListboxButton className="relative w-[114px] h-[30px] cursor-default rounded-md bg-white py-1 pl-3 pr-2 text-right  ring-[1px] ring-inset ring-gray2 focus:outline-none focus:ring-2 focus:ring-indigo-500 sm:text-sm/6">
                         <span className="flex items-center">
-                        {selectedUpdateTime.name ?
-                        <span className="ml-3 block truncate font-IRANYekanMedium text-[12px]">{selectedUpdateTime.name}</span>
-                    
-                    : 
-                    <span className="ml-3 block truncate font-IRANYekanMedium text-[12px] text-gray2">انتخاب کنید</span>
-                    }    
+                        {selectedUpdateTime.name
+           ? <span className="ml-3 block truncate font-IRANYekanMedium text-[12px]">{selectedUpdateTime.name}</span>
+           : <span className="ml-3 block truncate font-IRANYekanMedium text-[12px] text-gray2">{t("special.select_placeholder")}</span>}
+        
                             
                         </span>
                         <span className="pointer-events-none absolute inset-y-0 left-0 ml-3 flex items-center pr-2">
@@ -336,7 +317,45 @@ const RegisterRowSpecialOrder = (props) => {
           transition
           className="absolute z-10 mt-1 max-h-56 w-full overflow-auto rounded-md bg-white  text-base shadow-lg ring-1 ring-black/5 focus:outline-none data-[closed]:data-[leave]:opacity-0 data-[leave]:transition data-[leave]:duration-100 data-[leave]:ease-in sm:text-sm"
         >
-          {updateTime.map((item) => (
+          {mentionUpdateTime.map((item) => (
+            <ListboxOption
+              key={item.id}
+              value={item}
+              className="group relative cursor-default select-none py-1 px-3 text-gray-900 border-b-[1px] border-black/5 text-[12px] data-[focus]:bg-bgGray"
+            >
+              <div className="flex items-center">
+                <span className="ml-3 block truncate font-IRANYekanMedium text-[12px] group-data-[selected]:font-IRANYekanBold">
+                  {item.name}
+                </span>
+              </div>
+            </ListboxOption>
+          ))}
+                    </ListboxOptions>
+                    </div>
+                </Listbox>
+                </div>
+                <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
+                <Listbox value={selectedChatbot} onChange={setSelectedChatbot}>
+                    {/* <Label className="block text-sm/6 font-medium text-gray-900">Assigned to</Label> */}
+                    <div className="relative">
+                    <ListboxButton className="relative w-[114px] h-[30px] cursor-default rounded-md bg-white py-1 pl-3 pr-2 text-right  ring-[1px] ring-inset ring-gray2 focus:outline-none focus:ring-2 focus:ring-indigo-500 sm:text-sm/6">
+                        <span className="flex items-center">
+                        {selectedChatbot.name
+           ? <span className="ml-3 block truncate font-IRANYekanMedium text-[12px]">{selectedChatbot.name}</span>
+           : <span className="ml-3 block truncate font-IRANYekanMedium text-[12px] text-gray2">{t("special.select_placeholder")}</span>}
+        
+                            
+                        </span>
+                        <span className="pointer-events-none absolute inset-y-0 left-0 ml-3 flex items-center pr-2">
+                            <SelectBoxIcon aria-hidden="true"/>
+                        </span>
+                    </ListboxButton>
+
+                    <ListboxOptions
+          transition
+          className="absolute z-10 mt-1 max-h-56 w-full overflow-auto rounded-md bg-white  text-base shadow-lg ring-1 ring-black/5 focus:outline-none data-[closed]:data-[leave]:opacity-0 data-[leave]:transition data-[leave]:duration-100 data-[leave]:ease-in sm:text-sm"
+        >
+          {chatbot.map((item) => (
             <ListboxOption
               key={item.id}
               value={item}
@@ -355,169 +374,174 @@ const RegisterRowSpecialOrder = (props) => {
                 </div>
                 <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
                     <div className="flex items-center justify-center">
-                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px] xs:ml-[8px]">
+                    <label className={`flex items-center justify-center font-IRANYekanBold text-[15px] ${isFA ?  "ml-[22px]": "mr-[22px]" } xs:ml-[8px]`}>
                     <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="IsMa" value="true" />
-                    بله
+                    {t("special.yes")}
                     </label> 
                     <label className="flex items-center justify-center font-IRANYekanBold text-[15px]">
                     <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="IsMa" value="false" />
-                    خیر
+                    {t("special.no")}
+                    </label>
+                    </div>
+                </div>
+                <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
+                    <div className="flex items-center justify-center">
+                    <label className={`flex items-center justify-center font-IRANYekanBold text-[15px] ${isFA ?  "ml-[22px]": "mr-[22px]" } xs:ml-[8px]`}>
+                    <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="IsMa" value="true" />
+                    {t("special.yes")}
+                    </label> 
+                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px]">
+                    <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="IsMa" value="false" />
+                    {t("special.no")}
+                    </label>
+                    </div>
+                </div>
+                <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
+                    <div className="flex items-center justify-center">
+                    <label className={`flex items-center justify-center font-IRANYekanBold text-[15px] ${isFA ?  "ml-[22px]": "mr-[22px]" } xs:ml-[8px]`}>
+                    <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="IsMa" value="true" />
+                    {t("special.yes")}
+                    </label> 
+                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px]">
+                    <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="IsMa" value="false" />
+                    {t("special.no")}
                     </label>
                     </div>
                 </div>
                 <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
                 <div className="flex items-center justify-center">
-                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px] xs:ml-[8px]">
+                    <label className={`flex items-center justify-center font-IRANYekanBold text-[15px] ${isFA ?  "ml-[22px]": "mr-[22px]" } xs:ml-[8px]`}>
                     <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="IsM" value="true" />
-                    بله
+                    {t("special.yes")}
                     </label> 
                     <label className="flex items-center justify-center font-IRANYekanBold text-[15px]">
                     <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="IsM" value="false" />
-                    خیر
+                    {t("special.no")}
                     </label>
                     </div>
                 </div>
                 <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
                 <div className="flex items-center justify-center">
-                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px] xs:ml-[8px]">
+                    <label className={`flex items-center justify-center font-IRANYekanBold text-[15px] ${isFA ?  "ml-[22px]": "mr-[22px]" } xs:ml-[8px]`}>
                     <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Isj" value="true" />
-                    بله
+                    {t("special.yes")}
                     </label> 
                     <label className="flex items-center justify-center font-IRANYekanBold text-[15px]">
                     <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Isj" value="false" />
-                    خیر
+                    {t("special.no")}
                     </label>
                     </div>
                 </div>
                 <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
                 <div className="flex items-center justify-center">
-                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px] xs:ml-[8px]">
+                    <label className={`flex items-center justify-center font-IRANYekanBold text-[15px] ${isFA ?  "ml-[22px]": "mr-[22px]" } xs:ml-[8px]`}>
                     <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Isi" value="true" />
-                    بله
+                    {t("special.yes")}
                     </label> 
                     <label className="flex items-center justify-center font-IRANYekanBold text-[15px]">
                     <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Isi" value="false" />
-                    خیر
+                    {t("special.no")}
                     </label>
                     </div>
                 </div>
                 <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
                 <div className="flex items-center justify-center">
-                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px] xs:ml-[8px]">
+                    <label className={`flex items-center justify-center font-IRANYekanBold text-[15px] ${isFA ?  "ml-[22px]": "mr-[22px]" } xs:ml-[8px]`}>
                     <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Ish" value="true" />
-                    بله
+                    {t("special.yes")}
                     </label> 
                     <label className="flex items-center justify-center font-IRANYekanBold text-[15px]">
                     <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Ish" value="false" />
-                    خیر
+                    {t("special.no")}
                     </label>
                     </div>
                 </div>
                 <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
                 <div className="flex items-center justify-center">
-                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px] xs:ml-[8px]">
+                    <label className={`flex items-center justify-center font-IRANYekanBold text-[15px] ${isFA ?  "ml-[22px]": "mr-[22px]" } xs:ml-[8px]`}>
                     <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Isg" value="true" />
-                    بله
+                    {t("special.yes")}
                     </label> 
                     <label className="flex items-center justify-center font-IRANYekanBold text-[15px]">
                     <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Isg" value="false" />
-                    خیر
+                    {t("special.no")}
                     </label>
                     </div>
                 </div>
                 <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
                 <div className="flex items-center justify-center">
-                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px] xs:ml-[8px]">
+                    <label className={`flex items-center justify-center font-IRANYekanBold text-[15px] ${isFA ?  "ml-[22px]": "mr-[22px]" } xs:ml-[8px]`}>
                     <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Isf" value="true" />
-                    بله
+                    {t("special.yes")}
                     </label> 
                     <label className="flex items-center justify-center font-IRANYekanBold text-[15px]">
                     <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Isf" value="false" />
-                    خیر
+                    {t("special.no")}
                     </label>
                     </div>
                 </div>
                 <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
                 <div className="flex items-center justify-center">
-                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px] xs:ml-[8px]">
+                    <label className={`flex items-center justify-center font-IRANYekanBold text-[15px] ${isFA ?  "ml-[22px]": "mr-[22px]" } xs:ml-[8px]`}>
                     <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Ise" value="true" />
-                    بله
+                    {t("special.yes")}
                     </label> 
                     <label className="flex items-center justify-center font-IRANYekanBold text-[15px]">
                     <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Ise" value="false" />
-                    خیر
+                    {t("special.no")}
                     </label>
                     </div>
                 </div>
                 <div className="h-[70px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
                 <div className="flex items-center justify-center">
-                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px] xs:ml-[8px]">
+                    <label className={`flex items-center justify-center font-IRANYekanBold text-[15px] ${isFA ?  "ml-[22px]": "mr-[22px]" } xs:ml-[8px]`}>
                     <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Isd" value="true" />
-                    بله
+                    {t("special.yes")}
                     </label> 
                     <label className="flex items-center justify-center font-IRANYekanBold text-[15px]">
                     <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Isd" value="false" />
-                    خیر
+                    {t("special.no")}
                     </label>
                     </div>
                 </div>
                 <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
                 <div className="flex items-center justify-center">
-                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px] xs:ml-[8px]">
+                    <label className={`flex items-center justify-center font-IRANYekanBold text-[15px] ${isFA ?  "ml-[22px]": "mr-[22px]" } xs:ml-[8px]`}>
                     <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Isc" value="true" />
-                    بله
+                    {t("special.yes")}
                     </label> 
                     <label className="flex items-center justify-center font-IRANYekanBold text-[15px]">
                     <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Isc" value="false" />
-                    خیر
+                    {t("special.no")}
                     </label>
                     </div>
                 </div>
-                <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
+                <div className="h-[53px] w-full flex justify-center items-center ">
                 <div className="flex items-center justify-center">
-                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px] xs:ml-[8px]">
+                    <label className={`flex items-center justify-center font-IRANYekanBold text-[15px] ${isFA ?  "ml-[22px]": "mr-[22px]" } xs:ml-[8px]`}>
                     <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Isb" value="true" />
-                    بله
+                    {t("special.yes")}
                     </label> 
                     <label className="flex items-center justify-center font-IRANYekanBold text-[15px]">
                     <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Isb" value="false" />
-                    خیر
+                    {t("special.no")}
                     </label>
                     </div>
                 </div>
-                <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                <div className="flex items-center justify-center">
-                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px] xs:ml-[8px]">
-                    <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Isb" value="true" />
-                    بله
-                    </label> 
-                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px]">
-                    <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Isb" value="false" />
-                    خیر
-                    </label>
-                    </div>
-                </div>
-              
-                <div className="h-[53px] w-full mb-5 flex justify-center items-center ">
-                <div className="flex items-center justify-center">
-                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px] ml-[22px] xs:ml-[8px]">
-                    <input className="w-[15px] h-[15px] ml-[5px]" type="radio" name="Isa" value="true" />
-                    بله
-                    </label> 
-                    <label className="flex items-center justify-center font-IRANYekanBold text-[15px]">
-                    <input className="w-[15px] h-[15px] ml-[5px] " type="radio" name="Isa" value="false" />
-                    خیر
-                    </label>
-                    </div>
-                </div>
+               
             </div>
             <button onClick={() => props.setShowModal(true)} className="w-[154px] xs:w-[110px] h-[87px] rounded-[10px] -mb-12 flex flex-col justify-center px-[5px]  bg-gradient-to-l from-speciale to-specials">
                 <div className="flex w-full items-center justify-between mb-2">
-                    <p className="text-[20px] xs:text-[12px] font-IRANYekanExtra text-white">ماهیانه</p>
-                    <p className="text-[12px] xs:text-[10px] font-IRANYekanMedium text-white border-b-[1px] border-dashed pb-[1px]">شخصی سازی</p>
+                <p className={`text-[20px] xs:text-[12px] ${isFA ? "font-IRANYekanExtra" : "font-EnglishTitle"} text-white`}>
+          {t("special.monthly")}         </p>
+         <p className={`${isFA ? "font-IRANYekanMedium" : "font-EnglishFont"} text-[12px] xs:text-[10px] text-white border-b-[1px] border-dashed pb-[1px]`}>
+          {t("special.customize")}
+</p>
                 </div>
                 <div>
-                    <p className="text-[20px] xs:text-[13px] font-IRANYekanExtra text-white">125000 تومان</p>
+                <p className={`text-[20px] xs:text-[13px] ${isFA ? "font-IRANYekanExtra" : "font-EnglishTitle"} text-white`}>
+          {t("special.pricing.amount")} {t("labels.price_suffix")}
+        </p>
                 </div>
             </button>
         </div>

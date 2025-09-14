@@ -303,7 +303,7 @@ const Writer = ({ id }) => {
         <div className="flex items-center">
             <GroupIcon fill="#c1c1c1" />
             <span className={`font-IRANYekanExtra text-[15px] text-secondColor ${isFA ? "mr-2" : "ml-2"}`}>
-   {t("title")}
+   {t("title8")}
  </span>
         </div>
         <div className={`flex items-center b1115:justify-start b1115:ml-8 ${isTextVisible ? "justify-between" : "justify-center"}  `}>
@@ -396,14 +396,14 @@ const Writer = ({ id }) => {
         <thead className="">
             <tr>
                 <th
-                    className="w-1/12 border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-right text-base font-IRANYekanExtra text-secondColor">{t("table.row")}</th>
+                    className={`w-1/12 border-b border-dashed border-[#f1f1f3] px-4 py-[20px] ${isFA? "text-right" : "text-left"} text-base font-IRANYekanExtra text-secondColor`}>{t("table.row")}</th>
                 <th
-                    className="w-4/12 border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-right text-base font-IRANYekanExtra text-secondColor">{t("table.author")}</th>
+                    className={`w-4/12 border-b border-dashed border-[#f1f1f3] px-4 py-[20px] ${isFA? "text-right" : "text-left"} text-base font-IRANYekanExtra text-secondColor`}>{t("table.author")}</th>
                 <th
 
-                    className="w-3/12 border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-center text-base font-IRANYekanExtra text-secondColor">{t("table.mentions")}</th>
+                    className={`w-3/12 border-b border-dashed border-[#f1f1f3] px-4 py-[20px] ${isFA? "text-center" : "text-center"} text-base font-IRANYekanExtra text-secondColor`}>{t("table.mentions")}</th>
                 <th
-                    className="w-3/12 border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-center text-base font-IRANYekanExtra text-secondColor">{t("table.influence")}</th>
+                    className={`w-3/12 border-b border-dashed border-[#f1f1f3] px-4 py-[20px] ${isFA? "text-center" : "text-center"} text-base font-IRANYekanExtra text-secondColor`}>{t("table.influence")}</th>
 
             </tr>
         </thead>
@@ -414,20 +414,20 @@ const Writer = ({ id }) => {
                 className={`${index % 2 === 0
                     ? "bg-white"
                     : "bg-gray-50"} last:border-b-0 border-b border-dashed border-[#f1f1f3]`}>
-                <td className=" px-4 py-[20px]  text-right text-sm font-IRANYekanMedium">
+                <td className={`px-4 py-[20px]  ${isFA ? "text-right " : "text-left " }text-sm font-IRANYekanMedium`}>
                     {row.listNumber}
                 </td>
                 <td
-                    className=" px-4 py-[20px]  text-right  text-base font-IRANYekanMedium">
+                    className={` px-4 py-[20px]  ${isFA ? "text-right " : "text-left " }  text-base font-IRANYekanMedium`}>
                     <Link to={""} className="flex items-center">
                         {/* Link to social media */}
-                        <div className="w-[25px] h-[25px] rounded-full ml-3">{row.socialIcon}</div>
+                        <div className={`w-[25px] h-[25px] rounded-full ${isFA ? "ml-3" : "mr-3"}`}>{row.socialIcon}</div>
                         <span>{row.writerName}</span>
                     </Link>
                 </td>
 
 
-                <td className=" px-4 py-[20px]  text-center text-base font-IRANYekanMedium">
+                <td className={` px-4 py-[20px]  ${isFA ? "text-center " : "text-center " } text-base font-IRANYekanMedium`}>
                     {row.mention}
 
                 </td>

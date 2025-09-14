@@ -39,7 +39,11 @@ import en_mention from "./locales/en/mention.json";
 import fa_analytics from "./locales/fa/analytics.json";
 import en_analytics from "./locales/en/analytics.json";
 import fa_compare from "./locales/fa/compare.json";
-import en_compare from "./locales/en/compare.json"
+import en_compare from "./locales/en/compare.json";
+import fa_chatbot from "./locales/fa/chatbot.json";
+import en_chatbot from "./locales/en/chatbot.json";
+import fa_projectSetting from "./locales/fa/projectSetting.json";
+import en_projectSetting from "./locales/en/projectSetting.json";
 function getInitialLang() {
   const q = new URLSearchParams(window.location.search).get("lang");
   if (q === "fa" || q === "en") return q;
@@ -70,7 +74,9 @@ i18n
         userSetting : fa_userSetting,
         mention : fa_mention,
         analytics : fa_analytics,
-        compare :fa_compare
+        compare :fa_compare,
+        chatbot:fa_chatbot,
+        projectSetting : fa_projectSetting,
       },
       en: {
         auth:   en_auth,
@@ -90,7 +96,9 @@ i18n
         userSetting: en_userSetting,
         mention : en_mention,
         analytics : en_analytics,
-        compare: en_compare
+        compare: en_compare,
+        chatbot: en_chatbot,
+        projectSetting : en_projectSetting
 
       },
     },
@@ -98,7 +106,8 @@ i18n
     fallbackLng: initialLng,        
     ns: ["auth", "signup","mainTop","mainCenter","mainBottom1","footer","navbar","contact","registerTable","modal",
       "userDashboard","dashboardProjectList","setUpProject","sideBar",
-    "userSetting","mention","analytics","compare"],         
+    "userSetting","mention","analytics","compare","chatbot",
+  "projectSetting"],         
     defaultNS: "auth",              
     interpolation: { escapeValue: false },
   });

@@ -7,6 +7,7 @@ import { InputWithIcon } from "../../General";
 import { Link } from "react-router-dom";
 import { axiosReq } from "../../../commons/axiosReq";
 import Cookies from "universal-cookie";
+import { useTranslation } from "react-i18next";
 const MentionCard = ({
     imageSrc,
     title,
@@ -25,6 +26,9 @@ const MentionCard = ({
     onDelete,
     isSelected, onSelect, commentLink, isLikeds, id, recheck, setRecheck
 }) => {
+    const { t, i18n } = useTranslation("mention");
+    const isFA = (i18n.language || "fa").startsWith("fa");
+  const dir = isFA ? "rtl" : "ltr";
     // وضعیت لایک
     const [isLiked, setIsLiked] = useState(isLikeds);
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -146,7 +150,7 @@ const MentionCard = ({
         <div className="flex flex-col border-dashed border border-[#e6e6e6] rounded-md  w-[100%] my-4">
             <div className="flex items-center justify-between p-4 border-dashed border-b border-[#e6e6e6]">
                 <div className="flex items-center">
-                    <div className="bg-lightYellow w-[40px] h-[40px] rounded-full flex justify-center items-center ml-2">
+                    <div className={`bg-lightYellow w-[40px] h-[40px] rounded-full flex justify-center items-center ${isFA ? "ml-2" : "mr-2"} `}>
                         {imageSrc === "telegram" && <Telegram width="25px" height="25px" />}
                         {imageSrc === "twitter" && <Twitter width="25px" height="25px" />}
                         {imageSrc === "youtube" && <YoutubeIcon width="25px" height="25px" />}
@@ -155,11 +159,11 @@ const MentionCard = ({
 
                     </div>
                     <div className="flex flex-col">
-                        <span className="font-IRANYekanExtra text-sm text-secondColor mb-2">
+                        <span className={`${isFA ? "font-IRANYekanExtra text-sm" : "font-EnglishFont font-bold text-[16px]"}  text-secondColor mb-2`}>
                             {title}
                         </span>
                         <div className="flex items-center md:flex-wrap">
-                            <span className="font-IRANYekanBold text-[12px] text-secondColor">
+                            <span className={`${isFA ? "font-IRANYekanBold text-sm" : "font-EnglishFont font-bold"} text-[12px] text-secondColor`}>
                                 {socialName}
                             </span>
                             {/* <div className="h-[3px] w-[3px] bg-mainColor rounded-full mx-2"></div>
@@ -167,15 +171,15 @@ const MentionCard = ({
                                 {follower}
                             </span> */}
                             <div className="h-[3px] w-[3px] bg-mainColor rounded-full mx-2"></div>
-                            <span className="font-IRANYekanBold text-[12px] text-secondColor">
+                            <span className={`${isFA ? "font-IRANYekanBold text-sm" : "font-EnglishFont font-bold"} text-[12px] text-secondColor`}>
                                 {influence}
                             </span>
                             <div className="h-[3px] w-[3px] bg-mainColor rounded-full mx-2"></div>
-                            <span className="font-IRANYekanBold text-[12px] text-secondColor">
+                            <span className={`${isFA ? "font-IRANYekanBold text-sm" : "font-EnglishFont font-bold"} text-[12px] text-secondColor`}>
                                 {date}
                             </span>
                             <div className="h-[3px] w-[3px] bg-mainColor rounded-full mx-2"></div>
-                            <span className="font-IRANYekanBold text-[12px] text-secondColor">
+                            <span className={`${isFA ? "font-IRANYekanBold text-sm" : "font-EnglishFont font-bold"} text-[12px] text-secondColor`}>
                                 {time}
                             </span>
                         </div>
@@ -192,9 +196,9 @@ const MentionCard = ({
                             <EmptyHeart />  // اگر لایک نشده بود، قلب خالی
                         )}
                     </div>
-                    <div className={`w-[70px] h-[25px] rounded-full ${emotionColor} flex items-center justify-center mr-3`}>
+                    <div className={`w-[70px] h-[25px] rounded-full ${emotionColor} flex items-center justify-center ${isFA? "mr-3" : "ml-3" }`}>
                         <span className="font-IRANYekanBold text-sm text-white">
-                            {emotion == "neutral" ? "خنثی" : emotion == "positive" ? "مثبت" : "منفی"}
+                            {emotion == "neutral" ? t("card.sentiment.neutral") : emotion == "positive" ? t("card.sentiment.positive") : t("card.sentiment.negative")}
                         </span>
                     </div>
                 </div>
@@ -211,7 +215,7 @@ const MentionCard = ({
                             <div className="flex items-center">
                                 <Like />
 
-                                <span className="text-sm font-IRANYekanBold text-secondColor  mr-1">
+                                <span className={`text-sm ${isFA ? "font-IRANYekanBold  mr-1" : "font-EnglishFont  ml-1"}  text-secondColor `}>
                                     {like}
                                 </span>
 
@@ -234,7 +238,7 @@ const MentionCard = ({
                                     to={commentLink || "#"}
                                     className="font-IRANYekanBold text-mainColor mr-2 text-[12px] hover:cursor-pointer"
                                 >
-                                    مشاهده کامنت‌ها
+                                    {t('card.viewComments')}
                                 </Link>
 
 
@@ -255,7 +259,7 @@ const MentionCard = ({
                         <div className="flex items-center hover:cursor-pointer ml-2 md:ml-0" onClick={toggleTagBox}>
                             <TagsIcon fill="#ffc727" width="15px" height="15px" />
                             <span className="font-IRANYekanBold text-mainColor mr-1 text-sm">
-                                تگ ها
+                            {t('card.tagsLabel')}
                             </span>
 
                         </div>
@@ -276,7 +280,7 @@ const MentionCard = ({
                                 </div>
                                 <div className="flex items-center p-3">
 
-                                    <InputWithIcon onChange={(e) => setTag(e.target.value)} placeholder="افزودن تگ جدید" width="80%" height="20px" />
+                                    <InputWithIcon onChange={(e) => setTag(e.target.value)} placeholder={t('card.addTagPlaceholder')} width="80%" height="20px" />
                                     <button
                                         // اضافه کردن تگ به لیست
                                         className="bg-mainColor mr-2 min-w-[40px] w-[40px] h-[40px] hover:cursor-pointer rounded-lg shadow-smallyellow flex justify-center items-center"
@@ -291,7 +295,7 @@ const MentionCard = ({
                     <div className="flex items-center hover:cursor-pointer mr-4 md:mr-3" onClick={openModal}>
                         <FaTrash fill="red" fontSize={"15px"} />
                         <span className="font-IRANYekanBold text-red mr-1 text-sm">
-                            حذف
+                        {t('card.deleteLabel')}
                         </span>
 
                     </div>
@@ -317,25 +321,25 @@ const MentionCard = ({
                 <MainModal
 
                     w={"22%"}
-                    title={"تأیید حذف"}
+                    title={t('modals.delete.title')}
 
                     buttonName={null}
                 >
                     <p className="text-center text-black font-IRANYekanMedium my-4">
-                        آیا از حذف پیام انتخاب شده اطمینان دارید ؟
+                    {t('modals.delete.question')}
                     </p>
                     <div className="flex justify-center mt-4">
                         <button
                             onClick={confirmDelete}
                             className="bg-redBg text-white px-4 py-2 rounded-md font-IRANYekanBold mx-2"
                         >
-                            بله
+                           {t('modals.delete.confirm')}
                         </button>
                         <button
                             onClick={closeModal}
                             className="bg-gray-300 text-black px-4 py-2 rounded-md font-IRANYekanBold mx-2"
                         >
-                            خیر
+                           {t('modals.delete.cancel')}
                         </button>
                     </div>
                 </MainModal>
@@ -344,7 +348,7 @@ const MentionCard = ({
 
             {
                 showDetailModal ?
-                    <MainModal w={'40%'} title={'متن کامل پیام'}  setShowModal={setShowDetailModal} modalFunction={detailModalFunction}><p className="font-IRANYekanMedium text-[14px]">{mainText}</p></MainModal>
+                    <MainModal w={'40%'} title={t('card.detailTitle')} setShowModal={setShowDetailModal} modalFunction={detailModalFunction}><p className="font-IRANYekanMedium text-[14px]">{mainText}</p></MainModal>
                     :
                     null
             }

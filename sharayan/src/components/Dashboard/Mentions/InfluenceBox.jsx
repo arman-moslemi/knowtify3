@@ -1,7 +1,11 @@
 import RangeSlider from 'react-range-slider-input';
 import 'react-range-slider-input/dist/style.css';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 const InfluenceBox = ({ filters, setFilters }) => {
+  const { t, i18n } = useTranslation("mention");
+  const isFA = (i18n.language || "fa").startsWith("fa");
+const dir = isFA ? "rtl" : "ltr";
   const [range, setRange] = useState([0, 100]); // مقدار اولیه برای بازه
 
   const min = 0;
@@ -30,7 +34,7 @@ const InfluenceBox = ({ filters, setFilters }) => {
       />
       <div className="relative w-full flex justify-between mt-1" style={{ direction: 'ltr' }}>
         {steps.map((number) => (
-          <span key={number} className="text-[10px] font-IRANYekanMedium">
+          <span key={number} className={`text-[10px] ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"} `}>
             {number}
           </span>
         ))}

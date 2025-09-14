@@ -1,5 +1,5 @@
 
-
+import { useTranslation } from "react-i18next";
 const EmotionBox = ({ setFilters, filters }) => {
     const selected = filters?.sentiment ?? [];
 
@@ -12,7 +12,9 @@ const EmotionBox = ({ setFilters, filters }) => {
             return { ...prev, sentiment: next };
         });
     };
-
+    const { t, i18n } = useTranslation("mention");
+    const isFA = (i18n.language || "fa").startsWith("fa");
+  const dir = isFA ? "rtl" : "ltr";
     return (
         <>
             <div className="grid grid-cols-3 gap-3 b1115:ml-0 md:flex md:flex-wrap md:mt-5">
@@ -28,7 +30,7 @@ const EmotionBox = ({ setFilters, filters }) => {
                         <label htmlFor="checkbox1" className="flex items-center">
 
                             <span className="text-[#6eab61] mr-2 font-IRANYekanBold text-sm">
-                                مثبت
+                            {t('card.sentiment.positive')}
                             </span>
                         </label>
                     </div>
@@ -44,7 +46,7 @@ const EmotionBox = ({ setFilters, filters }) => {
                         <label htmlFor="checkbox1" className="flex items-center">
 
                             <span className="text-black mr-2 font-IRANYekanBold text-sm">
-                                خنثی
+                            {t('card.sentiment.neutral')}
                             </span>
                         </label>
                     </div>
@@ -60,7 +62,7 @@ const EmotionBox = ({ setFilters, filters }) => {
                         <label htmlFor="checkbox1" className="flex items-center">
 
                             <span className="text-[#ff0012] mr-2 font-IRANYekanBold text-sm">
-                                منفی
+                            {t('card.sentiment.negative')}
                             </span>
                         </label>
                     </div>

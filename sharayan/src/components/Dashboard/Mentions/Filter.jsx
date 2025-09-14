@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { FilterIcon, TimeIcon, SourceIcon, EmotionIcon, InfluenceIcon, LocationIcon, TagsIcon, SettingIcon } from "../../../assets/icon";
-import { FaChevronLeft, FaCaretDown, FaTimes, FaSearch, FaPlus, FaTrash, FaPen } from "react-icons/fa";
+import { FaChevronLeft, FaChevronRight,FaCaretDown, FaTimes, FaSearch, FaPlus, FaTrash, FaPen } from "react-icons/fa";
 import MainModal from "../../../components/General/MainModal"
 import { InputWithIcon } from "../../General";
 import SourcBox from "./SourceBox";
@@ -8,13 +8,17 @@ import EmotionBox from "./EmotionBox";
 import InfluenceBox from "./InfluenceBox";
 import ButtonMain from "../../General/ButtonMain";
 import DatePicker from "react-multi-date-picker"
+import { useTranslation } from "react-i18next";
 // نکته: این کامپوننت انتظار دارد از والد، props های زیر بیاید:
 // setFilters: تابع ست‌کردن استیت فیلترها در والد
 // filter: شیء فیلتر فعلی والد
 const Filter = ({ onToggleFilter, setFilters, filters, tagss, recheck, setRecheck }) => {
+  const { t, i18n } = useTranslation("mention");
+  const isFA = (i18n.language || "fa").startsWith("fa");
+const dir = isFA ? "rtl" : "ltr";
   const [isTextVisible, setIsTextVisible] = useState(true);
   const [isTimeDropdownOpen, setIsTimeDropdownOpen] = useState(false);
-  const [selectedTimeRange, setSelectedTimeRange] = useState("7 روز گذشته");
+  const [selectedTimeRange, setSelectedTimeRange] = useState(t("ranges.last7"));
   const [isLocationDropDown, setIsLocationDropDown] = useState(false);
   const [isCustomOpen, setIsCustomOpen] = useState(false);
   const [fromDate, setFromDate] = useState(null); // Date | null
@@ -40,7 +44,14 @@ const Filter = ({ onToggleFilter, setFilters, filters, tagss, recheck, setRechec
   };
   // خروجی برای API: YYYY-MM-DD
   const formatDateForAPI = (date) => date.toISOString().slice(0, 10);
-
+  const formatEn = (d) => {
+    if (!d) return "";
+    try { return new Intl.DateTimeFormat("en-GB", { year: "numeric", month: "2-digit", day: "2-digit" }).format(d); }
+    catch { return ""; }
+  };
+  
+  const formatForLabel = (d) => (isFA ? formatFa(d) : formatEn(d));
+  
   // ست‌کردن روی فیلتر والد
   const applyRangeToFilter = (start, end) => {
     // به تاریخ روزانه normalize می‌کنیم
@@ -63,7 +74,8 @@ const Filter = ({ onToggleFilter, setFilters, filters, tagss, recheck, setRechec
     if (s > e) [s, e] = [e, s];
 
     // نمایش بازه انتخابی روی دکمه
-    setSelectedTimeRange(`${formatFa(s)} تا ${formatFa(e)}`);
+    setSelectedTimeRange(`${formatForLabel(s)} ${isFA ? "تا" : "to"} ${formatForLabel(e)}`);
+
 
     // ست‌کردن در فیلترها برای API
     applyRangeToFilter(s, e);
@@ -113,7 +125,7 @@ const Filter = ({ onToggleFilter, setFilters, filters, tagss, recheck, setRechec
 
   // انتخاب بازه آماده/دلخواه
   const handleTimeRangeSelect = (label) => {
-    if (label !== "بازه دلخواه") {
+    if (label !== t("filters.time.custom")) {
       setSelectedTimeRange(label);
       setIsCustomOpen(false);
       setShowFromPicker(false);
@@ -213,7 +225,8 @@ const Filter = ({ onToggleFilter, setFilters, filters, tagss, recheck, setRechec
 
   // ریست فیلترها (دکمه «حذف فیلترها»)
   const clearFilters = () => {
-    setSelectedTimeRange("7 روز گذشته");
+    setSelectedTimeRange(t("ranges.last7"));
+
     setFromDate(null);
     setToDate(null);
     setIsCustomOpen(false);
@@ -235,10 +248,11 @@ const Filter = ({ onToggleFilter, setFilters, filters, tagss, recheck, setRechec
 
   useEffect(() => {
     // set default range = 7 days ago until today
-    const range = getPredefinedRange("7 روز گذشته");
+    const range = getPredefinedRange(t("ranges.last7"));
     if (range) {
       applyRangeToFilter(range.start, range.end);
-      setSelectedTimeRange("7 روز گذشته");
+      setSelectedTimeRange(t("ranges.last7"));
+
     }
   }, []);
   const toggleTag = (tag) => {
@@ -257,8 +271,8 @@ const Filter = ({ onToggleFilter, setFilters, filters, tagss, recheck, setRechec
         <div className="flex items-center">
           <FilterIcon fill={isTextVisible ? "#c1c1c1" : "#FFC727"} />
           {isTextVisible && (
-            <span className="font-IRANYekanExtra text-base text-secondColor mr-[8px]">
-              فیلترها
+            <span className={`font-IRANYekanExtra text-base text-secondColor ${isFA? "mr-[8px]" : "ml-[8px]"} `}>
+              {t('filters.panelTitle')}
             </span>
           )}
         </div>
@@ -279,14 +293,14 @@ const Filter = ({ onToggleFilter, setFilters, filters, tagss, recheck, setRechec
               // }); setRecheck(!recheck)
             }} color="white">
               <p className="text-mainColor">
-                حذف فیلترها
+              {t('filters.clearButton')}
               </p>
             </ButtonMain>
           </div>
           {isTextVisible ? (
             <div className="bg-white b1115:hidden" onClick={toggleTextVisibility}>
               <div className="hover:cursor-pointer">
-                <FaChevronLeft fill="#ffc727" />
+                {isFA ? <FaChevronLeft fill="#ffc727" /> : <FaChevronRight fill="#ffc727" />}
               </div>
             </div>
           ) : (
@@ -302,8 +316,8 @@ const Filter = ({ onToggleFilter, setFilters, filters, tagss, recheck, setRechec
         <div className="flex items-center b1115:ml-4 ml-2">
           <TimeIcon fill={isTextVisible ? "#c1c1c1" : "#FFC727"} />
           {isTextVisible && (
-            <span className="font-IRANYekanBold text-base text-black mr-2">
-              انتخاب بازه زمانی
+            <span className={`font-IRANYekanBold text-base text-black ${isFA? "mr-2" : "ml-2"}`}>
+               {t('filters.time.label')}
             </span>
           )}
         </div>
@@ -323,34 +337,33 @@ const Filter = ({ onToggleFilter, setFilters, filters, tagss, recheck, setRechec
             {isTimeDropdownOpen && (
               <div className="absolute left-0 mt-0 w-[220px] bg-white rounded-md shadow-dropbox-shadow z-50">
                 <ul className="max-h-[240px] overflow-auto">
-                  <li onClick={() => handleTimeRangeSelect("امروز")} className="px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm font-IRANYekanMedium">امروز</li>
-                  <li onClick={() => handleTimeRangeSelect("روز گذشته")} className="px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm font-IRANYekanMedium">روز گذشته</li>
-                  <li onClick={() => handleTimeRangeSelect("7 روز گذشته")} className="px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm font-IRANYekanMedium">7 روز گذشته</li>
-                  <li onClick={() => handleTimeRangeSelect("30 روز گذشته")} className="px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm font-IRANYekanMedium">30 روز گذشته</li>
-                  {/* <li onClick={() => handleTimeRangeSelect("سال گذشته")} className="px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm font-IRANYekanMedium">سال گذشته</li> */}
+                <li onClick={() => handleTimeRangeSelect(t("ranges.today"))} className="px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm font-IRANYekanMedium">{t("ranges.today")}</li>
+<li onClick={() => handleTimeRangeSelect(t("ranges.yesterday"))} className="px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm font-IRANYekanMedium">{t("ranges.yesterday")}</li>
+<li onClick={() => handleTimeRangeSelect(t("ranges.last7"))} className="px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm font-IRANYekanMedium">{t("ranges.last7")}</li>
+<li onClick={() => handleTimeRangeSelect(t("ranges.last30"))} className="px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm font-IRANYekanMedium">{t("ranges.last30")}</li>
+<li
+  onClick={() => handleTimeRangeSelect(t("filters.time.custom"))}
+  className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm font-IRANYekanMedium ${isCustomOpen ? "bg-gray-50" : ""}`}
+>
+  {t("filters.time.custom")}
+</li>
 
-                  {/* گزینه‌ی بازه دلخواه */}
-                  <li
-                    onClick={() => handleTimeRangeSelect("بازه دلخواه")}
-                    className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm font-IRANYekanMedium ${isCustomOpen ? "bg-gray-50" : ""}`}
-                  >
-                    بازه دلخواه
-                  </li>
                 </ul>
 
                 {/* ساب‌منو: باکس سفید سمت راست دراپ‌دان */}
                 {isCustomOpen && (
-                  <div className="absolute top-0 left-[calc(100%+8px)] w-[360px] bg-white rounded-md shadow-xl z-50 p-4">
+                  <div className={`absolute top-0 ${isFA ? "left-[calc(100%+8px)]" : "right-[calc(100%+8px)]"} w-[360px] bg-white rounded-md shadow-xl z-50 p-4`}>
                     {/* فلش کوچیک */}
                     <div className="absolute top-3 -left-2 w-0 h-0 border-y-[8px] border-y-transparent border-r-[8px] border-r-white drop-shadow" />
 
-                    <div className="font-IRANYekanBold text-gray-500 mb-2">انتخاب بازه دلخواه</div>
+                    <div className="font-IRANYekanBold text-gray-500 mb-2">{t("filters.time.customTitle")}</div>
+
 
                     <div className="flex items-center gap-3">
                       {/* از تاریخ */}
                       <div className="flex-1">
-                        <label className="block text-[12px] font-IRANYekanBold text-gray-500 mb-1">از تاریخ</label>
-                        {/* <DatePicker
+                      <label className="block text-[12px] font-IRANYekanBold text-gray-500 mb-1">{t("filters.time.from")}</label>
+                      {/* <DatePicker
                           show={showFromPicker}
                           position="center"
                           direction="rtl"
@@ -365,25 +378,25 @@ const Filter = ({ onToggleFilter, setFilters, filters, tagss, recheck, setRechec
                             setShowToPicker(true);
                           }}
                         /> */}
-                        <DatePicker
-                          show={showFromPicker}
-                          onChange={(dateObject) => {
-                            if (!dateObject) return;
-                            const formatted = dateObject.format("YYYY-MM-DD");
-                            setFromDate(formatted); // ← اینو مستقیم برای API بفرست
-                            setShowFromPicker(false);
-                            setShowToPicker(true);
-                          }}
+                     <DatePicker
+  show={showFromPicker}
+  onChange={(dateObject) => {
+    if (!dateObject) return;
+    const d = dateObject?.toDate?.() || new Date(dateObject);
+    setFromDate(d);
+    setShowFromPicker(false);
+    setShowToPicker(true);
+  }}
+  inputAttributes={{ placeholder: t("filters.time.from") }}
+  inputClass="w-full h-[38px] border border-gray-300 font-IRANYekanMedium rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]"
+/>
 
-                          inputAttributes={{ placeholder: "از تاریخ" }}
-                          inputClass="w-full h-[38px] border border-gray-300 font-IRANYekanMedium rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]"
-                        />
                       </div>
 
                       {/* تا تاریخ */}
                       <div className="flex-1">
-                        <label className="block text-[12px] font-IRANYekanBold text-gray-500 mb-1">تا تاریخ</label>
-                        {/* <DatePicker
+                      <label className="block text-[12px] font-IRANYekanBold text-gray-500 mb-1">{t("filters.time.to")}</label>
+                      {/* <DatePicker
                           show={showToPicker}
                           position="center"
                           direction="rtl"
@@ -398,18 +411,17 @@ const Filter = ({ onToggleFilter, setFilters, filters, tagss, recheck, setRechec
                           }}
                         /> */}
 
-                        <DatePicker
-                          onChange={(dateObject) => {
-                            if (!dateObject) return;
-                            const formatted = dateObject.format("YYYY-MM-DD");
-                            setToDate(formatted);
-                            setShowToPicker(false);
-                          }}
+<DatePicker
+  onChange={(dateObject) => {
+    if (!dateObject) return;
+    const d = dateObject?.toDate?.() || new Date(dateObject);
+    setToDate(d);
+    setShowToPicker(false);
+  }}
+  inputAttributes={{ placeholder: t("filters.time.to") }}
+  inputClass="w-full h-[38px] border border-gray-300 font-IRANYekanMedium rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]"
+/>
 
-                          inputAttributes={{ placeholder: "تا تاریخ" }}
-                          inputClass="w-full h-[38px] border border-gray-300 font-IRANYekanMedium rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]"
-
-                        />
                       </div>
                     </div>
 
@@ -419,13 +431,13 @@ const Filter = ({ onToggleFilter, setFilters, filters, tagss, recheck, setRechec
                         disabled={!fromDate || !toDate}
                         className="px-3 py-1.5 rounded-md text-sm bg-mainColor font-IRANYekanBold hover:bg-bronzs text-white disabled:opacity-50"
                       >
-                        اعمال بازه
+                      {t('filters.time.apply')}
                       </button>
                       <button
                         onClick={cancelCustomRange}
                         className="px-3 py-1.5 rounded-md text-sm bg-gray-200 font-IRANYekanBold text-gray-700"
                       >
-                        انصراف
+                        {t('filters.time.cancel')}
                       </button>
                     </div>
                   </div>
@@ -441,7 +453,9 @@ const Filter = ({ onToggleFilter, setFilters, filters, tagss, recheck, setRechec
         <div className={`flex items-center b1115:justify-start ${isTextVisible ? "justify-between" : "justify-center"} my-5 b1115:my-3`}>
           <div className="flex items-center">
             <SourceIcon fill={isTextVisible ? "#c1c1c1" : "#FFC727"} />
-            {isTextVisible && <span className="font-IRANYekanBold text-base text-black mr-2">منابع</span>}
+            {isTextVisible && <span className={`font-IRANYekanBold text-base text-black ${isFA? "mr-2" : "ml-2"}`}>
+              {t('filters.sections.sources')}
+              </span>}
           </div>
         </div>
         {isTextVisible && <SourcBox filters={filters} setFilters={setFilters} />}
@@ -451,7 +465,9 @@ const Filter = ({ onToggleFilter, setFilters, filters, tagss, recheck, setRechec
         <div className={`flex items-center b1115:ml-0 b1115:justify-start ${isTextVisible ? "justify-between" : "justify-center"}  ${isTextVisible ? "mt-12" : "my-5"} mb-5 b1115:my-3`}>
           <div className="flex items-center">
             <EmotionIcon fill={isTextVisible ? "#c1c1c1" : "#FFC727"} />
-            {isTextVisible && <span className="font-IRANYekanBold text-base text-black mr-2 ">احساسات</span>}
+            {isTextVisible && <span className={`font-IRANYekanBold text-base text-black ${isFA? "mr-2" : "ml-2"}`}>
+              {t('filters.sections.emotions')}
+              </span>}
           </div>
         </div>
         {isTextVisible && <EmotionBox filters={filters} setFilters={setFilters} />}
@@ -461,7 +477,9 @@ const Filter = ({ onToggleFilter, setFilters, filters, tagss, recheck, setRechec
         <div className={`flex items-center b1115:ml-0 b1115:justify-start md:w-full  ${isTextVisible ? "justify-between" : "justify-center"} ${isTextVisible ? "mt-12" : "my-5"} mb-5 b1115:my-3`}>
           <div className="flex items-center md:w-full md:justify-start">
             <InfluenceIcon fill={isTextVisible ? "#c1c1c1" : "#FFC727"} />
-            {isTextVisible && <span className="font-IRANYekanBold text-base b1115:min-w-[74px] text-black mr-2">میزان نفوذ</span>}
+            {isTextVisible && <span className={`font-IRANYekanBold text-base text-black ${isFA? "mr-2" : "ml-2"}`}>
+              {t('filters.sections.influence')}
+              </span>}
           </div>
         </div>
         {isTextVisible && <InfluenceBox filters={filters} setFilters={setFilters} />}
@@ -507,7 +525,9 @@ const Filter = ({ onToggleFilter, setFilters, filters, tagss, recheck, setRechec
           <div className={`flex items-center ${isTextVisible ? "justify-between" : "justify-center"} w-full`}>
             <div className="flex b1115:ml-3">
               <TagsIcon fill={isTextVisible ? "#c1c1c1" : "#FFC727"} />
-              {isTextVisible && <span className="font-IRANYekanBold text-base text-black mr-2">تگ ها</span>}
+              {isTextVisible && <span className={`font-IRANYekanBold text-base text-black ${isFA? "mr-2" : "ml-2"}`}>
+                {t('filters.sections.tags')}
+                </span>}
             </div>
             {/* {isTextVisible && (
               <div className="hover:cursor-pointer" onClick={toggleTagModal}>
@@ -554,13 +574,13 @@ const Filter = ({ onToggleFilter, setFilters, filters, tagss, recheck, setRechec
       {/* مدال تگ‌ها */}
       {
         showTagModal && (
-          <MainModal w={"40%"} title={"مدیریت تگ‌ها"} buttonName={"ذخیره"} setShowModal={setShowTagModal}>
-            <InputWithIcon marginBlock="10px" placeholder="جستجو کنید ..." icon={<FaSearch />} />
+          <MainModal w={"40%"} title= {t('tags.manageTitle')} buttonName={t('tags.save')} setShowModal={setShowTagModal}>
+            <InputWithIcon marginBlock="10px" placeholder={t('tags.searchPlaceholder')}icon={<FaSearch />} />
 
-            <span className="font-IRANYekanBold text-base text-black">افزودن تگ جدید</span>
+            <span className="font-IRANYekanBold text-base text-black">{t('tags.addNewTitle')}</span>
             <div className="flex items-center justify-between my-2">
               <InputWithIcon
-                placeholder="عنوان تگ جدید را بنویسید"
+                placeholder={t('tags.addNewPlaceholder')}
                 value={newTag}
                 onChange={(e) => setNewTag(e.target.value)}
               />
@@ -572,19 +592,19 @@ const Filter = ({ onToggleFilter, setFilters, filters, tagss, recheck, setRechec
               </button>
             </div>
 
-            <span className="font-IRANYekanBold text-base text-black">لیست تگ‌ها</span>
+            <span className="font-IRANYekanBold text-base text-black">{t('tags.listTitle')}</span>
             <div className="max-h-[200px] overflow-y-auto">
               {tags.map((tag, index) => (
                 <div key={index} className="my-2 bg-[#efefef] w-full rounded-md p-2 flex justify-between items-center">
                   {editTagIndex === index ? (
                     <div className="flex items-center justify-between">
                       <InputWithIcon
-                        placeholder="مقدار جدید تگ"
+                        placeholder={t('tags.editPlaceholder')}
                         value={newTagText}
                         onChange={(e) => setNewTagText(e.target.value)}
                       />
                       <button onClick={handleSave} className="ml-2 bg-mainColor text-white px-2 py-1 rounded-md font-IRANYekanMedium mr-2 h-[40px]">
-                        ذخیره
+                      {t('tags.save')}
                       </button>
                     </div>
                   ) : (
@@ -615,16 +635,16 @@ const Filter = ({ onToggleFilter, setFilters, filters, tagss, recheck, setRechec
       {/* مدال تأیید حذف */}
       {
         showConfirmModal && (
-          <MainModal w={"10%"} title={"تأیید حذف"} buttonName={null}>
+          <MainModal w={"10%"} title={t('modals.delete.title')} buttonName={null}>
             <p className="text-center text-black font-IRANYekanMedium my-4">
-              آیا از حذف تگ انتخاب شده اطمینان دارید ؟
+            {t('modals.delete.question')}
             </p>
             <div className="flex justify-center mt-4">
               <button onClick={confirmDelete} className="bg-redBg text-white px-4 py-2 rounded-md font-IRANYekanBold mx-2">
-                بله
+              {t('modals.delete.confirm')}
               </button>
               <button onClick={cancelDelete} className="bg-gray-300 text-black px-4 py-2 rounded-md font-IRANYekanBold mx-2">
-                خیر
+              {t('modals.delete.cancel')}
               </button>
             </div>
           </MainModal>

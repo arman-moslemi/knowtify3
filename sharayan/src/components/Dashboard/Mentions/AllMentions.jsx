@@ -5,12 +5,15 @@ import MentionCard from "./MentionCard";
 import { Link } from "react-router-dom";
 import Cookies from 'universal-cookie';
 import Chatbot from "../../../assets/img/robot.gif"
-
+import { useTranslation } from "react-i18next";
 const AllMentions = ({ data, recheck, setRecheck, setFilters, filters }) => {
+  const { t, i18n } = useTranslation("mention");
+  const isFA = (i18n.language || "fa").startsWith("fa");
+const dir = isFA ? "rtl" : "ltr";
   const [isSortDropdownOpen, setIsSortDropdownOpen] = useState(false); // وضعیت باز و بسته شدن دراپ‌داون مرتب‌سازی
   const [isStatusDropdownOpen, setIsStatusDropdownOpen] = useState(false); // وضعیت باز و بسته شدن دراپ‌داون وضعیت خواندن
-  const [selectedSortOption, setSelectedSortOption] = useState("جدیدترین"); // مقدار پیش‌فرض مرتب‌سازی
-  const [selectedStatusOption, setSelectedStatusOption] = useState("همه"); // مقدار پیش‌فرض وضعیت خواندن
+  const [selectedSortOption, setSelectedSortOption] = useState(() => "newest"); // مقدار پیش‌فرض مرتب‌سازی
+  const [selectedStatusOption, setSelectedStatusOption] = useState(() => "all"); // مقدار پیش‌فرض وضعیت خواندن
   const [selectedMentions, setSelectedMentions] = useState({});
   const toggleSortDropdown = () => {
     setIsSortDropdownOpen((prev) => !prev); // تغییر وضعیت دراپ‌داون مرتب‌سازی
@@ -20,61 +23,38 @@ const AllMentions = ({ data, recheck, setRecheck, setFilters, filters }) => {
     setIsStatusDropdownOpen((prev) => !prev); // تغییر وضعیت دراپ‌داون وضعیت خواندن
   };
 
-  const handleSelectSortOption = (option) => {
-    setSelectedSortOption(option); // ذخیره مقدار انتخاب‌شده مرتب‌سازی
-    console.log(option)
-    if (option == "جدیدترین") {
-      setFilters((prev) => {
-
-        return { ...prev, sort: "published_at" };
-      });
-    }
-    else {
-      setFilters((prev) => {
-
-        return { ...prev, sort: "score" };
-      });
-    }
-    setIsSortDropdownOpen(false); // بستن دراپ‌داون پس از انتخاب
+  const handleSelectSortOption = (key) => {
+    setSelectedSortOption(key);
+    setFilters((prev) => ({
+      ...prev,
+      sort: key === "newest" ? "published_at" : "score",
+    }));
+    setIsSortDropdownOpen(false);
   };
 
-  const handleSelectStatusOption = (option) => {
-    setSelectedStatusOption(option); // ذخیره مقدار انتخاب‌شده وضعیت خواندن
-    if (option == "لایک شده") {
-      setFilters((prev) => {
-
-        return { ...prev, favourite: true };
-      });
-    }
-    else if (option == "لایک نشده") {
-      setFilters((prev) => {
-
-        return { ...prev, favourite: false };
-      });
-    }
-    else {
-      setFilters((prev) => {
-
-        return { ...prev, favourite: null };
-      });
-    }
-    setIsStatusDropdownOpen(false); // بستن دراپ‌داون پس از انتخاب
+  const handleSelectStatusOption = (key) => {
+    setSelectedStatusOption(key);
+  
+    let favourite = null;
+    if (key === "liked") favourite = true;
+    else if (key === "unliked") favourite = false;
+  
+    setFilters((prev) => ({ ...prev, favourite }));
+    setIsStatusDropdownOpen(false);
   };
   const handleDelete = (mentionId) => {
     // فیلتر کردن منشن‌های باقی‌مانده
     setMentionsData((prevData) => prevData.filter((mention, index) => index !== mentionId));
   };
   const sortOptions = [
-    "جدیدترین",
-
-    "میزان نفوذ",
-
-  ]; // مقادیر مرتب‌سازی
-
+    { key: "newest",    label: t("sort.options.newest") },
+    { key: "influence", label: t("sort.options.influence") },
+  ];
+  
   const statusOptions = [
-    "لایک شده",
-    "لایک نشده",
-    "همه",
+    { key: "liked",   label: t("status.options.liked") },
+    { key: "unliked", label: t("status.options.unliked") },
+    { key: "all",     label: t("status.options.all") },
   ]; // مقادیر وضعیت خواندن
   const [mentionsData, setMentionsData] = useState([
     {
@@ -258,7 +238,7 @@ const AllMentions = ({ data, recheck, setRecheck, setFilters, filters }) => {
         {/* بخش عنوان */}
         <div className="flex items-center md:mb-4">
           <MentionsIcon width="25px" height="25px" fill="#2e3f59" />
-          <span className="pageTitle">منشن‌ها</span>
+          <span className="pageTitle">{t("title")}</span>
           <span className="font-IRANYekanExtra text-secondColor ml-2"></span>
           <span className="font-IRANYekanExtra text-mainColor text-[15px]">
             {/* مسعود پزشکیان */}
@@ -270,32 +250,34 @@ const AllMentions = ({ data, recheck, setRecheck, setFilters, filters }) => {
           <div className="flex items-center gap-1">
             {/* باکس مرتب‌سازی */}
             <div className="flex items-center relative">
-              <span className="font-IRANYekanExtra text-secondColor md:text-sm ml-2">
-                مرتب سازی:
+              <span className={`font-IRANYekanExtra text-secondColor md:text-sm ${isFA ? "ml-2": "mr-2" } `}>
+              {t("sort.label")}
               </span>
               <div className="relative">
                 <div
                   className="border border-midGray rounded-[5px] w-[120px] h-[35px] font-IRANYekanMedium text-midGray px-[10px] flex items-center justify-between cursor-pointer"
                   onClick={toggleSortDropdown}
                 >
-                  <span className="text-midGray">{selectedSortOption}</span>
+                <span className="text-midGray">
+  { (sortOptions.find(o => o.key === selectedSortOption) || {}).label }
+</span>
                   <FaCaretDown fill="#c1c1c1" />
                 </div>
 
                 {/* دراپ‌داون مرتب‌سازی */}
                 {isSortDropdownOpen && (
                   <div className="absolute right-0 mt-1 w-[120px] bg-white rounded-md shadow-dropbox-shadow z-10">
-                    <ul>
-                      {sortOptions?.map((option, index) => (
-                        <li
-                          key={index}
-                          onClick={() => handleSelectSortOption(option)}
-                          className="px-3 py-2 hover:bg-gray-200 cursor-pointer font-IRANYekanMedium text-sm"
-                        >
-                          {option}
-                        </li>
-                      ))}
-                    </ul>
+              <ul>
+  {sortOptions.map((opt) => (
+    <li
+      key={opt.key}
+      onClick={() => handleSelectSortOption(opt.key)}
+      className="px-3 py-2 hover:bg-gray-200 cursor-pointer font-IRANYekanMedium text-sm"
+    >
+      {opt.label}
+    </li>
+  ))}
+</ul>
                   </div>
                 )}
               </div>
@@ -309,24 +291,23 @@ const AllMentions = ({ data, recheck, setRecheck, setFilters, filters }) => {
                   className="border border-midGray rounded-[5px] w-[120px] h-[35px] font-IRANYekanMedium text-midGray px-[10px] flex items-center justify-between cursor-pointer"
                   onClick={toggleStatusDropdown}
                 >
-                  <span className="text-midGray">{selectedStatusOption}</span>
-                  <FaCaretDown fill="#c1c1c1" />
+{ (statusOptions.find(o => o.key === selectedStatusOption) || {}).label }                  <FaCaretDown fill="#c1c1c1" />
                 </div>
 
                 {/* دراپ‌داون وضعیت خواندن */}
                 {isStatusDropdownOpen && (
                   <div className="absolute right-0 mt-1 w-[120px] bg-white rounded-md shadow-dropbox-shadow z-10">
-                    <ul>
-                      {statusOptions?.map((option, index) => (
-                        <li
-                          key={index}
-                          onClick={() => handleSelectStatusOption(option)}
-                          className="px-3 py-2 hover:bg-gray-200 cursor-pointer font-IRANYekanMedium text-sm"
-                        >
-                          {option}
-                        </li>
-                      ))}
-                    </ul>
+                   <ul>
+  {statusOptions.map((opt) => (
+    <li
+      key={opt.key}
+      onClick={() => handleSelectStatusOption(opt.key)}
+      className="px-3 py-2 hover:bg-gray-200 cursor-pointer font-IRANYekanMedium text-sm"
+    >
+      {opt.label}
+    </li>
+  ))}
+</ul>
                   </div>
                 )}
               </div>
@@ -353,7 +334,7 @@ const AllMentions = ({ data, recheck, setRecheck, setFilters, filters }) => {
           title={mention["source_name"]}
           socialName={mention["source_type"]}
           follower={mention["author_followers"]}
-          influence={"میزان نفوذ " + mention["author_score"]}
+          influence={t('card.influencePrefix') + mention["author_score"]}
           date={mention["published_at"]?.split("T")[0]}
           time={mention["published_at"]?.split("T")[1].substring(0, 5)}
           emotion={mention["sentiment"]}
@@ -376,13 +357,13 @@ const AllMentions = ({ data, recheck, setRecheck, setFilters, filters }) => {
       <div className="shadow-medium-shadow py-2 px-3 rounded-md flex justify-between items-center">
         <div className="flex item-center">
           <span className="text-secondColor mr-1 font-IRANYekanBold text-sm md:text-xs">
-            تعداد نمایش در هر صفحه :
+          {t("pagination.perPageLabel")}
           </span>
           <div
             className="border border-midGray rounded-[5px] w-[40px] h-[25px] font-IRANYekanMedium text-midGray px-[5px] flex items-center justify-between cursor-pointer mr-2"
 
           >
-            <span className="text-midGray text-[10px]">10</span>
+            <span className={`text-midGray text-[10px] ${isFA ? "font-IRANYekanMedium" : "font-EnglishFont"}`}>10</span>
             <FaCaretDown fill="#c1c1c1" fontSize={10} />
           </div>
         </div>
@@ -392,7 +373,7 @@ const AllMentions = ({ data, recheck, setRecheck, setFilters, filters }) => {
             disabled={currentPage === 1}
             className="px-2 py-2 bg-gray-300 rounded-l-md"
           >
-            <FaArrowLeft fill={"#c1c1c1"} fontSize={12} />
+            {isFA?<FaArrowLeft fill={"#c1c1c1"} fontSize={12} /> :  <FaArrowRight fill={"#c1c1c1"} fontSize={12} />}
           </button>
           {Array.from({ length: currentGroupEnd - currentGroupStart + 1 }, (_, i) => (
             <button
@@ -409,8 +390,8 @@ const AllMentions = ({ data, recheck, setRecheck, setFilters, filters }) => {
             disabled={currentPage === totalPages}
             className="px-2 py-2 bg-gray-300 rounded-r-md"
           >
-            <FaArrowRight fill={"#c1c1c1"} fontSize={12} />
-          </button>
+                        {isFA?<FaArrowRight fill={"#c1c1c1"} fontSize={12} /> :  <FaArrowLeft fill={"#c1c1c1"} fontSize={12} />}
+                        </button>
         </div>
         <div className="flex items-center mr-4">
           <input
@@ -423,7 +404,7 @@ const AllMentions = ({ data, recheck, setRecheck, setFilters, filters }) => {
           <label htmlFor="checkbox1" className="flex items-center">
 
             <span className="text-secondColor mr-1 md:mr-2 font-IRANYekanBold text-sm md:text-xs">
-              انتخاب همه
+            {t("pagination.selectAll")}
             </span>
           </label>
         </div>

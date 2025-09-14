@@ -407,7 +407,6 @@ const [isTextVisible, setIsTextVisible] = useState(true);
                       <option key={p.id} value={p.id}>{p.name}</option>
                     ))}
                   </select>
-                  <FaCaretDown className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 </div>
 
                 <div className="mt-4 w-[140px] h-[40px]">

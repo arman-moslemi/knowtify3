@@ -37,6 +37,7 @@ const EditSubscription = (props) => {
     "monthly_cost": "",
     "three_months_discount": "",
     "yearly_discount": "",
+    "account_type": "",
   });
 
   const chekType = () => {
@@ -73,7 +74,10 @@ const EditSubscription = (props) => {
   }, [props?.title]);
 
   useEffect(() => {
-    if (type) getData(type);
+    if (type) {
+      setData((prev) => ({ ...prev, account_type: type }));
+      getData(type);
+    }
   }, [type]);
 
   const enterModalFunction = () => setShowEnterModal(false);
@@ -81,7 +85,7 @@ const EditSubscription = (props) => {
   const handleSave = async () => {
     try {
       const payload = normalizeBooleans(data);
-      const response = await axiosReqAdmin(`account/type/${type}`, "put", payload);
+      const response = await axiosReqAdmin(`Admins/UpdateAccount`, "put", payload);
       if (response?.status === 200) alert("ذخیره شد!");
     } catch (error) {
       console.error("Error saving data:", error);

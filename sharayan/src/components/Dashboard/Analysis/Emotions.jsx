@@ -169,6 +169,20 @@ const isFA = (i18n.language || "fa").startsWith("fa");
     try { return new Intl.DateTimeFormat("fa-IR", { year: "numeric", month: "2-digit", day: "2-digit" }).format(d); }
     catch { return ""; }
   };
+  const toEn = (v) => {
+    if (v === null || v === undefined) return v;
+    const s = String(v);
+    return s
+      .replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 0x06F0))
+      .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x0660));
+  };
+  
+  
+  const enDigitsStyle = {
+    fontFamily: 'Arial, Tahoma, sans-serif',
+    fontFeatureSettings: '"ss01" 0, "ss02" 0, "ss03" 0', // خاموش‌کردن حالت اعداد فارسی در بعضی فونت‌ها
+    direction: 'ltr',
+  };
   // خروجی برای API: YYYY-MM-DD
   const formatDateForAPI = (date) => date.toISOString().slice(0, 10);
 
@@ -404,35 +418,43 @@ const isFA = (i18n.language || "fa").startsWith("fa");
           )}
         </div>
       </div>
-      <div className="p-[10px] xs:p-0 my-[30px]" style={{ width: "100%", height: "300px",fontFamily: isFA ? 'IRANYekanBold' : 'Times New Roman' }}>
-        <ResponsiveContainer width="100%" height="100%">
-          <LineChart
-            data={data}
-            margin={{
-              top: 5,
-              right: 30,
-              left: 20,
-              bottom: 5,
-            }}
-          >
-            <CartesianGrid strokeDasharray="3 3" />
-            <XAxis dataKey="name" />
-            <YAxis tickMargin={40} />
-            <Tooltip
-        contentStyle={{
-          fontSize: 14,
-          fontFamily: isFA ? "IRANYekanBold" : "Times New Roman",
-        }}
-      />            <Legend  wrapperStyle={{
-        fontSize: 14,
-        fontFamily: isFA ? "IRANYekanBold" : "Times New Roman",
-      }} />
-            <Line type="monotone" dataKey="positive"  style={{ fontSize: '14px', fontFamily: isFA ? 'IRANYekanBold' : 'Times New Roman' }} name={t("series.positive")} stroke="#11b36d" activeDot={{ r: 8 }} />
-<Line type="monotone" dataKey="negative" name={t("series.negative")} stroke="#f42332"  style={{ fontSize: '14px', fontFamily: isFA ? 'IRANYekanBold' : 'Times New Roman' }} />
-<Line type="monotone" dataKey="neutral"  name={t("series.neutral")}  stroke="#c1c1c1"   style={{ fontSize: '14px', fontFamily: isFA ? 'IRANYekanBold' : 'Times New Roman' }}/>
+      <div  className="en-digit-chart p-[10px] xs:p-0 my-[30px]" style={{ width: "100%", height: "300px",fontFamily: isFA ? 'IRANYekanBold' : 'Times New Roman' }}>
+      <ResponsiveContainer
+    width="100%"
+    height="100%"
+    style={{ ...enDigitsStyle, fontSize: 14 }}
+  >
+    <LineChart
+      data={data}
+      style={{ ...enDigitsStyle, fontSize: 14 }}
+      margin={{ top: 5, right: 30, left: 20, bottom: 5 }}
+    >
+      <CartesianGrid />
+      <XAxis
+  dataKey="name"
+  tickFormatter={toEn}
+  tick={{ fontFamily: 'Inter, "Segoe UI", Arial, IRANYekan, sans-serif', fontSize: 12 }}
+/>
+<YAxis
+  tickFormatter={toEn}
+  tickMargin={40}
+  tick={{ fontFamily: 'Inter, "Segoe UI", Arial, IRANYekan, sans-serif', fontSize: 12 }}
+/>
 
-          </LineChart>
-        </ResponsiveContainer>
+<Tooltip
+  formatter={(value, name) => [toEn(value), name]}
+  labelFormatter={toEn}
+  wrapperStyle={{ fontFamily: 'Inter, "Segoe UI", Arial, IRANYekan, sans-serif' }}
+  contentStyle={{ fontFamily: 'Inter, "Segoe UI", Arial, IRANYekan, sans-serif', fontSize: 12 }}
+/>
+<Legend wrapperStyle={{ fontFamily: 'IRANYekan, sans-serif', fontSize: 12 }} />
+
+
+      <Line type="monotone" dataKey="positive" name={t("series.positive")} stroke="#11b36d" />
+      <Line type="monotone" dataKey="negative" name={t("series.negative")} stroke="#f42332" />
+      <Line type="monotone" dataKey="neutral"  name={t("series.neutral")}  stroke="#c1c1c1" />
+    </LineChart>
+  </ResponsiveContainer>
       </div>
     </>
   );

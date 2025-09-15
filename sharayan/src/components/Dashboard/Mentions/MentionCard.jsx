@@ -147,7 +147,7 @@ const MentionCard = ({
     const isCommentable = imageSrc === "Telegram" || imageSrc === "Instagram";
 
     return (
-        <div className="flex flex-col border-dashed border border-[#e6e6e6] rounded-md  w-[100%] my-4">
+        <div className="flex flex-col border-dashed border border-[#e6e6e6] rounded-md  w-[100%] my-4 ">
             <div className="flex items-center justify-between p-4 border-dashed border-b border-[#e6e6e6]">
                 <div className="flex items-center">
                     <div className={`bg-lightYellow w-[40px] h-[40px] rounded-full flex justify-center items-center ${isFA ? "ml-2" : "mr-2"} `}>
@@ -204,7 +204,7 @@ const MentionCard = ({
                 </div>
             </div>
             <div onClick={() => setShowDetailModal(true)} className="p-4 md:p-3 border-dashed border-b border-[#e6e6e6]">
-                <p className="font-IRANYekanMedium text-black text-justify text-sm leading-6">{text}</p>
+                <p className={`hover:cursor-pointer ${isFA ? "font-IRANYekanMedium text-sm" : "font-EnglishFont text-[16px"} text-black text-justify text-sm leading-6`}>{text}</p>
             </div>
             <div className="flex items-center justify-between p-4 md:p-2">
                 <div className="flex items-center">
@@ -348,7 +348,7 @@ const MentionCard = ({
 
             {
                 showDetailModal ?
-                    <MainModal w={'40%'} title={'متن کامل پیام'} setShowModal={setShowDetailModal} modalFunction={detailModalFunction}><p className="font-IRANYekanMedium text-[14px] border-t-[1px] border-borderGray text-justify leading-7 mb-2 pt-4 mt-3">{mainText}</p></MainModal>
+                    <MainModal w={'40%'} title={""} setShowModal={setShowDetailModal} modalFunction={detailModalFunction}><p className={`${isFA ? "font-IRANYekanMedium" : "font-EnglishFont"} text-[14px] border-t-[1px] border-borderGray text-justify leading-7 mb-2 pt-4 mt-3`}>{mainText}</p></MainModal>
                     :
                     null
             }

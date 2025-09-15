@@ -93,5 +93,6 @@
   },
   "empty": {
     "list": "No mentions found."
-  }
+  },
+  "link" : "Link"
 }

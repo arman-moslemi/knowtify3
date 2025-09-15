@@ -1,5 +1,5 @@
 import { Telegram, YoutubeIcon, Twitter, Share, Comment, Like, TagsIcon, Instagram, WebIcon } from "../../../assets/icon";
-import { FaTrash, FaPlus } from "react-icons/fa";
+import { FaTrash, FaPlus,FaLink } from "react-icons/fa";
 import { useState, useEffect, useRef } from "react";
 import { FillHeart, EmptyHeart } from "../../../assets/icon/index"
 import MainModal from "../../../components/General/MainModal"
@@ -37,6 +37,7 @@ const MentionCard = ({
     const [tag, setTag] = useState();
     const tagBoxRef = useRef(null);
     const [showDetailModal, setShowDetailModal] = useState(false);
+    const [expanded, setExpanded] = useState(false);
     const detailModalFunction = () => {
         setShowDetailModal(false);
     }
@@ -144,7 +145,9 @@ const MentionCard = ({
             document.removeEventListener("mousedown", handleClickOutside);
         };
     }, []);
-    const isCommentable = imageSrc === "Telegram" || imageSrc === "Instagram";
+    const normalizedSrc = (imageSrc || "").toLowerCase();
+const isInstagram = normalizedSrc === "instagram";
+const isCommentable = isInstagram ;
 
     return (
         <div className="flex flex-col border-dashed border border-[#e6e6e6] rounded-md  w-[100%] my-4 ">
@@ -203,9 +206,33 @@ const MentionCard = ({
                     </div>
                 </div>
             </div>
-            <div onClick={() => setShowDetailModal(true)} className="p-4 md:p-3 border-dashed border-b border-[#e6e6e6]">
-                <p className={`hover:cursor-pointer ${isFA ? "font-IRANYekanMedium text-sm" : "font-EnglishFont text-[16px"} text-black text-justify text-sm leading-6`}>{text}</p>
-            </div>
+            <div className="p-4 md:p-3 border-dashed border-b border-[#e6e6e6]">
+  <p  onClick={() => setExpanded(true)} className={`hover:cursor-pointer ${isFA ? "font-IRANYekanMedium text-sm" : "font-EnglishFont text-[16px]"} text-black text-justify leading-6`}>
+    {expanded ? (
+      <>
+        {mainText}
+        <span
+          onClick={() => setExpanded(false)}
+          className="ml-2 text-mainColor hover:underline cursor-pointer select-none"
+          title={isFA ? "کمتر" : "Show less"}
+        >
+          {isFA ? " مشاهده خلاصه" : "summary"}
+        </span>
+      </>
+    ) : (
+      <>
+        {text}
+        <span
+          
+          className="mx-2 text-mainColor text-[15px] hover:underline cursor-pointer select-none"
+          title={isFA ? "مشاهده بیشتر" : "Read more"}
+        >
+          …
+        </span>
+      </>
+    )}
+  </p>
+</div>
             <div className="flex items-center justify-between p-4 md:p-2">
                 <div className="flex items-center">
                     {like === "0" ? null
@@ -231,12 +258,12 @@ const MentionCard = ({
                         {isCommentable && (
                             <div className="flex items-center">
                                 <Comment />
-                                <span className="text-sm font-IRANYekanBold text-secondColor mr-1">{comment}</span>
+                                <span className={`${isFA ? "font-IRANYekanBold" : "font-EnglishFont"} text-sm  text-secondColor mr-1`}>{comment}</span>
 
                                 {/* اگر داخلیه */}
                                 <Link
                                     to={commentLink || "#"}
-                                    className="font-IRANYekanBold text-mainColor mr-2 text-[12px] hover:cursor-pointer"
+                                    className="font-IRANYekanBold text-mainColor mx-4 text-[12px] hover:cursor-pointer"
                                 >
                                     {t('card.viewComments')}
                                 </Link>
@@ -255,8 +282,16 @@ const MentionCard = ({
                 </div> */}
                 </div>
                 <div className="flex items-center ">
+                <div className="flex items-center hover:cursor-pointer mx-2 md:mr-3" onClick={openModal}>
+                        <FaLink fill="#2c3e50" fontSize={"15px"} />
+                        <span className="font-IRANYekanBold text-[#2c3e50] mr-1 text-sm">
+                        {t('link')}
+                        </span>
+
+                    </div>
                     <div className="relative">
-                        <div className="flex items-center hover:cursor-pointer ml-2 md:ml-0" onClick={toggleTagBox}>
+                        
+                        <div className="flex items-center hover:cursor-pointer mx-2 md:ml-0" onClick={toggleTagBox}>
                             <TagsIcon fill="#ffc727" width="15px" height="15px" />
                             <span className="font-IRANYekanBold text-mainColor mr-1 text-sm">
                             {t('card.tagsLabel')}
@@ -292,7 +327,8 @@ const MentionCard = ({
                             </div>
                         )}
                     </div>
-                    <div className="flex items-center hover:cursor-pointer mr-4 md:mr-3" onClick={openModal}>
+                  
+                    <div className={`flex items-center hover:cursor-pointer ${isFA ? "mr-2" : "ml-2" } md:mr-3`} onClick={openModal}>
                         <FaTrash fill="red" fontSize={"15px"} />
                         <span className="font-IRANYekanBold text-red mr-1 text-sm">
                         {t('card.deleteLabel')}

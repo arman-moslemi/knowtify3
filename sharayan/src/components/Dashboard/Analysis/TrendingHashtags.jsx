@@ -38,7 +38,7 @@ const TrendingHashtags = () => {
   const [isTimeDropdownOpen, setIsTimeDropdownOpen] = useState(false);
   const [selectedTimeRange, setSelectedTimeRange] = useState(t("ranges.last7"));
 
-    const [isLocationDropDown, setIsLocationDropDown] = useState(false);
+  const [isLocationDropDown, setIsLocationDropDown] = useState(false);
   const cookies = new Cookies();
   const [isCustomOpen, setIsCustomOpen] = useState(false);
   const [fromDate, setFromDate] = useState(null); // Date | null
@@ -104,10 +104,19 @@ const TrendingHashtags = () => {
             font = "font-IRANYekanExtra";
           }
 
+          // ✅ handle sentiment color
+          let color = "text-midGray"; // default (sentiment = 0)
+          if (item?.sentiment === -1) {
+            color = "text-red";
+          } else if (item?.sentiment === 1) {
+            color = "text-green"; // optional: if you want positive sentiment in green
+          }
+
           return {
             word: `#${item.hashtag}`,
             size,
             font,
+            color,
           };
         });
 
@@ -208,7 +217,7 @@ const TrendingHashtags = () => {
         return null;
     }
   };
-  
+
   useEffect(() => {
     const range = getPredefinedRange("last7");
     if (range) {
@@ -217,7 +226,7 @@ const TrendingHashtags = () => {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  
+
   // انتخاب بازه آماده/دلخواه
   const handleTimeRangeSelect = (key) => {
     if (key !== "custom") {
@@ -235,7 +244,7 @@ const TrendingHashtags = () => {
     setIsTimeDropdownOpen(true);
     setShowFromPicker(true);
   };
-  
+
 
   const cancelCustomRange = () => {
     setIsCustomOpen(false);
@@ -271,18 +280,18 @@ const TrendingHashtags = () => {
         <div className="flex items-center">
           <HashtagIcon fill="#c1c1c1" />
           <span className={`font-IRANYekanExtra text-[15px] text-secondColor ${isFA ? "mr-2" : "ml-2"}`}>
-  {t("title6")}
-</span>
+            {t("title6")}
+          </span>
         </div>
 
         <div className={`flex items-center b1115:justify-start b1115:ml-8 ${isTextVisible ? "justify-between" : "justify-center"}  `}>
           <div className="flex items-center b1115:ml-4 ml-2">
             <TimeIcon fill={isTextVisible ? "#c1c1c1" : "#FFC727"} />
             {isTextVisible && (
-  <span className={`font-IRANYekanBold text-base text-black ${isFA ? "mr-2" : "ml-2"}`}>
-    {t("pick.label")}
-  </span>
-)}
+              <span className={`font-IRANYekanBold text-base text-black ${isFA ? "mr-2" : "ml-2"}`}>
+                {t("pick.label")}
+              </span>
+            )}
           </div>
 
           {isTextVisible && (
@@ -298,64 +307,64 @@ const TrendingHashtags = () => {
 
               {/* لیست بازه‌ها */}
               {isTimeDropdownOpen && (
-                 <div className="absolute left-0 mt-0 w-[220px] bg-white rounded-md shadow-dropbox-shadow z-50">
-                 <ul className="max-h-[240px] overflow-auto">
-     <li onClick={() => handleTimeRangeSelect("today")}     className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"}`}>{t("ranges.today")}</li>
-     <li onClick={() => handleTimeRangeSelect("yesterday")} className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"}`}>{t("ranges.yesterday")}</li>
-     <li onClick={() => handleTimeRangeSelect("last7")}     className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"}`}>{t("ranges.last7")}</li>
-     <li onClick={() => handleTimeRangeSelect("last30")}    className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"}`}>{t("ranges.last30")}</li>
-     <li onClick={() => handleTimeRangeSelect("custom")}    className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"} ${isCustomOpen ? "bg-gray-50" : ""}`}>{t("ranges.custom")}</li>
-   </ul>
+                <div className="absolute left-0 mt-0 w-[220px] bg-white rounded-md shadow-dropbox-shadow z-50">
+                  <ul className="max-h-[240px] overflow-auto">
+                    <li onClick={() => handleTimeRangeSelect("today")} className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"}`}>{t("ranges.today")}</li>
+                    <li onClick={() => handleTimeRangeSelect("yesterday")} className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"}`}>{t("ranges.yesterday")}</li>
+                    <li onClick={() => handleTimeRangeSelect("last7")} className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"}`}>{t("ranges.last7")}</li>
+                    <li onClick={() => handleTimeRangeSelect("last30")} className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"}`}>{t("ranges.last30")}</li>
+                    <li onClick={() => handleTimeRangeSelect("custom")} className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"} ${isCustomOpen ? "bg-gray-50" : ""}`}>{t("ranges.custom")}</li>
+                  </ul>
 
                   {/* ساب‌منو: باکس سفید سمت راست دراپ‌دان */}
-                    {isCustomOpen && (
-                                                                <div className={`absolute top-0 ${isFA? "left-[calc(100%+8px)]": "right-[calc(100%+8px)]"} w-[360px] bg-white rounded-md shadow-xl z-50 p-4`}>
-                                                                  <div className="absolute top-3 -left-2 w-0 h-0 border-y-[8px] border-y-transparent border-r-[8px] border-r-white drop-shadow" />
-                                                                  <div className="font-IRANYekanBold text-gray-500 mb-2">{t("custom.title")}</div>
-                                            
-                                                                  <div className="flex items-center gap-3">
-                                                                    <div className="flex-1">
-                                                                      <label className="block text-[12px] font-IRANYekanBold text-gray-500 mb-1">{t("custom.from")}</label>
-                                                                      <DatePicker
-                                                                        show={showFromPicker}
-                                                                        onChange={(d) => {
-                                                                          if (!d) return;
-                                                                          const f = d.format("YYYY-MM-DD");
-                                                                          setFromDate(f);
-                                                                          setShowFromPicker(false);
-                                                                          setShowToPicker(true);
-                                                                        }}
-                                                                        inputAttributes={{ placeholder: t("custom.from") }}
-                                                                        inputClass={`w-full h-[38px] border border-gray-300 ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"} rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]`}
-                                                                      />
-                                                                    </div>
-                                            
-                                                                    <div className="flex-1">
-                                                                      <label className="block text-[12px] font-IRANYekanBold text-gray-500 mb-1">{t("custom.to")}</label>
-                                                                      <DatePicker
-                                                                        show={showToPicker}
-                                                                        onChange={(d) => {
-                                                                          if (!d) return;
-                                                                          const f = d.format("YYYY-MM-DD");
-                                                                          setToDate(f);
-                                                                          setShowToPicker(false);
-                                                                        }}
-                                                                        inputAttributes={{ placeholder: t("custom.to") }}
-                                                                        inputClass={`w-full h-[38px] border border-gray-300 ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"} rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]`}
-                                                                      />
-                                                                    </div>
-                                                                  </div>
-                                            
-                                                                  <div className="flex justify-end gap-2 mt-4">
-                                                                    <button onClick={applyCustomRange} disabled={!fromDate || !toDate} className="px-3 py-1.5 rounded-md text-sm bg-mainColor font-IRANYekanBold hover:bg-bronzs text-white disabled:opacity-50">
-                                                                      {t("custom.apply")}
-                                                                    </button>
-                                                                    <button onClick={cancelCustomRange} className="px-3 py-1.5 rounded-md text-sm bg-gray-200 font-IRANYekanBold text-gray-700">
-                                                                      {t("custom.cancel")}
-                                                                    </button>
-                                                                  </div>
-                                                                </div>
-                                                              )}
+                  {isCustomOpen && (
+                    <div className={`absolute top-0 ${isFA ? "left-[calc(100%+8px)]" : "right-[calc(100%+8px)]"} w-[360px] bg-white rounded-md shadow-xl z-50 p-4`}>
+                      <div className="absolute top-3 -left-2 w-0 h-0 border-y-[8px] border-y-transparent border-r-[8px] border-r-white drop-shadow" />
+                      <div className="font-IRANYekanBold text-gray-500 mb-2">{t("custom.title")}</div>
+
+                      <div className="flex items-center gap-3">
+                        <div className="flex-1">
+                          <label className="block text-[12px] font-IRANYekanBold text-gray-500 mb-1">{t("custom.from")}</label>
+                          <DatePicker
+                            show={showFromPicker}
+                            onChange={(d) => {
+                              if (!d) return;
+                              const f = d.format("YYYY-MM-DD");
+                              setFromDate(f);
+                              setShowFromPicker(false);
+                              setShowToPicker(true);
+                            }}
+                            inputAttributes={{ placeholder: t("custom.from") }}
+                            inputClass={`w-full h-[38px] border border-gray-300 ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"} rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]`}
+                          />
+                        </div>
+
+                        <div className="flex-1">
+                          <label className="block text-[12px] font-IRANYekanBold text-gray-500 mb-1">{t("custom.to")}</label>
+                          <DatePicker
+                            show={showToPicker}
+                            onChange={(d) => {
+                              if (!d) return;
+                              const f = d.format("YYYY-MM-DD");
+                              setToDate(f);
+                              setShowToPicker(false);
+                            }}
+                            inputAttributes={{ placeholder: t("custom.to") }}
+                            inputClass={`w-full h-[38px] border border-gray-300 ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"} rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]`}
+                          />
+                        </div>
+                      </div>
+
+                      <div className="flex justify-end gap-2 mt-4">
+                        <button onClick={applyCustomRange} disabled={!fromDate || !toDate} className="px-3 py-1.5 rounded-md text-sm bg-mainColor font-IRANYekanBold hover:bg-bronzs text-white disabled:opacity-50">
+                          {t("custom.apply")}
+                        </button>
+                        <button onClick={cancelCustomRange} className="px-3 py-1.5 rounded-md text-sm bg-gray-200 font-IRANYekanBold text-gray-700">
+                          {t("custom.cancel")}
+                        </button>
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
             </div>
@@ -369,7 +378,7 @@ const TrendingHashtags = () => {
           {shuffleArray(data).map((item, index) => (
             <span
               key={index}
-              className={`cursor-pointer hover:text-mainColor text-[#c1c1c1] transition-all ${item.size} ${item.font}`}
+              className={`cursor-pointer hover:text-mainColor ${item.color} transition-all ${item.size} ${item.font}`}
             >
               {item.word}
             </span>

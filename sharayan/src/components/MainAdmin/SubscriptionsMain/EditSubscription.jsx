@@ -10,6 +10,7 @@ import {
   MainModal,
   EditSubscriptionEnterModal
 } from "../../../components";
+import { number } from "yup";
 
 const EditSubscription = (props) => {
   const [showEnterModal, setShowEnterModal] = useState(false);
@@ -44,6 +45,16 @@ const EditSubscription = (props) => {
     if (props?.title === "برنزی") setType("bronze");
     else if (props?.title === "نقره ای") setType("silver");
     else if (props?.title === "طلایی") setType("golden");
+  };
+
+  const toCamelCase = (str) => {
+    return str.replace(/_([a-z])/g, (_, letter) => letter.toUpperCase());
+  };
+
+  const convertKeysToCamelCase = (obj) => {
+    return Object.fromEntries(
+      Object.entries(obj).map(([k, v]) => [toCamelCase(k), v])
+    );
   };
 
   const normalizeBooleans = (obj) => {
@@ -84,7 +95,10 @@ const EditSubscription = (props) => {
 
   const handleSave = async () => {
     try {
-      const payload = normalizeBooleans(data);
+      // normalize booleans first
+      const normalized = normalizeBooleans(data);
+      // then convert keys to camelCase
+      const payload = convertKeysToCamelCase(normalized);
       const response = await axiosReqAdmin(`Admins/UpdateAccount`, "put", payload);
       if (response?.status === 200) alert("ذخیره شد!");
     } catch (error) {
@@ -202,11 +216,12 @@ const EditSubscription = (props) => {
                   >
                     <InputWithIcon
                       value={data[key]}
+                      type="number"
                       placeholder={"تایپ کنید"}
                       width="110px"
                       h="27"
                       onChange={(e) =>
-                        handleInputChange(key, e.target.value)
+                        handleInputChange(key, parseInt(e.target.value))
                       }
                     />
                   </div>

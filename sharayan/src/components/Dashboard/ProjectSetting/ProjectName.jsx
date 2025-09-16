@@ -4,11 +4,15 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 const ProjectName = ({ alertData, updateData, setUpdateData }) => {
     const { t, i18n } = useTranslation("projectSetting");
-  const isFA = (i18n.language || "fa").startsWith("fa");
+    const isFA = (i18n.language || "fa").startsWith("fa");
     const [inputValue,
         setInputValue] = useState(updateData.name);
     const [selectedLanguage,
-        setSelectedLanguage] = useState(t('project.settings.languages.options.fa'));
+        setSelectedLanguage] = useState(updateData?.language == "fa"
+            ? t('project.setting.languages.options.fa')
+            : updateData?.language == "en"
+                ? t('project.settings.languages.options.en')
+                : t('project.settings.languages.options.all'));
     const [languageDropdown,
         setLanguageDropdown] = useState(false);
     const [description,
@@ -23,21 +27,19 @@ const ProjectName = ({ alertData, updateData, setUpdateData }) => {
             }));
         }
         if (alertData
-            ?.languages
+            ?.language
             ?.length) {
             const lang = alertData
-                .languages
-                .includes("fa")
+                .language == "fa"
                 ? t('project.setting.languages.options.fa')
                 : alertData
-                    .languages
-                    .includes("en")
+                    .language == "en"
                     ? t('project.settings.languages.options.en')
                     : t('project.settings.languages.options.all');
             setSelectedLanguage(lang);
             setUpdateData((prev) => ({
                 ...prev,
-                languages: alertData.languages
+                language: alertData.language
             }));
         }
     }, [alertData]);
@@ -56,11 +58,11 @@ const ProjectName = ({ alertData, updateData, setUpdateData }) => {
         const langCode = lang === t('project.settings.languages.options.fa')
             ? ["fa"]
             : lang === t('project.settings.languages.options.en')
-                ? ["en"]
-                : ["fa", "en"];
+                ? "en"
+                : "fa";
         setUpdateData((prev) => ({
             ...prev,
-            languages: langCode
+            language: langCode
         }));
         setLanguageDropdown(false);
     };
@@ -78,8 +80,8 @@ const ProjectName = ({ alertData, updateData, setUpdateData }) => {
                 className="flex items-center p-[20px] border-b border-dashed border-filterGray">
                 <FaCog fill="#2e3f59" fontSize={25} />
                 <div className="flex flex-col mr-2">
-                <span className={`font-IRANYekanExtra text-[15px] text-secondColor ${isFA? "mr-2" : "ml-2"} `}>
-                    {t('project.settings.title')}
+                    <span className={`font-IRANYekanExtra text-[15px] text-secondColor ${isFA ? "mr-2" : "ml-2"} `}>
+                        {t('project.settings.title')}
                         <span className="text-mainColor mx-1">{inputValue}</span>
                     </span>
                     <span className="text-[#929292] font-IRANYekanMedium text-xs mt-1">
@@ -100,7 +102,7 @@ const ProjectName = ({ alertData, updateData, setUpdateData }) => {
 
                 <div className="col-span-2 md:col-span-3">
                     <span className="mb-2 text-sm font-medium text-black font-IRANYekanExtra">
-                    {t('project.settings.languages.label')}<span className="text-red">*</span>
+                        {t('project.settings.languages.label')}<span className="text-red">*</span>
                     </span>
                     <div className="relative">
                         <div
@@ -122,9 +124,9 @@ const ProjectName = ({ alertData, updateData, setUpdateData }) => {
                                     <li
                                         onClick={() => handleLanguageSelect("انگلیسی")}
                                         className="px-3 py-2 hover:bg-gray-200 cursor-pointer font-IRANYekanMedium text-sm">
-                                      {t('project.settings.languages.options.en')}
+                                        {t('project.settings.languages.options.en')}
                                     </li>
-                                
+
                                 </ul>
                             </div>
                         )}
@@ -135,7 +137,7 @@ const ProjectName = ({ alertData, updateData, setUpdateData }) => {
 
                         <label
                             className="block mb-2 text-sm font-medium text-black font-IRANYekanExtra">
-                          {t('project.settings.description.label')}
+                            {t('project.settings.description.label')}
                         </label>
 
                         <div

@@ -22,7 +22,7 @@ const ProjectSetting = () => {
             required_key_words: [],
             included_key_words: [],
             excluded_key_words: [],
-            languages: []
+            language: ""
         });
 
     const fetchAlertById = async () => {
@@ -31,6 +31,7 @@ const ProjectSetting = () => {
             const res = await axiosReq(`alert/${cookies.get("projectId")}`, "get");
             if (res
                 ?.status === 200) {
+                console.log(res.data)
                 setAlertData(res.data);
                 setUpdateData(res.data); // Initialize update data with fetched values
             } else {

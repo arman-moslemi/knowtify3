@@ -366,19 +366,19 @@ const dir = isFA ? "rtl" : "ltr";
             <FaCaretDown fill="#c1c1c1" fontSize={10} />
           </div>
         </div> */}
-        <div className="flex w-full justify-center flex-row-reverse">
+        <div className={`flex w-full justify-center ${isFA ? "flex-row-reverse" : "flex-row"}`}>
           <button
             onClick={handlePreviousPage}
             disabled={currentPage === 1}
             className="px-2 py-2 bg-gray-300 rounded-l-md"
           >
-            {isFA?<FaArrowLeft fill={"#c1c1c1"} fontSize={12} /> :  <FaArrowRight fill={"#c1c1c1"} fontSize={12} />}
+            {isFA?<FaArrowLeft fill={"#c1c1c1"} fontSize={12} /> :  <FaArrowLeft fill={"#c1c1c1"} fontSize={12} />}
           </button>
           {Array.from({ length: currentGroupEnd - currentGroupStart + 1 }, (_, i) => (
             <button
               key={i}
               onClick={() => handlePageClick(currentGroupStart + i)}
-              className={`px-1 py-2 font-IRANYekanMedium ${currentPage === currentGroupStart + i ? " text-mainColor" : "text-[#c1c1c1]"
+              className={`px-1 py-2 ${isFA? "font-IRANYekanMedium" : "font-TimesNewRoman"} ${currentPage === currentGroupStart + i ? " text-mainColor" : "text-[#c1c1c1]"
                 }`}
             >
               {currentGroupStart + i}
@@ -389,7 +389,7 @@ const dir = isFA ? "rtl" : "ltr";
             disabled={currentPage === totalPages}
             className="px-2 py-2 bg-gray-300 rounded-r-md"
           >
-                        {isFA?<FaArrowRight fill={"#c1c1c1"} fontSize={12} /> :  <FaArrowLeft fill={"#c1c1c1"} fontSize={12} />}
+                        {isFA?<FaArrowRight fill={"#c1c1c1"} fontSize={12} /> :  <FaArrowRight fill={"#c1c1c1"} fontSize={12} />}
                         </button>
         </div>
         {/* <div className="flex items-center mr-4">

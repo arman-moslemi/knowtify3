@@ -18,7 +18,7 @@ const Filter = ({ onToggleFilter, setFilters, filters, tagss, recheck, setRechec
 const dir = isFA ? "rtl" : "ltr";
   const [isTextVisible, setIsTextVisible] = useState(true);
   const [isTimeDropdownOpen, setIsTimeDropdownOpen] = useState(false);
-  const [selectedTimeRange, setSelectedTimeRange] = useState(t("ranges.last7"));
+  const [selectedTimeRange, setSelectedTimeRange] = useState(t("ranges.last30"));
   const [isLocationDropDown, setIsLocationDropDown] = useState(false);
   const [isCustomOpen, setIsCustomOpen] = useState(false);
   const [fromDate, setFromDate] = useState(null); // Date | null
@@ -225,7 +225,7 @@ const dir = isFA ? "rtl" : "ltr";
 
   // ریست فیلترها (دکمه «حذف فیلترها»)
   const clearFilters = () => {
-    setSelectedTimeRange(t("ranges.last7"));
+    setSelectedTimeRange(t("ranges.last30"));
 
     setFromDate(null);
     setToDate(null);
@@ -248,10 +248,10 @@ const dir = isFA ? "rtl" : "ltr";
 
   useEffect(() => {
     // set default range = 7 days ago until today
-    const range = getPredefinedRange(t("ranges.last7"));
+    const range = getPredefinedRange(t("ranges.last30"));
     if (range) {
       applyRangeToFilter(range.start, range.end);
-      setSelectedTimeRange(t("ranges.last7"));
+      setSelectedTimeRange(t("ranges.last30"));
 
     }
   }, []);
@@ -326,8 +326,8 @@ const dir = isFA ? "rtl" : "ltr";
           <div className="relative">
             {/* دکمه انتخاب بازه */}
             <div
-              className="border border-midGray rounded-[5px] min-w-[145px] w-auto h-[35px] font-IRANYekanMedium text-midGray px-[10px] flex items-center justify-between cursor-pointer bg-white"
-              onClick={toggleTimeDropdown}
+                className={`border border-midGray rounded-[5px] min-w-[145px] w-auto h-[35px] ${isFA? "font-IRANYekanMedium" : "font-TimesNewRoman"} text-midGray px-[10px] flex items-center justify-between cursor-pointer bg-white`}
+                onClick={toggleTimeDropdown}
             >
               <span className="text-midGray">{selectedTimeRange}</span>
               <FaCaretDown fill="#c1c1c1" />
@@ -337,13 +337,13 @@ const dir = isFA ? "rtl" : "ltr";
             {isTimeDropdownOpen && (
               <div className="absolute left-0 mt-0 w-[220px] bg-white rounded-md shadow-dropbox-shadow z-50">
                 <ul className="max-h-[240px] overflow-auto">
-                <li onClick={() => handleTimeRangeSelect(t("ranges.today"))} className="px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm font-IRANYekanMedium">{t("ranges.today")}</li>
-<li onClick={() => handleTimeRangeSelect(t("ranges.yesterday"))} className="px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm font-IRANYekanMedium">{t("ranges.yesterday")}</li>
-<li onClick={() => handleTimeRangeSelect(t("ranges.last7"))} className="px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm font-IRANYekanMedium">{t("ranges.last7")}</li>
-<li onClick={() => handleTimeRangeSelect(t("ranges.last30"))} className="px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm font-IRANYekanMedium">{t("ranges.last30")}</li>
+                <li onClick={() => handleTimeRangeSelect(t("ranges.today"))} className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"}`}>{t("ranges.today")}</li>
+<li onClick={() => handleTimeRangeSelect(t("ranges.yesterday"))} className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"}`}>{t("ranges.yesterday")}</li>
+<li onClick={() => handleTimeRangeSelect(t("ranges.last7"))} className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"}`}>{t("ranges.last7")}</li>
+<li onClick={() => handleTimeRangeSelect(t("ranges.last30"))} className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"}`}>{t("ranges.last30")}</li>
 <li
   onClick={() => handleTimeRangeSelect(t("filters.time.custom"))}
-  className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm font-IRANYekanMedium ${isCustomOpen ? "bg-gray-50" : ""}`}
+  className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"} ${isCustomOpen ? "bg-gray-50" : ""}`}
 >
   {t("filters.time.custom")}
 </li>
@@ -369,8 +369,7 @@ const dir = isFA ? "rtl" : "ltr";
                           direction="rtl"
                           locale="fa"
                           defaultValue={fromDate || undefined}
-                          inputClass="w-full h-[38px] border border-gray-300 font-IRANYekanMedium rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]"
-                          inputAttributes={{ placeholder: "از تاریخ" }}
+                        inputClass={`w-full h-[38px] border border-gray-300 ${isFA? "font-IRANYekanMedium" : "font-TimesNewRoman"} rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]`}                          inputAttributes={{ placeholder: "از تاریخ" }}
                           onChange={(e) => {
                             const d = new Date(e.value);
                             setFromDate(d);
@@ -388,7 +387,7 @@ const dir = isFA ? "rtl" : "ltr";
     setShowToPicker(true);
   }}
   inputAttributes={{ placeholder: t("filters.time.from") }}
-  inputClass="w-full h-[38px] border border-gray-300 font-IRANYekanMedium rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]"
+  inputClass={`w-full h-[38px] border border-gray-300 ${isFA? "font-IRANYekanMedium" : "font-TimesNewRoman"} rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]`}
 />
 
                       </div>
@@ -419,8 +418,7 @@ const dir = isFA ? "rtl" : "ltr";
     setShowToPicker(false);
   }}
   inputAttributes={{ placeholder: t("filters.time.to") }}
-  inputClass="w-full h-[38px] border border-gray-300 font-IRANYekanMedium rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]"
-/>
+inputClass={`w-full h-[38px] border border-gray-300 ${isFA? "font-IRANYekanMedium" : "font-TimesNewRoman"} rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]`}/>
 
                       </div>
                     </div>

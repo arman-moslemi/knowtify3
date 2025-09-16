@@ -12,7 +12,7 @@ const Emotions = ({ id, stDate, enDate, timeRange}) => {
 const isFA = (i18n.language || "fa").startsWith("fa");
   const [isTextVisible, setIsTextVisible] = useState(true);
   const [isTimeDropdownOpen, setIsTimeDropdownOpen] = useState(false);
-  const [selectedTimeRange, setSelectedTimeRange] = useState(t("ranges.last7"));
+  const [selectedTimeRange, setSelectedTimeRange] = useState(t("ranges.last30"));
   const [isLocationDropDown, setIsLocationDropDown] = useState(false);
   const cookies = new Cookies();
   const [isCustomOpen, setIsCustomOpen] = useState(false);
@@ -169,6 +169,20 @@ const isFA = (i18n.language || "fa").startsWith("fa");
     try { return new Intl.DateTimeFormat("fa-IR", { year: "numeric", month: "2-digit", day: "2-digit" }).format(d); }
     catch { return ""; }
   };
+  const toEn = (v) => {
+    if (v === null || v === undefined) return v;
+    const s = String(v);
+    return s
+      .replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 0x06F0))
+      .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x0660));
+  };
+  
+  
+  const enDigitsStyle = {
+    fontFamily: 'Arial, Tahoma, sans-serif',
+    fontFeatureSettings: '"ss01" 0, "ss02" 0, "ss03" 0', // خاموش‌کردن حالت اعداد فارسی در بعضی فونت‌ها
+    direction: 'ltr',
+  };
   // خروجی برای API: YYYY-MM-DD
   const formatDateForAPI = (date) => date.toISOString().slice(0, 10);
 
@@ -217,10 +231,10 @@ const isFA = (i18n.language || "fa").startsWith("fa");
     }
   };
   useEffect(() => {
-    const range = getPredefinedRange("last7");
+    const range = getPredefinedRange("last30");
     if (range) {
       applyRangeToFilter(range.start, range.end);
-      setSelectedTimeRange(t("ranges.last7"));
+      setSelectedTimeRange(t("ranges.last30"));
     }
   }, []);
   // انتخاب بازه آماده/دلخواه
@@ -327,8 +341,7 @@ const isFA = (i18n.language || "fa").startsWith("fa");
                             direction="rtl"
                             locale="fa"
                             defaultValue={fromDate || undefined}
-                            inputClass="w-full h-[38px] border border-gray-300 font-IRANYekanMedium rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]"
-                            inputAttributes={{ placeholder: "از تاریخ" }}
+                          inputClass={`w-full h-[38px] border border-gray-300 ${isFA? "font-IRANYekanMedium" : "font-TimesNewRoman"} rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]`}                            inputAttributes={{ placeholder: "از تاریخ" }}
                             onChange={(e) => {
                               const d = new Date(e.value);
                               setFromDate(d);
@@ -405,28 +418,43 @@ const isFA = (i18n.language || "fa").startsWith("fa");
           )}
         </div>
       </div>
-      <div className="p-[10px] xs:p-0 my-[30px]" style={{ width: "100%", height: "300px" }}>
-        <ResponsiveContainer width="100%" height="100%">
-          <LineChart
-            data={data}
-            margin={{
-              top: 5,
-              right: 30,
-              left: 20,
-              bottom: 5,
-            }}
-          >
-            <CartesianGrid strokeDasharray="3 3" />
-            <XAxis dataKey="name" />
-            <YAxis tickMargin={40} />
-            <Tooltip />
-            <Legend />
-            <Line type="monotone" dataKey="positive" name={t("series.positive")} stroke="#11b36d" activeDot={{ r: 8 }} />
-<Line type="monotone" dataKey="negative" name={t("series.negative")} stroke="#f42332" />
-<Line type="monotone" dataKey="neutral"  name={t("series.neutral")}  stroke="#c1c1c1" />
+      <div  className="en-digit-chart p-[10px] xs:p-0 my-[30px]" style={{ width: "100%", height: "300px",fontFamily: isFA ? 'IRANYekanBold' : 'Times New Roman' }}>
+      <ResponsiveContainer
+    width="100%"
+    height="100%"
+    style={{ ...enDigitsStyle, fontSize: 14 }}
+  >
+    <LineChart
+      data={data}
+      style={{ ...enDigitsStyle, fontSize: 14 }}
+      margin={{ top: 5, right: 30, left: 20, bottom: 5 }}
+    >
+      <CartesianGrid />
+      <XAxis
+  dataKey="name"
+  tickFormatter={toEn}
+  tick={{ fontFamily: 'Inter, "Segoe UI", Arial, IRANYekan, sans-serif', fontSize: 12 }}
+/>
+<YAxis
+  tickFormatter={toEn}
+  tickMargin={40}
+  tick={{ fontFamily: 'Inter, "Segoe UI", Arial, IRANYekan, sans-serif', fontSize: 12 }}
+/>
 
-          </LineChart>
-        </ResponsiveContainer>
+<Tooltip
+  formatter={(value, name) => [toEn(value), name]}
+  labelFormatter={toEn}
+  wrapperStyle={{ fontFamily: 'Inter, "Segoe UI", Arial, IRANYekan, sans-serif' }}
+  contentStyle={{ fontFamily: 'Inter, "Segoe UI", Arial, IRANYekan, sans-serif', fontSize: 12 }}
+/>
+<Legend wrapperStyle={{ fontFamily: 'IRANYekan, sans-serif', fontSize: 12 }} />
+
+
+      <Line type="monotone" dataKey="positive" name={t("series.positive")} stroke="#11b36d" />
+      <Line type="monotone" dataKey="negative" name={t("series.negative")} stroke="#f42332" />
+      <Line type="monotone" dataKey="neutral"  name={t("series.neutral")}  stroke="#c1c1c1" />
+    </LineChart>
+  </ResponsiveContainer>
       </div>
     </>
   );

@@ -39,7 +39,7 @@ const Compare = ({
 
   const [isTextVisible, setIsTextVisible] = useState(true);
   const [isTimeDropdownOpen, setIsTimeDropdownOpen] = useState(false);
-  const [selectedTimeRange, setSelectedTimeRange] = useState(t("ranges.last7"));
+  const [selectedTimeRange, setSelectedTimeRange] = useState(t("ranges.last30"));
   const [isLocationDropDown, setIsLocationDropDown] = useState(false);
 
   const [isCustomOpen, setIsCustomOpen] = useState(false);
@@ -199,10 +199,10 @@ const Compare = ({
     }
   };
   useEffect(() => {
-    const range = getPredefinedRange("last7");
+    const range = getPredefinedRange("last30");
     if (range) {
       applyRangeToFilter(range.start, range.end);
-      setSelectedTimeRange(t("ranges.last7"));
+      setSelectedTimeRange(t("ranges.last30"));
     }
   }, []);
 
@@ -329,8 +329,7 @@ const Compare = ({
                             direction="rtl"
                             locale="fa"
                             defaultValue={fromDate || undefined}
-                            inputClass="w-full h-[38px] border border-gray-300 font-IRANYekanMedium rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]"
-                            inputAttributes={{ placeholder: "از تاریخ" }}
+                          inputClass={`w-full h-[38px] border border-gray-300 ${isFA? "font-IRANYekanMedium" : "font-TimesNewRoman"} rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]`}                            inputAttributes={{ placeholder: "از تاریخ" }}
                             onChange={(e) => {
                               const d = new Date(e.value);
                               setFromDate(d);
@@ -349,8 +348,7 @@ const Compare = ({
                             }}
 
                             inputAttributes={{ placeholder:t('custom.from') }}
-                            inputClass="w-full h-[38px] border border-gray-300 font-IRANYekanMedium rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]"
-                          />
+                          inputClass={`w-full h-[38px] border border-gray-300 ${isFA? "font-IRANYekanMedium" : "font-TimesNewRoman"} rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]`}                          />
                         </div>
 
                         {/* تا تاریخ */}
@@ -379,8 +377,7 @@ const Compare = ({
                             }}
 
                             inputAttributes={{ placeholder:t('custom.to')}}
-                            inputClass="w-full h-[38px] border border-gray-300 font-IRANYekanMedium rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]"
-
+                          inputClass={`w-full h-[38px] border border-gray-300 ${isFA? "font-IRANYekanMedium" : "font-TimesNewRoman"} rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]`}
                           />
                         </div>
                       </div>

@@ -5,7 +5,7 @@
     },
     "form": {
       "name_label": "Project name",
-      "name_placeholder": "Enter the project name",
+      "name_placeholder": "Enter the keywords",
       "keywords_label": "Add your keywords",
       "keywords_placeholder": "Type a keyword",
       "keywords_hint": "Use a comma (,) after each keyword to add it.",

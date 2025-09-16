@@ -24,7 +24,7 @@ const Writer = ({ id,stDate, enDate, timeRange }) => {
     };
     const [isTextVisible, setIsTextVisible] = useState(true);
     const [isTimeDropdownOpen, setIsTimeDropdownOpen] = useState(false);
-    const [selectedTimeRange, setSelectedTimeRange] = useState(t("ranges.last7"));
+    const [selectedTimeRange, setSelectedTimeRange] = useState(t("ranges.last30"));
         const [isLocationDropDown, setIsLocationDropDown] = useState(false);
     const cookies = new Cookies();
     const [isCustomOpen, setIsCustomOpen] = useState(false);
@@ -88,10 +88,10 @@ const Writer = ({ id,stDate, enDate, timeRange }) => {
     };
     useEffect(() => {
         // set default range = 7 days ago until today
-        const range = getPredefinedRange("last7");
+        const range = getPredefinedRange("last30");
         if (range) {
             applyRangeToFilter(range.start, range.end);
-            setSelectedTimeRange(t("ranges.last7"));
+            setSelectedTimeRange(t("ranges.last30"));
         }
     }, []); // run only once when component mounts
     useEffect(() => {
@@ -328,7 +328,7 @@ const Writer = ({ id,stDate, enDate, timeRange }) => {
                 <div className="relative">
                     {/* دکمه انتخاب بازه */}
                     <div
-                        className="border border-midGray rounded-[5px] min-w-[145px] w-auto h-[35px] font-IRANYekanMedium text-midGray px-[10px] flex items-center justify-between cursor-pointer bg-white"
+                        className={`border border-midGray rounded-[5px] min-w-[145px] w-auto h-[35px] ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"} text-midGray px-[10px] flex items-center justify-between cursor-pointer bg-white`}
                         onClick={toggleTimeDropdown}
                     >
                         <span className="text-midGray ">{selectedTimeRange}</span>
@@ -422,24 +422,24 @@ const Writer = ({ id,stDate, enDate, timeRange }) => {
                 className={`${index % 2 === 0
                     ? "bg-white"
                     : "bg-gray-50"} last:border-b-0 border-b border-dashed border-[#f1f1f3]`}>
-                <td className={`px-4 py-[20px]  ${isFA ? "text-right " : "text-left " }text-sm font-IRANYekanMedium`}>
+                <td className={`px-4 py-[20px]  ${isFA ? "text-right font-IRANYekanMedium" : "text-left font-TimesNewRoman" }text-sm font-IRANYekanMedium`}>
                     {row.listNumber}
                 </td>
                 <td
-                    className={` px-4 py-[20px]  ${isFA ? "text-right " : "text-left " }  text-base font-IRANYekanMedium`}>
+                    className={` px-4 py-[20px]  ${isFA ? "text-right font-IRANYekanMedium" : "text-left font-TimesNewRoman" }  text-base font-IRANYekanMedium`}>
                     <Link to={""} className="flex items-center">
                         {/* Link to social media */}
-                        <div className={`w-[25px] h-[25px] rounded-full ${isFA ? "ml-3" : "mr-3"}`}>{row.socialIcon}</div>
+                        <div className={`w-[25px] h-[25px] rounded-full ${isFA ? "ml-3 font-IRANYekanMedium" : "mr-3 font-TimesNewRoman"}`}>{row.socialIcon}</div>
                         <span>{row.writerName}</span>
                     </Link>
                 </td>
 
 
-                <td className={` px-4 py-[20px]  ${isFA ? "text-center " : "text-center " } text-base font-IRANYekanMedium`}>
+                <td className={` px-4 py-[20px]  ${isFA ? "text-center font-IRANYekanMedium" : "text-center font-TimesNewRoman" } text-base font-IRANYekanMedium`}>
                     {row.mention}
 
                 </td>
-                <td className=" px-4 py-[20px]  text-center text-base font-IRANYekanMedium">
+                <td className={` px-4 py-[20px]  text-center text-base ${isFA? "font-IRANYekanMedium" : "font-TimesNewRoman"} `}>
                     {row.influence}
 
                 </td>

@@ -194,3 +194,15 @@ font-size: 12px;
   font-family: IRANSans;
 }
 
+.en-digit-chart {
+  font-family: IRANYekan, sans-serif;  /* بدون !important */
+}
+
+/* فقط متن‌های داخل چارت و Tooltip و Legend اعداد رو لاتین کن */
+.en-digit-chart text,
+.en-digit-chart .recharts-default-tooltip,
+.en-digit-chart .recharts-legend-item-text {
+  font-family: Inter, "Segoe UI", Arial, IRANYekan, sans-serif; /* Inter/Segoe اول = اعداد لاتین */
+  direction: ltr;
+  unicode-bidi: plaintext;
+}

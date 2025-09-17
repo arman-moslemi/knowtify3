@@ -1,5 +1,5 @@
 import axios from "axios";
-import { apiUrl } from "./inFormTypes";
+import { apiUrl, defaultLanguage } from "./inFormTypes";
 import Cookies from 'universal-cookie';
 import { useNavigate } from "react-router-dom";
 
@@ -18,7 +18,8 @@ export const axiosReq = async (url, kind, params, type) => {
                     'X-Content-Type-Options': "nosniff",
                     'X-XSS-Protection': "1; mode=block",
                     "Referrer-Policy": "same-origin",
-                    "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload"
+                    "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+                    "language": defaultLanguage,
                 }
             })
             console.log(777)
@@ -70,7 +71,8 @@ export const axiosReq = async (url, kind, params, type) => {
                         'X-Content-Type-Options': "nosniff",
                         'X-XSS-Protection': "1; mode=block",
                         "Referrer-Policy": "same-origin",
-                        "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload"
+                        "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+                        "language": defaultLanguage,
 
                     }
                 }
@@ -120,7 +122,8 @@ export const axiosReq = async (url, kind, params, type) => {
                     'X-Content-Type-Options': "nosniff",
                     'X-XSS-Protection': "1; mode=block",
                     "Referrer-Policy": "same-origin",
-                    "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload"
+                    "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+                    "language": defaultLanguage,
                 }
             })
             console.log(response)
@@ -155,7 +158,8 @@ export const axiosReq = async (url, kind, params, type) => {
                     'X-Content-Type-Options': "nosniff",
                     'X-XSS-Protection': "1; mode=block",
                     "Referrer-Policy": "same-origin",
-                    "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload"
+                    "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+                    "language": defaultLanguage,
                 }
             })
             console.log(response)

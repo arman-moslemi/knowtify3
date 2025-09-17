@@ -7,7 +7,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import DashboardSidebarSmall from "../Sidebar/DashboardSidebarSmall";
 import Cookies from "universal-cookie";
 import axios from "axios";
-import { apiUrl } from "../../../commons/inFormTypes";
+import { apiUrl, defaultLanguage } from "../../../commons/inFormTypes";
 import { useTranslation } from "react-i18next";
 const DashbaordNavbar = ({ onMenuClick }) => {
   const { t, i18n } = useTranslation("userDashboard");
@@ -80,7 +80,7 @@ const DashbaordNavbar = ({ onMenuClick }) => {
   useEffect(() => {
     const updateTime = () => {
       const now = new Date();
-      
+
       const locale = isFA ? "fa-IR" : "en-US";
       const options = { timeZone: "Asia/Tehran", hour12: !isFA };
       const timeFormatter = new Intl.DateTimeFormat(locale, {
@@ -113,45 +113,51 @@ const DashbaordNavbar = ({ onMenuClick }) => {
   const location = useLocation();
   const shouldReducePadding = location.pathname.includes("projects");
   const handleLogout = async (e) => {
-        e?.preventDefault?.();
-        setShowDetailBox(false);
-        const token = cookies.get("token");
-        // تلاش برای اطلاع به سرور (اختیاری؛ خطا را نادیده بگیر)
-        try {
-          if (token) {
-            const auth = token.startsWith("Bearer") ? token : `Bearer ${token}`;
-            await axios.post(apiUrl + "sign-out", {}, { headers: { Authorization: auth } });
-          }
-        } catch (_) {}
-        // پاک‌سازی کوکی‌ها
-        ["token","email","user","displayName","company","phoneNumber"].forEach(k =>
-          cookies.remove(k, { path: "/" })
-        );
-        // اگر جایی هدر پیش‌فرض ست کردی، پاک کن (احتیاطی)
-        try { delete axios.defaults.headers.common.Authorization; } catch {}
-        // رفتن به لاگین
-        navigate("/login", { replace: true });
-     };
-     const padValue =
-  shouldReducePadding ? "50px" : isMenuOpen ? "120px" : "300px";
+    e?.preventDefault?.();
+    setShowDetailBox(false);
+    const token = cookies.get("token");
+    // تلاش برای اطلاع به سرور (اختیاری؛ خطا را نادیده بگیر)
+    try {
+      if (token) {
+        const auth = token.startsWith("Bearer") ? token : `Bearer ${token}`;
+        await axios.post(apiUrl + "sign-out", {}, {
+          headers: { Authorization: auth }, 'X-Content-Type-Options': "nosniff",
+          'X-XSS-Protection': "1; mode=block",
+          "Referrer-Policy": "same-origin",
+          "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+          "language": defaultLanguage,
+        });
+      }
+    } catch (_) { }
+    // پاک‌سازی کوکی‌ها
+    ["token", "email", "user", "displayName", "company", "phoneNumber"].forEach(k =>
+      cookies.remove(k, { path: "/" })
+    );
+    // اگر جایی هدر پیش‌فرض ست کردی، پاک کن (احتیاطی)
+    try { delete axios.defaults.headers.common.Authorization; } catch { }
+    // رفتن به لاگین
+    navigate("/login", { replace: true });
+  };
+  const padValue =
+    shouldReducePadding ? "50px" : isMenuOpen ? "120px" : "300px";
   return (
     <>
       <div
-  dir={dir}
-  className="bg-white h-[70px] xl:hidden w-full py-[20px] pl-[50px] flex items-center justify-between"
-  style={{
-    ...(dir === "rtl"
-      ? { paddingRight: padValue }
-      : { paddingLeft: padValue }),
-  }}
->
+        dir={dir}
+        className="bg-white h-[70px] xl:hidden w-full py-[20px] pl-[50px] flex items-center justify-between"
+        style={{
+          ...(dir === "rtl"
+            ? { paddingRight: padValue }
+            : { paddingLeft: padValue }),
+        }}
+      >
         <div className="flex items-center">
           {!location.pathname.includes("/dashboard/projects") && (
             <div className="ml-4 hover:cursor-pointer" onClick={handleMenuClick}>
               <Menu width="28px" height="20px" fill="#929292" />
             </div>
           )}
-         <div className={`flex items-center ${isFA ? "ml-4": "mr-4 ml-4"}`}>
+          <div className={`flex items-center ${isFA ? "ml-4" : "mr-4 ml-4"}`}>
             <Calendar width="21px" height="20px" fill="#929292" />
             <span className={`text-sm  text-navbarGray ${isFA ? "mr-2 font-IRANYekanMedium" : "ml-2 font-EnglishFont"}`}>
               {currentDate}
@@ -191,14 +197,14 @@ const DashbaordNavbar = ({ onMenuClick }) => {
             </div>
           </div>
           {showDetailBox ? (
-            <div className={`bg-white w-[260px] h-[120px] absolute ${isFA ? "left-[50px]" : "right-[50px]" } top-[55px] rounded-xl`} id="detailBox">
+            <div className={`bg-white w-[260px] h-[120px] absolute ${isFA ? "left-[50px]" : "right-[50px]"} top-[55px] rounded-xl`} id="detailBox">
               <div className={`px-[10px] pt-[20px] pb-[10px] border-b border-b-[#e6e6e6] flex ${isFA ? "flex-row" : "flex-row-reverse"} items-center justify-between`}>
                 <div className="flex flex-col">
                   <span className="font-IRANYekanBold text-sm text-black">
-                  {t("subscription.days_left_title")}
+                    {t("subscription.days_left_title")}
                   </span>
                   <span className={`${isFA ? "font-IRANYekanMedium  text-[10px]" : "font-EnglishFont  text-[14px]"}  text-black`}>
-                  {t("subscription.days_left_value", { count: 12 })}
+                    {t("subscription.days_left_value", { count: 12 })}
                   </span>
                 </div>
                 <img src={StarImg} className="w-[32px]" alt="" />
@@ -206,7 +212,7 @@ const DashbaordNavbar = ({ onMenuClick }) => {
               <Link to="/login" onClick={handleLogout} className="px-[10px] pt-[10px] pb-[10px] flex items-center justify-start">
                 <ExitIcon />
                 <span className="font-IRANYekanBold text-sm text-black mr-2">
-                {t("auth.logout")}
+                  {t("auth.logout")}
                 </span>
               </Link>
             </div>

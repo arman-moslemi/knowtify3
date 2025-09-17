@@ -2,14 +2,16 @@ import { EmotionIcon, TimeIcon } from "../../../assets/icon";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { useState, useEffect } from "react";
 import Cookies from "universal-cookie";
+import DateRangePicker from "../All/DateRangePicker";
 import { axiosReq } from "../../../commons/axiosReq";
+import jalaali from "jalaali-js";
 import { FaCaretDown } from "react-icons/fa";
 
 import DatePicker from "react-multi-date-picker"
 import { useTranslation } from "react-i18next";
-const Emotions = ({ id, stDate, enDate, timeRange}) => {
+const Emotions = ({ id, stDate, enDate, timeRange }) => {
   const { t, i18n } = useTranslation("analytics");
-const isFA = (i18n.language || "fa").startsWith("fa");
+  const isFA = (i18n.language || "fa").startsWith("fa");
   const [isTextVisible, setIsTextVisible] = useState(true);
   const [isTimeDropdownOpen, setIsTimeDropdownOpen] = useState(false);
   const [selectedTimeRange, setSelectedTimeRange] = useState(t("ranges.last30"));
@@ -43,6 +45,13 @@ const isFA = (i18n.language || "fa").startsWith("fa");
     sort: ""
   });
 
+  const toJalali = (gDateStr) => {
+    if (!gDateStr) return "";
+    const [gy, gm, gd] = gDateStr.split("-").map(Number); // "2025-08-18"
+    const { jy, jm, jd } = jalaali.toJalaali(gy, gm, gd);
+    return `${jy}/${String(jm).padStart(2, "0")}/${String(jd).padStart(2, "0")}`;
+  };
+
   const getData = async (start, end) => {
     console.log(55);
 
@@ -65,13 +74,13 @@ const isFA = (i18n.language || "fa").startsWith("fa");
           console.log(88)
 
           prot.push({
-            name: item?.date.split("T")[0],
+            name: toJalali(item?.date.split("T")[0]),
             positive: item.positive,
             negative: item.negative,
             neutral: item.neutral
           });
-          
-          
+
+
         })
         setData(prot);
         // const data = response?.data || [];
@@ -100,6 +109,7 @@ const isFA = (i18n.language || "fa").startsWith("fa");
       setSelectedTimeRange(timeRange);
     }
   }, [stDate, enDate]);
+
 
 
   // const data = [
@@ -176,8 +186,8 @@ const isFA = (i18n.language || "fa").startsWith("fa");
       .replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 0x06F0))
       .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x0660));
   };
-  
-  
+
+
   const enDigitsStyle = {
     fontFamily: 'Arial, Tahoma, sans-serif',
     fontFeatureSettings: '"ss01" 0, "ss02" 0, "ss03" 0', // خاموش‌کردن حالت اعداد فارسی در بعضی فونت‌ها
@@ -223,10 +233,10 @@ const isFA = (i18n.language || "fa").startsWith("fa");
   const getPredefinedRange = (key) => {
     const now = new Date();
     switch (key) {
-      case "today":      return { start: startOfDay(now), end: endOfDay(now) };
-      case "yesterday":  { const y = new Date(now); y.setDate(y.getDate()-1); return { start: startOfDay(y), end: endOfDay(y) }; }
-      case "last7":      { const s = new Date(now); s.setDate(s.getDate()-6); return { start: startOfDay(s), end: endOfDay(now) }; }
-      case "last30":     { const s = new Date(now); s.setDate(s.getDate()-29); return { start: startOfDay(s), end: endOfDay(now) }; }
+      case "today": return { start: startOfDay(now), end: endOfDay(now) };
+      case "yesterday": { const y = new Date(now); y.setDate(y.getDate() - 1); return { start: startOfDay(y), end: endOfDay(y) }; }
+      case "last7": { const s = new Date(now); s.setDate(s.getDate() - 6); return { start: startOfDay(s), end: endOfDay(now) }; }
+      case "last30": { const s = new Date(now); s.setDate(s.getDate() - 29); return { start: startOfDay(s), end: endOfDay(now) }; }
       default: return null;
     }
   };
@@ -250,7 +260,7 @@ const isFA = (i18n.language || "fa").startsWith("fa");
     setIsTimeDropdownOpen(true);
     setShowFromPicker(true);
   };
-  
+
 
   const cancelCustomRange = () => {
     setIsCustomOpen(false);
@@ -285,176 +295,49 @@ const isFA = (i18n.language || "fa").startsWith("fa");
       <div className="flex justify-between items-center border-b border-dashed border-[#e6e6e6] p-[10px]">
         <div className="flex items-center">
           <EmotionIcon fill="#c1c1c1" />
-          <span className={`font-IRANYekanExtra text-[15px] text-secondColor ${isFA?"mr-2" : "ml-2"}`}>
-          {t("title")}
+          <span className={`font-IRANYekanExtra text-[15px] text-secondColor ${isFA ? "mr-2" : "ml-2"}`}>
+            {t("title")}
           </span>
         </div>
-        <div className={`flex items-center b1115:justify-start b1115:ml-8 ${isTextVisible ? "justify-between" : "justify-center"}  `}>
-          <div className="flex items-center b1115:ml-4 ml-2">
-            <TimeIcon fill={isTextVisible ? "#c1c1c1" : "#FFC727"} />
-            {isTextVisible && (
-               <span className={`font-IRANYekanBold ${isFA?"mr-2" : "ml-2"} text-base text-black mr-2`}>
-               {t("pick.label")}
-             </span>
-            )}
-          </div>
-
-          {isTextVisible && (
-            <div className="relative">
-              {/* دکمه انتخاب بازه */}
-              <div
-                className={`border border-midGray rounded-[5px] min-w-[145px] w-auto h-[35px] ${isFA? "font-IRANYekanMedium" : "font-TimesNewRoman"} text-midGray px-[10px] flex items-center justify-between cursor-pointer bg-white`}
-                onClick={toggleTimeDropdown}
-              >
-                <span className={`${isFA? "font-IRANYekanMedium" : "font-TimesNewRoman"}text-midGray `}>{selectedTimeRange}</span>
-                <FaCaretDown fill="#c1c1c1" />
-              </div>
-
-              {/* لیست بازه‌ها */}
-              {isTimeDropdownOpen && (
-                <div className="absolute left-0 mt-0 w-[220px] bg-white rounded-md shadow-dropbox-shadow z-50">
-                 <ul className="max-h-[240px] overflow-auto">
-  <li onClick={() => handleTimeRangeSelect("today")} className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"}`}>{t("ranges.today")}</li>
-  <li onClick={() => handleTimeRangeSelect("yesterday")} className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"}`}>{t("ranges.yesterday")}</li>
-  <li onClick={() => handleTimeRangeSelect("last7")} className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"}`}>{t("ranges.last7")}</li>
-  <li onClick={() => handleTimeRangeSelect("last30")} className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"}`}>{t("ranges.last30")}</li>
-  <li onClick={() => handleTimeRangeSelect("custom")} className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"} ${isCustomOpen ? "bg-gray-50" : ""}`}>
-    {t("ranges.custom")}
-  </li>
-</ul>
-
-                  {/* ساب‌منو: باکس سفید سمت راست دراپ‌دان */}
-                  {isCustomOpen && (
-                    <div className="absolute top-0 left-[calc(100%+8px)] w-[360px] bg-white rounded-md shadow-xl z-50 p-4">
-                      {/* فلش کوچیک */}
-                      <div className="absolute top-3 -left-2 w-0 h-0 border-y-[8px] border-y-transparent border-r-[8px] border-r-white drop-shadow" />
-
-                      <div className="font-IRANYekanBold text-gray-500 mb-2">{t("custom.title")}</div>
-
-                      <div className="flex items-center gap-3">
-                        {/* از تاریخ */}
-                        <div className="flex-1">
-                          <label className="block text-[12px] font-IRANYekanBold text-gray-500 mb-1">{t("custom.from")}</label>
-                          {/* <DatePicker
-                            show={showFromPicker}
-                            position="center"
-                            direction="rtl"
-                            locale="fa"
-                            defaultValue={fromDate || undefined}
-                          inputClass={`w-full h-[38px] border border-gray-300 ${isFA? "font-IRANYekanMedium" : "font-TimesNewRoman"} rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]`}                            inputAttributes={{ placeholder: "از تاریخ" }}
-                            onChange={(e) => {
-                              const d = new Date(e.value);
-                              setFromDate(d);
-                              setShowFromPicker(false);
-                              setShowToPicker(true);
-                            }}
-                          /> */}
-                          <DatePicker
-                            show={showFromPicker}
-                            onChange={(dateObject) => {
-                              if (!dateObject) return;
-                              const formatted = dateObject.format("YYYY-MM-DD");
-                              setFromDate(formatted); // ← اینو مستقیم برای API بفرست
-                              setShowFromPicker(false);
-                              setShowToPicker(true);
-                            }}
-
-                            inputAttributes={{ placeholder: "از تاریخ" }}
-                            inputClass={`w-full h-[38px] border border-gray-300 ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"} rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]`}
-                          />
-                        </div>
-
-                        {/* تا تاریخ */}
-                        <div className="flex-1">
-                          <label className="block text-[12px] font-IRANYekanBold text-gray-500 mb-1">{t("custom.to")}</label>
-                          {/* <DatePicker
-                            show={showToPicker}
-                            position="center"
-                            direction="rtl"
-                            locale="fa"
-                            defaultValue={toDate || undefined}
-                            inputClass="w-full h-[38px] border font-IRANYekanMedium border-gray-300 rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]"
-                            inputAttributes={{ placeholder: "تا تاریخ" }}
-                            onChange={(e) => {
-                              const d = new Date(e.value);
-                              setToDate(d);
-                              setShowToPicker(false);
-                            }}
-                          /> */}
-                          <DatePicker
-                            onChange={(dateObject) => {
-                              if (!dateObject) return;
-                              const formatted = dateObject.format("YYYY-MM-DD");
-                              setToDate(formatted);
-                              setShowToPicker(false);
-                            }}
-
-                            inputAttributes={{ placeholder: "تا تاریخ" }}
-                            inputClass={`w-full h-[38px] border border-gray-300 ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"} rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]`}
-                          />
-                        </div>
-                      </div>
-
-                      <div className="flex justify-end gap-2 mt-4">
-                        <button
-                          onClick={applyCustomRange}
-                          disabled={!fromDate || !toDate}
-                          className="px-3 py-1.5 rounded-md text-sm bg-mainColor font-IRANYekanBold hover:bg-bronzs text-white disabled:opacity-50"
-                        >
-                          {t("custom.apply")}
-                        </button>
-                        <button
-                          onClick={cancelCustomRange}
-                          className="px-3 py-1.5 rounded-md text-sm bg-gray-200 font-IRANYekanBold text-gray-700"
-                        >
-                          {t("custom.cancel")}
-                        </button>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
-          )}
-        </div>
+        <DateRangePicker filters={filters} setFilters={setFilters} />
       </div>
-      <div  className="en-digit-chart p-[10px] xs:p-0 my-[30px]" style={{ width: "100%", height: "300px",fontFamily: isFA ? 'IRANYekanBold' : 'Times New Roman' }}>
-      <ResponsiveContainer
-    width="100%"
-    height="100%"
-    style={{ ...enDigitsStyle, fontSize: 14 }}
-  >
-    <LineChart
-      data={data}
-      style={{ ...enDigitsStyle, fontSize: 14 }}
-      margin={{ top: 5, right: 30, left: 20, bottom: 5 }}
-    >
-      <CartesianGrid />
-      <XAxis
-  dataKey="name"
-  tickFormatter={toEn}
-  tick={{ fontFamily: 'Inter, "Segoe UI", Arial, IRANYekan, sans-serif', fontSize: 12 }}
-/>
-<YAxis
-  tickFormatter={toEn}
-  tickMargin={40}
-  tick={{ fontFamily: 'Inter, "Segoe UI", Arial, IRANYekan, sans-serif', fontSize: 12 }}
-/>
+      <div className="en-digit-chart p-[10px] xs:p-0 my-[30px]" style={{ width: "100%", height: "300px", fontFamily: isFA ? 'IRANYekanBold' : 'Times New Roman' }}>
+        <ResponsiveContainer
+          width="100%"
+          height="100%"
+          style={{ ...enDigitsStyle, fontSize: 14 }}
+        >
+          <LineChart
+            data={data}
+            style={{ ...enDigitsStyle, fontSize: 14 }}
+            margin={{ top: 5, right: 30, left: 20, bottom: 5 }}
+          >
+            <CartesianGrid />
+            <XAxis
+              dataKey="name"
+              tickFormatter={toEn}
+              tick={{ fontFamily: 'Inter, "Segoe UI", Arial, IRANYekan, sans-serif', fontSize: 12 }}
+            />
+            <YAxis
+              tickFormatter={toEn}
+              tickMargin={40}
+              tick={{ fontFamily: 'Inter, "Segoe UI", Arial, IRANYekan, sans-serif', fontSize: 12 }}
+            />
 
-<Tooltip
-  formatter={(value, name) => [toEn(value), name]}
-  labelFormatter={toEn}
-  wrapperStyle={{ fontFamily: 'Inter, "Segoe UI", Arial, IRANYekan, sans-serif' }}
-  contentStyle={{ fontFamily: 'Inter, "Segoe UI", Arial, IRANYekan, sans-serif', fontSize: 12 }}
-/>
-<Legend wrapperStyle={{ fontFamily: 'IRANYekan, sans-serif', fontSize: 12 }} />
+            <Tooltip
+              formatter={(value, name) => [toEn(value), name]}
+              labelFormatter={toEn}
+              wrapperStyle={{ fontFamily: 'Inter, "Segoe UI", Arial, IRANYekan, sans-serif' }}
+              contentStyle={{ fontFamily: 'Inter, "Segoe UI", Arial, IRANYekan, sans-serif', fontSize: 12 }}
+            />
+            <Legend wrapperStyle={{ fontFamily: 'IRANYekan, sans-serif', fontSize: 12 }} />
 
 
-      <Line type="monotone" dataKey="positive" name={t("series.positive")} stroke="#11b36d" />
-      <Line type="monotone" dataKey="negative" name={t("series.negative")} stroke="#f42332" />
-      <Line type="monotone" dataKey="neutral"  name={t("series.neutral")}  stroke="#c1c1c1" />
-    </LineChart>
-  </ResponsiveContainer>
+            <Line type="monotone" dataKey="positive" name={t("series.positive")} stroke="#11b36d" />
+            <Line type="monotone" dataKey="negative" name={t("series.negative")} stroke="#f42332" />
+            <Line type="monotone" dataKey="neutral" name={t("series.neutral")} stroke="#c1c1c1" />
+          </LineChart>
+        </ResponsiveContainer>
       </div>
     </>
   );

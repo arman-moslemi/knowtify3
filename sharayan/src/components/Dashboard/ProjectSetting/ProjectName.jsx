@@ -1,12 +1,14 @@
 import { FaCog, FaCaretDown } from "react-icons/fa";
 import { InputWithIcon } from "../../General";
 import { useEffect, useState } from "react";
+import { ButtonMain, MainModal } from "../../../components";
 import { useTranslation } from "react-i18next";
-const ProjectName = ({ alertData, updateData, setUpdateData }) => {
+const ProjectName = ({ alertData, updateData, setUpdateData, handleUpdate }) => {
     const { t, i18n } = useTranslation("projectSetting");
     const isFA = (i18n.language || "fa").startsWith("fa");
     const [inputValue,
         setInputValue] = useState(updateData.name);
+    const [addModalOpen, setAddModalOpen] = useState(false);
     const [selectedLanguage,
         setSelectedLanguage] = useState(updateData?.language == "fa"
             ? t('project.setting.languages.options.fa')
@@ -17,6 +19,13 @@ const ProjectName = ({ alertData, updateData, setUpdateData }) => {
         setLanguageDropdown] = useState(false);
     const [description,
         setDescription] = useState(updateData.description);
+
+    const openAddModal = () => setAddModalOpen(true);
+    const closeAddModal = () => {
+        setAddModalOpen(false);
+        // setNewTag("");
+    };
+
     useEffect(() => {
         if (alertData
             ?.name) {
@@ -79,20 +88,30 @@ const ProjectName = ({ alertData, updateData, setUpdateData }) => {
             <div
                 className="flex items-center p-[20px] border-b border-dashed border-filterGray">
                 <FaCog fill="#2e3f59" fontSize={25} />
-                <div className="flex flex-col mr-2">
-                    <span className={`font-IRANYekanExtra text-[15px] text-secondColor ${isFA ? "mr-2" : "ml-2"} `}>
-                        {t('project.settings.title')}
-                        <span className="text-mainColor mx-1">{inputValue}</span>
-                    </span>
-                    <span className="text-[#929292] font-IRANYekanMedium text-xs mt-1">
-                        {/* ساخته شده در تاریخ : 1403/07/25 */}
-                    </span>
+                <div className="flex w-full justify-between items-center mr-2">
+                    <div className="flex">
+                        <span className={`font-IRANYekanExtra text-[15px] text-secondColor ${isFA ? "mr-1" : "ml-2"} `}>
+                            {t('project.settings.title')}
+
+                        </span>
+                        <span className="text-mainColor font-IRANYekanExtra text-[15px] mr-3">{inputValue}</span>
+                        <span className="text-[#929292] font-IRANYekanMedium text-xs mt-1">
+                            {/* ساخته شده در تاریخ : 1403/07/25 */}
+                        </span>
+                    </div>
+                    <div className="w-[85px] h-[40px]">
+                        <ButtonMain btFunction={handleUpdate}>
+                            <p className="text-[16px]">
+                                {t('project.keywordsMain.chip.edit')}
+                            </p>
+                        </ButtonMain>
+                    </div>
                 </div>
             </div>
 
             <div
                 className="py-[30px] grid grid-cols-7 md:grid-cols-4 gap-5 px-[20px] items-end">
-                <div className="col-span-4">
+                <div className="col-span-7">
                     <InputWithIcon
                         placeholder={t('project.settings.name.label')}
                         label={<> {t('project.settings.name.label')}< span className="text-red" >*</span> </>}
@@ -100,7 +119,7 @@ const ProjectName = ({ alertData, updateData, setUpdateData }) => {
                         onChange={handleNameChange} />
                 </div>
 
-                <div className="col-span-2 md:col-span-3">
+                {/* <div className="col-span-2 md:col-span-3">
                     <span className="mb-2 text-sm font-medium text-black font-IRANYekanExtra">
                         {t('project.settings.languages.label')}<span className="text-red">*</span>
                     </span>
@@ -131,12 +150,12 @@ const ProjectName = ({ alertData, updateData, setUpdateData }) => {
                             </div>
                         )}
                     </div>
-                </div>
+                </div> */}
                 <div className="col-span-7">
                     <div className="w-full">
 
                         <label
-                            className="block mb-2 text-sm font-medium text-black font-IRANYekanExtra">
+                            className="block mb-2 text-sm  text-black font-IRANYekanBold">
                             {t('project.settings.description.label')}
                         </label>
 

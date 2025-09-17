@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { FaPen, FaTrash } from "react-icons/fa";
 import { InputWithIcon } from "../../General";
 import { useTranslation } from "react-i18next";
-const ProjectKeyword = ({ updateData, onUpdate, setUpdateData }) => {
+const ProjectKeyword = ({ updateData, onUpdate, setUpdateData, handleUpdate }) => {
   const { t, i18n } = useTranslation("projectSetting");
   const isFA = (i18n.language || "fa").startsWith("fa");
   const [tags, setTags] = useState([]);
@@ -17,6 +17,7 @@ const ProjectKeyword = ({ updateData, onUpdate, setUpdateData }) => {
 
   const [successAddModal, setSuccessAddModal] = useState(false);
   const [successEditModal, setSuccessEditModal] = useState(false);
+  const [successDeleteModal, setSuccessDeleteModal] = useState(false);
   const [error, setError] = useState(false);
 
   // Load initial tags from alertData only once
@@ -95,8 +96,10 @@ const ProjectKeyword = ({ updateData, onUpdate, setUpdateData }) => {
         prevTags.filter((tag, index) => index !== selectedTagIndex)
       );
       const newTags = tags.filter((tag, index) => index !== selectedTagIndex)
-      setUpdateData({ ...updateData, required_key_words: newTags })
       closeDeleteModal();
+      setSuccessDeleteModal(true);
+      setUpdateData({ ...updateData, required_key_words: newTags })
+
     }
   };
 
@@ -106,20 +109,21 @@ const ProjectKeyword = ({ updateData, onUpdate, setUpdateData }) => {
         <div className="flex items-center justify-between p-[20px] border-b border-dashed border-filterGray">
           <div className="flex items-center">
             <Keyword />
-            <span className={`font-IRANYekanExtra text-[15px] text-secondColor ${isFA? "mr-2" : "ml-2"} `}>
-            {t('project.keywordsMain.title')}
+            <span className={`font-IRANYekanExtra text-[15px] text-secondColor ${isFA ? "mr-2" : "ml-2"} `}>
+              {t('project.keywordsMain.title')}
             </span>
           </div>
           <div className="w-[85px] h-[40px]">
             <ButtonMain btFunction={openAddModal}>
-              <p className="text-[16px]"> +
-              {t('project.keywordsMain.addButton')}
+              <p className="text-[16px]">
+
+                +  {t('project.keywordsExclude.addButton')}
               </p>
             </ButtonMain>
           </div>
         </div>
         <p className="font-IRANYekanMedium text-sm leading-6 text-black p-[20px] text-justify">
-        {t('project.keywordsMain.help')}
+          {t('project.keywordsMain.help')}
         </p>
         <div className="flex flex-wrap p-[20px]">
           {tags.map((tag, index) => (
@@ -166,13 +170,13 @@ const ProjectKeyword = ({ updateData, onUpdate, setUpdateData }) => {
                 onClick={handleAddTag}
                 className="bg-mainColor text-white px-4 py-1 rounded-md font-IRANYekanBold mx-2 h-[30px] shadow-yellowShadow"
               >
-               {t('project.keywordsMain.modal.add.confirm')}
+                {t('project.keywordsMain.modal.add.confirm')}
               </button>
               <button
                 className="bg-gray-300 text-black px-4 py-1 rounded-md font-IRANYekanBold mx-2 h-[30px]"
                 onClick={closeAddModal}
               >
-                 {t('project.keywordsMain.modal.add.cancel')}
+                {t('project.keywordsMain.modal.add.cancel')}
               </button>
             </div>
           </div>
@@ -194,7 +198,7 @@ const ProjectKeyword = ({ updateData, onUpdate, setUpdateData }) => {
                 onClick={handleEditTag}
                 className="bg-mainColor text-white px-4 py-1 rounded-md font-IRANYekanBold mx-2 h-[30px] shadow-yellowShadow"
               >
-              {t('project.keywordsMain.modal.edit.confirm')}
+                {t('project.keywordsMain.modal.edit.confirm')}
               </button>
               <button
                 className="bg-gray-300 text-black px-4 py-1 rounded-md font-IRANYekanBold mx-2 h-[30px]"
@@ -236,10 +240,10 @@ const ProjectKeyword = ({ updateData, onUpdate, setUpdateData }) => {
           <div className="text-center">
             <p className="text-black font-IRANYekanMedium my-4">{t('project.keywordsMain.modal.add.success')}</p>
             <button
-              onClick={() => setSuccessAddModal(false)}
+              onClick={() => { handleUpdate(); setSuccessAddModal(false); }}
               className="bg-green text-white px-4 py-2 rounded-md font-IRANYekanBold mx-2"
             >
-            {t('project.keywordsMain.modal.continue')}
+              {t('project.keywordsMain.modal.continue')}
             </button>
           </div>
         </MainModal>
@@ -250,11 +254,35 @@ const ProjectKeyword = ({ updateData, onUpdate, setUpdateData }) => {
           <div className="text-center">
             <p className="text-black font-IRANYekanMedium my-4">{t('project.keywordsMain.modal.edit.success')}</p>
             <button
-              onClick={() => setSuccessEditModal(false)}
+              onClick={() => {
+                handleUpdate();
+                setSuccessEditModal(false);
+              }}
               className="bg-green text-white px-4 py-2 rounded-md font-IRANYekanBold mx-2"
             >
-             {t('project.keywordsMain.modal.continue')}
+              {t('project.keywordsMain.modal.continue')}
             </button>
+          </div>
+        </MainModal>
+      )}
+      {successDeleteModal && (
+        <MainModal w={"22%"} title={""} setShowModal={setSuccessDeleteModal}>
+          <div className="text-center">
+            <p className="text-center text-black font-IRANYekanMedium my-4">
+              {t('project.keywordsMain.modal.delete.success')}
+            </p>
+
+            <div className="flex justify-center space-x-4">
+              <button
+                onClick={() => {
+                  handleUpdate();
+                  setSuccessDeleteModal(false);
+                }}
+                className="bg-green text-white px-4 py-2 rounded-md font-IRANYekanBold mx-2"
+              >
+                {t('project.keywordsMain.modal.continue')}
+              </button>
+            </div>
           </div>
         </MainModal>
       )}

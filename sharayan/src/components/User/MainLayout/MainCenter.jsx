@@ -8,19 +8,19 @@ import Icon2 from "../../../assets/icon/User/MainCenterIcon2";
 import Icon3 from "../../../assets/icon/User/MainCenterIcon3";
 import Icon4 from "../../../assets/icon/User/MainCenterIcon4";
 import Sentiment from "../../../assets/icon/User/Sentiment";
-import Hashtag  from "../../../assets/icon/User/Hashtag";
+import Hashtag from "../../../assets/icon/User/Hashtag";
 import Chatbot from "../../../assets/icon/User/Chatbot";
 import Diagram from "../../../assets/icon/User/Diagram";
 import { useTranslation } from "react-i18next";
 const MainCenter = () => {
- const { t, i18n } = useTranslation("mainCenter");
+    const { t, i18n } = useTranslation("mainCenter");
     const isFA = (i18n.language || "fa").startsWith("fa");
     const dir = isFA ? "rtl" : "ltr";
     const isSmallScreen = useMediaQuery({ query: '(max-width: 800px)' });
     const isSmallerScreen = useMediaQuery({ query: '(max-width: 400px)' });
-    const s1 = t("blocks.stay_informed",{returnObjects:true});
-    const s2 =t("blocks.deep_understanding",{returnObjects:true});
-    const s3 =t("blocks.smart_decisions",{returnObjects:true});
+    const s1 = t("blocks.stay_informed", { returnObjects: true });
+    const s2 = t("blocks.deep_understanding", { returnObjects: true });
+    const s3 = t("blocks.smart_decisions", { returnObjects: true });
     const Collection1 = [
         {
             title: s1.items[0].title,
@@ -41,13 +41,13 @@ const MainCenter = () => {
             icon: <Sentiment />
         },
         {
-            title: s2.items[0].title,
-            text: s2.items[0].text,
+            title: s2.items[1].title,
+            text: s2.items[1].text,
             icon: <Hashtag />
         },
         {
-            title: s2.items[0].title,
-            text: s2.items[0].text,
+            title: s2.items[2].title,
+            text: s2.items[2].text,
             icon: <Icon2 />
         },
     ];
@@ -58,13 +58,13 @@ const MainCenter = () => {
             icon: <Chatbot />
         },
         {
-            title: s3.items[0].title,
-            text: s3.items[0].text,
+            title: s3.items[1].title,
+            text: s3.items[1].text,
             icon: <Diagram />
         },
         {
-            title: s3.items[0].title,
-            text: s3.items[0].text,
+            title: s3.items[2].title,
+            text: s3.items[2].text,
             icon: <Icon4 />
         },
     ];

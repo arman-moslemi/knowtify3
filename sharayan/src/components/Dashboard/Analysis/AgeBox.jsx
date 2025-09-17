@@ -8,6 +8,7 @@ import DateRangePicker from "../All/DateRangePicker";
 import jalaali from "jalaali-js";
 import DatePicker from "react-multi-date-picker";
 import { useTranslation } from "react-i18next";
+import { defaultLanguage } from "../../../commons/inFormTypes";
 
 // const data = [
 //   { name: 'تلگرام', value: 100, fill: '#00aced' },
@@ -113,13 +114,13 @@ const AgeBox = ({ id, stDate, enDate, timeRange }) => {
     console.log(filters.started_at);
     console.log(filters.finished_at);
     try {
-      const response = await axiosReq(`analysis/sources-count/${projectId}`, "post",
+      const response = await axiosReq(`analysis/sentiments-count/${projectId}`, "post",
         {
           start_date: start ? start : filters.started_at + " " + "00:00:00.000",
           finish_date: end ? end : filters.finished_at + " " + "23:59:59.000",
         }
       );
-      console.log("Response from API7:");
+      console.log("Response from API11:");
       console.log(response);
 
       if (response?.status === 200 || response?.status === 204) {
@@ -127,12 +128,23 @@ const AgeBox = ({ id, stDate, enDate, timeRange }) => {
 
         response?.data?.map((item, index) => {
           console.log(88)
+          if (defaultLanguage === "en") {
+            prot.push({
 
-          prot.push({
-            name: item?.source,
-            value: item?.count,
-            fill: item?.source === "telegram" ? '#00aced' : item?.source === "instagram" ? '#dd4b39' : item?.source === "twitter" ? '#000' : null,
-          })
+              name: item?.sentiment,
+              value: item?.count,
+              fill: item?.sentiment === 'neutral' ? 'gray' : item?.sentiment === 'negative' ? 'red' : item?.sentiment === 'positive' ? 'green' : null,
+            })
+          }
+          else {
+            prot.push({
+
+              name: item?.sentiment === 'neutral' ? 'خنثی' : item?.sentiment === 'negative' ? 'منفی' : item?.sentiment === 'positive' ? 'مثبت' : null,
+              value: item?.count,
+              fill: item?.sentiment === 'neutral' ? 'gray' : item?.sentiment === 'negative' ? 'red' : item?.sentiment === 'positive' ? 'green' : null,
+            })
+
+          }
         })
         setData(prot);
         // const data = response?.data || [];
@@ -300,9 +312,9 @@ const AgeBox = ({ id, stDate, enDate, timeRange }) => {
 
       <div className="grid grid-cols-2 mt-[20px] px-[10px]">
         {[
-          { key: "telegram", color: "#00aced" },
-          { key: "instagram", color: "#dd4b39" },
-          { key: "twitter", color: "#000000" }
+          { key: 'positive', color: "green" },
+          { key: 'negative', color: "red" },
+          { key: 'neutral', color: "gray" }
         ].map(item => (
           <div key={item.key} className="col-span-1 flex items-center my-1">
             <div className="w-[13px] h-[13px] rounded-full ml-1" style={{ backgroundColor: item.color }} />

@@ -78,53 +78,56 @@ const TrendingHashtags = () => {
       console.log(response);
 
       if (response?.status === 200 || response?.status === 204) {
-        const counts = response?.data?.map(item => item?.count ?? 0) || [];
-        counts.sort((a, b) => a - b);
+        if (response.data != null) {
 
-        // Find 10th and 90th percentiles → ~80% of values
-        const lower = counts[Math.floor(counts.length * 0.1)];
-        const upper = counts[Math.floor(counts.length * 0.9)];
 
-        // Avoid division by zero
-        const step = (upper - lower) > 0 ? (upper - lower) / 4 : 1;
+          const counts = response?.data?.map(item => item?.count ?? 0) || [];
+          counts.sort((a, b) => a - b);
 
-        const prot = response?.data?.map(item => {
-          const count = item?.count ?? 0;
+          // Find 10th and 90th percentiles → ~80% of values
+          const lower = counts[Math.floor(counts.length * 0.1)];
+          const upper = counts[Math.floor(counts.length * 0.9)];
 
-          let size, font;
-          if (count <= lower + step) {
-            size = "text-xl";
-            font = "font-IRANYekanMedium";
-          } else if (count <= lower + 2 * step) {
-            size = "text-2xl";
-            font = "font-IRANYekanExtra";
-          } else if (count <= lower + 3 * step) {
-            size = "text-3xl";
-            font = "font-IRANYekanExtra";
-          } else {
-            size = "text-4xl";
-            font = "font-IRANYekanExtra";
-          }
+          // Avoid division by zero
+          const step = (upper - lower) > 0 ? (upper - lower) / 4 : 1;
 
-          // ✅ handle sentiment color
-          let color = "text-midGray"; // default (sentiment = 0)
-          if (item?.sentiment === -1) {
-            color = "text-red";
-          } else if (item?.sentiment === 1) {
-            color = "text-green"; // optional: if you want positive sentiment in green
-          }
+          const prot = response?.data?.map(item => {
+            const count = item?.count ?? 0;
 
-          return {
-            word: `#${item.hashtag}`,
-            size,
-            font,
-            color,
-          };
-        });
+            let size, font;
+            if (count <= lower + step) {
+              size = "text-xl";
+              font = "font-IRANYekanMedium";
+            } else if (count <= lower + 2 * step) {
+              size = "text-2xl";
+              font = "font-IRANYekanExtra";
+            } else if (count <= lower + 3 * step) {
+              size = "text-3xl";
+              font = "font-IRANYekanExtra";
+            } else {
+              size = "text-4xl";
+              font = "font-IRANYekanExtra";
+            }
 
-        setData(prot);
+            // ✅ handle sentiment color
+            let color = "text-midGray"; // default (sentiment = 0)
+            if (item?.sentiment === -1) {
+              color = "text-red";
+            } else if (item?.sentiment === 1) {
+              color = "text-green"; // optional: if you want positive sentiment in green
+            }
+
+            return {
+              word: `#${item.hashtag}`,
+              size,
+              font,
+              color,
+            };
+          });
+
+          setData(prot);
+        }
       }
-
     } catch (error) {
       console.error("Error fetching user data:", error);
     }

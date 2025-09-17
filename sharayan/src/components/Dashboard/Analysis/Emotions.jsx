@@ -74,7 +74,7 @@ const Emotions = ({ id, stDate, enDate, timeRange }) => {
           console.log(88)
 
           prot.push({
-            name: toJalali(item?.date.split("T")[0]),
+            name: toJalali(item?.date?.split("T")[0]),
             positive: item.positive,
             negative: item.negative,
             neutral: item.neutral

@@ -49,7 +49,7 @@ function getInitialLang() {
   if (q === "fa" || q === "en") return q;
   return detectLangByHost(window.location.hostname); 
 }
-
+const DEFAULT_LANG = process.env.REACT_APP_LANG || "fa";
 const initialLng = getInitialLang();
 
 i18n

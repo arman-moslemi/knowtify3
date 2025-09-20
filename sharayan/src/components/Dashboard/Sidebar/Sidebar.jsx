@@ -1,4 +1,4 @@
-import { useLocation, Link } from "react-router-dom";
+import { useLocation, Link, useNavigate } from "react-router-dom";
 import WhiteLogo from "../../../assets/img/knowtifyWhite.png";
 import ButtonMain from "../../General/ButtonMain";
 import { FaCaretDown } from "react-icons/fa";
@@ -23,13 +23,14 @@ import { axiosReq } from "../../../commons/axiosReq";
 import { useTranslation } from "react-i18next";
 import * as XLSX from "xlsx";
 import { saveAs } from "file-saver";
+
 const Sidebar = ({ sideBarOpen, props }) => {
     const { t, i18n } = useTranslation("sideBar");
     const isFA = (i18n.language || "fa").startsWith("fa");
     const [texts, setTexts] = useState(false);
     const dir = isFA ? "rtl" : "ltr";
     const location = useLocation(); // دریافت مسیر فعلی
-
+    let navigate = useNavigate();
     const isActive = (path) => location.pathname === path; // بررسی لینک فعال
     const [projectName, setProjectName] = useState("");
 
@@ -209,10 +210,6 @@ const Sidebar = ({ sideBarOpen, props }) => {
         // Sample data
 
 
-        // const data = [
-        //     { name: "Arman", age: 28 },
-        //     { name: "Sara", age: 25 },
-        // ];
         applyRangeToFilter();
         const data = await getMentions();
         console.log(data)
@@ -231,13 +228,7 @@ const Sidebar = ({ sideBarOpen, props }) => {
         saveAs(blob, "data.xlsx");
     };
     const exportToExcelAuthor = async () => {
-        // Sample data
 
-
-        // const data = [
-        //     { name: "Arman", age: 28 },
-        //     { name: "Sara", age: 25 },
-        // ];
         applyRangeToFilter();
         const data = await getAuthors();
         console.log(data)
@@ -403,8 +394,8 @@ const Sidebar = ({ sideBarOpen, props }) => {
             </span>
             <ul className="">
                 <li>
-                    <Link
-                        to="/dashboard/pdf"
+                    <button
+                        onClick={() => navigate("/dashboard/analysis", { state: { show: true } })}
                         className={`relative flex items-center my-[10px]  ${isFA ? "pr-6" : "pl-6"} py-4`}>
                         {isActive("/dashboard/pdfReport") && (
                             <span
@@ -420,7 +411,7 @@ const Sidebar = ({ sideBarOpen, props }) => {
                                 : "hidden"}`}>
                             {t('menu.pdf_report')}
                         </span>
-                    </Link>
+                    </button>
                 </li>
                 <li>
                     {/* <Link

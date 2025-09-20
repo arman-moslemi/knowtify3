@@ -1,6 +1,30 @@
-import { Emotions, Mentions, TagsBox, GenderBox, AgeBox, Countries, City, Writer, TrendingHashtags, WordCloudComponent, SourceBox } from "../../components/Dashboard";
-import { useState } from "react";
-const Analysis = () => {
+
+
+// ---------- Analysis.jsx (Parent) ----------
+import React, { useRef, useState } from "react";
+import { Emotions, Mentions, TagsBox, Writer, TrendingHashtags, WordCloudComponent, SourceBox, ReportFormat } from "../../components/Dashboard";
+import { ButtonMain, MainModal } from "../../components";
+import { useTranslation } from "react-i18next";
+import jsPDF from "jspdf";
+import html2canvas from "html2canvas";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+
+export default function Analysis() {
+    const location = useLocation();
+
+    const { t } = useTranslation("analytics");
+    const [showEnterModal, setShowEnterModal] = useState(location?.state?.show ? true : false);
+
+    // What to include in the report + optional logo
+    const [reportSettings, setReportSettings] = useState({
+        emotions: false,
+        mentions: false,
+        tags: false,
+        writers: false,
+        hashtags: false,
+        wordcloud: false,
+        logoDataUrl: null,
+    });
 
     const [filters, setFilters] = useState({
         started_at: "",
@@ -10,59 +34,158 @@ const Analysis = () => {
         tags: [],
         author_score_min: 0,
         author_score_max: 0,
-        sort: ""
+        sort: "",
     });
 
-    return (
-        <div className="p-[20px] xs:p-[8px]">
-            <div className="grid grid-cols-2 lg:grid-cols-1 gap-5 mb-[20px]">
-                <div className="col-span-1 bg-white rounded-xl ">
-                    <Emotions />
-                </div>
-                <div className="col-span-1 bg-white rounded-xl ">
-                    <Mentions />
-                </div>
-            </div>
-            <div className="grid grid-cols-6 e1440:grid-cols-1 gap-5 mb-[20px]">
-                <div className="col-span-2 bg-white rounded-xl">
-                    <AgeBox />
-                </div>
-                <div className="col-span-2 bg-white rounded-xl">
-                    <TagsBox />
-                </div>
-                <div className="col-span-2 bg-white rounded-xl">
-                    <SourceBox />
-                </div>
-                {/* <div className="col-span-1 bg-white rounded-xl">
-            <GenderBox/>
-            </div>
-            <div className="col-span-1 bg-white rounded-xl">
-            <AgeBox/>
-            </div>  */}
-            </div>
-            <div className="grid grid-cols-1 gap-5 mb-[20px]">
-                {/* <div className="col-span-1 bg-white rounded-xl">
-            <Countries/>
-            </div> */}
-            </div>
-            <div className="grid grid-cols-1 gap-5 mb-[20px]">
+    // A dedicated container for export (kept in DOM so styles apply)
+    const exportRef = useRef(null);
 
-                <div className="col-span-1 bg-white rounded-xl">
-                    <Writer />
-                </div>
+    const exportReportPdf = async () => {
+        if (!exportRef.current) return;
+        // Ensure everything we want is visible before capture
+        const node = exportRef.current;
+
+        // High-DPI capture for crisp result
+        const canvas = await html2canvas(node, { backgroundColor: "#ffffff", scale: 2, useCORS: true });
+        const imgData = canvas.toDataURL("image/png");
+
+        const pdf = new jsPDF({ orientation: "portrait", unit: "pt", format: "a4" });
+        const pageW = pdf.internal.pageSize.getWidth();
+        const pageH = pdf.internal.pageSize.getHeight();
+
+        const imgW = canvas.width; const imgH = canvas.height;
+        const ratio = Math.min(pageW / imgW, pageH / imgH); // fit width by default
+        const renderW = imgW * ratio;
+        const renderH = imgH * ratio;
+
+        // If one page is enough
+        if (renderH <= pageH) {
+            const x = (pageW - renderW) / 2; const y = (pageH - renderH) / 2;
+            pdf.addImage(imgData, "PNG", x, y, renderW, renderH, undefined, "FAST");
+            pdf.save("dashboard-report.pdf");
+            return;
+        }
+
+        // Multipage: slice the tall image into page-height chunks
+        const pageCanvas = document.createElement('canvas');
+        const pageCtx = pageCanvas.getContext('2d');
+
+        const scaledPageH = Math.floor(pageH / ratio); // amount of original pixels per PDF page
+        let yOffset = 0;
+        let pageIndex = 0;
+
+        while (yOffset < imgH) {
+            const sliceH = Math.min(scaledPageH, imgH - yOffset);
+            pageCanvas.width = imgW;
+            pageCanvas.height = sliceH;
+            pageCtx.clearRect(0, 0, imgW, sliceH);
+            pageCtx.drawImage(canvas, 0, yOffset, imgW, sliceH, 0, 0, imgW, sliceH);
+            const sliceData = pageCanvas.toDataURL('image/png');
+
+            if (pageIndex > 0) pdf.addPage();
+            const drawW = imgW * ratio;
+            const drawH = sliceH * ratio;
+            const x = (pageW - drawW) / 2;
+            const y = 0; // top
+            pdf.addImage(sliceData, 'PNG', x, y, drawW, drawH, undefined, 'FAST');
+
+            yOffset += sliceH;
+            pageIndex += 1;
+        }
+
+        pdf.save('dashboard-report.pdf');
+    };
+
+    return (
+        <>
+            <div className="w-[90px] h-[40px] md:mx-auto xs:mt-5 mx-5">
+                <ButtonMain btFunction={() => setShowEnterModal(true)} className="w-[90px] h-[40px] md:mx-auto xs:mt-5">
+                    {t("report.button", { defaultValue: " گزارش گیری" })}
+                </ButtonMain>
             </div>
-            <div className="grid grid-cols-1 gap-5 mb-[20px]">
-                <div className="col-span-1 bg-white rounded-xl">
-                    <TrendingHashtags />
+
+            {/* Visible dashboard (your existing layout) */}
+            <div className="p-5">
+                <div className="grid grid-cols-2 lg:grid-cols-1 gap-5 mb-5">
+                    <div className="col-span-1 bg-white rounded-xl"><Emotions /></div>
+                    <div className="col-span-1 bg-white rounded-xl"><Mentions /></div>
                 </div>
-            </div>
-            <div className="grid grid-cols-1 gap-5 mb-[20px]">
-                <div className="col-span-1 bg-white rounded-xl">
-                    <WordCloudComponent />
+                <div className="grid grid-cols-6 e1440:grid-cols-1 gap-5 mb-5">
+                    <div className="col-span-2 bg-white rounded-xl"><TagsBox /></div>
+                    <div className="col-span-2 bg-white rounded-xl"><SourceBox /></div>
+                    <div className="col-span-2 bg-white rounded-xl"> {/* reserve */}</div>
                 </div>
+                <div className="grid grid-cols-1 gap-5 mb-5"><div className="col-span-1 bg-white rounded-xl"><Writer /></div></div>
+                <div className="grid grid-cols-1 gap-5 mb-5"><div className="col-span-1 bg-white rounded-xl"><TrendingHashtags /></div></div>
+                <div className="grid grid-cols-1 gap-5 mb-5"><div className="col-span-1 bg-white rounded-xl"><WordCloudComponent /></div></div>
             </div>
-        </div>
-    )
+
+            {/* Hidden export document (what goes into PDF). Keep it mounted to ensure styles load. */}
+            <div ref={exportRef} style={{ position: 'fixed', left: -99999, top: -99999, width: 794, padding: 24, background: '#fff' }}>
+                {/* A4 width at 96dpi ≈ 794px; adjust as needed. */}
+                <ReportHeader logo={reportSettings.logoDataUrl} filters={filters} />
+
+                <SectionGrid>
+                    {reportSettings.emotions && <Card><Emotions /></Card>}
+                    {reportSettings.mentions && <Card><Mentions /></Card>}
+                    {reportSettings.tags && <Card><TagsBox /></Card>}
+                    {/* Include SourceBox if you want it in the exported report as well: */}
+                    <Card><SourceBox /></Card>
+                    {reportSettings.writers && <Card><Writer /></Card>}
+                    {reportSettings.hashtags && <Card><TrendingHashtags /></Card>}
+                    {reportSettings.wordcloud && <Card><WordCloudComponent /></Card>}
+                </SectionGrid>
+
+                <ReportFooter />
+            </div>
+
+            {showEnterModal && (
+                <MainModal w={"40%"} title={'گزارش'} buttonName={null} setShowModal={setShowEnterModal}>
+                    <ReportFormat
+                        settings={reportSettings}
+                        onChange={setReportSettings}
+                        filters={filters}
+                        setFilters={setFilters}
+                        onGenerate={exportReportPdf}
+                        onClose={() => setShowEnterModal(false)}
+                    />
+                </MainModal>
+            )}
+        </>
+    );
 }
 
-export default Analysis;
+function ReportHeader({ logo, filters }) {
+    const range = (filters.started_at && filters.finished_at) ? `${filters.started_at} تا ${filters.finished_at}` : '';
+    return (
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
+            <div>
+                <h1 style={{ fontSize: 18, margin: 0 }}>گزارش تحلیل</h1>
+                {range && <div style={{ fontSize: 12, color: '#666' }}>{range}</div>}
+            </div>
+            {logo && <img src={logo} alt="logo" style={{ height: 40, objectFit: 'contain' }} />}
+        </div>
+    );
+}
+
+function ReportFooter() {
+    return (
+        <div style={{ marginTop: 16, fontSize: 10, color: '#888', textAlign: 'center' }}>ساخته شده توسط داشبورد شما</div>
+    );
+}
+
+function SectionGrid({ children }) {
+    return (
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 12 }}>
+            {children}
+        </div>
+    );
+}
+function Card({ children }) {
+    return (
+        <div style={{ background: '#fff', borderRadius: 8, boxShadow: '0 1px 4px rgba(0,0,0,0.08)', padding: 12 }}>
+            {children}
+        </div>
+    );
+}
+

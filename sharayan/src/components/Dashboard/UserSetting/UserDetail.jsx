@@ -4,7 +4,7 @@ import { ButtonMain, MainModal } from "../../../components"
 import { useState, useEffect } from "react";
 import Cookies from "universal-cookie";
 import axios from "axios";
-import { apiUrl } from "../../../commons/inFormTypes";
+import { apiUrl, defaultLanguage } from "../../../commons/inFormTypes";
 import { useTranslation } from "react-i18next";
 
 
@@ -13,7 +13,7 @@ import { useTranslation } from "react-i18next";
 const UserDetail = () => {
     const { t, i18n } = useTranslation("userSetting");
     const isFA = (i18n.language || "fa").startsWith("fa");
-  const dir = isFA ? "rtl" : "ltr";
+    const dir = isFA ? "rtl" : "ltr";
     const toStr = (x) => (x == null ? "" : String(x));
     const [showModal, setShowModal] = useState(false);
     const [showPasswordModal, setShowPasswordModal] = useState(false);
@@ -63,7 +63,13 @@ const UserDetail = () => {
             !fromCookies.fullName || !fromCookies.company || !fromCookies.phoneNumber;
 
         if (token && needsFetch) {
-            axios.get(apiUrl + "user", { headers: { Authorization: token } })
+            axios.get(apiUrl + "user", {
+                headers: { Authorization: token }, 'X-Content-Type-Options': "nosniff",
+                'X-XSS-Protection': "1; mode=block",
+                "Referrer-Policy": "same-origin",
+                "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+                "language": defaultLanguage,
+            })
                 .then((res) => {
                     const raw = res?.data || {};
                     const normalized = {
@@ -109,7 +115,13 @@ const UserDetail = () => {
             const res = await axios.put(
                 apiUrl + "user",
                 payload,
-                { headers: { Authorization: `${cookies.get('token')}` } }
+                {
+                    headers: { Authorization: `${cookies.get('token')}` }, 'X-Content-Type-Options': "nosniff",
+                    'X-XSS-Protection': "1; mode=block",
+                    "Referrer-Policy": "same-origin",
+                    "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+                    "language": defaultLanguage,
+                }
             );
 
             // پاسخ را نرمال کن (اگر بدنه برمی‌گردد)
@@ -192,9 +204,9 @@ const UserDetail = () => {
 
             </div>
             <div className="flex items-center justify-end">
-                <div className={`w-[135px] sm:w-full h-[40px]  mt-5 sm:mt-9 ${isFA ? "ml-4":"mr-4"}`}>
+                <div className={`w-[135px] sm:w-full h-[40px]  mt-5 sm:mt-9 ${isFA ? "ml-4" : "mr-4"}`}>
                     <ButtonMain btFunction={openPasswordModal}>
-                    {t('buttons.change_password')}
+                        {t('buttons.change_password')}
                     </ButtonMain>
                 </div>
                 {
@@ -234,7 +246,7 @@ const UserDetail = () => {
                                     <button
                                         onClick={() => setShowPasswordModal(false)}
                                         className="bg-green text-white px-4 py-2 rounded-md font-IRANYekanBold mx-2">
-                                       {t('buttons.save')}
+                                        {t('buttons.save')}
                                     </button>
 
                                 </div>
@@ -263,7 +275,7 @@ const UserDetail = () => {
                                     <button
                                         onClick={() => setShowModal(false)}
                                         className="bg-green text-white px-4 py-2 rounded-md font-IRANYekanBold mx-2">
-                                      {t('save_modal.continue')}
+                                        {t('save_modal.continue')}
                                     </button>
 
                                 </div>

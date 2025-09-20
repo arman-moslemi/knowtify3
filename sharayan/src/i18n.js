@@ -44,10 +44,16 @@ import fa_chatbot from "./locales/fa/chatbot.json";
 import en_chatbot from "./locales/en/chatbot.json";
 import fa_projectSetting from "./locales/fa/projectSetting.json";
 import en_projectSetting from "./locales/en/projectSetting.json";
+import { defaultLanguage } from "./commons/inFormTypes";
+// function getInitialLang() {
+//   const q = new URLSearchParams(window.location.search).get("lang");
+//   if (q === "fa" || q === "en") return q;
+//   return detectLangByHost(window.location.hostname);
+// }
 function getInitialLang() {
   const q = new URLSearchParams(window.location.search).get("lang");
   if (q === "fa" || q === "en") return q;
-  return detectLangByHost(window.location.hostname); 
+  return detectLangByHost(window.location.hostname);
 }
 const DEFAULT_LANG = process.env.REACT_APP_LANG || "fa";
 const initialLng = getInitialLang();
@@ -57,58 +63,58 @@ i18n
   .init({
     resources: {
       fa: {
-        auth:   fa_auth,
+        auth: fa_auth,
         signup: fa_signup,
         mainTop: fa_mainTop,
-        mainCenter : fa_mainCenter,
-        mainBottom1 : fa_mainBottom1,
-        footer : fa_footer,
-        navbar : fa_navbar,
-        contact : fa_contact,
-        registerTable : fa_registerTable,
-        modal :fa_modal,
+        mainCenter: fa_mainCenter,
+        mainBottom1: fa_mainBottom1,
+        footer: fa_footer,
+        navbar: fa_navbar,
+        contact: fa_contact,
+        registerTable: fa_registerTable,
+        modal: fa_modal,
         userDashboard: fa_userDashboard,
-        dashboardProjectList : fa_projectList,
-        setUpProject : fa_setUpProject,
-        sideBar : fa_sideBar,
-        userSetting : fa_userSetting,
-        mention : fa_mention,
-        analytics : fa_analytics,
-        compare :fa_compare,
-        chatbot:fa_chatbot,
-        projectSetting : fa_projectSetting,
+        dashboardProjectList: fa_projectList,
+        setUpProject: fa_setUpProject,
+        sideBar: fa_sideBar,
+        userSetting: fa_userSetting,
+        mention: fa_mention,
+        analytics: fa_analytics,
+        compare: fa_compare,
+        chatbot: fa_chatbot,
+        projectSetting: fa_projectSetting,
       },
       en: {
-        auth:   en_auth,
+        auth: en_auth,
         signup: en_signup,
         mainTop: en_mainTop,
-        mainCenter : en_mainCenter,
-        mainBottom1 : en_mainBottom1,
-        footer : en_footer,
-        navbar : en_navbar,
-        contact : en_contact,
-        registerTable : en_registerTabel,
-        modal : en_modal,
+        mainCenter: en_mainCenter,
+        mainBottom1: en_mainBottom1,
+        footer: en_footer,
+        navbar: en_navbar,
+        contact: en_contact,
+        registerTable: en_registerTabel,
+        modal: en_modal,
         userDashboard: en_userDashboard,
-        dashboardProjectList : en_projectList,
-        setUpProject : en_setUpProject,
+        dashboardProjectList: en_projectList,
+        setUpProject: en_setUpProject,
         sideBar: en_sideBar,
         userSetting: en_userSetting,
-        mention : en_mention,
-        analytics : en_analytics,
+        mention: en_mention,
+        analytics: en_analytics,
         compare: en_compare,
         chatbot: en_chatbot,
-        projectSetting : en_projectSetting
+        projectSetting: en_projectSetting
 
       },
     },
-    lng: initialLng,
-    fallbackLng: initialLng,        
-    ns: ["auth", "signup","mainTop","mainCenter","mainBottom1","footer","navbar","contact","registerTable","modal",
-      "userDashboard","dashboardProjectList","setUpProject","sideBar",
-    "userSetting","mention","analytics","compare","chatbot",
-  "projectSetting"],         
-    defaultNS: "auth",              
+    lng: defaultLanguage,
+    fallbackLng: defaultLanguage,
+    ns: ["auth", "signup", "mainTop", "mainCenter", "mainBottom1", "footer", "navbar", "contact", "registerTable", "modal",
+      "userDashboard", "dashboardProjectList", "setUpProject", "sideBar",
+      "userSetting", "mention", "analytics", "compare", "chatbot",
+      "projectSetting"],
+    defaultNS: "auth",
     interpolation: { escapeValue: false },
   });
 

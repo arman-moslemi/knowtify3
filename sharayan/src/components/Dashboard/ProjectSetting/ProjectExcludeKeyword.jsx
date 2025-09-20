@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { FaPen, FaTrash } from "react-icons/fa";
 import { InputWithIcon } from "../../General";
 import { useTranslation } from "react-i18next";
-const ProjectExcludeKeyword = ({ updateData, setAlertData, setUpdateData }) => {
+const ProjectExcludeKeyword = ({ updateData, setAlertData, setUpdateData, handleUpdate }) => {
   const [tags, setTags] = useState([]);
   const [newTag, setNewTag] = useState("");
   const { t, i18n } = useTranslation("projectSetting");
@@ -13,6 +13,7 @@ const ProjectExcludeKeyword = ({ updateData, setAlertData, setUpdateData }) => {
   const [editModalOpen, setEditModalOpen] = useState(false);
   const [selectedTagIndex, setSelectedTagIndex] = useState(null);
   const [successAddModal, setSuccessAddModal] = useState(false);
+  const [successDeleteModal, setSuccessDeleteModal] = useState(false);
   const [successEditModal, setSuccessEditModal] = useState(false);
   const [isHiding, setIsHiding] = useState(false);
   const [error, setError] = useState(false);
@@ -96,8 +97,10 @@ const ProjectExcludeKeyword = ({ updateData, setAlertData, setUpdateData }) => {
         prevTags.filter((tag, index) => index !== selectedTagIndex)
       );
       const newTags = tags.filter((tag, index) => index !== selectedTagIndex)
-      setUpdateData({ ...updateData, excluded_key_words: newTags })
       closeDeleteModal();
+      setSuccessDeleteModal(true);
+      setUpdateData({ ...updateData, excluded_key_words: newTags })
+
     }
   };
   return (
@@ -106,22 +109,22 @@ const ProjectExcludeKeyword = ({ updateData, setAlertData, setUpdateData }) => {
         <div className="flex items-center justify-between p-[20px] border-b border-dashed border-filterGray">
           <div className="flex items-center">
             <Keyword />
-            <span className={`font-IRANYekanExtra text-[15px] text-secondColor ${isFA? "mr-2" : "ml-2"} `}>   
-            {t('project.keywordsExclude.title')}
+            <span className={`font-IRANYekanExtra text-[15px] text-secondColor ${isFA ? "mr-2" : "ml-2"} `}>
+              {t('project.keywordsExclude.title')}
             </span>
           </div>
           <div className="w-[85px] h-[40px]">
             <ButtonMain btFunction={openAddModal}>
               <p className="text-[16px]">
 
-              +  {t('project.keywordsExclude.addButton')}
+                +  {t('project.keywordsExclude.addButton')}
               </p>
             </ButtonMain>
           </div>
         </div>
         <p className="font-IRANYekanMedium text-sm leading-6 text-black p-[20px] text-justify">
 
-        {t('project.keywordsExclude.help')}        </p>
+          {t('project.keywordsExclude.help')}        </p>
         <div className="flex flex-wrap p-[20px]">
           {tags.map((tag, index) => (
             <div
@@ -168,14 +171,14 @@ const ProjectExcludeKeyword = ({ updateData, setAlertData, setUpdateData }) => {
                 onClick={handleAddTag}
                 className="bg-mainColor text-white px-4 py-1 rounded-md font-IRANYekanBold mx-2 h-[30px] shadow-yellowShadow"
               >
-                                {t('project.keywordsExclude.modal.add.confirm')}
+                {t('project.keywordsExclude.modal.add.confirm')}
 
               </button>
               <button
                 className="bg-gray-300 text-black px-4 py-1 rounded-md font-IRANYekanBold mx-2 h-[30px]"
                 onClick={closeAddModal}
               >
-                              {t('project.keywordsExclude.modal.add.cancel')}
+                {t('project.keywordsExclude.modal.add.cancel')}
 
               </button>
             </div>
@@ -204,14 +207,14 @@ const ProjectExcludeKeyword = ({ updateData, setAlertData, setUpdateData }) => {
                 onClick={handleEditTag}
                 className="bg-mainColor text-white px-4 py-1 rounded-md font-IRANYekanBold mx-2 h-[30px] shadow-yellowShadow"
               >
-                               {t('project.keywordsExclude.modal.edit.confirm')}
+                {t('project.keywordsExclude.modal.edit.confirm')}
 
               </button>
               <button
                 className="bg-gray-300 text-black px-4 py-1 rounded-md font-IRANYekanBold mx-2 h-[30px]"
                 onClick={closeEditModal}
               >
-                              {t('project.keywordsExclude.modal.edit.cancel')}
+                {t('project.keywordsExclude.modal.edit.cancel')}
 
               </button>
             </div>
@@ -228,13 +231,13 @@ const ProjectExcludeKeyword = ({ updateData, setAlertData, setUpdateData }) => {
                 onClick={handleDeleteTag}
                 className="bg-buttonRed text-white px-4 py-1 rounded-md font-IRANYekanBold mx-2 h-[30px] shadow-redShadow"
               >
-                 {t('project.keywordsExclude.modal.delete.yes')}
+                {t('project.keywordsExclude.modal.delete.yes')}
               </button>
               <button
                 className="bg-gray-300 text-black px-4 py-1 rounded-md font-IRANYekanBold mx-2 h-[30px]"
                 onClick={closeDeleteModal}
               >
-                         {t('project.keywordsExclude.modal.delete.no')}
+                {t('project.keywordsExclude.modal.delete.no')}
               </button>
             </div>
           </div>
@@ -245,15 +248,15 @@ const ProjectExcludeKeyword = ({ updateData, setAlertData, setUpdateData }) => {
         <MainModal w={"22%"} title={""} setShowModal={setSuccessAddModal}>
           <div className={`modal-success ${isHiding ? "hidden" : ""} text-center`}>
             <p className="text-center text-black font-IRANYekanMedium my-4">
-            {t('project.keywordsExclude.modal.add.success')}
+              {t('project.keywordsExclude.modal.add.success')}
             </p>
 
             <div className="flex justify-center space-x-4">
               <button
-                onClick={closeSuccessModal}
+                onClick={() => { handleUpdate(); setSuccessAddModal(false); }}
                 className="bg-green text-white px-4 py-2 rounded-md font-IRANYekanBold mx-2"
               >
-                   {t('project.keywordsExclude.modal.continue')}
+                {t('project.keywordsExclude.modal.continue')}
               </button>
             </div>
           </div>
@@ -265,15 +268,39 @@ const ProjectExcludeKeyword = ({ updateData, setAlertData, setUpdateData }) => {
         <MainModal w={"22%"} title={""} setShowModal={setSuccessEditModal}>
           <div className="text-center">
             <p className="text-center text-black font-IRANYekanMedium my-4">
-            {t('project.keywordsExclude.modal.edit.success')}
+              {t('project.keywordsExclude.modal.edit.success')}
             </p>
 
             <div className="flex justify-center space-x-4">
               <button
-                onClick={() => setSuccessEditModal(false)}
+                onClick={() => {
+                  handleUpdate();
+                  setSuccessEditModal(false);
+                }}
                 className="bg-green text-white px-4 py-2 rounded-md font-IRANYekanBold mx-2"
               >
-                 {t('project.keywordsExclude.modal.continue')}
+                {t('project.keywordsExclude.modal.continue')}
+              </button>
+            </div>
+          </div>
+        </MainModal>
+      )}
+      {successDeleteModal && (
+        <MainModal w={"22%"} title={""} setShowModal={setSuccessDeleteModal}>
+          <div className="text-center">
+            <p className="text-center text-black font-IRANYekanMedium my-4">
+              {t('project.keywordsExclude.modal.delete.success')}
+            </p>
+
+            <div className="flex justify-center space-x-4">
+              <button
+                onClick={() => {
+                  handleUpdate();
+                  setSuccessDeleteModal(false);
+                }}
+                className="bg-green text-white px-4 py-2 rounded-md font-IRANYekanBold mx-2"
+              >
+                {t('project.keywordsExclude.modal.continue')}
               </button>
             </div>
           </div>

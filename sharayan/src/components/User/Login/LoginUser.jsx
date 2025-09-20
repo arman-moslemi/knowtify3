@@ -8,7 +8,7 @@ import ButtonMain from "../../General/ButtonMain";
 import MinimalLeftIcon from "../../../assets/icon/login/minimalLeft";
 import MinimalRightIcon from "../../../assets/icon/login/minimalRight";
 import Cookies from 'universal-cookie';
-import { apiUrl } from "../../../commons/inFormTypes";
+import { apiUrl, defaultLanguage } from "../../../commons/inFormTypes";
 import axios from "axios";
 import { useTranslation } from "react-i18next";
 
@@ -75,7 +75,16 @@ const LoginUser = () => {
 
   const fetchProfile = async (token) => {
     try {
-      const res = await axios.get(apiUrl + "user", { headers: { Authorization: ensureBearer(token) } });
+      const res = await axios.get(apiUrl + "user", {
+        headers: {
+          Authorization: ensureBearer(token), 'X-Frame-Options': 'Deny',
+          'X-Content-Type-Options': "nosniff",
+          'X-XSS-Protection': "1; mode=block",
+          "Referrer-Policy": "same-origin",
+          "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+          "language": defaultLanguage,
+        }
+      });
       const raw = res?.data || {};
       return {
         email: raw?.email || "",
@@ -98,6 +107,16 @@ const LoginUser = () => {
       const normalizedPassword = normalizeDigits(password);
       const response = await axios.post(apiUrl + "sign-in", {
         email: normalizedEmail, password: normalizedPassword,
+
+      }, {
+        headers: {
+          'X-Frame-Options': 'Deny',
+          'X-Content-Type-Options': "nosniff",
+          'X-XSS-Protection': "1; mode=block",
+          "Referrer-Policy": "same-origin",
+          "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+          "language": defaultLanguage,
+        }
       });
       if (response.status === 200) {
         const cookies = new Cookies();

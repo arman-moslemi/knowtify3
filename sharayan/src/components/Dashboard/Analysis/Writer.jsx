@@ -11,11 +11,13 @@ import { Link } from "react-router-dom";
 import { FaCaretDown, FaEye } from "react-icons/fa";
 import React, { useState, useEffect } from 'react';
 import { ButtonMain } from "../..";
+import DateRangePicker from "../All/DateRangePicker";
+import jalaali from "jalaali-js";
 import { axiosReq } from "../../../commons/axiosReq";
 import DatePicker from "react-multi-date-picker"
 import Cookies from "universal-cookie";
 import { useTranslation } from "react-i18next";
-const Writer = ({ id,stDate, enDate, timeRange }) => {
+const Writer = ({ id, stDate, enDate, timeRange }) => {
 
     const { t, i18n } = useTranslation("analytics");
     const isFA = (i18n.language || "fa").startsWith("fa");
@@ -25,7 +27,7 @@ const Writer = ({ id,stDate, enDate, timeRange }) => {
     const [isTextVisible, setIsTextVisible] = useState(true);
     const [isTimeDropdownOpen, setIsTimeDropdownOpen] = useState(false);
     const [selectedTimeRange, setSelectedTimeRange] = useState(t("ranges.last30"));
-        const [isLocationDropDown, setIsLocationDropDown] = useState(false);
+    const [isLocationDropDown, setIsLocationDropDown] = useState(false);
     const cookies = new Cookies();
     const [isCustomOpen, setIsCustomOpen] = useState(false);
     const [fromDate, setFromDate] = useState(null); // Date | null
@@ -247,33 +249,33 @@ const Writer = ({ id,stDate, enDate, timeRange }) => {
 
     // بازه‌های از پیش تعریف‌شده
     const getPredefinedRange = (key) => {
-           const now = new Date();
-           switch (key) {
-             case "today":     return { start: startOfDay(now), end: endOfDay(now) };
-             case "yesterday": { const y = new Date(now); y.setDate(y.getDate()-1); return { start: startOfDay(y), end: endOfDay(y) }; }
-             case "last7":     { const s = new Date(now); s.setDate(s.getDate()-6); return { start: startOfDay(s), end: endOfDay(now) }; }
-             case "last30":    { const s = new Date(now); s.setDate(s.getDate()-29); return { start: startOfDay(s), end: endOfDay(now) }; }
-             default: return null;
-           }
-         };
+        const now = new Date();
+        switch (key) {
+            case "today": return { start: startOfDay(now), end: endOfDay(now) };
+            case "yesterday": { const y = new Date(now); y.setDate(y.getDate() - 1); return { start: startOfDay(y), end: endOfDay(y) }; }
+            case "last7": { const s = new Date(now); s.setDate(s.getDate() - 6); return { start: startOfDay(s), end: endOfDay(now) }; }
+            case "last30": { const s = new Date(now); s.setDate(s.getDate() - 29); return { start: startOfDay(s), end: endOfDay(now) }; }
+            default: return null;
+        }
+    };
 
     // انتخاب بازه آماده/دلخواه
     const handleTimeRangeSelect = (key) => {
-           if (key !== "custom") {
-             setSelectedTimeRange(t(`ranges.${key}`));
-             setIsCustomOpen(false);
-             setShowFromPicker(false);
-             setShowToPicker(false);
-             setIsTimeDropdownOpen(false);
-             const range = getPredefinedRange(key);
-             if (range) applyRangeToFilter(range.start, range.end);
-             return;
-           }
-           // custom
-           setIsCustomOpen(true);
-           setIsTimeDropdownOpen(true);
-           setShowFromPicker(true);
-         };
+        if (key !== "custom") {
+            setSelectedTimeRange(t(`ranges.${key}`));
+            setIsCustomOpen(false);
+            setShowFromPicker(false);
+            setShowToPicker(false);
+            setIsTimeDropdownOpen(false);
+            const range = getPredefinedRange(key);
+            if (range) applyRangeToFilter(range.start, range.end);
+            return;
+        }
+        // custom
+        setIsCustomOpen(true);
+        setIsTimeDropdownOpen(true);
+        setShowFromPicker(true);
+    };
 
     const cancelCustomRange = () => {
         setIsCustomOpen(false);
@@ -311,107 +313,23 @@ const Writer = ({ id,stDate, enDate, timeRange }) => {
         <div className="flex items-center">
             <GroupIcon fill="#c1c1c1" />
             <span className={`font-IRANYekanExtra text-[15px] text-secondColor ${isFA ? "mr-2" : "ml-2"}`}>
-   {t("title8")}
- </span>
+                {t("title8")}
+            </span>
         </div>
-        <div className={`flex items-center b1115:justify-start b1115:ml-8 ${isTextVisible ? "justify-between" : "justify-center"}  `}>
-            <div className="flex items-center b1115:ml-4 ml-2">
-                <TimeIcon fill={isTextVisible ? "#c1c1c1" : "#FFC727"} />
-                {isTextVisible && (
-                   <span className={`font-IRANYekanBold text-base text-black ${isFA ? "mr-2" : "ml-2"}`}>
-                      {t("pick.label")}
-                    </span>
-                )}
-            </div>
-
-            {isTextVisible && (
-                <div className="relative">
-                    {/* دکمه انتخاب بازه */}
-                    <div
-                        className={`border border-midGray rounded-[5px] min-w-[145px] w-auto h-[35px] ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"} text-midGray px-[10px] flex items-center justify-between cursor-pointer bg-white`}
-                        onClick={toggleTimeDropdown}
-                    >
-                        <span className="text-midGray ">{selectedTimeRange}</span>
-                        <FaCaretDown fill="#c1c1c1" />
-                    </div>
-
-                    {/* لیست بازه‌ها */}
-                    {isTimeDropdownOpen && (
-                        <div className="absolute left-0 mt-0 w-[220px] bg-white rounded-md shadow-dropbox-shadow z-50">
-                                <ul className="max-h-[240px] overflow-auto">
-                    <li onClick={() => handleTimeRangeSelect("today")}     className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"}`}>{t("ranges.today")}</li>
-                    <li onClick={() => handleTimeRangeSelect("yesterday")} className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"}`}>{t("ranges.yesterday")}</li>
-                    <li onClick={() => handleTimeRangeSelect("last7")}     className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"}`}>{t("ranges.last7")}</li>
-                    <li onClick={() => handleTimeRangeSelect("last30")}    className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"}`}>{t("ranges.last30")}</li>
-                    <li onClick={() => handleTimeRangeSelect("custom")}    className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"} ${isCustomOpen ? "bg-gray-50" : ""}`}>{t("ranges.custom")}</li>
-                  </ul>
-
-                             {isCustomOpen && (
-                                              <div className={`absolute top-0 ${isFA? "left-[calc(100%+8px)]": "right-[calc(100%+8px)]"} w-[360px] bg-white rounded-md shadow-xl z-50 p-4`}>
-                                                <div className="absolute top-3 -left-2 w-0 h-0 border-y-[8px] border-y-transparent border-r-[8px] border-r-white drop-shadow" />
-                                                <div className="font-IRANYekanBold text-gray-500 mb-2">{t("custom.title")}</div>
-                          
-                                                <div className="flex items-center gap-3">
-                                                  <div className="flex-1">
-                                                    <label className="block text-[12px] font-IRANYekanBold text-gray-500 mb-1">{t("custom.from")}</label>
-                                                    <DatePicker
-                                                      show={showFromPicker}
-                                                      onChange={(d) => {
-                                                        if (!d) return;
-                                                        const f = d.format("YYYY-MM-DD");
-                                                        setFromDate(f);
-                                                        setShowFromPicker(false);
-                                                        setShowToPicker(true);
-                                                      }}
-                                                      inputAttributes={{ placeholder: t("custom.from") }}
-                                                      inputClass={`w-full h-[38px] border border-gray-300 ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"} rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]`}
-                                                    />
-                                                  </div>
-                          
-                                                  <div className="flex-1">
-                                                    <label className="block text-[12px] font-IRANYekanBold text-gray-500 mb-1">{t("custom.to")}</label>
-                                                    <DatePicker
-                                                      show={showToPicker}
-                                                      onChange={(d) => {
-                                                        if (!d) return;
-                                                        const f = d.format("YYYY-MM-DD");
-                                                        setToDate(f);
-                                                        setShowToPicker(false);
-                                                      }}
-                                                      inputAttributes={{ placeholder: t("custom.to") }}
-                                                      inputClass={`w-full h-[38px] border border-gray-300 ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"} rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]`}
-                                                    />
-                                                  </div>
-                                                </div>
-                          
-                                                <div className="flex justify-end gap-2 mt-4">
-                                                  <button onClick={applyCustomRange} disabled={!fromDate || !toDate} className="px-3 py-1.5 rounded-md text-sm bg-mainColor font-IRANYekanBold hover:bg-bronzs text-white disabled:opacity-50">
-                                                    {t("custom.apply")}
-                                                  </button>
-                                                  <button onClick={cancelCustomRange} className="px-3 py-1.5 rounded-md text-sm bg-gray-200 font-IRANYekanBold text-gray-700">
-                                                    {t("custom.cancel")}
-                                                  </button>
-                                                </div>
-                                              </div>
-                                            )}
-                        </div>
-                    )}
-                </div>
-            )}
-        </div>
+        <DateRangePicker filters={filters} setFilters={setFilters} />
     </div> < div className="overflow-x-auto w-[96%] mx-auto my-[20px] rounded-lg border border-[#f1f1f3]" > <table className="table-auto w-full min-w-[500px] border-collapse  ">
 
         <thead className="">
             <tr>
                 <th
-                    className={`w-1/12 border-b border-dashed border-[#f1f1f3] px-4 py-[20px] ${isFA? "text-right" : "text-left"} text-base font-IRANYekanExtra text-secondColor`}>{t("table.row")}</th>
+                    className={`w-1/12 border-b border-dashed border-[#f1f1f3] px-4 py-[20px] ${isFA ? "text-right" : "text-left"} text-base font-IRANYekanExtra text-secondColor`}>{t("table.row")}</th>
                 <th
-                    className={`w-4/12 border-b border-dashed border-[#f1f1f3] px-4 py-[20px] ${isFA? "text-right" : "text-left"} text-base font-IRANYekanExtra text-secondColor`}>{t("table.author")}</th>
+                    className={`w-4/12 border-b border-dashed border-[#f1f1f3] px-4 py-[20px] ${isFA ? "text-right" : "text-left"} text-base font-IRANYekanExtra text-secondColor`}>{t("table.author")}</th>
                 <th
 
-                    className={`w-3/12 border-b border-dashed border-[#f1f1f3] px-4 py-[20px] ${isFA? "text-center" : "text-center"} text-base font-IRANYekanExtra text-secondColor`}>{t("table.mentions")}</th>
+                    className={`w-3/12 border-b border-dashed border-[#f1f1f3] px-4 py-[20px] ${isFA ? "text-center" : "text-center"} text-base font-IRANYekanExtra text-secondColor`}>{t("table.mentions")}</th>
                 <th
-                    className={`w-3/12 border-b border-dashed border-[#f1f1f3] px-4 py-[20px] ${isFA? "text-center" : "text-center"} text-base font-IRANYekanExtra text-secondColor`}>{t("table.influence")}</th>
+                    className={`w-3/12 border-b border-dashed border-[#f1f1f3] px-4 py-[20px] ${isFA ? "text-center" : "text-center"} text-base font-IRANYekanExtra text-secondColor`}>{t("table.influence")}</th>
 
             </tr>
         </thead>
@@ -422,11 +340,11 @@ const Writer = ({ id,stDate, enDate, timeRange }) => {
                 className={`${index % 2 === 0
                     ? "bg-white"
                     : "bg-gray-50"} last:border-b-0 border-b border-dashed border-[#f1f1f3]`}>
-                <td className={`px-4 py-[20px]  ${isFA ? "text-right font-IRANYekanMedium" : "text-left font-TimesNewRoman" }text-sm font-IRANYekanMedium`}>
+                <td className={`px-4 py-[20px]  ${isFA ? "text-right font-IRANYekanMedium" : "text-left font-TimesNewRoman"}text-sm font-IRANYekanMedium`}>
                     {row.listNumber}
                 </td>
                 <td
-                    className={` px-4 py-[20px]  ${isFA ? "text-right font-IRANYekanMedium" : "text-left font-TimesNewRoman" }  text-base font-IRANYekanMedium`}>
+                    className={` px-4 py-[20px]  ${isFA ? "text-right font-IRANYekanMedium" : "text-left font-TimesNewRoman"}  text-base font-IRANYekanMedium`}>
                     <Link to={""} className="flex items-center">
                         {/* Link to social media */}
                         <div className={`w-[25px] h-[25px] rounded-full ${isFA ? "ml-3 font-IRANYekanMedium" : "mr-3 font-TimesNewRoman"}`}>{row.socialIcon}</div>
@@ -435,11 +353,11 @@ const Writer = ({ id,stDate, enDate, timeRange }) => {
                 </td>
 
 
-                <td className={` px-4 py-[20px]  ${isFA ? "text-center font-IRANYekanMedium" : "text-center font-TimesNewRoman" } text-base font-IRANYekanMedium`}>
+                <td className={` px-4 py-[20px]  ${isFA ? "text-center font-IRANYekanMedium" : "text-center font-TimesNewRoman"} text-base font-IRANYekanMedium`}>
                     {row.mention}
 
                 </td>
-                <td className={` px-4 py-[20px]  text-center text-base ${isFA? "font-IRANYekanMedium" : "font-TimesNewRoman"} `}>
+                <td className={` px-4 py-[20px]  text-center text-base ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"} `}>
                     {row.influence}
 
                 </td>
@@ -451,7 +369,7 @@ const Writer = ({ id,stDate, enDate, timeRange }) => {
         <div className="w-[140px] xs:w-[94%] h-[40px] mx-auto block mb-5">
             <ButtonMain text="14" btFunction={loadMoreRows}>
                 <p className="text-[16px]">
-                {t("cta.load_more")}
+                    {t("cta.load_more")}
                 </p > </ButtonMain> </div>
 
     </>);

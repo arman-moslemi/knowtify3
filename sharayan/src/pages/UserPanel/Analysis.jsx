@@ -23,8 +23,11 @@ const Analysis = () => {
                     <Mentions />
                 </div>
             </div>
-            <div className="grid grid-cols-5 e1440:grid-cols-1 gap-5 mb-[20px]">
-                <div className="col-span-3 bg-white rounded-xl">
+            <div className="grid grid-cols-6 e1440:grid-cols-1 gap-5 mb-[20px]">
+                <div className="col-span-2 bg-white rounded-xl">
+                    <AgeBox />
+                </div>
+                <div className="col-span-2 bg-white rounded-xl">
                     <TagsBox />
                 </div>
                 <div className="col-span-2 bg-white rounded-xl">

@@ -4,16 +4,17 @@ import { useEffect, useState } from "react";
 import { FaPen, FaTrash } from "react-icons/fa";
 import { InputWithIcon } from "../../General";
 import { useTranslation } from "react-i18next";
-const ProjectIncludeKeyword = ({ updateData, onUpdateIncludedKeywords, setUpdateData }) => {
+const ProjectIncludeKeyword = ({ updateData, onUpdateIncludedKeywords, setUpdateData, handleUpdate }) => {
   const [tags, setTags] = useState([]);
   const { t, i18n } = useTranslation("projectSetting");
-    const isFA = (i18n.language || "fa").startsWith("fa");
+  const isFA = (i18n.language || "fa").startsWith("fa");
   const [newTag, setNewTag] = useState("");
   const [addModalOpen, setAddModalOpen] = useState(false);
   const [editModalOpen, setEditModalOpen] = useState(false);
   const [selectedTagIndex, setSelectedTagIndex] = useState(null);
   const [successAddModal, setSuccessAddModal] = useState(false);
   const [successEditModal, setSuccessEditModal] = useState(false);
+  const [successDeleteModal, setSuccessDeleteModal] = useState(false);
   const [error, setError] = useState(false);
   const [deleteModalOpen, setDeleteModalOpen] = useState(false); // Modal delete state
   // ✅ Initialize from alertData
@@ -91,9 +92,11 @@ const ProjectIncludeKeyword = ({ updateData, onUpdateIncludedKeywords, setUpdate
         prevTags.filter((tag, index) => index !== selectedTagIndex)
       );
       const newTags = tags.filter((tag, index) => index !== selectedTagIndex)
+      closeDeleteModal();
+      setSuccessDeleteModal(true);
       setUpdateData({ ...updateData, included_key_words: newTags })
 
-      closeDeleteModal();
+
     }
   };
 
@@ -103,9 +106,9 @@ const ProjectIncludeKeyword = ({ updateData, onUpdateIncludedKeywords, setUpdate
         <div className="flex items-center justify-between p-[20px] border-b border-dashed border-filterGray">
           <div className="flex items-center ">
             <Keyword />
-            <span className={`font-IRANYekanExtra text-[15px] text-secondColor ${isFA? "mr-2" : "ml-2"} `}>   
-            {t('project.keywordsInclude.title')}
-           
+            <span className={`font-IRANYekanExtra text-[15px] text-secondColor ${isFA ? "mr-2" : "ml-2"} `}>
+              {t('project.keywordsInclude.title')}
+
             </span>
           </div>
           <div className="w-[85px] h-[40px]">
@@ -115,7 +118,7 @@ const ProjectIncludeKeyword = ({ updateData, onUpdateIncludedKeywords, setUpdate
           </div>
         </div>
         <p className="font-IRANYekanMedium text-sm leading-6 text-black p-[20px] text-justify">
-        {t('project.keywordsInclude.help')}
+          {t('project.keywordsInclude.help')}
         </p>
         <div className="flex flex-wrap p-[20px]">
           {tags.map((tag, index) => (
@@ -221,7 +224,7 @@ const ProjectIncludeKeyword = ({ updateData, onUpdateIncludedKeywords, setUpdate
                 className="bg-gray-300 text-black px-4 py-1 rounded-md font-IRANYekanBold mx-2 h-[30px]"
                 onClick={closeDeleteModal}
               >
-          {t('project.keywordsInclude.modal.delete.no')}
+                {t('project.keywordsInclude.modal.delete.no')}
               </button>
             </div>
           </div>
@@ -236,11 +239,11 @@ const ProjectIncludeKeyword = ({ updateData, onUpdateIncludedKeywords, setUpdate
           buttonName={null}>
           <div className="text-center">
             <p className="text-center text-black font-IRANYekanMedium my-4">
-            {t('project.keywordsInclude.modal.add.success')}
+              {t('project.keywordsInclude.modal.add.success')}
             </p>
             <div className="flex justify-center space-x-4">
               <button
-                onClick={() => setSuccessAddModal(false)}
+                onClick={() => { handleUpdate(); setSuccessAddModal(false); }}
                 className="bg-green text-white px-4 py-2 rounded-md font-IRANYekanBold mx-2">
                 {t('project.keywordsInclude.modal.continue')}
               </button>
@@ -257,13 +260,37 @@ const ProjectIncludeKeyword = ({ updateData, onUpdateIncludedKeywords, setUpdate
           buttonName={null}>
           <div className="text-center">
             <p className="text-center text-black font-IRANYekanMedium my-4">
-            {t('project.keywordsInclude.modal.edit.success')}
+              {t('project.keywordsInclude.modal.edit.success')}
             </p>
             <div className="flex justify-center space-x-4">
               <button
-                onClick={() => setSuccessEditModal(false)}
+                onClick={() => {
+                  handleUpdate();
+                  setSuccessEditModal(false);
+                }}
                 className="bg-green text-white px-4 py-2 rounded-md font-IRANYekanBold mx-2">
-                 {t('project.keywordsInclude.modal.continue')}
+                {t('project.keywordsInclude.modal.continue')}
+              </button>
+            </div>
+          </div>
+        </MainModal>
+      )}
+      {successDeleteModal && (
+        <MainModal w={"22%"} title={""} setShowModal={setSuccessDeleteModal}>
+          <div className="text-center">
+            <p className="text-center text-black font-IRANYekanMedium my-4">
+              {t('project.keywordsInclude.modal.delete.success')}
+            </p>
+
+            <div className="flex justify-center space-x-4">
+              <button
+                onClick={() => {
+                  handleUpdate();
+                  setSuccessDeleteModal(false);
+                }}
+                className="bg-green text-white px-4 py-2 rounded-md font-IRANYekanBold mx-2"
+              >
+                {t('project.keywordsInclude.modal.continue')}
               </button>
             </div>
           </div>

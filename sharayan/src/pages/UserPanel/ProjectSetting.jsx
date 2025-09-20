@@ -66,8 +66,8 @@ const ProjectSetting = () => {
     }, []);
 
     return (
-        <div className="w-[60%] xl:w-[98%] mx-auto">
-            <div className="w-[120px] mr-auto mb-4 h-[40px]">
+        <div className="w-[70%] mt-6 xl:w-[98%] mx-auto">
+            {/* <div className="w-[120px] mr-auto mb-4 h-[40px]">
                 <ButtonMain btFunction={handleUpdate}>
                     <div className="flex items-center justify-center">
 
@@ -82,17 +82,19 @@ const ProjectSetting = () => {
                         <p className="mr-1">{t('update')}</p>
                     </div>
                 </ButtonMain>
-            </div>
+            </div> */}
 
             {alertData && (<>
-                <ProjectName updateData={updateData} setUpdateData={setUpdateData} />
+                <ProjectName updateData={updateData} setUpdateData={setUpdateData} handleUpdate={handleUpdate} />
                 < ProjectKeyword updateData={
                     updateData
                 }
                     setUpdateData={
                         setUpdateData
-                    } />
-                <ProjectIncludeKeyword updateData={updateData} setUpdateData={setUpdateData} />
+                    }
+                    handleUpdate={handleUpdate}
+                />
+                <ProjectIncludeKeyword updateData={updateData} setUpdateData={setUpdateData} handleUpdate={handleUpdate} />
                 < ProjectExcludeKeyword updateData={
                     updateData
                 }
@@ -100,7 +102,7 @@ const ProjectSetting = () => {
                     setAlertData={setAlertData}
                     setUpdateData={
                         setUpdateData
-                    } />
+                    } handleUpdate={handleUpdate} />
 
                 {/* <ProjectSelectSource updateData={updateData} setUpdateData={setUpdateData}/> */}
 

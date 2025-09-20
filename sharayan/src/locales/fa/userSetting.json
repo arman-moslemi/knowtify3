@@ -1,0 +1,72 @@
+{
+    "form": {
+      "labels": {
+        "full_name": "نام و نام خانوادگی",
+        "email": "تغییر آدرس ایمیل",
+        "phone": "تغییر شماره تماس",
+        "company": "تغییر نام شرکت"
+      },
+      "placeholders": {
+        "email": "info@yahoo.com",
+        "phone": "09120760632",
+        "company": "شرکت توسعه هوشمند ورنا ایرانیان",
+        "new_password": "12@Nm@09",
+        "repeat_password": "12@NM@09"
+      }
+    },
+    "buttons": {
+      "change_password": "تغییر رمزعبور",
+      "save": "ذخیره",
+      "saving": "در حال ذخیره...",
+      "continue": "ادامه"
+    },
+    "password_modal": {
+      "title": "تغییر رمزعبور",
+      "new_password": "رمزعبور جدید",
+      "repeat_password": "تکرار رمزعبور جدید",
+      "save": "ذخیره"
+    },
+    "save_modal": {
+      "title": "",
+      "success_message": "تغییرات شما با موفقیت ذخیره شد !",
+      "continue": "ادامه"
+    },
+    "errors": {
+      "token_missing": "توکن ورود یافت نشد. لطفاً دوباره وارد شوید.",
+      "save_failed_generic": "ذخیره اطلاعات با خطا مواجه شد. لطفاً دوباره تلاش کنید."
+    },
+    "tabs": {
+      "account_info": "اطلاعات حساب کاربری",
+      "payment_history": "تاریخچه پرداخت ها",
+      "subscription": "اشتراک"
+    },
+    "payments": {
+        "page_title": "تاریخچه پرداخت ها",
+        "headers": {
+          "invoice": "شماره فاکتور",
+          "title": "عنوان",
+          "date": "تاریخ پرداخت",
+          "amount": "مبلغ پرداخت شده"
+        },
+        "empty": "هیچ پرداختی ثبت نشده است.",
+        "samples": {
+          "renew_bronze_quarterly": "تمدید اشتراک برنزی - سه ماهه"
+        },
+        "currency_suffix": " تومان"
+      },
+      
+        "subscription": {
+          "current": "اشتراک فعلی شما : {{plan}}",
+          "days_left": "روزهای باقی‌مانده : {{days}} روز",
+          "renew": "تمدید اشتراک",
+          "plans": {
+            "bronze": "برنزی",
+            "silver": "نقره‌ای",
+            "gold": "طلایی",
+            "diamond": "الماسی"
+          }
+        }
+      
+      
+  }
+  

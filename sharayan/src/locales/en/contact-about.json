@@ -1,0 +1,16 @@
+{
+    "page_title": "Contact Us",
+    "boxes": {
+      "phone":   { "title": "Phone",   "text1": "021-44492275", "text2": "" },
+      "email":   { "title": "Email",   "text1": "info@cokatex.com", "text2": "" },
+      "address": { "title": "Address", "text1": "Imam Hossein Street, Ashrafi Esfahani Boulevard, Tehran, Iran", "text2": "" },
+      "mobile":  { "title": "Mobile",  "text1": "0933-8829572", "text2": "" }
+    },
+    "about":
+    {
+        "title": "About Knowtify",
+        "body": "At knowtify , we’re committed to making brand decisions simpler and more precise, grounded in real, analyzed data from social media. Through real-time data collection, sentiment analysis, and our intelligent analytical chatbot, we provide insights that are not only easy to understand, but ready to act on. This is where the hidden voices of the market are heard."
+      }
+      
+  }
+  

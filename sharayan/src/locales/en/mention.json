@@ -1,0 +1,98 @@
+{
+  "loading": {
+    "title": "⏳ Fetching data, please wait...",
+    "subtitle": "We’ll let you know once everything is ready."
+  },
+  "banner": {
+    "text": "Our smart assistant is here to quickly summarize mentions for you!",
+    "cta": "Start!"
+  },
+  "ranges": {
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "last7": "Last 7 days",
+    "last30": "Last 30 days",
+    "custom": "Custom range"
+  },
+  "title": "Mentions",
+  "sort": {
+    "label": "Sort by:",
+    "options": {
+      "newest": "Newest",
+      "influence": "Influence"
+    },
+    "default": "Newest"
+  },
+  "status": {
+    "label": "Filter:",
+    "options": {
+      "liked": "Liked",
+      "unliked": "Not liked",
+      "all": "All"
+    },
+    "default": "All"
+  },
+  "pagination": {
+    "perPageLabel": "Items per page:",
+    "selectAll": "Select all"
+  },
+  "card": {
+    "influencePrefix": "Influence ",
+    "tagsLabel": "Tags",
+    "addTagPlaceholder": "Add a new tag",
+    "viewComments": "View comments",
+    "deleteLabel": "Delete",
+    "detailTitle": "Full message",
+    "sentiment": {
+      "positive": "Positive",
+      "negative": "Negative",
+      "neutral": "Neutral"
+    }
+  },
+  "filters": {
+    "panelTitle": "Filters",
+    "clearButton": "Clear filters",
+    "time": {
+      "label": "Select time range",
+      "custom": "Custom range",
+      "customTitle": "Choose a custom range",
+      "from": "From date",
+      "to": "To date",
+      "apply": "Apply",
+      "cancel": "Cancel"
+    },
+    "sections": {
+      "sources": "Sources",
+      "emotions": "Emotions",
+      "influence": "Influence",
+      "tags": "Tags"
+    }
+  },
+  "tags": {
+    "manageTitle": "Manage tags",
+    "searchPlaceholder": "Search ...",
+    "addNewTitle": "Add a new tag",
+    "addNewPlaceholder": "Enter a new tag title",
+    "listTitle": "Tag list",
+    "editPlaceholder": "New tag value",
+    "save": "Save"
+  },
+  "modals": {
+    "delete": {
+      "title": "Confirm delete",
+      "question": "Are you sure you want to delete this mention?",
+      "confirm": "Yes",
+      "cancel": "No"
+    },
+    "tagDelete": {
+      "title": "Confirm delete",
+      "question": "Are you sure you want to delete this tag?",
+      "confirm": "Yes",
+      "cancel": "No"
+    }
+  },
+  "empty": {
+    "list": "No mentions found."
+  },
+  "link" : "Link"
+}

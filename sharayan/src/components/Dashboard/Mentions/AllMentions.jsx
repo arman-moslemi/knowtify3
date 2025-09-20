@@ -1,14 +1,19 @@
 import { MentionsIcon } from "../../../assets/icon";
-import { FaCaretDown ,FaArrowRight,FaArrowLeft} from "react-icons/fa";
+import { FaCaretDown, FaArrowRight, FaArrowLeft } from "react-icons/fa";
 import { useState } from "react";
 import MentionCard from "./MentionCard";
-
-
-const AllMentions = ({ props }) => {
+import { Link } from "react-router-dom";
+import Cookies from 'universal-cookie';
+import Chatbot from "../../../assets/img/robot.gif"
+import { useTranslation } from "react-i18next";
+const AllMentions = ({ data, recheck, setRecheck, setFilters, filters,currentPage, setCurrentPage }) => {
+  const { t, i18n } = useTranslation("mention");
+  const isFA = (i18n.language || "fa").startsWith("fa");
+const dir = isFA ? "rtl" : "ltr";
   const [isSortDropdownOpen, setIsSortDropdownOpen] = useState(false); // وضعیت باز و بسته شدن دراپ‌داون مرتب‌سازی
   const [isStatusDropdownOpen, setIsStatusDropdownOpen] = useState(false); // وضعیت باز و بسته شدن دراپ‌داون وضعیت خواندن
-  const [selectedSortOption, setSelectedSortOption] = useState("جدیدترین"); // مقدار پیش‌فرض مرتب‌سازی
-  const [selectedStatusOption, setSelectedStatusOption] = useState("همه"); // مقدار پیش‌فرض وضعیت خواندن
+  const [selectedSortOption, setSelectedSortOption] = useState(() => "newest"); // مقدار پیش‌فرض مرتب‌سازی
+  const [selectedStatusOption, setSelectedStatusOption] = useState(() => "all"); // مقدار پیش‌فرض وضعیت خواندن
   const [selectedMentions, setSelectedMentions] = useState({});
   const toggleSortDropdown = () => {
     setIsSortDropdownOpen((prev) => !prev); // تغییر وضعیت دراپ‌داون مرتب‌سازی
@@ -18,33 +23,42 @@ const AllMentions = ({ props }) => {
     setIsStatusDropdownOpen((prev) => !prev); // تغییر وضعیت دراپ‌داون وضعیت خواندن
   };
 
-  const handleSelectSortOption = (option) => {
-    setSelectedSortOption(option); // ذخیره مقدار انتخاب‌شده مرتب‌سازی
-    setIsSortDropdownOpen(false); // بستن دراپ‌داون پس از انتخاب
+  const handleSelectSortOption = (key) => {
+    setSelectedSortOption(key);
+    setFilters((prev) => ({
+      ...prev,
+      sort: key === "newest" ? "published_at" : "score",
+    }));
+    setIsSortDropdownOpen(false);
   };
 
-  const handleSelectStatusOption = (option) => {
-    setSelectedStatusOption(option); // ذخیره مقدار انتخاب‌شده وضعیت خواندن
-    setIsStatusDropdownOpen(false); // بستن دراپ‌داون پس از انتخاب
+  const handleSelectStatusOption = (key) => {
+    setSelectedStatusOption(key);
+  
+    let favourite = null;
+    if (key === "liked") favourite = true;
+    else if (key === "unliked") favourite = false;
+  
+    setFilters((prev) => ({ ...prev, favourite }));
+    setIsStatusDropdownOpen(false);
   };
   const handleDelete = (mentionId) => {
     // فیلتر کردن منشن‌های باقی‌مانده
     setMentionsData((prevData) => prevData.filter((mention, index) => index !== mentionId));
   };
   const sortOptions = [
-    "جدیدترین",
-    "قدیمی‌ترین",
-    "محبوب‌ترین",
-
-  ]; // مقادیر مرتب‌سازی
-
+    { key: "newest",    label: t("sort.options.newest") },
+    { key: "influence", label: t("sort.options.influence") },
+  ];
+  
   const statusOptions = [
-    "خوانده شده",
-    "خوانده نشده",
-    "همه",
+    { key: "liked",   label: t("status.options.liked") },
+    { key: "unliked", label: t("status.options.unliked") },
+    { key: "all",     label: t("status.options.all") },
   ]; // مقادیر وضعیت خواندن
   const [mentionsData, setMentionsData] = useState([
     {
+      id: "1",
       imageSrc: "Instagram",
       title: "iribnews_ir2",
       socialName: "اینستاگرام",
@@ -53,10 +67,12 @@ const AllMentions = ({ props }) => {
       date: "1403/10/05",
       time: "15:43",
       emotion: "خنثی",
-      text:"پزشکیان در پیامی درگذشت تعدادی از شهروندان آذربایجانی در سانحه سقوط هواپیما را به رئیس جمهور و مردم جمهوری آذربایجان تسلیت گفت.",
+      text: "پزشکیان در پیامی درگذشت تعدادی از شهروندان آذربایجانی در سانحه سقوط هواپیما را به رئیس جمهور و مردم جمهوری آذربایجان تسلیت گفت.",
       comment: "12",
       like: "105",
       share: "40",
+      commentLink: `/dashboard/comments/1`,
+
     },
     {
       imageSrc: "WebIcon",
@@ -71,6 +87,7 @@ const AllMentions = ({ props }) => {
       comment: "0",
       like: "0",
       // share: "20",
+      commentLink: `/dashboard/comments/2`,
     },
     {
       imageSrc: "WebIcon",
@@ -81,10 +98,11 @@ const AllMentions = ({ props }) => {
       date: "1403/10/05",
       time: "16:00",
       emotion: "منفی",
-      text:"نمایندگان مجلس شورای اسلامی در یک نشست غیرعلنی روز گذشته با تیم اقتصادی دولت بر ضرورت مدیریت بازار ارز و افزایش ورود ارز به کشور برای حمایت از تولیدکنندگان و صادرکنندگان تأکید کردند؛ دولت اما سیاست‌های ارزی را با هدف جبران کسری بودجه و به اسم اصلاحات پیش می‌برد!. اقدامات ارزی دولت بخشی از کسری بودجه دولت را پوشش می‌دهد اما پرسش اساسی اینست که آیا تأثیرات افزایش قیمت ارز بر معاش و سفره‌های مردم با افزایش قیمت انواع کالاها و خدمات برای دولت اهمیت دارد؟",
+      text: "نمایندگان مجلس شورای اسلامی در یک نشست غیرعلنی روز گذشته با تیم اقتصادی دولت بر ضرورت مدیریت بازار ارز و افزایش ورود ارز به کشور برای حمایت از تولیدکنندگان و صادرکنندگان تأکید کردند؛ دولت اما سیاست‌های ارزی را با هدف جبران کسری بودجه و به اسم اصلاحات پیش می‌برد!. اقدامات ارزی دولت بخشی از کسری بودجه دولت را پوشش می‌دهد اما پرسش اساسی اینست که آیا تأثیرات افزایش قیمت ارز بر معاش و سفره‌های مردم با افزایش قیمت انواع کالاها و خدمات برای دولت اهمیت دارد؟",
       comment: "2",
       like: "0",
       // share: "100",
+      commentLink: `/dashboard/comments/3`,
     },
     {
       imageSrc: "Twitter",
@@ -95,10 +113,11 @@ const AllMentions = ({ props }) => {
       date: "1403/10/05",
       time: "15:12",
       emotion: "مثبت",
-      text:"رئیس جمهور وارد خراسان شمالی شد. دکتر پزشکیان برای سفری دو روزه و در دومین مقصد از سفر های استانی دولت وفاق ملی وارد فرودگاه شهدای بجنورد شد. #برای_ایران",
+      text: "رئیس جمهور وارد خراسان شمالی شد. دکتر پزشکیان برای سفری دو روزه و در دومین مقصد از سفر های استانی دولت وفاق ملی وارد فرودگاه شهدای بجنورد شد. #برای_ایران",
       comment: "30",
       like: "15",
       // share: "60",
+      commentLink: `/dashboard/comments/4`,
     },
     {
       imageSrc: "Instagram",
@@ -109,10 +128,11 @@ const AllMentions = ({ props }) => {
       date: "1403/07/04",
       time: "16:30",
       emotion: "مثبت",
-     text:"برای بازگشت دانشجویان به دانشگاه ها،بازگشت معلمان رد گزینش شده، شروع رفع فیلترینگ، عدم اجرای طرح نور، بازگشت اساتید اخراجی، حضور بانوان ، اقلیت ها و اقوام در کابینه و انتخاب استان داران برای ایران و ... برای ایران  #پزشکیان",
+      text: "برای بازگشت دانشجویان به دانشگاه ها،بازگشت معلمان رد گزینش شده، شروع رفع فیلترینگ، عدم اجرای طرح نور، بازگشت اساتید اخراجی، حضور بانوان ، اقلیت ها و اقوام در کابینه و انتخاب استان داران برای ایران و ... برای ایران  #پزشکیان",
       comment: "23",
       like: "375",
       // share: "60",
+      commentLink: `/dashboard/comments/5`,
     },
     {
       imageSrc: "Twitter",
@@ -123,10 +143,11 @@ const AllMentions = ({ props }) => {
       date: "1403/10/05",
       time: "16:30",
       emotion: "خنثی",
-     text:"تنها راه پیروزی بر دشمن #مقاومت و ایستادگی است. هزینه های سازش نسبت له هزینه های مقاومت به مراتب بالاتر است.",
+      text: "تنها راه پیروزی بر دشمن #مقاومت و ایستادگی است. هزینه های سازش نسبت له هزینه های مقاومت به مراتب بالاتر است.",
       comment: "0",
       like: "5",
-    
+      commentLink: `/dashboard/comments/6`,
+
     },
     {
       imageSrc: "WebIcon",
@@ -137,10 +158,11 @@ const AllMentions = ({ props }) => {
       date: "1403/10/05",
       time: "17:05",
       emotion: "منفی",
-     text:"یکی از حامیان مسعود پزشکیان در دوره انتخابات معتقد است تیم اقتصادی منفعل است چون اختیارات و ابزارهای کافی برای انجام اصلاحات را ندارد.به گزارش خبرآنلاین، دولت سیزدهم در سال سوم خود در حالی به پایان راهش رسید که تمام شاخص‌های مهم اقتصادی مانند نرخ تورم، کسری بودجه یا ارزش پول ملی در وضعیت نابسامانی قرار داشتند. در آن دوران اقداماتی انجام شد که تورم برای سه سال پی در پی در کانال ۴۰ تا ۵۰ درصدی قرار گرفته بود. نرخی که پیش از آن، با وجود بیماری مزمن تورمی در ایران، کمتر تجربه شده بود.",
+      text: "یکی از حامیان مسعود پزشکیان در دوره انتخابات معتقد است تیم اقتصادی منفعل است چون اختیارات و ابزارهای کافی برای انجام اصلاحات را ندارد.به گزارش خبرآنلاین، دولت سیزدهم در سال سوم خود در حالی به پایان راهش رسید که تمام شاخص‌های مهم اقتصادی مانند نرخ تورم، کسری بودجه یا ارزش پول ملی در وضعیت نابسامانی قرار داشتند. در آن دوران اقداماتی انجام شد که تورم برای سه سال پی در پی در کانال ۴۰ تا ۵۰ درصدی قرار گرفته بود. نرخی که پیش از آن، با وجود بیماری مزمن تورمی در ایران، کمتر تجربه شده بود.",
       comment: "2",
       like: "0",
       // share: "40",
+      commentLink: `/dashboard/comments/7`,
     },
     {
       imageSrc: "Telegram",
@@ -151,25 +173,25 @@ const AllMentions = ({ props }) => {
       date: "1403/10/04",
       time: "13:00",
       emotion: "منفی",
-     text:"آقای دکتر پزشکیان قبل از اینکه بفرمایید هزینه ی تولید بنزین بدون هزینه ی استخراج نفتش لیتری 8 هزار تومن است نگاهی هم به لیست می انداختید که هزینه ی تولیدی نهادهای مذهبی سیخی چند !",
+      text: "آقای دکتر پزشکیان قبل از اینکه بفرمایید هزینه ی تولید بنزین بدون هزینه ی استخراج نفتش لیتری 8 هزار تومن است نگاهی هم به لیست می انداختید که هزینه ی تولیدی نهادهای مذهبی سیخی چند !",
       comment: "0",
       like: "698",
       // share: "20",
+      commentLink: `/dashboard/comments/8`,
     },
-    
+
   ]);
-  const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 4; // تعداد آیتم‌ها در هر صفحه
+  const itemsPerPage = 10; // تعداد آیتم‌ها در هر صفحه
   const pagesPerGroup = 10; // تعداد صفحات برای نمایش در هر گروه (گام)
 
   // محاسبه داده‌های مربوط به صفحه فعلی
-  const currentData = mentionsData.slice(
+  const currentData = data?.slice(
     (currentPage - 1) * itemsPerPage,
     currentPage * itemsPerPage
   );
 
   // محاسبه تعداد صفحات
-  const totalPages = Math.ceil(mentionsData.length / itemsPerPage);
+  const totalPages = Math.ceil(data?.length / itemsPerPage);
 
   // تغییر صفحه به صفحه بعدی
   const handleNextPage = () => {
@@ -190,185 +212,202 @@ const AllMentions = ({ props }) => {
   const handleSelectAll = (e) => {
     const isChecked = e.target.checked;
     const updatedSelections = {};
-    mentionsData.forEach((mention) => {
-        updatedSelections[mention.id] = isChecked;
+    data.forEach((mention) => {
+      updatedSelections[mention.id] = isChecked;
     });
     setSelectedMentions(updatedSelections);
-};
+  };
 
-// تغییر وضعیت یک چک‌باکس خاص
-const handleSelectSingle = (id, isChecked) => {
+  // تغییر وضعیت یک چک‌باکس خاص
+  const handleSelectSingle = (id, isChecked) => {
     setSelectedMentions((prev) => ({
-        ...prev,
-        [id]: isChecked,
+      ...prev,
+      [id]: isChecked,
     }));
-};
+  };
 
-// بررسی آیا همه انتخاب شده‌اند
-const areAllSelected =
-mentionsData.length > 0 &&
-mentionsData.every((mention) => selectedMentions[mention.id]);
-
+  // بررسی آیا همه انتخاب شده‌اند
+  const areAllSelected =
+    data?.length > 0 &&
+    data.every((mention) => selectedMentions[mention.id]);
+  const cookies = new Cookies();
   return (
     <>
       <div className="flex items-center justify-between md:flex-col md:items-start">
         {/* بخش عنوان */}
         <div className="flex items-center md:mb-4">
           <MentionsIcon width="25px" height="25px" fill="#2e3f59" />
-          <span className="pageTitle">منشن‌ها</span>
-          <span className="font-IRANYekanExtra text-secondColor ml-2">/</span>
+          <span className="pageTitle">{t("title")}</span>
+          <span className="font-IRANYekanExtra text-secondColor ml-2"></span>
           <span className="font-IRANYekanExtra text-mainColor text-[15px]">
-          مسعود پزشکیان
+            {/* مسعود پزشکیان */}
           </span>
         </div>
 
         {/* بخش مرتب‌سازی و وضعیت */}
-        <div className="flex items-center gap-1">
-          {/* باکس مرتب‌سازی */}
-          <div className="flex items-center relative">
-            <span className="font-IRANYekanExtra text-secondColor md:text-sm ml-2">
-              مرتب سازی:
-            </span>
-         <div className="relative">
-         <div
-              className="border border-midGray rounded-[5px] w-[120px] h-[35px] font-IRANYekanMedium text-midGray px-[10px] flex items-center justify-between cursor-pointer"
-              onClick={toggleSortDropdown}
-            >
-              <span className="text-midGray">{selectedSortOption}</span>
-              <FaCaretDown fill="#c1c1c1" />
-            </div>
+        <div className="flex items-center">
+          <div className="flex items-center gap-1">
+            {/* باکس مرتب‌سازی */}
+            <div className="flex items-center relative">
+              <span className={`font-IRANYekanExtra text-secondColor md:text-sm ${isFA ? "ml-2": "mr-2" } `}>
+              {t("sort.label")}
+              </span>
+              <div className="relative">
+                <div
+                  className="border border-midGray rounded-[5px] w-[120px] h-[35px] font-IRANYekanMedium text-midGray px-[10px] flex items-center justify-between cursor-pointer"
+                  onClick={toggleSortDropdown}
+                >
+                <span className="text-midGray">
+  { (sortOptions.find(o => o.key === selectedSortOption) || {}).label }
+</span>
+                  <FaCaretDown fill="#c1c1c1" />
+                </div>
 
-            {/* دراپ‌داون مرتب‌سازی */}
-            {isSortDropdownOpen && (
-              <div className="absolute right-0 mt-1 w-[120px] bg-white rounded-md shadow-dropbox-shadow z-10">
-                <ul>
-                  {sortOptions.map((option, index) => (
-                    <li
-                      key={index}
-                      onClick={() => handleSelectSortOption(option)}
-                      className="px-3 py-2 hover:bg-gray-200 cursor-pointer font-IRANYekanMedium text-sm"
-                    >
-                      {option}
-                    </li>
-                  ))}
-                </ul>
+                {/* دراپ‌داون مرتب‌سازی */}
+                {isSortDropdownOpen && (
+                  <div className="absolute right-0 mt-1 w-[120px] bg-white rounded-md shadow-dropbox-shadow z-10">
+              <ul>
+  {sortOptions.map((opt) => (
+    <li
+      key={opt.key}
+      onClick={() => handleSelectSortOption(opt.key)}
+      className="px-3 py-2 hover:bg-gray-200 cursor-pointer font-IRANYekanMedium text-sm"
+    >
+      {opt.label}
+    </li>
+  ))}
+</ul>
+                  </div>
+                )}
               </div>
-            )}
-          </div>
-         </div>
-
-          {/* باکس وضعیت خواندن */}
-          <div className="flex items-center relative">
-           
-            <div className="relative">
-            <div
-              className="border border-midGray rounded-[5px] w-[120px] h-[35px] font-IRANYekanMedium text-midGray px-[10px] flex items-center justify-between cursor-pointer"
-              onClick={toggleStatusDropdown}
-            >
-              <span className="text-midGray">{selectedStatusOption}</span>
-              <FaCaretDown fill="#c1c1c1" />
             </div>
 
-            {/* دراپ‌داون وضعیت خواندن */}
-            {isStatusDropdownOpen && (
-              <div className="absolute right-0 mt-1 w-[120px] bg-white rounded-md shadow-dropbox-shadow z-10">
-                <ul>
-                  {statusOptions.map((option, index) => (
-                    <li
-                      key={index}
-                      onClick={() => handleSelectStatusOption(option)}
-                      className="px-3 py-2 hover:bg-gray-200 cursor-pointer font-IRANYekanMedium text-sm"
-                    >
-                      {option}
-                    </li>
-                  ))}
-                </ul>
+            {/* باکس وضعیت خواندن */}
+            <div className="flex items-center relative">
+
+              <div className="relative">
+                <div
+                  className="border border-midGray rounded-[5px] w-[120px] h-[35px] font-IRANYekanMedium text-midGray px-[10px] flex items-center justify-between cursor-pointer"
+                  onClick={toggleStatusDropdown}
+                >
+{ (statusOptions.find(o => o.key === selectedStatusOption) || {}).label }                  <FaCaretDown fill="#c1c1c1" />
+                </div>
+
+                {/* دراپ‌داون وضعیت خواندن */}
+                {isStatusDropdownOpen && (
+                  <div className="absolute right-0 mt-1 w-[120px] bg-white rounded-md shadow-dropbox-shadow z-10">
+                   <ul>
+  {statusOptions.map((opt) => (
+    <li
+      key={opt.key}
+      onClick={() => handleSelectStatusOption(opt.key)}
+      className="px-3 py-2 hover:bg-gray-200 cursor-pointer font-IRANYekanMedium text-sm"
+    >
+      {opt.label}
+    </li>
+  ))}
+</ul>
+                  </div>
+                )}
               </div>
-            )}
             </div>
           </div>
+
+
+
+
+
+
+
+
         </div>
       </div>
-    
-    
- {currentData.map((mention, index) => (
+
+
+      {currentData ? currentData?.map((mention, index) => (
         <MentionCard
+          id={mention.id}
+          recheck={recheck} setRecheck={setRecheck}
           key={index}
-          imageSrc={mention.imageSrc}
-          title={mention.title}
-          socialName={mention.socialName}
-          follower={mention.follower}
-          influence={mention.influence}
-          date={mention.date}
-          time={mention.time}
-          emotion={mention.emotion}
-          text={mention.text}
-          comment={mention.comment}
-          like={mention.like}
-          share={mention.share}
+          imageSrc={mention["source_type"]}
+          title={mention["source_name"]}
+          socialName={mention["source_type"]}
+          follower={mention["author_followers"]}
+          influence={t('card.influencePrefix') + mention["author_score"]}
+          date={mention["published_at"]?.split("T")[0]}
+          time={mention["published_at"]?.split("T")[1].substring(0, 5)}
+          emotion={mention["sentiment"]}
+          text={mention["short_description"]}
+          mainText={mention["description"]}
+          comment={mention["comments_count"]}
+          like={mention.likes}
+          share={mention.shares}
           onDelete={() => handleDelete(index)}
           isSelected={!!selectedMentions[mention.id]}
           onSelect={(isChecked) =>
-              handleSelectSingle(mention.id, isChecked)
+            handleSelectSingle(mention.id, isChecked)
           }
+          commentLink={mention.commentLink}
+          isLikeds={mention.favourite}
+          tags={mention.tags}
+        // tags={["سیاسی"]}
         />
-      ))}
+      )) : null}
       <div className="shadow-medium-shadow py-2 px-3 rounded-md flex justify-between items-center">
-        <div className="flex item-center">
-        <span className="text-secondColor mr-1 font-IRANYekanBold text-sm md:text-xs">
-                       تعداد نمایش در هر صفحه : 
-                    </span>
-                    <div
+        {/* <div className="flex item-center">
+          <span className="text-secondColor mr-1 font-IRANYekanBold text-sm md:text-xs">
+          {t("pagination.perPageLabel")}
+          </span>
+          <div
             className="border border-midGray rounded-[5px] w-[40px] h-[25px] font-IRANYekanMedium text-midGray px-[5px] flex items-center justify-between cursor-pointer mr-2"
-            
+
           >
-            <span className="text-midGray text-[10px]">5</span>
+            <span className={`text-midGray text-[10px] ${isFA ? "font-IRANYekanMedium" : "font-EnglishFont"}`}>10</span>
             <FaCaretDown fill="#c1c1c1" fontSize={10} />
           </div>
-        </div>
-        <div className="flex justify-center flex-row-reverse">
-        <button
-          onClick={handlePreviousPage}
-          disabled={currentPage === 1}
-          className="px-2 py-2 bg-gray-300 rounded-l-md"
-        >
-          <FaArrowLeft fill={"#c1c1c1"} fontSize={12}/>
-        </button>
-        {Array.from({ length: currentGroupEnd - currentGroupStart + 1 }, (_, i) => (
+        </div> */}
+        <div className={`flex w-full justify-center ${isFA ? "flex-row-reverse" : "flex-row"}`}>
           <button
-            key={i}
-            onClick={() => handlePageClick(currentGroupStart + i)}
-            className={`px-1 py-2 font-IRANYekanMedium ${
-              currentPage === currentGroupStart + i ? " text-mainColor" : "text-[#c1c1c1]"
-            }`}
+            onClick={handlePreviousPage}
+            disabled={currentPage === 1}
+            className="px-2 py-2 bg-gray-300 rounded-l-md"
           >
-            {currentGroupStart + i}
+            {isFA?<FaArrowLeft fill={"#c1c1c1"} fontSize={12} /> :  <FaArrowLeft fill={"#c1c1c1"} fontSize={12} />}
           </button>
-        ))}
-        <button
-          onClick={handleNextPage}
-          disabled={currentPage === totalPages}
-          className="px-2 py-2 bg-gray-300 rounded-r-md"
-        >
-          <FaArrowRight fill={"#c1c1c1"} fontSize={12}/>
-        </button>
-      </div>
-        <div className="flex items-center mr-4">
-                <input
-                checked={areAllSelected}
-                onChange={handleSelectAll}
-                    type="checkbox"
-                    id="checkbox1"
-                    className=" h-4 w-4 text-[#c1c1c1] border-midGray rounded focus:ring-2 focus:ring-blue-500"
-                />
-                <label htmlFor="checkbox1" className="flex items-center">
-                    
-                    <span className="text-secondColor mr-1 md:mr-2 font-IRANYekanBold text-sm md:text-xs">
-                       انتخاب همه
-                    </span>
-                </label>
-            </div>
-           
+          {Array.from({ length: currentGroupEnd - currentGroupStart + 1 }, (_, i) => (
+            <button
+              key={i}
+              onClick={() => handlePageClick(currentGroupStart + i)}
+              className={`px-1 py-2 ${isFA? "font-IRANYekanMedium" : "font-TimesNewRoman"} ${currentPage === currentGroupStart + i ? " text-mainColor" : "text-[#c1c1c1]"
+                }`}
+            >
+              {currentGroupStart + i}
+            </button>
+          ))}
+          <button
+            onClick={handleNextPage}
+            disabled={currentPage === totalPages}
+            className="px-2 py-2 bg-gray-300 rounded-r-md"
+          >
+                        {isFA?<FaArrowRight fill={"#c1c1c1"} fontSize={12} /> :  <FaArrowRight fill={"#c1c1c1"} fontSize={12} />}
+                        </button>
+        </div>
+        {/* <div className="flex items-center mr-4">
+          <input
+            checked={areAllSelected}
+            onChange={handleSelectAll}
+            type="checkbox"
+            id="checkbox1"
+            className=" h-4 w-4 text-[#c1c1c1] border-midGray rounded focus:ring-2 focus:ring-blue-500"
+          />
+          <label htmlFor="checkbox1" className="flex items-center">
+
+            <span className="text-secondColor mr-1 md:mr-2 font-IRANYekanBold text-sm md:text-xs">
+            {t("pagination.selectAll")}
+            </span>
+          </label>
+        </div> */}
+
       </div>
     </>
   );

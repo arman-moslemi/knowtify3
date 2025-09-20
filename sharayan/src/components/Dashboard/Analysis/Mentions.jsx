@@ -1,147 +1,307 @@
-import { MentionsIcon } from "../../../assets/icon";
+import { MentionsIcon, TimeIcon } from "../../../assets/icon";
+import Cookies from "universal-cookie";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
-import { useState } from "react";
-import {FaCaretDown} from "react-icons/fa";
-const Mentions = () => {
-    const [isTimeDropdownOpen,
-        setIsTimeDropdownOpen] = useState(false); 
-    const [selectedTimeRange,
-        setSelectedTimeRange] = useState("7 روز گذشته"); 
-    const handleTimeRangeSelect = (timeRange) => {
-        setSelectedTimeRange(timeRange);
-        setIsTimeDropdownOpen(false); 
-    };
-    const toggleTimeDropdown = () => {
-        setIsTimeDropdownOpen(!isTimeDropdownOpen);
-    };
-    const data = [
-        {
-          name: '29 آذر',
-          منشن: 380,
-         
-          amt: 100,
-        },
-        {
-          name: '30 آذر',
-          منشن: 140,
-         
-          amt: 100,
-        },
-        {
-          name: '1 دی',
-          منشن: 430,
-         
-          amt: 100,
-        },
-        {
-          name: '2 دی',
-          منشن: 280,
-         
-          amt: 100,
-        },
-        {
-          name: '3 دی',
-          منشن: 120,
-         
-        },
-        {
-          name: '4 دی',
-          منشن: 246,
-         
-          amt: 100,
-        },
-        {
-          name: '5 دی',
-          منشن: 490,
-         
-          amt: 100,
-        },
-      ];
+import { useState, useEffect } from "react";
+import { FaCaretDown } from "react-icons/fa";
+import { axiosReq } from "../../../commons/axiosReq";
+import DateRangePicker from "../All/DateRangePicker";
+import jalaali from "jalaali-js";
+import DatePicker from "react-multi-date-picker"
 
-    return (
-        <>
-        <div className="flex justify-between items-center border-b border-dashed border-[#e6e6e6] p-[10px]">
-            <div className="flex items-center">
-                <MentionsIcon fill="#c1c1c1" width="22px" height="22px"/>
-                <span className="font-IRANYekanExtra text-[15px] text-secondColor mr-2">
-                    منشن
-                </span>
-            </div>
-            <div className="flex items-center">
-            <span className="font-IRANYekanBold xs:hidden text-[15px] text-black mr-2">
-                    انتخاب بازه زمانی
-                </span>
-                <div className="relative mr-2">
-                    <div
-                        className="border border-midGray rounded-[5px] w-[125px] h-[35px] font-IRANYekanMedium text-midGray px-[10px] flex items-center justify-between cursor-pointer"
-                        onClick={toggleTimeDropdown}>
-                        <span className="text-midGray text-[12px]">{selectedTimeRange}</span>
-                        <FaCaretDown fill="#c1c1c1"/>
-                    </div>
+import { useTranslation } from "react-i18next";
+const Mentions = ({ id, stDate, enDate, timeRange }) => {
+  const { t, i18n } = useTranslation("analytics");
+  const isFA = (i18n.language || "fa").startsWith("fa");
 
-                    {isTimeDropdownOpen && (
-                        <div
-                            className="absolute left-0 mt-0 w-[125px] bg-white  rounded-md shadow-dropbox-shadow z-10">
-                            <ul>
-                                <li
-                                    onClick={() => handleTimeRangeSelect("امروز")}
-                                    className="px-3 py-2 hover:bg-gray-200 cursor-pointer font-IRANYekanMedium text-[12px]">
-                                    امروز
-                                </li>
-                                <li
-                                    onClick={() => handleTimeRangeSelect("روز گذشته")}
-                                    className="px-3 py-2 hover:bg-gray-200 cursor-pointer font-IRANYekanMedium text-[12px]">
-                                    روز گذشته
-                                </li>
-                                <li
-                                    onClick={() => handleTimeRangeSelect("7 روز گذشته")}
-                                    className="px-3 py-2 hover:bg-gray-200 cursor-pointer font-IRANYekanMedium text-[12px]">
-                                    7 روز گذشته
-                                </li>
-                                <li
-                                    onClick={() => handleTimeRangeSelect("30 روز گذشته")}
-                                    className="px-3 py-2 hover:bg-gray-200 cursor-pointer font-IRANYekanMedium text-[12px]">
-                                    30 روز گذشته
-                                </li>
-                                <li
-                                    onClick={() => handleTimeRangeSelect("سال گذشته")}
-                                    className="px-3 py-2 hover:bg-gray-200 cursor-pointer font-IRANYekanMedium text-[12px]">
-                                    سال گذشته
-                                </li>
-                                <li
-                                    onClick={() => handleTimeRangeSelect("بازه دلخواه")}
-                                    className="px-3 py-2 hover:bg-gray-200 cursor-pointer font-IRANYekanMedium text-[12px]">
-                                    بازه دلخواه
-                                </li>
-                            </ul>
-                        </div>
-                    )}
-                </div>
-            </div>
+  const toggleTimeDropdown = () => {
+    setIsTimeDropdownOpen(!isTimeDropdownOpen);
+  };
+  const [isTextVisible, setIsTextVisible] = useState(true);
+  const [isTimeDropdownOpen, setIsTimeDropdownOpen] = useState(false);
+  const [selectedTimeRange, setSelectedTimeRange] = useState(t('ranges.last30'));
+  const [isLocationDropDown, setIsLocationDropDown] = useState(false);
+  const cookies = new Cookies();
+  const [isCustomOpen, setIsCustomOpen] = useState(false);
+  const [fromDate, setFromDate] = useState(null); // Date | null
+  const [toDate, setToDate] = useState(null);     // Date | null
+  const [showFromPicker, setShowFromPicker] = useState(false);
+  const [data, setData] = useState("");
+  const [showToPicker, setShowToPicker] = useState(false);
+
+  const projectId = id ? id : cookies.get("projectId");
+
+  const [filters, setFilters] = useState({
+    started_at: stDate ? stDate : "",
+    finished_at: enDate ? enDate : "",
+    sources: [],
+    sentiment: [],
+    tags: [],
+    author_score_min: 0,
+    author_score_max: 0,
+    sort: ""
+  });
+  const toJalali = (gDateStr) => {
+    if (!gDateStr) return "";
+    const [gy, gm, gd] = gDateStr.split("-").map(Number); // "2025-08-18"
+    const { jy, jm, jd } = jalaali.toJalaali(gy, gm, gd);
+    return `${jy}/${String(jm).padStart(2, "0")}/${String(jd).padStart(2, "0")}`;
+  };
+
+  const getData = async (start, end) => {
+    console.log(55);
+
+    console.log(filters.started_at);
+    console.log(filters.finished_at);
+    try {
+      const response = await axiosReq(`analysis/mentions-count/${projectId}`, "post",
+        {
+          start_date: start ? start : filters.started_at + " " + "00:00:00.000",
+          finish_date: end ? end : filters.finished_at + " " + "23:59:59.000",
+        }
+      );
+      console.log("Response from API2:");
+      console.log(response);
+
+      if (response?.status === 200 || response?.status === 204) {
+        var prot = []
+
+        response?.data?.mentions?.map((item, index) => {
+          console.log(88)
+
+          prot.push({
+            name: toJalali(item?.date.split("T")[0]),
+            mention: item?.count,
+
+          })
+        })
+        setData(prot);
+        // const data = response?.data || [];
+        // setData(data);
+      }
+
+    } catch (error) {
+      console.error("Error fetching user data:", error);
+    }
+  };
+  useEffect(() => {
+    // set default range = 7 days ago until today
+    const range = getPredefinedRange("30 روز گذشته");
+    if (range) {
+      applyRangeToFilter(range.start, range.end);
+      setSelectedTimeRange("30 روز گذشته");
+    }
+  }, []); // run only once when component mounts
+  useEffect(() => {
+    getData();
+  }, [filters]);
+
+  useEffect(() => {
+    getData(stDate, enDate);
+    if (timeRange) {
+      setSelectedTimeRange(timeRange);
+    }
+  }, [stDate, enDate]);
+
+  // const data = [
+  //   {
+  //     name: '29 آذر',
+  //     منشن: 380,
+
+  //     amt: 100,
+  //   },
+  //   {
+  //     name: '30 آذر',
+  //     منشن: 140,
+
+  //     amt: 100,
+  //   },
+  //   {
+  //     name: '1 دی',
+  //     منشن: 430,
+
+  //     amt: 100,
+  //   },
+  //   {
+  //     name: '2 دی',
+  //     منشن: 280,
+
+  //     amt: 100,
+  //   },
+  //   {
+  //     name: '3 دی',
+  //     منشن: 120,
+
+  //   },
+  //   {
+  //     name: '4 دی',
+  //     منشن: 246,
+
+  //     amt: 100,
+  //   },
+  //   {
+  //     name: '5 دی',
+  //     منشن: 490,
+
+  //     amt: 100,
+  //   },
+  // ];
+
+  // --- Helpers: تاریخ ---
+  const startOfDay = (d) => {
+    const x = new Date(d);
+    x.setHours(0, 0, 0, 0);
+    return x;
+  };
+  const endOfDay = (d) => {
+    const x = new Date(d);
+    x.setHours(23, 59, 59, 999);
+    return x;
+  };
+  const formatFa = (d) => {
+    if (!d) return "";
+    try { return new Intl.DateTimeFormat("fa-IR", { year: "numeric", month: "2-digit", day: "2-digit" }).format(d); }
+    catch { return ""; }
+  };
+  // خروجی برای API: YYYY-MM-DD
+  const formatDateForAPI = (date) => date.toISOString().slice(0, 10);
+
+  // ست‌کردن روی فیلتر والد
+  const applyRangeToFilter = (start, end) => {
+    console.log(444)
+    console.log(start)
+    // به تاریخ روزانه normalize می‌کنیم
+    const s = startOfDay(start);
+    const e = endOfDay(end);
+
+    setFilters((prev) => ({
+      ...prev,
+      started_at: formatDateForAPI(s),
+      finished_at: formatDateForAPI(e),
+    }));
+  };
+
+  const applyCustomRange = () => {
+    if (!fromDate || !toDate) return;
+
+    let s = fromDate;
+    let e = toDate;
+
+    if (s > e) [s, e] = [e, s];
+
+    setSelectedTimeRange(`${s} تا ${e}`);
+    applyRangeToFilter(s, e);
+
+    setIsTimeDropdownOpen(false);
+    setIsCustomOpen(false);
+    setShowFromPicker(false);
+    setShowToPicker(false);
+  };
+
+
+  // بازه‌های از پیش تعریف‌شده
+  const getPredefinedRange = (key) => {
+    const now = new Date();
+    switch (key) {
+      case "today": return { start: startOfDay(now), end: endOfDay(now) };
+      case "yesterday": { const y = new Date(now); y.setDate(y.getDate() - 1); return { start: startOfDay(y), end: endOfDay(y) }; }
+      case "last7": { const s = new Date(now); s.setDate(s.getDate() - 6); return { start: startOfDay(s), end: endOfDay(now) }; }
+      case "last30": { const s = new Date(now); s.setDate(s.getDate() - 29); return { start: startOfDay(s), end: endOfDay(now) }; }
+      default: return null;
+    }
+  };
+  useEffect(() => {
+    const range = getPredefinedRange("last30");
+    if (range) {
+      applyRangeToFilter(range.start, range.end);
+      setSelectedTimeRange(t("ranges.last30"));
+    }
+  }, []);
+
+
+  // انتخاب بازه آماده/دلخواه
+  const handleTimeRangeSelect = (key) => {
+    if (key !== "custom") {
+      setSelectedTimeRange(t(`ranges.${key}`));
+      setIsCustomOpen(false);
+      setShowFromPicker(false);
+      setShowToPicker(false);
+      setIsTimeDropdownOpen(false);
+
+      const range = getPredefinedRange(key);
+      if (range) applyRangeToFilter(range.start, range.end);
+      return;
+    }
+
+    // custom
+    setIsCustomOpen(true);
+    setIsTimeDropdownOpen(true);
+    setShowFromPicker(true);
+  };
+
+
+  const cancelCustomRange = () => {
+    setIsCustomOpen(false);
+    setShowFromPicker(false);
+    setShowToPicker(false);
+  };
+
+  // ریست فیلترها (دکمه «حذف فیلترها»)
+  const clearFilters = () => {
+    setSelectedTimeRange("7 روز گذشته");
+    setFromDate(null);
+    setToDate(null);
+    setIsCustomOpen(false);
+    setIsTimeDropdownOpen(false);
+    // پاک کردن تاریخ‌ها در فیلتر والد
+    setFilters((prev) => ({
+      ...prev,
+      started_at: "",
+      finished_at: "",
+      // در صورت تمایل می‌تونی بقیه فیلدها رو هم ریست کنی:
+      // sources: [],
+      // sentiment: [],
+      // tags: [],
+      // author_score_min: 0,
+      // author_score_max: 0,
+      // sort: ""
+    }));
+  };
+
+  return (
+    <>
+      <div className="flex justify-between items-center border-b border-dashed border-[#e6e6e6] p-[10px]">
+        <div className="flex items-center">
+          <MentionsIcon fill="#c1c1c1" width="22px" height="22px" />
+          <span className={`font-IRANYekanExtra text-[15px] text-secondColor ${isFA ? "mr-2" : "ml-2"}`}>
+            {t("title2")}
+          </span>
+
         </div>
-        <div className="p-[10px] xs:p-0 my-[30px]" style={{ width: "100%", height: "300px" }}>
-          <ResponsiveContainer width="100%" height="100%">
-            <LineChart
-              data={data}
-              margin={{
-                top: 5,
-                right: 30,
-                left: 20,
-                bottom: 5,
-              }}
-            >
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="name" />
-              <YAxis tickMargin={40} />
-              <Tooltip />
-              <Legend />
-              <Line type="monotone" dataKey="منشن" stroke="#ffc727" activeDot={{ r: 8 }} />
-             
-            </LineChart>
-          </ResponsiveContainer>
-        </div>
-        </>
-    );
+        <DateRangePicker filters={filters} setFilters={setFilters} />
+      </div>
+      <div className="p-[10px] xs:p-0 my-[30px]" style={{ width: "100%", height: "300px" }}>
+        <ResponsiveContainer width="100%" height="100%">
+          <LineChart
+            data={data}
+            margin={{
+              top: 5,
+              right: 30,
+              left: 20,
+              bottom: 5,
+            }}
+          >
+            <CartesianGrid strokeDasharray="3 3" />
+            <XAxis dataKey="name" />
+            <YAxis tickMargin={40} />
+            <Tooltip />
+            <Legend />
+            <Line type="monotone" dataKey="mention" name={t("series2.mentions")} stroke="#ffc727" activeDot={{ r: 8 }} />
+
+          </LineChart>
+        </ResponsiveContainer>
+      </div>
+    </>
+  );
 };
 
 export default Mentions;

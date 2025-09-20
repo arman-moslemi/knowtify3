@@ -1,8 +1,10 @@
 import { createBrowserRouter } from "react-router-dom";
 import { Main, RegistrationPage, ServicePage, ContactUsPage, AboutUsPage, WeblogPage, ArticlePage } from "../components";
-import { SystemAdminsPage, SystemUsersPage, AdminReportPage, SubscriptionPage, EditSubscriptionPage,
-     EditSpecialSubscriptionPage, DetailSubscriptionPage, DetailSubscriptionSpecialPage,
-      SpecialSubscriptionRequestInfoPage, AdminAboutUsPage, AdminContactUsPage, LoginAdminPage } from "../components";
+import {
+    SystemAdminsPage, SystemUsersPage, AdminReportPage, SubscriptionPage, EditSubscriptionPage,
+    EditSpecialSubscriptionPage, DetailSubscriptionPage, DetailSubscriptionSpecialPage,
+    SpecialSubscriptionRequestInfoPage, AdminAboutUsPage, AdminContactUsPage, LoginAdminPage
+} from "../components";
 import Layout from "../layout/Layout";
 import MainAdminLayout from "../layout/MainAdminLayout";
 import LoginLayout from "../layout/LoginLayout";
@@ -12,6 +14,7 @@ import Verify from "../pages/Login/Verify";
 import SetPassword from "../pages/Login/SetPassword";
 import SignUp from "../pages/Login/SignUp";
 import SetupProject from "../pages/UserPanel/SetupProject";
+import VerifyEmail from "../pages/Login/VerifyEmail";
 import DashboardLayout from "../layout/DashboardLayout";
 import Projects from "../pages/UserPanel/Projects";
 import Mentions from "../pages/UserPanel/Mentions";
@@ -20,119 +23,133 @@ import PdfReport from "../pages/UserPanel/PdfReport";
 import UserSetting from "../pages/UserPanel/UserSetting";
 import Analysis from "../pages/UserPanel/Analysis";
 import Compare from "../pages/UserPanel/Compare";
-import ChatBot from "../pages/UserPanel/ChatBot";
-export const router =createBrowserRouter([
+
+import Comments from "../pages/UserPanel/Comments";
+/********chatbot******** */
+import ChatbotMentions from "../pages/Chatbot/ChatbotMentions";
+import ChatbotCompare from "../pages/Chatbot/ChatbotCompare";
+export const router = createBrowserRouter([
     {
         path: "/",
-        element:<Layout/>,
+        element: <Layout />,
         errorElement: (
             <h3 className="text-center">Nothing !</h3>
         ),
         children: [
             {
-                path:'/',
-                element:<Main/>,
-            
+                path: '/',
+                element: <Main />,
+
             },
             {
-                path:'/registration',
-                element:<RegistrationPage/>,
-             
+                path: '/registration',
+                element: <RegistrationPage />,
+
             },
             {
-                path:'/service',
-                element:<ServicePage/>,
-             
+                path: '/service',
+                element: <ServicePage />,
+
             },
             {
-                path:'/contactUs',
-                element:<ContactUsPage/>,
-             
+                path: '/contactUs',
+                element: <ContactUsPage />,
+
             },
             {
-                path:'/aboutUs',
-                element:<AboutUsPage/>,
-             
+                path: '/aboutUs',
+                element: <AboutUsPage />,
+
             },
             {
-                path:'/weblog',
-                element:<WeblogPage/>,
-             
+                path: '/weblog',
+                element: <WeblogPage />,
+
             },
             {
-                path:'/article',
-                element:<ArticlePage/>,
-             
+                path: '/article',
+                element: <ArticlePage />,
+
             }
 
-            
+
         ],
     },
     {
-        
-        element:<LoginLayout/>,
+
+        element: <LoginLayout />,
         errorElement: (
             <h3 className="text-center">Nothing !</h3>
         ),
         children: [
             {
-                path:'/login',
-                element:<LoginPage/>,
-             
-            },
-            {
-                path:'/loginAdmin',
-                element:<LoginAdminPage/>,
+                path: '/login',
+                element: <LoginPage />,
 
             },
             {
-                path:'/forgetPassword',
-                element:<ForgetPasswordPage/>,
-             
-            },
-            {
-                path:'/verify',
-                element:<Verify/>,
-             
-            },
-            {
-                path:'/setPassword',
-                element:<SetPassword/>,
-             
-            },
-            {
-                path:'/signup',
-                element:<SignUp/>,
-             
-            },
-          
-          
+                path: '/loginAdmin',
+                element: <LoginAdminPage />,
 
-    
+            },
+            {
+                path: '/forgetPassword',
+                element: <ForgetPasswordPage />,
+
+            },
+            {
+                path: '/verify',
+                element: <Verify />,
+
+            },
+            {
+                path: '/verifyEmail',
+                element: <VerifyEmail />,
+
+            },
+            {
+                path: '/setPassword',
+                element: <SetPassword />,
+
+            },
+            {
+                path: '/signup',
+                element: <SignUp />,
+
+            },
+
+
+
+
         ],
     },
     {
-        path:'/setUpProject',
-        element:<SetupProject/>,
+        path: '/setUpProject',
+        element: <SetupProject />,
         errorElement: (
             <h3 className="text-center">Nothing !</h3>
         ),
-      
+
     },
     {
         element: <DashboardLayout />,
         path: '/dashboard',
         errorElement: <h3 className="text-center">Nothing !</h3>,
         children: [
-            
+
             { path: 'projects', element: <Projects /> },
-            { path: 'mentions', element: <Mentions /> }, 
-            { path:'projectSetting',element :<ProjectSetting/>},
-            { path:'pdfReport',element :<PdfReport/>},
-            { path:'userSetting',element :<UserSetting/>},
-            { path:'analysis',element :<Analysis/>},
-            { path:'compare',element :<Compare/>},
-            { path:'chatBot',element :<ChatBot/>},
+            { path: 'mentions', element: <Mentions /> },
+            { path: 'projectSetting', element: <ProjectSetting /> },
+            { path: 'pdfReport', element: <PdfReport /> },
+            { path: 'userSetting', element: <UserSetting /> },
+            { path: 'analysis', element: <Analysis /> },
+            { path: 'compare', element: <Compare /> },
+
+            { path: 'comments/:id', element: <Comments /> },
+            { path: 'chatbotMentions', element: <ChatbotMentions /> },
+            { path: 'chatbotMentions/:sessionId', element: <ChatbotMentions /> },
+            { path: 'chatbotCompare', element: <ChatbotCompare /> },
+
         ]
     },
     {
@@ -140,9 +157,9 @@ export const router =createBrowserRouter([
         path: '/mainAdmin',
         errorElement: <h3 className="text-center">Nothing !</h3>,
         children: [
-            
+
             { path: 'systemUsers', element: <SystemUsersPage /> },
-            { path: 'systemAdmins', element: <SystemAdminsPage /> }, 
+            { path: 'systemAdmins', element: <SystemAdminsPage /> },
             { path: 'adminReport', element: <AdminReportPage /> },
             { path: 'subscriptions', element: <SubscriptionPage /> },
             { path: 'editSubscription', element: <EditSubscriptionPage /> },
@@ -151,8 +168,9 @@ export const router =createBrowserRouter([
             { path: 'detailSubscriptionSpecial', element: <DetailSubscriptionSpecialPage /> },
             { path: 'specialSubscriptionRequestInfo', element: <SpecialSubscriptionRequestInfoPage /> },
             { path: 'aboutUs', element: <AdminAboutUsPage /> },
-            { path: 'contactUs', element: <AdminContactUsPage /> },  
+            { path: 'contactUs', element: <AdminContactUsPage /> },
         ]
     }
-    
+
+
 ])

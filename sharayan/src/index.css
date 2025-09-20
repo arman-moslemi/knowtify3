@@ -148,3 +148,61 @@ font-size: 12px;
 .recharts-default-tooltip{
   font-family: IRANYekanMedium !important;
 }
+.floating-button {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  width: 70px;
+  height: 70px;
+  background-color: #2e3f59; /* رنگ پس‌زمینه دکمه */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  animation: float 2s ease-in-out infinite; /* انیمیشن برای تکان دادن دکمه */
+  transition: transform 0.3s ease;
+  z-index: 1000;
+}
+
+.floating-button:hover {
+  transform: scale(1.1); /* بزرگ شدن دکمه در حالت هاور */
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px); /* حرکت بالا */
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+#chatBack {
+  padding: 20px;
+  background-image: url('./assets/img/chatbot/chatBack.png');
+  background-size: cover;
+  background-position: center;
+  background-color: #fff; 
+  
+}
+.css-1m8qzkt{
+  z-index: 10000;
+  font-family: IRANSans;
+}
+
+.en-digit-chart {
+  font-family: IRANYekan, sans-serif;  /* بدون !important */
+}
+
+/* فقط متن‌های داخل چارت و Tooltip و Legend اعداد رو لاتین کن */
+.en-digit-chart text,
+.en-digit-chart .recharts-default-tooltip,
+.en-digit-chart .recharts-legend-item-text {
+  font-family: Inter, "Segoe UI", Arial, IRANYekan, sans-serif; /* Inter/Segoe اول = اعداد لاتین */
+  direction: ltr;
+  unicode-bidi: plaintext;
+}

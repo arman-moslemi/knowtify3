@@ -1,0 +1,98 @@
+{
+  "loading": {
+    "title": "⏳ در حال استخراج اطلاعات، لطفاً صبور باشید...",
+    "subtitle": "پس از آماده شدن اطلاعات به شما اطلاع می‌دهیم."
+  },
+  "banner": {
+    "text": "دستیار هوشمند ما اینجاست تا خلاصه پیام‌ها را راحت و سریع به شما نمایش بدهد!",
+    "cta": "شروع !"
+  },
+  "ranges": {
+    "today": "امروز",
+    "yesterday": "روز گذشته",
+    "last7": "7 روز گذشته",
+    "last30": "30 روز گذشته",
+     "custom": "بازه دلخواه"
+  },
+  "title": "منشن‌ها",
+  "sort": {
+    "label": "مرتب‌سازی:",
+    "options": {
+      "newest": "جدیدترین",
+      "influence": "میزان نفوذ"
+    },
+    "default": "جدیدترین"
+  },
+  "status": {
+    "label": "فیلتر:",
+    "options": {
+      "liked": "لایک شده",
+      "unliked": "لایک نشده",
+      "all": "همه"
+    },
+    "default": "همه"
+  },
+  "pagination": {
+    "perPageLabel": "تعداد نمایش در هر صفحه :",
+    "selectAll": "انتخاب همه"
+  },
+  "card": {
+    "influencePrefix": "میزان نفوذ ",
+    "tagsLabel": "تگ‌ها",
+    "addTagPlaceholder": "افزودن تگ جدید",
+    "viewComments": "مشاهده کامنت‌ها",
+    "deleteLabel": "حذف",
+    "detailTitle": "متن کامل پیام",
+    "sentiment": {
+      "positive": "مثبت",
+      "negative": "منفی",
+      "neutral": "خنثی"
+    }
+  },
+  "filters": {
+    "panelTitle": "فیلترها",
+    "clearButton": "حذف فیلترها",
+    "time": {
+      "label": "انتخاب بازه زمانی",
+      "custom": "بازه دلخواه",
+      "customTitle": "انتخاب بازه دلخواه",
+      "from": "از تاریخ",
+      "to": "تا تاریخ",
+      "apply": "اعمال بازه",
+      "cancel": "انصراف"
+    },
+    "sections": {
+      "sources": "منابع",
+      "emotions": "احساسات",
+      "influence": "میزان نفوذ",
+      "tags": "تگ ها"
+    }
+  },
+  "tags": {
+    "manageTitle": "مدیریت تگ‌ها",
+    "searchPlaceholder": "جستجو کنید ...",
+    "addNewTitle": "افزودن تگ جدید",
+    "addNewPlaceholder": "عنوان تگ جدید را بنویسید",
+    "listTitle": "لیست تگ‌ها",
+    "editPlaceholder": "مقدار جدید تگ",
+    "save": "ذخیره"
+  },
+  "modals": {
+    "delete": {
+      "title": "تأیید حذف",
+      "question": "آیا از حذف پیام انتخاب شده اطمینان دارید ؟",
+      "confirm": "بله",
+      "cancel": "خیر"
+    },
+    "tagDelete": {
+      "title": "تأیید حذف",
+      "question": "آیا از حذف تگ انتخاب شده اطمینان دارید ؟",
+      "confirm": "بله",
+      "cancel": "خیر"
+    }
+  },
+  "empty": {
+    "list": "موردی یافت نشد."
+  },
+  "link" : "لینک"
+}

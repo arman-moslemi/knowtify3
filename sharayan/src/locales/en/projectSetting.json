@@ -1,0 +1,138 @@
+{
+  "project": {
+    "settings": {
+      "title": "Project settings",
+      "name": {
+        "label": "Project title",
+        "requiredMark": "*",
+        "placeholder": "Project title"
+      },
+      "languages": {
+        "label": "Language",
+        "requiredMark": "*",
+        "options": {
+          "fa": "Persian",
+          "en": "English",
+          "all": "All"
+        }
+      },
+      "description": {
+        "label": "Project description",
+        "placeholder": "Project description"
+      },
+      "createdAt": "Created at"
+    },
+    "keywordsMain": {
+      "title": "Primary keywords",
+      "help": "Primary keywords are the terms your project specifically collects data for. They represent the main subject or focus area you want to track during the project.",
+      "addButton": "Add",
+      "chip": {
+        "edit": "Edit",
+        "delete": "Delete"
+      },
+      "modal": {
+        "add": {
+          "title": "Add keyword",
+          "placeholder": "Type a keyword here",
+          "confirm": "Add",
+          "cancel": "Close",
+          "success": "Keyword added successfully!"
+        },
+        "edit": {
+          "title": "Edit selected keyword",
+          "placeholder": "Type a keyword here",
+          "confirm": "Save",
+          "cancel": "Close",
+          "success": "Keyword updated successfully!"
+        },
+        "delete": {
+          "title": "",
+          "question": "Are you sure you want to delete this keyword?",
+          "yes": "Yes",
+          "no": "No",
+          "success": "Keyword deleted successfully!"
+        },
+        "continue": "Continue"
+      },
+      "errors": {
+        "required": "Please enter a keyword"
+      }
+    },
+    "keywordsInclude": {
+      "title": "Must include these words",
+      "help": "Supplementary keywords – all of these keywords must appear simultaneously for the desired information to be collected!",
+      "addButton": "Add",
+      "modal": {
+        "add": {
+          "title": "Must include these words",
+          "placeholder": "Type a keyword here",
+          "confirm": "Add",
+          "cancel": "Close",
+          "success": "Keyword added successfully!"
+        },
+        "edit": {
+          "title": "Edit selected keyword",
+          "placeholder": "Type a keyword here",
+          "confirm": "Save",
+          "cancel": "Close",
+          "success": "Keyword updated successfully!"
+        },
+        "delete": {
+          "title": "",
+          "question": "Are you sure you want to delete this keyword?",
+          "yes": "Yes",
+          "no": "No",
+          "success": "Keyword deleted successfully!"
+        },
+        "continue": "Continue"
+      },
+      "errors": {
+        "required": "Please enter a keyword"
+      }
+    },
+    "keywordsExclude": {
+      "title": "Must not include these words",
+      "help": "Supplementary keywords – none of these keywords must be present for the desired information to be collected!",
+      "addButton": "Add",
+      "modal": {
+        "add": {
+          "title": "Must not include these words",
+          "placeholder": "Type a keyword here",
+          "confirm": "Add",
+          "cancel": "Close",
+          "success": "Keyword added successfully!"
+        },
+        "edit": {
+          "title": "Edit selected keyword",
+          "placeholder": "Type a keyword here",
+          "confirm": "Save",
+          "cancel": "Close",
+          "success": "Keyword updated successfully!"
+        },
+        "delete": {
+          "title": "",
+          "question": "Are you sure you want to delete this keyword?",
+          "yes": "Yes",
+          "no": "No",
+          "success": "Keyword deleted successfully!"
+        },
+        "continue": "Continue"
+      },
+      "errors": {
+        "required": "Please enter a keyword"
+      }
+    },
+    "common": {
+      "buttons": {
+        "add": "Add",
+        "edit": "Edit",
+        "delete": "Delete",
+        "close": "Close",
+        "yes": "Yes",
+        "no": "No",
+        "continue": "Continue"
+      }
+    }
+  },
+  "update": "update"
+}

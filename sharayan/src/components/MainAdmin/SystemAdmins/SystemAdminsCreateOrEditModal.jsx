@@ -1,59 +1,106 @@
-import {InputWithIcon} from "../../../components"
+import { useEffect } from "react";
+import { useFormik } from "formik";
+import * as Yup from "yup";
+import InputWithIcon from "../../../components/General/InputWithIcon"; // adjust path
 
-const SystemAdminsCreateOrEditModal = ({initialValues,setInitialValues,create}) => {
-    return(
-        <div className="pt-[24px] pb-[30px] flex flex-wrap">
-            <div className="w-[49%] ml-[2%] mb-4">
-                <p className="font-IRANYekanBold text-[15px] text-secondColor mb-1">نام و نام خانوادگی</p>
-                {create?
-                <InputWithIcon onChange={(e)=>setInitialValues({...initialValues,fullName:e.target.value})} placeholder={"نام و نام خانوادگی"}/>
-                :
-                <InputWithIcon value={initialValues.fullName} onChange={(e)=>setInitialValues({...initialValues,fullName:e.target.value})} />
-                }
-            </div>
-            <div className="w-[49%] mb-4">
-                <p className="font-IRANYekanBold text-[15px] text-secondColor mb-1">نام کاربری</p>
-                {create?
-                <InputWithIcon onChange={(e)=>setInitialValues({...initialValues,userName:e.target.value})} placeholder={"نام کاربری"}/>
-                :
-                <InputWithIcon value={initialValues.userName} onChange={(e)=>setInitialValues({...initialValues,userName:e.target.value})} />
-                }
-            </div>
-            <div className="w-[49%] ml-[2%] mb-4">
-                <p className="font-IRANYekanBold text-[15px] text-secondColor mb-1">شماره تماس</p>
-                {create?
-                <InputWithIcon onChange={(e)=>setInitialValues({...initialValues,phoneNumber:e.target.value})} placeholder={"شماره تماس"}/>
-                :
-                <InputWithIcon value={initialValues.phoneNumber} onChange={(e)=>setInitialValues({...initialValues,phoneNumber:e.target.value})} />
-                }
-            </div>
-            <div className="w-[49%] mb-4">
-                <p className="font-IRANYekanBold text-[15px] text-secondColor mb-1">آدرس ایمیل</p>
-                {create?
-                <InputWithIcon onChange={(e)=>setInitialValues({...initialValues,email:e.target.value})} placeholder={"آدرس ایمیل"}/>
-                :
-                <InputWithIcon value={initialValues.email} onChange={(e)=>setInitialValues({...initialValues,email:e.target.value})} />
-                }
-            </div>
-            <div className="w-[49%] ml-[2%] mb-4">
-                <p className="font-IRANYekanBold text-[15px] text-secondColor mb-1">رمز عبور</p>
-                {create?
-                <InputWithIcon onChange={(e)=>setInitialValues({...initialValues,password:e.target.value})} placeholder={"رمز عبور"} type={"password"}/>
-                :
-                <InputWithIcon value={initialValues.password} onChange={(e)=>setInitialValues({...initialValues,password:e.target.value})} type={"password"}/>
-                }   
-            </div>
-            <div className="w-[49%] mb-4">
-                <p className="font-IRANYekanBold text-[15px] text-secondColor mb-1">تکرار رمز عبور</p>
-                {create?
-                <InputWithIcon onChange={(e)=>setInitialValues({...initialValues,passwordAgain:e.target.value})} placeholder={"تکرار رمز عبور"} type={"password"}/>
-                :
-                <InputWithIcon value={initialValues.passwordAgain} onChange={(e)=>setInitialValues({...initialValues,passwordAgain:e.target.value})} type={"password"}/>
-                }
-            </div>
-            
+const SystemAdminsCreateOrEditModal = ({ initialValues, setInitialValues, create, onSubmit }) => {
+
+  const validationSchema = Yup.object({
+    fullName: Yup.string().required("نام و نام خانوادگی الزامی است"),
+    userName: Yup.string().required("نام کاربری الزامی است"),
+    phoneNumber: Yup.string().required("شماره تماس الزامی است"),
+    email: Yup.string().email("ایمیل معتبر نیست").required("آدرس ایمیل الزامی است"),
+    password: create
+      ? Yup.string().required("رمز عبور الزامی است")
+      : Yup.string(), // optional on edit
+    passwordAgain: create
+      ? Yup.string()
+          .oneOf([Yup.ref("password"), null], "رمز عبور مطابقت ندارد")
+          .required("تکرار رمز عبور الزامی است")
+      : Yup.string().oneOf([Yup.ref("password"), null], "رمز عبور مطابقت ندارد"),
+  });
+
+  const formik = useFormik({
+    initialValues,
+    enableReinitialize: true,
+    validationSchema,
+    onSubmit: (values) => {
+      setInitialValues(values);
+      if (onSubmit) onSubmit(values);
+    },
+  });
+
+  // Optionally expose formik.submitForm to parent if needed (like submitRef in your example)
+
+  return (
+    <form
+      onSubmit={formik.handleSubmit}
+      className="pt-[24px] pb-[30px] flex flex-wrap"
+      noValidate
+    >
+      {[
+        { label: "نام و نام خانوادگی", name: "fullName", placeholder: "نام و نام خانوادگی" },
+        { label: "نام کاربری", name: "userName", placeholder: "نام کاربری" },
+        { label: "شماره تماس", name: "phoneNumber", placeholder: "شماره تماس" },
+        { label: "آدرس ایمیل", name: "email", placeholder: "آدرس ایمیل" },
+      ].map(({ label, name, placeholder }) => (
+        <div
+          key={name}
+          className={`w-[49%] ${name === "fullName" || name === "phoneNumber" ? "ml-[2%]" : ""} mb-4`}
+        >
+          <p className="font-IRANYekanBold text-[15px] text-secondColor mb-1">{label}</p>
+          <InputWithIcon
+            name={name}
+            value={formik.values[name]}
+            onChange={(e) => {
+              formik.handleChange(e);
+              setInitialValues({ ...formik.values, [name]: e.target.value });
+            }}
+            onBlur={formik.handleBlur}
+            placeholder={placeholder}
+            error={formik.touched[name] && formik.errors[name] ? formik.errors[name] : ""}
+          />
+          
         </div>
-    )
-}
+      ))}
+
+      {/* Password field */}
+      <div className="w-[49%] ml-[2%] mb-4">
+        <p className="font-IRANYekanBold text-[15px] text-secondColor mb-1">رمز عبور</p>
+        <InputWithIcon
+          name="password"
+          type="password"
+          value={formik.values.password}
+          onChange={(e) => {
+            formik.handleChange(e);
+            setInitialValues({ ...formik.values, password: e.target.value });
+          }}
+          onBlur={formik.handleBlur}
+          placeholder="رمز عبور"
+          error={formik.touched.password && formik.errors.password ? formik.errors.password : ""}
+        />
+        
+      </div>
+
+      {/* Password Again field */}
+      <div className="w-[49%] mb-4">
+        <p className="font-IRANYekanBold text-[15px] text-secondColor mb-1">تکرار رمز عبور</p>
+        <InputWithIcon
+          name="passwordAgain"
+          type="password"
+          value={formik.values.passwordAgain}
+          onChange={(e) => {
+            formik.handleChange(e);
+            setInitialValues({ ...formik.values, passwordAgain: e.target.value });
+          }}
+          onBlur={formik.handleBlur}
+          placeholder="تکرار رمز عبور"
+          error={formik.touched.passwordAgain && formik.errors.passwordAgain ? formik.errors.passwordAgain : ""}
+        />
+        
+      </div>
+    </form>
+  );
+};
 
 export default SystemAdminsCreateOrEditModal;

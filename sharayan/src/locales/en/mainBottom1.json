@@ -1,0 +1,24 @@
+{
+    "why": {
+      "title": "? Why knowtify ",
+      "items": [
+        {
+          "title": "Interactive Analytical Chatbot",
+          "text": "The analytical chatbot answers your questions and interprets market data to support strategic decisions."
+        },
+        {
+          "title": "User-Friendly Interface",
+          "text": "A simple yet modern design so managers can access key information without friction."
+        },
+        {
+          "title": "Real-Time Data Sync",
+          "text": "Data is continuously collected and analyzed from social networks so you stay on top of the latest market changes."
+        },
+        {
+          "title": "Broad & Accurate Coverage",
+          "text": "By tracking user opinions across diverse sources, you get a more realistic picture of public mindset."
+        }
+      ]
+    }
+  }
+  

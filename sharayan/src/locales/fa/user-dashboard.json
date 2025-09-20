@@ -1,0 +1,18 @@
+{
+    "search": {
+      "placeholder": "جستجو کنید ..."
+    },
+    "subscription": {
+      "days_left_title": "روزهای باقی‌مانده از اشتراک",
+      "days_left_value": "{{count}} روز"
+    },
+    "auth": {
+      "logout": "خروج از حساب کاربری"
+    },
+    "a11y": {
+      "open_menu": "باز کردن منو",
+      "settings": "تنظیمات",
+      "avatar": "تصویر پروفایل کاربر"
+    }
+  }
+  

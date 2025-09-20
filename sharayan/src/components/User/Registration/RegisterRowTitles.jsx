@@ -1,27 +1,33 @@
-import {RegisterRowTitle} from "../../../components";
+import { useTranslation } from "react-i18next";
+import { RegisterRowTitle } from "../../../components";
 
 const RegisterRowTitles = () => {
-    return(
-        <div>
-            <div><RegisterRowTitle>تعداد مطالب رصد شده به ازای هر موضوع</RegisterRowTitle></div>
-            <div><RegisterRowTitle>تعداد گزارشات دریافتی </RegisterRowTitle></div>
-            <div><RegisterRowTitle>تعداد کلمات کلیدی به ازای هر موضوع </RegisterRowTitle></div>
-            <div><RegisterRowTitle>تعداد موضوعات </RegisterRowTitle></div>
-            <div><RegisterRowTitle>به روزرسانی اطلاعات</RegisterRowTitle></div>
-            <div><RegisterRowTitle>مقایسه با رقبا</RegisterRowTitle></div>
-            <div><RegisterRowTitle>تحلیل هشتگ</RegisterRowTitle></div>
-            <div><RegisterRowTitle>تحلیل احساسات</RegisterRowTitle></div>
-            <div><RegisterRowTitle>ابر کلمات</RegisterRowTitle></div>
-            <div><RegisterRowTitle>ارائه نظرات مشابه</RegisterRowTitle></div>
-            <div><RegisterRowTitle>تحلیل اینفلوئنسر</RegisterRowTitle></div>
-            <div><RegisterRowTitle>تحلیل موقعیت جغرافیایی</RegisterRowTitle></div>
-            <div><RegisterRowTitle>شخصی سازی گزارش</RegisterRowTitle></div>
-            <div><RegisterRowTitle>پاسخ به سوالات تحقیق بازار با استفاده از هوش مصنوعی</RegisterRowTitle></div>
-            <div><RegisterRowTitle>فیلتر بر اساس بستر و تاریخ</RegisterRowTitle></div>
-            <div><RegisterRowTitle>فیلتر بر اساس نوع احساس</RegisterRowTitle></div>
-            <div><RegisterRowTitle>فیلتر بر اساس موقعیت جغرافیایی و جنسیت مخاطبان</RegisterRowTitle></div>
-        </div>
-    )
-}
+  const { t } = useTranslation("registerTable");
+  
+
+  return (
+    <div>
+      <div><RegisterRowTitle>{t("rows.topics")}</RegisterRowTitle></div>
+      <div><RegisterRowTitle>{t("rows.keywords_per_topic")}</RegisterRowTitle></div>
+      <div><RegisterRowTitle>{t("rows.messages_per_topic")}</RegisterRowTitle></div>
+      <div><RegisterRowTitle>{t("rows.monthly_reports")}</RegisterRowTitle></div>
+      <div><RegisterRowTitle>{t("rows.refresh_rate")}</RegisterRowTitle></div>
+      <div><RegisterRowTitle>{t("rows.chatbot_daily")}</RegisterRowTitle></div>
+      <div><RegisterRowTitle>{t("rows.numeric_report")}</RegisterRowTitle></div>
+      <div><RegisterRowTitle>{t("rows.smart_analysis")}</RegisterRowTitle></div>
+      <div><RegisterRowTitle>{t("rows.filter_platform")}</RegisterRowTitle></div>
+      <div><RegisterRowTitle>{t("rows.filter_date")}</RegisterRowTitle></div>
+      <div><RegisterRowTitle>{t("rows.filter_sentiment")}</RegisterRowTitle></div>
+      <div><RegisterRowTitle>{t("rows.sentiment_analysis")}</RegisterRowTitle></div>
+      <div><RegisterRowTitle>{t("rows.hashtag_analysis")}</RegisterRowTitle></div>
+      <div><RegisterRowTitle>{t("rows.word_cloud")}</RegisterRowTitle></div>
+      <div><RegisterRowTitle>{t("rows.competitor_compare")}</RegisterRowTitle></div>
+      <div><RegisterRowTitle>{t("rows.similar_opinions")}</RegisterRowTitle></div>
+      <div><RegisterRowTitle>{t("rows.smart_survey")}</RegisterRowTitle></div>
+      <div><RegisterRowTitle>{t("rows.influencer_analysis")}</RegisterRowTitle></div>
+      <div><RegisterRowTitle>{t("rows.report_customization")}</RegisterRowTitle></div>
+    </div>
+  );
+};
 
 export default RegisterRowTitles;

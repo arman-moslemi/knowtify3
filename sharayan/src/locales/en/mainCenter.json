@@ -1,0 +1,55 @@
+{
+    "blocks": {
+      "stay_informed": {
+        "title": "Stay informed. Stay in control",
+        "text": "The market is always talking; stay on top of every shift with real-time social listening.",
+        "items": [
+          {
+            "title": "Real-time monitoring ",
+            "text": "Track brand-related messages across social media continuously."
+          },
+          {
+            "title": "Advanced Filters",
+            "text": "Filter the data by platform, topic, or time range to to find what matters faster."
+          }
+        ]
+      },
+      "deep_understanding": {
+        "title": "Understand your audience more deeply",
+        "text": "Data is valuable only when analyzed. Our platform helps you uncover hidden layers in social conversations, grasp sentiment, and gain a clearer picture of market mindset.",
+        "items": [
+          {
+            "title": "Sentiment analysis ",
+            "text": "Measure user sentiment across different topics, positive, negative, or neutral."
+          },
+          {
+            "title": "Trending Keywords & Hashtags",
+            "text": "Discover what people care about most. Track top-performing hashtags and keywords to identify users priorities. ."
+          },
+          {
+            "title": "Interactive Charts & Data Visualizations",
+            "text": "Use clean, easy-to-interpret visuals to explore your data. From high-level overviews to detailed reports, get a clearer picture of your brand’s performance."
+          }
+        ]
+      },
+      "smart_decisions": {
+        "title": "Turn data into actions",
+        "text": "Analysis isn’t enough—you need to act on it. Our platform helps you turn insights into the right actions to improve brand performance.",
+        "items": [
+          {
+            "title": "Your AI Assistant for Smarter Decisions",
+            "text": "No need to be a data scientist. Our chatbot lets you interact naturally and get clear, practical insights that help you make the right move in any situation."
+          },
+          {
+            "title": "Competitor Analysis",
+            "text": "Benchmark your brand against competitors to evaluate your position in the market."
+          },
+          {
+            "title": "Smart Surveys",
+            "text": "Collect direct audience feedback with quick and targeted surveys. Turn opinions into practical feedback and informed decisions."
+          }
+        ]
+      }
+    }
+  }
+  

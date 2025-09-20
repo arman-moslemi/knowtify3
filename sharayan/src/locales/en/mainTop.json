@@ -1,0 +1,22 @@
+{
+    "hero_title": "Social Media Monitoring & Analytics",
+    "cards": {
+      "monitoring": {
+        "title": "Track Public Conversations",
+        "text": "Track what people are saying about your brand in real time and spot trends as they emerge."
+      },
+      "sentiment": {
+        "title": "Sentiment Analysis & Visual Reports",
+        "text": "Understand how people feel about your brand. Get intuitive charts and dashboards to explore the data behind emotions."
+      },
+      "chatbot": {
+        "title": "Smart Analytical Chatbot",
+        "text": "Ask questions and get clear interpretations. Our AI chatbot turns raw data into actionable insights."
+      },
+      "compare": {
+        "title": "Competitive Benchmarking",
+        "text": "See how your brand performs against competitors. Identify your unique strengths and weaknesses to stay ahead of others. "
+      }
+    }
+  }
+  

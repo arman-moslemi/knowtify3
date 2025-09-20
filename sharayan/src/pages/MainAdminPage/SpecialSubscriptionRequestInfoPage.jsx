@@ -1,9 +1,12 @@
 import { SpecialSubscriptionRequestInfo } from "../../components";
+import { useLocation } from "react-router-dom";
 
-const SpecialSubscriptionRequestInfoPage = () =>{
-    return(
+const SpecialSubscriptionRequestInfoPage = () => {
+    const location = useLocation();
+    const { requestID, userFullName, userPhoneNumber } = location.state || {};
+    return (
         <div>
-            <SpecialSubscriptionRequestInfo/>
+            <SpecialSubscriptionRequestInfo requestID={requestID} userFullName={userFullName} userPhoneNumber={userPhoneNumber} />
         </div>
     )
 }

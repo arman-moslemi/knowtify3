@@ -3,7 +3,7 @@ import Cookies from 'universal-cookie';
 
 const cookies = new Cookies();
 
-const SERVER_URL = "http://localhost:5241/api/Admins";
+const SERVER_URL = "https://admin.knowtify.ir/api/Admins";
 
 const token = cookies.get('token');  // Get the token once
 
@@ -54,8 +54,24 @@ export const deleteAdmin = (adminId) => {
 };
 
 // ✅ Edit (update) an admin
-export const updateAdmin = (adminId, updatedData) => {
+export const updateAdmin = (updatedData) => {
     const url = `${SERVER_URL}/UpdateAdmin`;
+
+    return axios.put(
+        url,
+        updatedData,
+        {
+            headers: {
+                Authorization: `Bearer ${token}`,
+                "Content-Type": "application/json",
+            }
+        }
+    );
+};
+
+// ✅ Edit (update) an admin access
+export const updateAccessAdminService = (updatedData) => {
+    const url = `${SERVER_URL}/AdminAccess`;
 
     return axios.put(
         url,

@@ -1,0 +1,20 @@
+{
+    "contact": {
+      "title": "Get in touch",
+      "phone": "09338829572 - 02144492275",
+      "email": "info@cokatex.com",
+      "address": "Imam Hossein Street, Ashrafi Esfahani Boulevard, Tehran, Iran"
+    },
+    "links": {
+      "title": "Useful links",
+      
+         "label1": "About us",  
+         "label2": "Contact us", 
+         "label3": "Pricing"   
+      
+    },
+    "brand": {
+      "paragraph": "At Knowtify, we help brands make better decisions based on real, analyzed social data. With real-time collection, sentiment analysis, and an analytical chatbot, we deliver clear, actionable insights—so the hidden voices of the market are finally heard."
+    }
+  }
+  

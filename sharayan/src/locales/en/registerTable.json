@@ -1,0 +1,98 @@
+{
+  "page": {
+    "title": "Sign up",
+    "subtitle": "First, choose the plan that fits your needs or personalize features in the Special plan."
+  },
+  "plans": {
+    "bronze": "Bronze",
+    "silver": "Silver",
+    "gold": "Gold",
+    "special": "Special"
+  },
+   "labels": {
+    "monthly": "Monthly",
+    "order": "Order",
+    "price_suffix": "$"
+  },
+  
+
+  "prices": {
+    "bronze": "$15 / month",
+    "silver": "$35 / month",
+    "gold": "$60 / month"
+  },
+
+  "buttons": {
+    "personalize": "Personalize",
+    "plans": "Plans",
+    "buy": "Buy plan",
+    "submit_request": "Submit request"
+  },
+  "modals": {
+    "buy_title1": "Buy Bronze plan",
+        "buy_title2": "Buy Silver plan",
+        "buy_title3": "Buy Gold plan",
+    "special_title": "Buy Special plan",
+    "description" : "Please enter your phone number for further coordination.",
+    "phone" : "phone number"
+  }, 
+  "rows": {
+      "topics": "Number of topics",
+      "keywords_per_topic": "Keywords per topic",
+      "messages_per_topic": "Tracked messages per topic",
+      "monthly_reports": "Monthly PDF/Excel reports",
+      "refresh_rate": "Data refresh rate",
+      "chatbot_daily": "Analytical chatbot (daily questions)",
+      "numeric_report": "Numeric statistical report",
+      "smart_analysis": "Intelligent analysis",
+      "filter_platform": "Filter by platform",
+      "filter_date": "Filter by date",
+      "filter_sentiment": "Filter by sentiment",
+      "sentiment_analysis": "Sentiment analysis",
+      "hashtag_analysis": "Hashtag analysis",
+      "word_cloud": "Word cloud",
+      "competitor_compare": "Competitor comparison",
+      "similar_opinions": "Similar opinions",
+      "smart_survey": "Smart survey",
+      "influencer_analysis": "Influencer analysis",
+      "report_customization": "Report customization"
+    },
+    "error":"An error occurred. Please try again later",
+    "special": {
+    "badgeTitle": "Special",
+    "monthly": "Monthly",
+    "customize": "Customize",
+    "select_placeholder": "Select",
+    "price_suffix": "USD",
+    "yes": "Yes",
+    "no": "No",
+    "options": {
+      "topicNumber": ["10000", "20000", "30000", "60000"],
+      "keywordNumber": ["25", "50", "100", "200"],
+      "mentionNumber": ["10", "30", "60", "100"],
+      "reportNumber": ["5", "10", "15", "20"],
+      "mentionUpdateTime": ["Every 3 hours", "Every 2 hours", "Every 1 hour", "Real-time"],
+      "chatbot": ["5", "10", "15", "20"]
+    },
+    "pricing": {
+      "label": "Sample price",
+      "amount": "12.5"
+    }
+  },
+  "purchase_modal": {
+    "plan_options": {
+      "monthly": "Monthly",
+      "quarterly": "Quarterly",
+      "yearly": "Yearly"
+    },
+    "prices": {
+      "currency_suffix": "$",
+      "monthly": "10",
+      "quarterly": "27",
+      "yearly": "96",
+      "old_yearly": "120",
+      "discount_badge": "20%"
+    }
+  }
+  }
+  

@@ -76,6 +76,8 @@ module.exports = {
       eyeBg:'rgba(1, 206, 219, 0.24)',    
       cogBg:'rgba(255, 199, 39, 0.33)',
       trashBg:'rgba(232, 80, 91, 0.23)',
+      'cb':'rgba(197, 239, 255, 0.83)',
+      'cg':'rgba(234, 237, 255, 0.83)'
     },
     fontFamily: {
       IRANYekanExtra :["IRANYekanExtra","sans-serif"],
@@ -84,6 +86,8 @@ module.exports = {
       IRANYekanLight :["IRANYekanLight","sans-serif"],
       IRANYekanNormal :["IRANYekanNormal","sans-serif"],
       TimesNewRoman :["TimesNewRoman","sans-serif"],
+      EnglishFont : ["englishFont"],
+      EnglishTitle : ["englishTitle"]
     },
     extend: {
       boxShadow: {

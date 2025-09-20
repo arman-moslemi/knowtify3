@@ -1,9 +1,13 @@
-import { Telegram, YoutubeIcon, Twitter,Share,Comment,Like,TagsIcon,Instagram,WebIcon } from "../../../assets/icon";
-import { FaTrash,FaPlus } from "react-icons/fa";
-import { useState ,useEffect,useRef } from "react";
-import {FillHeart , EmptyHeart} from "../../../assets/icon/index"
+import { Telegram, YoutubeIcon, Twitter, Share, Comment, Like, TagsIcon, Instagram, WebIcon } from "../../../assets/icon";
+import { FaTrash, FaPlus,FaLink } from "react-icons/fa";
+import { useState, useEffect, useRef } from "react";
+import { FillHeart, EmptyHeart } from "../../../assets/icon/index"
 import MainModal from "../../../components/General/MainModal"
 import { InputWithIcon } from "../../General";
+import { Link } from "react-router-dom";
+import { axiosReq } from "../../../commons/axiosReq";
+import Cookies from "universal-cookie";
+import { useTranslation } from "react-i18next";
 const MentionCard = ({
     imageSrc,
     title,
@@ -16,25 +20,102 @@ const MentionCard = ({
     emotion,
     comment,
     like,
+    tags,
+    mainText,
     share,
     onDelete,
-    isSelected, onSelect 
+    isSelected, onSelect, commentLink, isLikeds, id, recheck, setRecheck
 }) => {
+    const { t, i18n } = useTranslation("mention");
+    const isFA = (i18n.language || "fa").startsWith("fa");
+  const dir = isFA ? "rtl" : "ltr";
     // وضعیت لایک
-    const [isLiked, setIsLiked] = useState(false);
+    const [isLiked, setIsLiked] = useState(isLikeds);
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isTagBoxVisible, setIsTagBoxVisible] = useState(false);
+    const [tagss, setTags] = useState(tags ? tags : []);
+    const [tag, setTag] = useState();
     const tagBoxRef = useRef(null);
+    const [showDetailModal, setShowDetailModal] = useState(false);
+    const [expanded, setExpanded] = useState(false);
+    const detailModalFunction = () => {
+        setShowDetailModal(false);
+    }
     const toggleTagBox = () => {
-      setIsTagBoxVisible(prev => !prev);
+        setIsTagBoxVisible(prev => !prev);
     };
     // تغییر وضعیت لایک
     const handleLikeClick = () => {
+        favouriteSet()
+
         setIsLiked((prev) => !prev); // تغییر وضعیت لایک (خالی یا پر)
     };
+    const favouriteSet = async () => {
+        try {
+            const cookies = new Cookies();
+            // const response = await axiosReq("mention/" + state?.project?.id + "/340", "get");
+            const response = await axiosReq("mention/" + cookies.get("projectId") + "/" + id, "put", {
 
+                // started_at: "2025-08-26 00:00:00.000",
+                favourite: !isLiked,
+                tags: tags
+
+            });
+            console.log(response)
+
+            if (response?.status === 200 || response?.status === 204) {
+                setRecheck(!recheck)
+            }
+
+        } catch (error) {
+            console.error("Error fetching user data:", error);
+        }
+    };
+    const tagSet = async (namess) => {
+        try {
+            const cookies = new Cookies();
+            // setTags([...tags, namess])
+            console.log(namess)
+            var ss = [...tagss, namess]
+            // const response = await axiosReq("mention/" + state?.project?.id + "/340", "get");
+            const response = await axiosReq("mention/" + cookies.get("projectId") + "/" + id, "put", {
+
+                // started_at: "2025-08-26 00:00:00.000",
+                favourite: isLiked,
+                tags: ss,
+
+
+
+            });
+            console.log(response)
+
+            if (response?.status === 200 || response?.status === 204) {
+                setRecheck(!recheck)
+                setIsTagBoxVisible(false)
+            }
+
+        } catch (error) {
+            console.error("Error fetching user data:", error);
+        }
+    };
+
+    const deleteMention = async () => {
+        try {
+            const cookies = new Cookies();
+            // const response = await axiosReq("mention/" + state?.project?.id + "/340", "get");
+            const response = await axiosReq("mention/" + cookies.get("projectId") + "/" + id, "delete");
+            console.log(response)
+
+            if (response?.status === 200 || response?.status === 204) {
+                setRecheck(!recheck)
+            }
+
+        } catch (error) {
+            console.error("Error fetching user data:", error);
+        }
+    };
     // تنظیم رنگ پس‌زمینه بر اساس مقدار emotion
-    const emotionColor = emotion === "مثبت" ? "bg-[#0f9d26]" : emotion === "منفی" ? "bg-red" : "bg-midGray"; 
+    const emotionColor = emotion === "positive" ? "bg-[#0f9d26]" : emotion === "negative" ? "bg-red" : "bg-midGray";
     const openModal = () => {
         setIsModalOpen(true);
     };
@@ -46,7 +127,7 @@ const MentionCard = ({
 
     // تایید حذف
     const confirmDelete = () => {
-        onDelete(); // فراخوانی تابع حذف منشن
+        deleteMention(); // فراخوانی تابع حذف منشن
         closeModal(); // بستن modal
     };
     useEffect(() => {
@@ -64,24 +145,28 @@ const MentionCard = ({
             document.removeEventListener("mousedown", handleClickOutside);
         };
     }, []);
+    const normalizedSrc = (imageSrc || "").toLowerCase();
+const isInstagram = normalizedSrc === "instagram";
+const isCommentable = isInstagram ;
+
     return (
-        <div className="flex flex-col border-dashed border border-[#e6e6e6] rounded-md  w-[100%] my-4">
+        <div className="flex flex-col border-dashed border border-[#e6e6e6] rounded-md  w-[100%] my-4 ">
             <div className="flex items-center justify-between p-4 border-dashed border-b border-[#e6e6e6]">
                 <div className="flex items-center">
-                    <div className="bg-lightYellow w-[40px] h-[40px] rounded-full flex justify-center items-center ml-2">
-                        {imageSrc === "Telegram" && <Telegram width="25px" height="25px" />}
-                        {imageSrc === "Twitter" && <Twitter width="25px" height="25px" />}
-                        {imageSrc === "Youtube" && <YoutubeIcon width="25px" height="25px" />}
-                        {imageSrc === "Instagram" && <Instagram width="25px" height="25px" />}
-                        {imageSrc === "WebIcon" && <WebIcon width="25px" height="25px" />}
-                   
+                    <div className={`bg-lightYellow w-[40px] h-[40px] rounded-full flex justify-center items-center ${isFA ? "ml-2" : "mr-2"} `}>
+                        {imageSrc === "telegram" && <Telegram width="25px" height="25px" />}
+                        {imageSrc === "twitter" && <Twitter width="25px" height="25px" />}
+                        {imageSrc === "youtube" && <YoutubeIcon width="25px" height="25px" />}
+                        {imageSrc === "instagram" && <Instagram width="25px" height="25px" />}
+                        {imageSrc === "webIcon" && <WebIcon width="25px" height="25px" />}
+
                     </div>
                     <div className="flex flex-col">
-                        <span className="font-IRANYekanExtra text-sm text-secondColor mb-2">
+                        <span className={`${isFA ? "font-IRANYekanExtra text-sm" : "font-EnglishFont font-bold text-[16px]"}  text-secondColor mb-2`}>
                             {title}
                         </span>
                         <div className="flex items-center md:flex-wrap">
-                            <span className="font-IRANYekanBold text-[12px] text-secondColor">
+                            <span className={`${isFA ? "font-IRANYekanBold text-sm" : "font-EnglishFont font-bold"} text-[12px] text-secondColor`}>
                                 {socialName}
                             </span>
                             {/* <div className="h-[3px] w-[3px] bg-mainColor rounded-full mx-2"></div>
@@ -89,15 +174,15 @@ const MentionCard = ({
                                 {follower}
                             </span> */}
                             <div className="h-[3px] w-[3px] bg-mainColor rounded-full mx-2"></div>
-                            <span className="font-IRANYekanBold text-[12px] text-secondColor">
+                            <span className={`${isFA ? "font-IRANYekanBold text-sm" : "font-EnglishFont font-bold"} text-[12px] text-secondColor`}>
                                 {influence}
                             </span>
                             <div className="h-[3px] w-[3px] bg-mainColor rounded-full mx-2"></div>
-                            <span className="font-IRANYekanBold text-[12px] text-secondColor">
+                            <span className={`${isFA ? "font-IRANYekanBold text-sm" : "font-EnglishFont font-bold"} text-[12px] text-secondColor`}>
                                 {date}
                             </span>
                             <div className="h-[3px] w-[3px] bg-mainColor rounded-full mx-2"></div>
-                            <span className="font-IRANYekanBold text-[12px] text-secondColor">
+                            <span className={`${isFA ? "font-IRANYekanBold text-sm" : "font-EnglishFont font-bold"} text-[12px] text-secondColor`}>
                                 {time}
                             </span>
                         </div>
@@ -105,139 +190,204 @@ const MentionCard = ({
                 </div>
                 <div className="flex items-center">
                     {/* تغییر آیکون قلب به پر یا خالی بر اساس وضعیت لایک */}
+
                     <div className="cursor-pointer" onClick={handleLikeClick}>
-                        {isLiked ? (
-                            <FillHeart/>  // اگر لایک شده بود، قلب پر قرمز
+
+                        {isLikeds ? (
+                            <FillHeart />  // اگر لایک شده بود، قلب پر قرمز
                         ) : (
                             <EmptyHeart />  // اگر لایک نشده بود، قلب خالی
                         )}
                     </div>
-                    <div className={`w-[70px] h-[25px] rounded-full ${emotionColor} flex items-center justify-center mr-3`}>
+                    <div className={`w-[70px] h-[25px] rounded-full ${emotionColor} flex items-center justify-center ${isFA? "mr-3" : "ml-3" }`}>
                         <span className="font-IRANYekanBold text-sm text-white">
-                            {emotion}
+                            {emotion == "neutral" ? t("card.sentiment.neutral") : emotion == "positive" ? t("card.sentiment.positive") : t("card.sentiment.negative")}
                         </span>
                     </div>
                 </div>
             </div>
             <div className="p-4 md:p-3 border-dashed border-b border-[#e6e6e6]">
-                <p className="font-IRANYekanMedium text-black text-justify text-sm leading-6">{text}</p>
-            </div>
+  <p  onClick={() => setExpanded(true)} className={`hover:cursor-pointer ${isFA ? "font-IRANYekanMedium text-sm" : "font-EnglishFont text-[16px]"} text-black text-justify leading-6`}>
+    {expanded ? (
+      <>
+        {mainText}
+        <span
+          onClick={() => setExpanded(false)}
+          className="ml-2 text-mainColor hover:underline cursor-pointer select-none"
+          title={isFA ? "کمتر" : "Show less"}
+        >
+          {isFA ? " مشاهده خلاصه" : "summary"}
+        </span>
+      </>
+    ) : (
+      <>
+        {text}
+        <span
+          
+          className="mx-2 text-mainColor text-[15px] hover:underline cursor-pointer select-none"
+          title={isFA ? "مشاهده بیشتر" : "Read more"}
+        >
+          …
+        </span>
+      </>
+    )}
+  </p>
+</div>
             <div className="flex items-center justify-between p-4 md:p-2">
-              <div className="flex items-center">
-              <div className="flex items-center">
-                    <Comment/>
-                    <span className="text-sm font-IRANYekanBold text-secondColor mr-1">
-                       {comment}
-                    </span>
-                </div>
-                {like === "0" ? null 
-                : 
-                <>
-                <div className="h-[3px] w-[3px] bg-mainColor rounded-full mx-2"></div>
-                 <div className="flex items-center">
-                    <Like/>
-                    
-                    <span className="text-sm font-IRANYekanBold text-secondColor  mr-1">
-                       {like}
-                    </span>
-                    
-                    
-                </div>
-                </>
-                }
-                 {/* <div className="h-[3px] w-[3px] bg-mainColor rounded-full mx-2 "></div>
+                <div className="flex items-center">
+                    {like === "0" ? null
+                        :
+                        <>
+
+                            <div className="flex items-center">
+                                <Like />
+
+                                <span className={`text-sm ${isFA ? "font-IRANYekanBold  mr-1" : "font-EnglishFont  ml-1"}  text-secondColor `}>
+                                    {like}
+                                </span>
+
+
+                            </div>
+                        </>
+                    }
+                    <div className="flex items-center">
+                        {like !== "0" && isCommentable ? (
+                            <div className="h-[3px] w-[3px] bg-mainColor rounded-full mx-2"></div>
+                        ) : null}
+
+                        {isCommentable && (
+                            <div className="flex items-center">
+                                <Comment />
+                                <span className={`${isFA ? "font-IRANYekanBold" : "font-EnglishFont"} text-sm  text-secondColor mr-1`}>{comment}</span>
+
+                                {/* اگر داخلیه */}
+                                <Link
+                                    to={commentLink || "#"}
+                                    className="font-IRANYekanBold text-mainColor mx-4 text-[12px] hover:cursor-pointer"
+                                >
+                                    {t('card.viewComments')}
+                                </Link>
+
+
+                            </div>
+                        )}
+                    </div>
+
+                    {/* <div className="h-[3px] w-[3px] bg-mainColor rounded-full mx-2 "></div>
                  <div className="flex items-center">
                     <Share/>
                     <span className="text-sm font-IRANYekanBold text-secondColor  mr-1">
                        {share}
                     </span>
                 </div> */}
-              </div>
-              <div className="flex items-center ">
-                <div className="relative">
-                <div className="flex items-center hover:cursor-pointer ml-2 md:ml-0" onClick={toggleTagBox}>
-                    <TagsIcon fill="#ffc727" width="15px" height="15px"/>
-                    <span className="font-IRANYekanBold text-mainColor mr-1 text-sm">
-                        تگ ها
-                        </span>            
-                    
                 </div>
-                {isTagBoxVisible && (
-        <div  ref={tagBoxRef} className="w-[250px] py-2 bg-white absolute rounded-md shadow-medium-shadow z-10 top-6 left-0 xs:left-[-90px]">
-         <div className="flex flex-wrap px-1 border-b border-dashed border-b-borderGray">
-         <div className="py-1 px-3 mb-2  bg-lightYellow  rounded-full flex items-center justify-center mx-1">
-                <span className="text-[10px] text-mainColor font-IRANYekanBold">سیاسی</span>
-            </div>
-            <div className="py-1 px-3 mb-2  bg-lightYellow  rounded-full flex items-center justify-center mx-1">
-                <span className="text-[10px] text-mainColor font-IRANYekanBold">اقتصادی </span>
-            </div>
-          
-            </div>
-            <div className="flex items-center p-3">
+                <div className="flex items-center ">
+                <div className="flex items-center hover:cursor-pointer mx-2 md:mr-3" onClick={openModal}>
+                        <FaLink fill="#2c3e50" fontSize={"15px"} />
+                        <span className="font-IRANYekanBold text-[#2c3e50] mr-1 text-sm">
+                        {t('link')}
+                        </span>
 
-               <InputWithIcon placeholder="افزودن تگ جدید" width="80%" height="20px"/>
-                <button
-             // اضافه کردن تگ به لیست
-             className="bg-mainColor mr-2 min-w-[40px] w-[40px] h-[40px] hover:cursor-pointer rounded-lg shadow-smallyellow flex justify-center items-center"
-           >
-             <FaPlus fill="#fff" fontSize={20} />
-           </button>
+                    </div>
+                    <div className="relative">
+                        
+                        <div className="flex items-center hover:cursor-pointer mx-2 md:ml-0" onClick={toggleTagBox}>
+                            <TagsIcon fill="#ffc727" width="15px" height="15px" />
+                            <span className="font-IRANYekanBold text-mainColor mr-1 text-sm">
+                            {t('card.tagsLabel')}
+                            </span>
+
+                        </div>
+                        {isTagBoxVisible && (
+                            <div ref={tagBoxRef} className="w-[250px] py-2 bg-white absolute rounded-md shadow-medium-shadow z-10 top-6 left-0 xs:left-[-90px]">
+                                <div className="flex flex-wrap px-1 border-b border-dashed border-b-borderGray">
+                                    {
+                                        tags?.map((item) => {
+                                            return (
+
+                                                <div className="py-1 px-3 mb-2  bg-lightYellow  rounded-full flex items-center justify-center mx-1">
+                                                    <span className="text-[10px] text-mainColor font-IRANYekanBold">{item} </span>
+                                                </div>
+                                            )
+                                        })
+                                    }
+
+                                </div>
+                                <div className="flex items-center p-3">
+
+                                    <InputWithIcon onChange={(e) => setTag(e.target.value)} placeholder={t('card.addTagPlaceholder')} width="80%" height="20px" />
+                                    <button
+                                        // اضافه کردن تگ به لیست
+                                        className="bg-mainColor mr-2 min-w-[40px] w-[40px] h-[40px] hover:cursor-pointer rounded-lg shadow-smallyellow flex justify-center items-center"
+                                        onClick={() => tagSet(tag)}
+                                    >
+                                        <FaPlus fill="#fff" fontSize={20} />
+                                    </button>
+                                </div>
+                            </div>
+                        )}
+                    </div>
+                  
+                    <div className={`flex items-center hover:cursor-pointer ${isFA ? "mr-2" : "ml-2" } md:mr-3`} onClick={openModal}>
+                        <FaTrash fill="red" fontSize={"15px"} />
+                        <span className="font-IRANYekanBold text-red mr-1 text-sm">
+                        {t('card.deleteLabel')}
+                        </span>
+
+                    </div>
+                    {/* <div className="flex items-center mr-4 md:mr-3">
+                        <input
+                            checked={isSelected}
+                            onChange={(e) => onSelect(e.target.checked)}
+                            type="checkbox"
+                            id="checkbox1"
+                            className=" h-4 w-4 text-[#c1c1c1] border-midGray rounded focus:ring-2 focus:ring-blue-500"
+                        />
+                        <label htmlFor="checkbox1" className="flex items-center">
+
+                            <span className="text-secondColor mr-1 font-IRANYekanBold text-sm">
+                                انتخاب
+                            </span>
+                        </label>
+                    </div> */}
                 </div>
-        </div>
-      )}
-                </div>
-                <div className="flex items-center hover:cursor-pointer mr-4 md:mr-3" onClick={openModal}>
-                    <FaTrash fill="red" fontSize={"15px"}/>
-                    <span className="font-IRANYekanBold text-red mr-1 text-sm">
-                        حذف
-                        </span>            
-                    
-                </div>
-                <div className="flex items-center mr-4 md:mr-3">
-                <input
-                checked={isSelected}
-                onChange={(e) => onSelect(e.target.checked)}
-                    type="checkbox"
-                    id="checkbox1"
-                    className=" h-4 w-4 text-[#c1c1c1] border-midGray rounded focus:ring-2 focus:ring-blue-500"
-                />
-                <label htmlFor="checkbox1" className="flex items-center">
-                    
-                    <span className="text-secondColor mr-1 font-IRANYekanBold text-sm">
-                        انتخاب
-                    </span>
-                </label>
-            </div>
-              </div>
             </div>
             {/* Modal تایید حذف */}
             {isModalOpen && (
-                  <MainModal
-        
-                  w={"22%"}
-                  title={"تأیید حذف"}
-                  
-                  buttonName={null}
+                <MainModal
+
+                    w={"22%"}
+                    title={t('modals.delete.title')}
+
+                    buttonName={null}
                 >
-                  <p className="text-center text-black font-IRANYekanMedium my-4">
-                   آیا از حذف پیام انتخاب شده اطمینان دارید ؟
-                  </p>
-                  <div className="flex justify-center mt-4">
-                    <button
-                      onClick={confirmDelete}
-                      className="bg-redBg text-white px-4 py-2 rounded-md font-IRANYekanBold mx-2"
-                    >
-                      بله
-                    </button>
-                    <button
-                      onClick={closeModal}
-                      className="bg-gray-300 text-black px-4 py-2 rounded-md font-IRANYekanBold mx-2"
-                    >
-                      خیر
-                    </button>
-                  </div>
+                    <p className="text-center text-black font-IRANYekanMedium my-4">
+                    {t('modals.delete.question')}
+                    </p>
+                    <div className="flex justify-center mt-4">
+                        <button
+                            onClick={confirmDelete}
+                            className="bg-redBg text-white px-4 py-2 rounded-md font-IRANYekanBold mx-2"
+                        >
+                           {t('modals.delete.confirm')}
+                        </button>
+                        <button
+                            onClick={closeModal}
+                            className="bg-gray-300 text-black px-4 py-2 rounded-md font-IRANYekanBold mx-2"
+                        >
+                           {t('modals.delete.cancel')}
+                        </button>
+                    </div>
                 </MainModal>
             )}
+
+
+            {
+                showDetailModal ?
+                    <MainModal w={'40%'} title={""} setShowModal={setShowDetailModal} modalFunction={detailModalFunction}><p className={`${isFA ? "font-IRANYekanMedium" : "font-EnglishFont"} text-[14px] border-t-[1px] border-borderGray text-justify leading-7 mb-2 pt-4 mt-3`}>{mainText}</p></MainModal>
+                    :
+                    null
+            }
         </div>
     );
 };

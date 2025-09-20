@@ -201,7 +201,7 @@ let navigate=useNavigate();
         </div>
         <div className="h-[100px] px-[50px] md:px-4 py-[24px] hidden lg:flex justify-between items-center shadow-navbar">
             <div className="flex justify-start items-center">
-                <Link to={"/"}><img src={WhiteLogo} alt="" className="w-[80px]"/></Link>
+                <Link to={"/"}><img src={Logo} alt="" className="w-[80px]"/></Link>
             </div>
             <div className="flex justify-start items-center">
                 <a   className="w-[120px] xl:w-[100px] xl:md:w-[70px] h-[40px] ml-2"><ButtonMain text={'15px'} btFunction={()=>navigate("signup")} color={'secondColor'}>{t('cta.signup')}</ButtonMain></a>
@@ -296,7 +296,22 @@ let navigate=useNavigate();
 
    
             </Menu>
-                
+            <Menu as="div" className={`relative inline-block text-left ${isFA ? "ml-11 xl:ml-8" : "ml-0 xl:ml-0" }  mt-4`}>
+      <div>
+        <NavLink to={"/registration"}  
+         className={({ isActive }) =>
+          `inline-flex w-full justify-center items-center font-IRANYekanBold text-[20px] xl:text-[17px] ${
+            isActive ? "text-mainColor border-b-2 border-mainColor" : "text-white"
+          }`
+        }>
+           {t('label5')}
+       
+         
+        </NavLink>
+      </div>
+
+   
+            </Menu>
 
                 </div>
                 <a href="" className="text-[25px] xl:text-[20px] font-IRANYekanExtra text-mainColor mt-5 mr-2 xl:mr-0 border-b-[2px] border-mainColor border-dashed">

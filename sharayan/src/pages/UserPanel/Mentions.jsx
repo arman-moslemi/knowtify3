@@ -11,6 +11,7 @@ import { useNavigate } from "react-router-dom";
 const Mentions = () => {
   const [filterOpen, setFilterOpen] = useState(true);
   const [recheck, setRecheck] = useState(true);
+  const [likerecheck, setLikeRecheck] = useState(true);
   const [loading, setLoading] = useState(true); // وضعیت لودینگ
   const { state } = useLocation();
   const [currentPage, setCurrentPage] = useState(1);
@@ -117,6 +118,13 @@ const Mentions = () => {
     getMentions();
     setCurrentPage(1);
   }, [filters, recheck]);
+  useEffect(() => {
+    if (filters.sources == [] || filters.sentiment == [] || filters.author_score_min == filters.author_score_max) {
+      console.log(88)
+      setData([])
+    }
+    getMentions();
+  }, [likerecheck]);
   // const getFilters = async () => {
   //   try {
 
@@ -234,18 +242,18 @@ const Mentions = () => {
             <div className="flex items-center w-[80%] md:w-[100%] md:mx-auto md:justify-center xs:block">
               <img src={Gif} alt="" className="w-[60px] xs:w-[30%] xs:mx-auto" />
               <p className="font-IRANYekanBold text-[14px] text-secondColor">
-  {t("banner.text")}
-</p>
+                {t("banner.text")}
+              </p>
             </div>
             <div className="w-[90px] h-[40px] md:mx-auto xs:mt-5">
               <ButtonMain btFunction={() => navigate("/dashboard/chatbotMentions")}>
-              {t("banner.cta")}
+                {t("banner.cta")}
               </ButtonMain>
             </div>
           </div>
 
           <div className="bg-white rounded-xl p-[20px]">
-            <AllMentions data={data} recheck={recheck} setRecheck={setRecheck} setFilters={setFilters} filters={filters} currentPage={currentPage} setCurrentPage={setCurrentPage} />
+            <AllMentions data={data} recheck={recheck} setRecheck={setRecheck} likerecheck={likerecheck} setLikeRecheck={setLikeRecheck} setFilters={setFilters} filters={filters} currentPage={currentPage} setCurrentPage={setCurrentPage} />
           </div>
         </div>
 

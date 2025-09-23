@@ -54,23 +54,33 @@ const AgeBox = ({ id, stDate, enDate, timeRange }) => {
         <rect
           x={ex - (cos >= 0 ? 0 : 60)}
           y={ey - (cos >= 0 ? 20 : -5)}
-          width={90 - (cos >= 0 ? 10 : 0)}
-          height="50"
+          width={100 - (cos >= 0 ? 10 : 0)}
+          height="40"
           fill="#f9f9f9"
           stroke="#ccc"
           rx="5"
           ry="5"
         />
-        <text x={ex + (cos >= 0 ? 1 : -0.5) * 52} y={ey - (cos >= 0 ? 0 : -25)} textAnchor={textAnchor} fill="#000" style={{ fontSize: '14px', fontFamily: isFA ? 'IRANYekanBold' : 'Times New Roman' }}>
+        <text x={ex + (cos >= 0 ? 1 : -0.5) * 52} y={ey - (cos >= 0 ? 0 : -25)} dx="7" textAnchor={textAnchor} fill="#000" style={{ fontSize: '14px', fontFamily: isFA ? 'IRANYekanBold' : 'Times New Roman' }}>
           {percentText}
         </text>
       </g>
     );
   };
-  const [activeIndex, setActiveIndex] = useState(2);
+  const [activeIndex, setActiveIndex] = useState(null);
 
   const onPieEnter = (_, index) => {
     setActiveIndex(index);
+  };
+  const onPieLeave = () => {
+    if (data.length > 0) {
+      const maxIndex = data.reduce(
+        (maxIdx, item, idx, arr) =>
+          item.value > arr[maxIdx].value ? idx : maxIdx,
+        0
+      );
+      setActiveIndex(maxIndex);
+    }
   };
   const colors = ['#FFb921', '#00FF00', '#0000FF', '#FFFF00'];
 
@@ -147,6 +157,16 @@ const AgeBox = ({ id, stDate, enDate, timeRange }) => {
           }
         })
         setData(prot);
+
+        // 👉 find biggest slice and set activeIndex by default
+        if (prot.length > 0) {
+          const maxIndex = prot.reduce(
+            (maxIdx, item, idx, arr) =>
+              item.value > arr[maxIdx].value ? idx : maxIdx,
+            0
+          );
+          setActiveIndex(maxIndex);
+        }
         // const data = response?.data || [];
         // setData(data);
       }
@@ -336,6 +356,7 @@ const AgeBox = ({ id, stDate, enDate, timeRange }) => {
               outerRadius={80}
               dataKey="value"
               onMouseEnter={onPieEnter}
+              onMouseLeave={onPieLeave}
             />
 
           </PieChart>

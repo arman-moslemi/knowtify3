@@ -16,8 +16,21 @@ const TagsBox = () => {
   const cookies = new Cookies();
   const projectId = cookies.get("projectId");
 
-  const [activeIndex, setActiveIndex] = useState(0);
-  const onPieEnter = (_, index) => setActiveIndex(index);
+  const [activeIndex, setActiveIndex] = useState(null);
+
+  const onPieEnter = (_, index) => {
+    setActiveIndex(index);
+  };
+  const onPieLeave = () => {
+    if (data.length > 0) {
+      const maxIndex = data.reduce(
+        (maxIdx, item, idx, arr) =>
+          item.value > arr[maxIdx].value ? idx : maxIdx,
+        0
+      );
+      setActiveIndex(maxIndex);
+    }
+  };
 
   // رنگ‌های چرخشی برای تگ‌های نامحدود
   const palette = ["#11b36d", "#ffc727", "#ef7414", "#00aced", "#dd4b39", "#000000", "#8b5cf6", "#06b6d4", "#f97316", "#22c55e"];
@@ -65,6 +78,16 @@ const TagsBox = () => {
           fill: palette[idx % palette.length]
         }));
         setData(prot);
+
+        // 👉 find biggest slice and set activeIndex by default
+        if (prot.length > 0) {
+          const maxIndex = prot.reduce(
+            (maxIdx, item, idx, arr) =>
+              item.value > arr[maxIdx].value ? idx : maxIdx,
+            0
+          );
+          setActiveIndex(maxIndex);
+        }
 
         // ساخت pills
         const pills = (res?.data || []).map((x) => x?.tag).filter(Boolean);
@@ -259,6 +282,7 @@ const TagsBox = () => {
               outerRadius={80}
               dataKey="value"
               onMouseEnter={onPieEnter}
+              onMouseLeave={onPieLeave}
             />
           </PieChart>
         </ResponsiveContainer>

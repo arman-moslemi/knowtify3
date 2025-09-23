@@ -1,20 +1,29 @@
 import { useState } from "react";
+import { useLocation, useNavigate, Link } from "react-router-dom";
 import { FaLock, FaRedo } from "react-icons/fa";
 import LoginImg from "../../../assets/icon/login/loginImg";
-import { InputWithIcon } from "../../General";
-import ButtonMain from "../../General/ButtonMain";
-import { Link } from "react-router-dom";
+// import { InputWithIcon } from "../General";
+import Cookies from 'universal-cookie';
+import { InputWithIcon } from "../../../components";
+// import ButtonMain from "../General/ButtonMain";
+import ButtonMain from "../../../components/General/ButtonMain";
+import { axiosReq } from "../../../commons/axiosReq";
 import MinimalLeftIcon from "../../../assets/icon/login/minimalLeft";
 import { ImSpinner8 } from "react-icons/im"; // آیکون اسپینر
-// تابع تولید کد امنیتی (6 رقمی)
 import MinimalRightIcon from "../../../assets/icon/login/minimalRight";
 import { useTranslation } from "react-i18next";
+// تابع تولید کد امنیتی (6 رقمی)
 const generateSecurityCode = () => Math.floor(100000 + Math.random() * 900000);
 
 const VerifyForm = () => {
   const { t, i18n } = useTranslation("signup");
+  const location = useLocation();
+  const navigate = useNavigate();
   // استیت‌ها
+  const { email } = location.state || {};
+
   const [verifyCode, setVerifyCode] = useState("");
+
   const [securityCode, setSecurityCode] = useState("");
   const [generatedCode, setGeneratedCode] = useState(generateSecurityCode());
 
@@ -38,7 +47,7 @@ const VerifyForm = () => {
     if (!value) {
       setErrors((prevErrors) => ({
         ...prevErrors,
-        verifyCode: t('errors.enterVerification'),
+        verifyCode: "کد تایید را وارد کنید !",
       }));
     } else {
       setErrors((prevErrors) => ({ ...prevErrors, verifyCode: "" }));
@@ -54,12 +63,12 @@ const VerifyForm = () => {
     if (!value) {
       setErrors((prevErrors) => ({
         ...prevErrors,
-        securityCode: t('errors.captcha_required'),
+        securityCode: "کد امنیتی نباید خالی باشد !",
       }));
     } else if (value !== generatedCode.toString()) {
       setErrors((prevErrors) => ({
         ...prevErrors,
-        securityCode: t('errors.captcha_invalid'),
+        securityCode: "کد امنیتی اشتباه است !",
       }));
     } else {
       setErrors((prevErrors) => ({ ...prevErrors, securityCode: "" }));
@@ -74,13 +83,13 @@ const VerifyForm = () => {
     };
 
     if (!verifyCode) {
-      newErrors.verifyCode = t('errors.enterVerification');
+      newErrors.verifyCode = "کد تایید را وارد کنید !";
     }
 
     if (!securityCode) {
-      newErrors.securityCode = t('errors.captcha_required');
+      newErrors.securityCode = "کد امنیتی نباید خالی باشد !";
     } else if (securityCode !== generatedCode.toString()) {
-      newErrors.securityCode = t('errors.captcha_invalid');
+      newErrors.securityCode = "کد امنیتی اشتباه است !";
     }
 
     setErrors(newErrors);
@@ -92,15 +101,57 @@ const VerifyForm = () => {
   // مدیریت ارسال فرم
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     if (validateForm()) {
-      setLoading(true); // فعال کردن لودینگ
+      setLoading(true);
+      try {
+        // 1️⃣ ارسال داده‌ها به بک‌اند
+        const response = await axiosReq(`verify-email-reset-password`, "post",
+          {
+            email: email,
+            otp: verifyCode,
+          }
+        );
+        console.log("Response from API:");
+        console.log(response);
 
-      // شبیه‌سازی عملیات ارسال (به عنوان مثال: تماس با سرور)
-      setTimeout(() => {
-        console.log(t('errors.submitSuccessful'), { verifyCode, securityCode });
-        setLoading(false); // غیرفعال کردن لودینگ
-      }, 2000); // شبیه‌سازی تاخیر 2 ثانیه
+        if (response?.status === 200 || response?.status === 204) {
+
+          const cookies = new Cookies();
+
+          // اگر «مرا به خاطر بسپار» روشن باشد، کوکی‌ها ماندگارتر شوند
+          // const cookieOpts = rememberMe
+          //   ? { path: "/", maxAge: 60 * 60 * 24 * 7 } // 7 روز
+          //   : { path: "/" };
+
+          const token = response.headers.authorization; // مثلا "Bearer xxxxxx"
+          console.log('ok1');
+          console.log(response.headers.authorization);
+          cookies.set("token", token);
+          // cookies.set("email", normalizedEmail, cookieOpts);
+
+
+          console.log('okkkkk');
+
+          navigate("/registration");
+
+          // const data = response?.data || [];
+          // setData(data);
+        }
+
+        // if (!res.ok) throw new Error("خطا در تایید ایمیل");
+
+        // const data = await res.json();
+        // console.log("ثبت‌نام کامل شد ✅:", data);
+
+        // 2️⃣ بعد از موفقیت، رفتن به صفحه بعدی (مثلاً تنظیم پسورد یا داشبورد)
+        // navigate("/setPassword");
+
+      } catch (err) {
+        console.error(err);
+        alert("مشکلی پیش آمد، لطفا دوباره تلاش کنید.");
+      } finally {
+        setLoading(false);
+      }
     }
   };
   const isFA = (i18n.language || "fa").startsWith("fa");
@@ -110,15 +161,15 @@ const VerifyForm = () => {
       {/* فرم ورود */}
       <form onSubmit={handleSubmit} className="w-[40%] ml-[10%] xl:ml-0 xl:w-[100%]">
         <div className="w-[100%] flex justify-between items-start">
-        <h1 className="font-IRANYekanExtra text-xl z940:text-base text-secondColor mb-6">
-          {t('setPass')}
-        </h1>
-        <div className="hidden xl:flex items-center mt-1">
+          <h1 className="font-IRANYekanExtra text-xl z940:text-base text-secondColor mb-6">
+            {t("verify_email_title")}
+          </h1>
+          <div className="hidden xl:flex items-center mt-1">
             <Link
               to="/"
               className={`text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor ${isFA ? "ml-2" : "mr-2"}`}
             >
-              {t('back_to_site')}
+              {t("back_to_site")}
             </Link>
             {isFA ? <MinimalLeftIcon /> : <MinimalRightIcon />}
           </div>
@@ -128,8 +179,7 @@ const VerifyForm = () => {
         <InputWithIcon
           label={t('verifyCode')}
           icon={<FaLock />}
-          placeholder={t('setPass')}
-          rtl={isFA}
+          placeholder={t("setPass")}
           type="number"
           value={verifyCode}
           onChange={handleVerifyChange}
@@ -138,16 +188,16 @@ const VerifyForm = () => {
           iconColor="#ced6e3"
           errorIcon="#dc313d"
           error={errors.verifyCode} // نمایش پیام خطا
+          rtl={isFA}
         />
 
         {/* کد امنیتی */}
         <div className="flex items-center w-[100%]">
           {/* فیلد وارد کردن کد */}
           <InputWithIcon
-          rtl={isFA}
-            label={t('security_code')}
+            label={t("security_code")}
             icon={<FaLock />}
-            placeholder={t('placeholders.security_code')}
+            placeholder={t("placeholders.security_code")}
             type="text"
             value={securityCode}
             onChange={handleSecurityCodeChange}
@@ -157,13 +207,13 @@ const VerifyForm = () => {
             iconColor="#ced6e3"
             errorIcon="#dc313d"
             error={errors.securityCode} // نمایش پیام خطا
+            rtl={isFA}
           />
 
           {/* نمایش کد تولید شده */}
           <div
-            className={`text-sm font-extrabold text-gray-500 bg-verifyBg h-[40px] w-[30%] rounded-md flex justify-center items-center ${
-              errors.securityCode ? "mt-[10px]" : "mt-[28px]"
-            } ${isFA ? "mr-4" : "ml-4" }`}
+            className={`text-sm font-extrabold text-gray-500 bg-verifyBg h-[40px] w-[30%] rounded-md flex justify-center items-center ${errors.securityCode ? "mt-[10px]" : "mt-[28px]"
+              } ${isFA ? "mr-4" : "ml-4"}`}
           >
             {generatedCode}
           </div>
@@ -172,9 +222,8 @@ const VerifyForm = () => {
           <button
             type="button"
             onClick={handleRefreshCode}
-            className={`px-4 py-2 bg-blue-500 text-black rounded-md ml-2 ${
-              errors.securityCode ? "mt-[10px]" : "mt-[28px]"
-            }`}
+            className={`px-4 py-2 bg-blue-500 text-black rounded-md ml-2 ${errors.securityCode ? "mt-[10px]" : "mt-[28px]"
+              }`}
           >
             <FaRedo color="#ffb921" />
           </button>
@@ -182,25 +231,25 @@ const VerifyForm = () => {
 
         <div className="hidden xl:flex w-[100%] items-center justify-start mt-5 ">
           <p className="text-xs font-IRANYekanMedium ml-2">
-            {t('havnt_account')}
+            {t("havnt_account")}
           </p>
           <div className="flex items-center">
             <Link
               to="/signup"
-              className={`text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor ${isFA ? "ml-2" : "mr-2"}`}>
-                                       
-             {t('register')}
+              className={`text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor ${isFA ? "ml-2" : "mr-2"}`}
+            >
+              {t("register")}
             </Link>
             {isFA ? <MinimalLeftIcon /> : <MinimalRightIcon />}
           </div>
         </div>
 
         <div className="w-[100%] h-[40px] mt-4">
-          <Link to="/setPassword">
+
           <ButtonMain type="submit" disabled={loading}>
-            {loading ? <ImSpinner8 className="animate-spin" size={16} /> : t('login')}
+            {loading ? <ImSpinner8 className="animate-spin" size={16} /> : t("login")}
           </ButtonMain>
-          </Link>
+
         </div>
       </form>
 
@@ -208,14 +257,14 @@ const VerifyForm = () => {
       <div className="w-[50%] xl:hidden">
         <div className="flex items-center justify-end mb-2">
           <p className="text-xs font-IRANYekanMedium ml-2">
-            {t('havnt_account')}
+            {t("havnt_account")}
           </p>
           <div className="flex items-center">
             <Link
               to="/signup"
-              className={`text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor ${isFA ? "ml-2" : "mr-2"}`}>
-                                     
-            {t('register')}
+              className={`text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor ${isFA ? "ml-2" : "mr-2"}`}
+            >
+              {t("register")}
             </Link>
             {isFA ? <MinimalLeftIcon /> : <MinimalRightIcon />}
           </div>
@@ -226,9 +275,9 @@ const VerifyForm = () => {
           <div className="flex items-center">
             <Link
               to="/"
-              className={`text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor ${isFA ? "ml-2" : "mr-2"}`}>
-                                       
-             {t('back_to_site')}
+              className={`text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor ${isFA ? "ml-2" : "mr-2"}`}
+            >
+              {t("back_to_site")}
             </Link>
             {isFA ? <MinimalLeftIcon /> : <MinimalRightIcon />}
           </div>

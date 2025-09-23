@@ -1,12 +1,13 @@
 import { Telegram, YoutubeIcon, Twitter, Share, Comment, Like, TagsIcon, Instagram, WebIcon } from "../../../assets/icon";
-import { FaTrash, FaPlus,FaLink } from "react-icons/fa";
+import { FaTrash, FaPlus, FaLink } from "react-icons/fa";
 import { useState, useEffect, useRef } from "react";
 import { FillHeart, EmptyHeart } from "../../../assets/icon/index"
+import Cookies from "universal-cookie";
 import MainModal from "../../../components/General/MainModal"
 import { InputWithIcon } from "../../General";
+import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
 import { axiosReq } from "../../../commons/axiosReq";
-import Cookies from "universal-cookie";
 import { useTranslation } from "react-i18next";
 const MentionCard = ({
     imageSrc,
@@ -19,16 +20,18 @@ const MentionCard = ({
     time,
     emotion,
     comment,
+    authorUrl,
+    url,
     like,
     tags,
     mainText,
     share,
     onDelete,
-    isSelected, onSelect, commentLink, isLikeds, id, recheck, setRecheck
+    isSelected, onSelect, commentLink, isLikeds, id, recheck, setRecheck, likerecheck, setLikeRecheck
 }) => {
     const { t, i18n } = useTranslation("mention");
     const isFA = (i18n.language || "fa").startsWith("fa");
-  const dir = isFA ? "rtl" : "ltr";
+    const dir = isFA ? "rtl" : "ltr";
     // وضعیت لایک
     const [isLiked, setIsLiked] = useState(isLikeds);
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -37,7 +40,34 @@ const MentionCard = ({
     const [tag, setTag] = useState();
     const tagBoxRef = useRef(null);
     const [showDetailModal, setShowDetailModal] = useState(false);
+    const [showCommentModal, setShowCommentModal] = useState(false);
+    const [id2, setId2] = useState(0);
+    const [commentData, setCommentData] = useState([]);
     const [expanded, setExpanded] = useState(false);
+    const navigate = useNavigate();
+    const cookies = new Cookies();
+
+    const getComments = async () => {
+        try {
+
+            const response = await axiosReq("mention/comments/" + cookies.get("projectId") + "/" + id2, "get");
+            console.log("nmnmnmn")
+            console.log(response)
+
+            if ((response?.status === 200 || response?.status === 204)) {
+                setCommentData(response.data);
+            }
+        } catch (error) {
+            console.error("Error fetching user data:", error);
+        }
+    };
+
+
+    useEffect(() => {
+        getComments();
+    }, [showCommentModal, id2]);
+
+
     const detailModalFunction = () => {
         setShowDetailModal(false);
     }
@@ -64,7 +94,7 @@ const MentionCard = ({
             console.log(response)
 
             if (response?.status === 200 || response?.status === 204) {
-                setRecheck(!recheck)
+                setLikeRecheck(!likerecheck)
             }
 
         } catch (error) {
@@ -146,8 +176,9 @@ const MentionCard = ({
         };
     }, []);
     const normalizedSrc = (imageSrc || "").toLowerCase();
-const isInstagram = normalizedSrc === "instagram";
-const isCommentable = isInstagram ;
+    const isInstagram = normalizedSrc === "instagram";
+    const isTelegram = normalizedSrc === "telegram";
+    const isCommentable = (isInstagram || isTelegram) && comment != 0;
 
     return (
         <div className="flex flex-col border-dashed border border-[#e6e6e6] rounded-md  w-[100%] my-4 ">
@@ -162,7 +193,7 @@ const isCommentable = isInstagram ;
 
                     </div>
                     <div className="flex flex-col">
-                        <span className={`${isFA ? "font-IRANYekanExtra text-sm" : "font-EnglishFont font-bold text-[16px]"}  text-secondColor mb-2`}>
+                        <span onClick={() => window.open(authorUrl, "_blank", "noopener")} className={`${isFA ? "font-IRANYekanExtra text-sm" : "font-EnglishFont font-bold text-[16px]"} cursor-pointer  text-secondColor mb-2`}>
                             {title}
                         </span>
                         <div className="flex items-center md:flex-wrap">
@@ -199,7 +230,7 @@ const isCommentable = isInstagram ;
                             <EmptyHeart />  // اگر لایک نشده بود، قلب خالی
                         )}
                     </div>
-                    <div className={`w-[70px] h-[25px] rounded-full ${emotionColor} flex items-center justify-center ${isFA? "mr-3" : "ml-3" }`}>
+                    <div className={`w-[70px] h-[25px] rounded-full ${emotionColor} flex items-center justify-center ${isFA ? "mr-3" : "ml-3"}`}>
                         <span className="font-IRANYekanBold text-sm text-white">
                             {emotion == "neutral" ? t("card.sentiment.neutral") : emotion == "positive" ? t("card.sentiment.positive") : t("card.sentiment.negative")}
                         </span>
@@ -207,32 +238,34 @@ const isCommentable = isInstagram ;
                 </div>
             </div>
             <div className="p-4 md:p-3 border-dashed border-b border-[#e6e6e6]">
-  <p  onClick={() => setExpanded(true)} className={`hover:cursor-pointer ${isFA ? "font-IRANYekanMedium text-sm" : "font-EnglishFont text-[16px]"} text-black text-justify leading-6`}>
-    {expanded ? (
-      <>
-        {mainText}
-        <span
-          onClick={() => setExpanded(false)}
-          className="ml-2 text-mainColor hover:underline cursor-pointer select-none"
-          title={isFA ? "کمتر" : "Show less"}
-        >
-          {isFA ? " مشاهده خلاصه" : "summary"}
-        </span>
-      </>
-    ) : (
-      <>
-        {text}
-        <span
-          
-          className="mx-2 text-mainColor text-[15px] hover:underline cursor-pointer select-none"
-          title={isFA ? "مشاهده بیشتر" : "Read more"}
-        >
-          …
-        </span>
-      </>
-    )}
-  </p>
-</div>
+                <p className={` ${mainText === text ? 'cursor-default' : 'hover:cursor-pointer'} ${isFA ? "font-IRANYekanMedium text-sm" : "font-EnglishFont text-[16px]"} text-black text-justify leading-6`}>
+                    {expanded || mainText === text ? (
+                        <>
+                            {mainText}
+                            {mainText === text ? null :
+                                <span
+                                    onClick={() => setExpanded(false)}
+                                    className="ml-2 mr-1 text-mainColor hover:underline cursor-pointer select-none"
+                                    title={isFA ? "کمتر" : "Show less"}
+                                >
+                                    {isFA ? " مشاهده خلاصه" : "summary"}
+                                </span>
+                            }
+                        </>
+                    ) : (
+                        <p onClick={() => setExpanded(true)}>
+                            {text}
+                            <span
+
+                                className="mx-2 text-mainColor text-[15px] hover:underline cursor-pointer select-none"
+                                title={isFA ? "مشاهده بیشتر" : "Read more"}
+                            >
+                                …
+                            </span>
+                        </p>
+                    )}
+                </p>
+            </div>
             <div className="flex items-center justify-between p-4 md:p-2">
                 <div className="flex items-center">
                     {like === "0" ? null
@@ -261,12 +294,12 @@ const isCommentable = isInstagram ;
                                 <span className={`${isFA ? "font-IRANYekanBold" : "font-EnglishFont"} text-sm  text-secondColor mr-1`}>{comment}</span>
 
                                 {/* اگر داخلیه */}
-                                <Link
-                                    to={commentLink || "#"}
+                                <p
+                                    onClick={() => { setShowCommentModal(true); setId2(id); }}
                                     className="font-IRANYekanBold text-mainColor mx-4 text-[12px] hover:cursor-pointer"
                                 >
                                     {t('card.viewComments')}
-                                </Link>
+                                </p>
 
 
                             </div>
@@ -282,19 +315,19 @@ const isCommentable = isInstagram ;
                 </div> */}
                 </div>
                 <div className="flex items-center ">
-                <div className="flex items-center hover:cursor-pointer mx-2 md:mr-3" onClick={openModal}>
+                    <div className="flex items-center hover:cursor-pointer mx-2 md:mr-3" onClick={() => window.open(url, "_blank", "noopener")} >
                         <FaLink fill="#2c3e50" fontSize={"15px"} />
                         <span className="font-IRANYekanBold text-[#2c3e50] mr-1 text-sm">
-                        {t('link')}
+                            {t('link')}
                         </span>
 
                     </div>
                     <div className="relative">
-                        
+
                         <div className="flex items-center hover:cursor-pointer mx-2 md:ml-0" onClick={toggleTagBox}>
                             <TagsIcon fill="#ffc727" width="15px" height="15px" />
                             <span className="font-IRANYekanBold text-mainColor mr-1 text-sm">
-                            {t('card.tagsLabel')}
+                                {t('card.tagsLabel')}
                             </span>
 
                         </div>
@@ -327,11 +360,11 @@ const isCommentable = isInstagram ;
                             </div>
                         )}
                     </div>
-                  
-                    <div className={`flex items-center hover:cursor-pointer ${isFA ? "mr-2" : "ml-2" } md:mr-3`} onClick={openModal}>
+
+                    <div className={`flex items-center hover:cursor-pointer ${isFA ? "mr-2" : "ml-2"} md:mr-3`} onClick={openModal}>
                         <FaTrash fill="red" fontSize={"15px"} />
                         <span className="font-IRANYekanBold text-red mr-1 text-sm">
-                        {t('card.deleteLabel')}
+                            {t('card.deleteLabel')}
                         </span>
 
                     </div>
@@ -362,20 +395,20 @@ const isCommentable = isInstagram ;
                     buttonName={null}
                 >
                     <p className="text-center text-black font-IRANYekanMedium my-4">
-                    {t('modals.delete.question')}
+                        {t('modals.delete.question')}
                     </p>
                     <div className="flex justify-center mt-4">
                         <button
                             onClick={confirmDelete}
                             className="bg-redBg text-white px-4 py-2 rounded-md font-IRANYekanBold mx-2"
                         >
-                           {t('modals.delete.confirm')}
+                            {t('modals.delete.confirm')}
                         </button>
                         <button
                             onClick={closeModal}
                             className="bg-gray-300 text-black px-4 py-2 rounded-md font-IRANYekanBold mx-2"
                         >
-                           {t('modals.delete.cancel')}
+                            {t('modals.delete.cancel')}
                         </button>
                     </div>
                 </MainModal>
@@ -385,6 +418,51 @@ const isCommentable = isInstagram ;
             {
                 showDetailModal ?
                     <MainModal w={'40%'} title={""} setShowModal={setShowDetailModal} modalFunction={detailModalFunction}><p className={`${isFA ? "font-IRANYekanMedium" : "font-EnglishFont"} text-[14px] border-t-[1px] border-borderGray text-justify leading-7 mb-2 pt-4 mt-3`}>{mainText}</p></MainModal>
+                    :
+                    null
+            }
+            {
+                showCommentModal ?
+                    <MainModal w={'40%'} title={"کامنت ها"} setShowModal={setShowCommentModal} modalFunction={detailModalFunction}>
+                        <div className="h-[680px] overflow-y-scroll pl-2">
+                            {commentData ? commentData?.map((item, index) => (
+                                <div className="flex flex-col border-dashed border border-[#e6e6e6] rounded-md  w-[100%] my-4 ">
+                                    <div className="flex items-center justify-between p-4 border-dashed border-b border-[#e6e6e6]">
+                                        <div className="flex items-center">
+                                            <div className="flex flex-col">
+                                                <span onClick={() => window.open(authorUrl, "_blank", "noopener")} className={`${isFA ? "font-IRANYekanExtra text-sm" : "font-EnglishFont font-bold text-[16px]"}   text-secondColor mb-2`}>
+                                                    {item.author_name}
+                                                </span>
+                                                <div className="flex items-center md:flex-wrap">
+                                                    <span className={`${isFA ? "font-IRANYekanBold text-sm" : "font-EnglishFont font-bold"} text-[12px] text-secondColor`}>
+                                                        {item.published_at?.split("T")[0]}
+                                                    </span>
+                                                    <div className="h-[3px] w-[3px] bg-mainColor rounded-full mx-2"></div>
+                                                    <span className={`${isFA ? "font-IRANYekanBold text-sm" : "font-EnglishFont font-bold"} text-[12px] text-secondColor`}>
+                                                        {item.published_at?.split("T")[1].substring(0, 5)}
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div className="flex items-center">
+                                            <div className={`w-[70px] h-[25px] rounded-full ${item.sentiment == "neutral" ? "bg-midGray" : item.sentiment == "positive" ? "bg-[#0f9d26]" : "bg-red"} flex items-center justify-center ${isFA ? "mr-3" : "ml-3"}`}>
+                                                <span className="font-IRANYekanBold text-sm text-white">
+                                                    {item.sentiment == "neutral" ? t("card.sentiment.neutral") : item.sentiment == "positive" ? t("card.sentiment.positive") : t("card.sentiment.negative")}
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="p-4 md:p-3 ">
+                                        <p className={` ${isFA ? "font-IRANYekanMedium text-sm" : "font-EnglishFont text-[16px]"} text-black text-justify leading-6`}>
+                                            {item.content}
+                                        </p>
+                                    </div>
+
+
+                                </div>
+                            )) : null}
+                        </div>
+                    </MainModal>
                     :
                     null
             }

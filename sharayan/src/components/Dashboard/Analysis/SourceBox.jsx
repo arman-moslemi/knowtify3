@@ -8,6 +8,8 @@ import DateRangePicker from "../All/DateRangePicker";
 import jalaali from "jalaali-js";
 import DatePicker from "react-multi-date-picker";
 import { useTranslation } from "react-i18next";
+import { defaultLanguage } from "../../../commons/inFormTypes";
+import { Tooltip } from "recharts";
 
 // const data = [
 //   { name: 'تلگرام', value: 100, fill: '#00aced' },
@@ -23,6 +25,10 @@ import { useTranslation } from "react-i18next";
 const SourceBox = ({ id, stDate, enDate, timeRange }) => {
   const { t, i18n } = useTranslation("analytics");
   const isFA = (i18n.language || "fa").startsWith("fa");
+
+
+
+
   const renderActiveShape = (props) => {
 
 
@@ -66,11 +72,22 @@ const SourceBox = ({ id, stDate, enDate, timeRange }) => {
       </g>
     );
   };
-  const [activeIndex, setActiveIndex] = useState(2);
+  const [activeIndex, setActiveIndex] = useState(null);
 
   const onPieEnter = (_, index) => {
     setActiveIndex(index);
   };
+  const onPieLeave = () => {
+    if (data.length > 0) {
+      const maxIndex = data.reduce(
+        (maxIdx, item, idx, arr) =>
+          item.value > arr[maxIdx].value ? idx : maxIdx,
+        0
+      );
+      setActiveIndex(maxIndex);
+    }
+  };
+
   const colors = ['#FFb921', '#00FF00', '#0000FF', '#FFFF00'];
 
 
@@ -127,14 +144,32 @@ const SourceBox = ({ id, stDate, enDate, timeRange }) => {
 
         response?.data?.map((item, index) => {
           console.log(88)
-
-          prot.push({
-            name: item?.source,
-            value: item?.count,
-            fill: item?.source === "telegram" ? '#00aced' : item?.source === "instagram" ? '#dd4b39' : item?.source === "twitter" ? '#000' : null,
-          })
+          if (defaultLanguage === "en") {
+            prot.push({
+              name: item?.source,
+              value: item?.count,
+              fill: item?.source === "telegram" ? '#00aced' : item?.source === "instagram" ? '#dd4b39' : item?.source === "twitter" ? '#000' : null,
+            })
+          }
+          else {
+            prot.push({
+              name: item?.source === "telegram" ? 'تلگرام' : item?.source === "instagram" ? 'اینستاگرام' : item?.source === "twitter" ? ' توییتر' : null,
+              value: item?.count,
+              fill: item?.source === "telegram" ? '#00aced' : item?.source === "instagram" ? '#dd4b39' : item?.source === "twitter" ? '#000' : null,
+            })
+          }
         })
         setData(prot);
+
+        // 👉 find biggest slice and set activeIndex by default
+        if (prot.length > 0) {
+          const maxIndex = prot.reduce(
+            (maxIdx, item, idx, arr) =>
+              item.value > arr[maxIdx].value ? idx : maxIdx,
+            0
+          );
+          setActiveIndex(maxIndex);
+        }
         // const data = response?.data || [];
         // setData(data);
       }
@@ -324,8 +359,8 @@ const SourceBox = ({ id, stDate, enDate, timeRange }) => {
               outerRadius={80}
               dataKey="value"
               onMouseEnter={onPieEnter}
+              onMouseLeave={onPieLeave}
             />
-
           </PieChart>
         </ResponsiveContainer>
       </div>

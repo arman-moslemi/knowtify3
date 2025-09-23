@@ -26,17 +26,16 @@ const MainModal = (props) => {
         role="dialog" aria-label={t("aria.dialog_label")}
       >
         <div
-          className={`relative ${
-            props.w === "22%"
-              ? "w-[28%] minxl:w-[40%] h800:w-[60%] c550:w-[92%]"
-              : props.w === "40%"
+          className={`relative ${props.w === "22%"
+            ? "w-[28%] minxl:w-[40%] h800:w-[60%] c550:w-[92%]"
+            : props.w === "40%"
               ? "w-[40%] xl:w-[70%] xl:md:w-[96%]"
               : props.w === "90%"
-              ? "w-[90%] xl:md:w-[96%]"
-              : props.w === "60%"
-              ? "w-[60%]"
-              : "w-[30%]"
-          } my-5 mx-auto`}
+                ? "w-[90%] xl:md:w-[96%]"
+                : props.w === "60%"
+                  ? "w-[60%]"
+                  : "w-[30%]"
+            } my-5 mx-auto`}
         >
           <div className="border-0 rounded-[20px] p-[25px] shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none">
             <div className="flex justify-between items-center">

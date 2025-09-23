@@ -78,7 +78,7 @@ const SignUpForm = () => {
     if (!value) {
       setErrors((prevErrors) => ({
         ...prevErrors,
-        companyName:t("errors.company_required")
+        companyName: t("errors.company_required")
       }))
     }
     else {
@@ -130,7 +130,7 @@ const SignUpForm = () => {
     if (!value) {
       setErrors((prevErrors) => ({ ...prevErrors, securityCode: t("errors.captcha_required") }));
     } else if (value !== generatedCode.toString()) {
-      setErrors((prevErrors) => ({ ...prevErrors, securityCode: t("errors.captcha_invalid")}));
+      setErrors((prevErrors) => ({ ...prevErrors, securityCode: t("errors.captcha_invalid") }));
     } else {
       setErrors((prevErrors) => ({ ...prevErrors, securityCode: "" }));
     }
@@ -140,7 +140,7 @@ const SignUpForm = () => {
     setCheckPassword(value);
 
     if (!value) {
-      setErrors((prevErrors) => ({ ...prevErrors, checkPassword:t( "errors.password_required") }));
+      setErrors((prevErrors) => ({ ...prevErrors, checkPassword: t("errors.password_required") }));
     } else if (value.length < 6) {
       setErrors((prevErrors) => ({ ...prevErrors, checkPassword: t("errors.confirm_min") }));
     } else if (value !== password) {
@@ -167,7 +167,7 @@ const SignUpForm = () => {
     if (!email) {
       newErrors.email = t("errors.email_required");
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      newErrors.email = t( "errors.email_invalid");
+      newErrors.email = t("errors.email_invalid");
     }
 
     if (!password) {
@@ -243,16 +243,16 @@ const SignUpForm = () => {
       <form onSubmit={handleSubmit} className="w-[60%] xl:w-[100%]">
         <div className="w-[100%] flex justify-between items-start">
           <h1 className="font-IRANYekanExtra text-xl text-secondColor mb-3">
-          {t("signup_title")}
+            {t("signup_title")}
           </h1>
           <div className="hidden xl:flex items-center mb-3 mt-1">
             <Link
               to="/"
               className="text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor"
             >
-  {t("back_to_site")}
-  </Link>
-  {isFA ? <MinimalLeftIcon /> : <MinimalRightIcon />}
+              {t("back_to_site")}
+            </Link>
+            {isFA ? <MinimalLeftIcon /> : <MinimalRightIcon />}
 
           </div>
         </div>
@@ -261,8 +261,8 @@ const SignUpForm = () => {
             <InputWithIcon
               label={
                 <>
-                 {t("name")}
-                 <span className="text-red">*</span>
+                  {t("name")}
+                  <span className="text-red">*</span>
                 </>
               }
               icon={<FaUser />}
@@ -340,8 +340,8 @@ const SignUpForm = () => {
             <InputWithIcon
               label={
                 <>
-                 {t('password')}
-                 <span className="text-red">*</span>
+                  {t('password')}
+                  <span className="text-red">*</span>
                 </>
               }
               icon={<FaUser />}
@@ -365,7 +365,7 @@ const SignUpForm = () => {
                 </>
               }
               icon={<FaLock />}
-              placeholder= {t('confirm_password')}
+              placeholder={t('confirm_password')}
               type="password"
               value={checkPassword}
               onChange={handleCheckPasswordChange}
@@ -380,7 +380,7 @@ const SignUpForm = () => {
         <div className="flex w-[100%] flex-col justify-center items-center">
           <div className="flex w-[60%] xl:w-[80%] xl:z940:w-[100%] items-center ">
             <InputWithIcon
-              label= {t('security_code')}
+              label={t('security_code')}
               icon={<FaLock />}
               placeholder={t('security_code')}
               type="text"

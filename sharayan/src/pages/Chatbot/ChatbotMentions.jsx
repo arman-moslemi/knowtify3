@@ -1,10 +1,12 @@
 import React, { useEffect, useRef, useState } from "react";
 import SendIcon from "../../assets/icon/chatbot/SendIcon";
 import { MentionsIcon } from "../../assets/icon";
-import { FaChevronLeft ,FaChevronRight } from "react-icons/fa";
+import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { axiosReq } from "../../commons/axiosReq";
-import { ButtonMain,MainModal } from "../../components";
+import { BeatLoader } from "react-spinners";
+import logho from '../../assets/load.gif'
+import { ButtonMain, MainModal } from "../../components";
 import Cookies from "universal-cookie";
 import MentionCardChatBot from "../../components/Dashboard/Mentions/MentionCardChatBot";
 // ⬇️ برای تست صفحه‌ی پُر، این را true بگذار. برای اتصال واقعی false کن.
@@ -14,14 +16,14 @@ const DEMO = true;
 const ChatbotMentions = () => {
   const { t, i18n } = useTranslation("chatbot");
   const isFA = (i18n.language || "fa").startsWith("fa");
-const dir = isFA ? "rtl" : "ltr";
+  const dir = isFA ? "rtl" : "ltr";
   const { sessionId: routeSessionId } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
   const recommendationsFromState = location?.state?.recommendations || "";
 
   const listRef = useRef(null);
-  const endRef  = useRef(null);
+  const endRef = useRef(null);
   const [summary, setSummary] = useState("");
   // UI states
   const [loading, setLoading] = useState(true);
@@ -35,32 +37,32 @@ const dir = isFA ? "rtl" : "ltr";
   const [messages, setMessages] = useState([
     { text: t('intro.assistantGreeting'), sender: "assistant" }
   ]);
-  const [mentions,setMentions] = useState([
+  const [mentions, setMentions] = useState([
 
   ])
   const [input, setInput] = useState("");
-  const openModal =() =>{
+  const openModal = () => {
     setShowModal(true)
 
-}
+  }
   // ---------- خلاصهٔ جلسه ----------
   const fetchSessionSummary = async (sid) => {
     if (DEMO) {
       const summaries = {
         "1404-05-27": {
           text: "سلام! من اینجا هستم تا خلاصه‌ای از پیام‌های جمع‌آوری شده را به شما نمایش دهم.اگر سوالی دارید از من بپرسید!. 😊",
-    
+
         },
         "1404-05-26": {
           text: "سلام! من اینجا هستم تا خلاصه‌ای از پیام‌های جمع‌آوری شده را به شما نمایش دهم.اگر سوالی دارید از من بپرسید!. 😊",
-      
+
         },
         "1404-05-25": {
           text: "سلام! من اینجا هستم تا خلاصه‌ای از پیام‌های جمع‌آوری شده را به شما نمایش دهم.اگر سوالی دارید از من بپرسید!. 😊",
-   
+
         }
       };
-      return summaries[sid] || { text: t('summary.none')};
+      return summaries[sid] || { text: t('summary.none') };
     } else {
       const res = await axiosReq(`chat_sessions/${sid}/summary`, "get");
       return res?.data || { text: "" };
@@ -99,19 +101,28 @@ const dir = isFA ? "rtl" : "ltr";
   // };
 
   // ---------- پیام‌های جلسه ----------
+
+  const TypingLoader = () => (
+    <div className="flex space-x-1 items-center">
+      <span className="w-2 h-2 bg-gray-500 rounded-full animate-bounce"></span>
+      <span className="w-2 h-2 bg-gray-500 rounded-full animate-bounce delay-200"></span>
+      <span className="w-2 h-2 bg-gray-500 rounded-full animate-bounce delay-400"></span>
+    </div>
+  );
+
   const fetchMessages = async () => {
     setMessagesLoading(true); // بهتره true بشه
     try {
       let summaryText = "";
       let normalized = [];
       let mentionList = [];
-            if (DEMO) {
+      if (DEMO) {
         setLoading(false);
         // اگر حالت دموه، می‌تونی اینجا نمونه بسازی یا از API واقعی رد شی
         const cookies = new Cookies();
         const id = cookies.get("projectId");
         const res = await axiosReq(`alert/opinion/${id}`, "get");
-  
+
         const arr = Array.isArray(res?.data?.messages) ? res.data.messages : [];
         normalized = arr.map(m => ({
           sender: m.role === "user" ? "user" : "assistant",
@@ -130,46 +141,46 @@ const dir = isFA ? "rtl" : "ltr";
         } else if (rawSummary && typeof rawSummary === "object") {
           summaryText = rawSummary.alert_summary || rawSummary.summary || rawSummary.text || "";
         }
-        
+
         setSummary(summaryText || "");
-      
+
 
         const mentionArr = Array.isArray(res?.data?.relevant_mentions) ? res.data.relevant_mentions : [];
         mentionList = mentionArr.map(r => ({
           title: r.title,
           description: r.description,
-          sourceDescription:r.short_description,
-          sourceUrl:r.url,
-          publishedAt:r.published_at,
-          sourceType:r.source_type,
-          sourceName:r.source_name,
-          sentiment:r.sentiment,
-          favourite:r.favourite,
-          tags:r.tags,
-          likes:r.likes,
-          commentsCount:r.comments_count,
-          shares:r.shares,
-          authorName:r.author_name,
-          authorUrl:r.author_url,
-          authorScore:r.author_score,
-          authorFollowers:r.author_followers,
-         
+          sourceDescription: r.short_description,
+          sourceUrl: r.url,
+          publishedAt: r.published_at,
+          sourceType: r.source_type,
+          sourceName: r.source_name,
+          sentiment: r.sentiment,
+          favourite: r.favourite,
+          tags: r.tags,
+          likes: r.likes,
+          commentsCount: r.comments_count,
+          shares: r.shares,
+          authorName: r.author_name,
+          authorUrl: r.author_url,
+          authorScore: r.author_score,
+          authorFollowers: r.author_followers,
+
         }));
       }
       setMentions(
         mentionList.length
           ? mentionList
           : []
-          // یا:
-          // : [{ title: "تست", description: "فعلاً موردی برنگشته."}]
+        // یا:
+        // : [{ title: "تست", description: "فعلاً موردی برنگشته."}]
       );
       // ✅ مهم: آرایه را بدون «پخش» ست کن
       setMessages(
         normalized.length
           ? normalized
-          : [  { text: t('messages.empty'), sender: "assistant" }]
+          : [{ text: t('messages.empty'), sender: "assistant" }]
       );
-  
+
     } catch (e) {
       console.error("خطا در دریافت پیام ها", e);
       setMessages([{ text: "خطا در دریافت پیام‌ها.", sender: "assistant" }]); // آرایه بماند
@@ -178,7 +189,7 @@ const dir = isFA ? "rtl" : "ltr";
       setMessagesLoading(false);
     }
   };
-  
+
 
   // Mount
   // useEffect(() => {
@@ -216,16 +227,16 @@ const dir = isFA ? "rtl" : "ltr";
     e?.preventDefault?.();
     const val = (input || "").trim();
     if (!val || sending) return;
-  
+
     setSending(true);
     setMessages(prev => [...prev, { text: val, sender: "user" }]);
     setInput("");
-  
+
     try {
       const cookies = new Cookies();
       const alertId = cookies.get("projectId"); // یا routeSessionId اگر لازم داری
       if (!alertId) throw new Error("alert-id (projectId) یافت نشد.");
-  
+
       // ✅ اندپوینت درست
       const response = await axiosReq(`alert/chat/${alertId}`, "post", {
         // اگر بک‌اند فقط یک کلید خاص می‌خواهد، همان را بگذار (مثلاً message)
@@ -233,11 +244,11 @@ const dir = isFA ? "rtl" : "ltr";
         message: val,
         text: val,
       });
-  
+
       const data = response?.data || {};
       // برای دیباگ: ببین چه کلیدهایی می‌آید
       // console.log("chat response:", data);
-  
+
       // ✅ اول متن پاسخ را از کلید درست بخوان
       const botText =
         data?.system_response ??
@@ -246,11 +257,11 @@ const dir = isFA ? "rtl" : "ltr";
         data?.message ??
         data?.text ??
         null;
-  
+
       if (botText) {
         setMessages(prev => [...prev, { text: botText, sender: "assistant" }]);
       }
-  
+
       // ✅ اگر ریکامندیشن‌ها آمده
       if (Array.isArray(data?.recommendations) && data.recommendations.length) {
         const recBubbles = data.recommendations.map(item => ({
@@ -263,12 +274,12 @@ const dir = isFA ? "rtl" : "ltr";
         }));
         setMessages(prev => [...prev, ...recBubbles]);
       }
-  
+
       // اگر هیچ‌کدام نبود، پیام پیش‌فرض بده
       if (!botText && !(Array.isArray(data?.recommendations) && data.recommendations.length)) {
         setMessages(prev => [...prev, { text: t('messages.noResponse'), sender: "assistant" }]);
       }
-  
+
     } catch (err) {
       console.error(t('messages.serverError'), err?.response || err);
       setMessages(prev => [
@@ -279,7 +290,7 @@ const dir = isFA ? "rtl" : "ltr";
       setSending(false);
     }
   };
-  
+
   const handleKeyDown = (e) => {
     if (e.key === "Enter")
       handleSend();
@@ -300,39 +311,39 @@ const dir = isFA ? "rtl" : "ltr";
   }
 
   const isActive = (sid) => sid === activeSessionId;
-  const truncate = (txt="", n=110) => (txt.length > n ? txt.slice(0, n) + "…" : txt);
-  
+  const truncate = (txt = "", n = 110) => (txt.length > n ? txt.slice(0, n) + "…" : txt);
+
   return (
     <div className="min-h-screen h-full flex flex-col lg:h-full items-start bg-gray-100 px-4 py-6">
-       <div className="w-[80%] mx-auto flex items-center justify-between lg:w-full mb-5">
+      <div className="w-[80%] mx-auto flex items-center justify-between lg:w-full mb-5">
         <div className="w-[120px] h-[40px]">
-           <ButtonMain btFunction={openModal}>
-           {t('buttons.viewMentions')}
-                    </ButtonMain>
-                </div>
-                {
-            showModal && (
-              <MainModal
+          <ButtonMain btFunction={openModal}>
+            {t('buttons.viewMentions')}
+          </ButtonMain>
+        </div>
+        {
+          showModal && (
+            <MainModal
               w={"60%"}
               title={t('modal.mentionsTitle')}
               setShowModal={setShowModal}
               buttonName={null}
             >
               <div className="border-t border-t-bgGray mt-2">
-            
+
                 {/* عنوان و تعداد */}
                 <div className="flex items-center justify-between py-3">
-                 
-                  <span className={`text-xs ${isFA?"font-IRANYekanBold" : "font-TimesNewRoman"} bg-[#0b94ca]/10 text-[#0b94ca] px-2 py-1 rounded-full`}>
+
+                  <span className={`text-xs ${isFA ? "font-IRANYekanBold" : "font-TimesNewRoman"} bg-[#0b94ca]/10 text-[#0b94ca] px-2 py-1 rounded-full`}>
                     {Array.isArray(mentions) ? mentions.length : 0} {t('modal.countLabel')}
                   </span>
                 </div>
-            
+
                 {/* لیست */}
                 {messagesLoading ? (
                   <div className="p-4 text-gray-500 text-sm font-IRANYekanMedium">
 
-{t('loading.mentions')}
+                    {t('loading.mentions')}
                   </div>
                 ) : (
                   Array.isArray(mentions) && mentions.length > 0 ? (
@@ -360,23 +371,23 @@ const dir = isFA ? "rtl" : "ltr";
                         //   </div>
                         // </div>
                         <MentionCardChatBot
-                        id={mn.id}
-                        key={mn}
-                        imageSrc={mn.sourceType}
-                        
-                        title={mn.sourceName}
-                        follower={mn.follower}
-                        influence={t('influence') + mn.authorScore}
-                        date={mn.publishedAt?.split("T")[0]}
-                        time={mn.publishedAt?.split("T")[1].substring(0, 5)}
-                        emotion={mn.sentiment}
-                        text={mn.sourceDescription}
-                        comment={mn.commentsCount}
-                        like={mn.likes}
-                        share={mn.shares}
-                       
-                        commentLink={mn.commentLink}
-                      />
+                          id={mn.id}
+                          key={mn}
+                          imageSrc={mn.sourceType}
+
+                          title={mn.sourceName}
+                          follower={mn.follower}
+                          influence={t('influence') + mn.authorScore}
+                          date={mn.publishedAt?.split("T")[0]}
+                          time={mn.publishedAt?.split("T")[1].substring(0, 5)}
+                          emotion={mn.sentiment}
+                          text={mn.sourceDescription}
+                          comment={mn.commentsCount}
+                          like={mn.likes}
+                          share={mn.shares}
+
+                          commentLink={mn.commentLink}
+                        />
                       ))}
                     </div>
                   ) : (
@@ -385,34 +396,34 @@ const dir = isFA ? "rtl" : "ltr";
                     </div>
                   )
                 )}
-            
+
                 {/* دکمه‌ها */}
                 <div className="flex justify-center space-x-4 mt-4">
                   <button
                     onClick={() => setShowModal(false)}
                     className="bg-red text-white px-4 py-2 rounded-md font-IRANYekanBold mx-2"
                   >
-                     {t('modal.close')}
+                    {t('modal.close')}
                   </button>
                 </div>
               </div>
             </MainModal>
-            
-            )
+
+          )
         }
-        
+
         <Link to={'/dashboard/mentions'} className="flex items-center justify-end font-IRANYekanBold mb-2 text-[#265069]">
-        {t('nav.back')}
-          {isFA ? <FaChevronLeft/> : <FaChevronRight/>  }
+          {t('nav.back')}
+          {isFA ? <FaChevronLeft /> : <FaChevronRight />}
         </Link>
       </div>
       <div className="w-[80%] mx-auto lg:w-full ">
         <div className="grid grid-cols-5 gap-2 w-full">
-        
-     
+
+
           {/* چت */}
           <div className="col-span-5">
-          {/* {summary && (
+            {/* {summary && (
     <div className=" mb-4">
       <div className="border rounded-xl p-4 bg-[#FFFBEB] border-[#FDE68A] shadow-sm w-full">
         <div className="flex items-center gap-2 mb-2">
@@ -426,51 +437,51 @@ const dir = isFA ? "rtl" : "ltr";
   )} */}
 
             <div className="bg-white rounded-3xl shadow-lg p-8 w-full mx-auto min-h-[500px]" id="chatBack">
-            {summary && (
-    <div className="mb-3 px-3 py-2 rounded-lg bg-[#F0F9FF] border border-[#BAE6FD] text-[#0C4A6E] flex items-center justify-between">
-      <div className="flex items-center gap-2 min-w-0">
-        {/* آیکن سنجاق */}
-        <svg width="16" height="16" viewBox="0 0 24 24" className="shrink-0">
-          <path d="M14 2l8 8-2 2-2-2-4 4 2 2-2 2-4-4-6 6-2-2 6-6-4-4 2-2 2 2 4-4-2-2 2-2z" fill="currentColor" />
-        </svg>
-        <span className="font-IRANYekanBold shrink-0">{t('summary.pinTitle')}</span>
-        <span className="mx-2 opacity-60">|</span>
-        <span className="truncate max-w-[60ch] font-IRANYekanMedium">{truncate(summary)}</span>
-      </div>
-      <div className="flex items-center gap-2">
-        <button
-          onClick={() => summaryBubbleRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
-          className="text-xs underline font-IRANYekanBold"
-        >
-          {t('summary.goToMessage')}
-        </button>
-       
-      </div>
-    </div>
-  )}
-              <div ref={listRef} className="w-full flex-1 overflow-y-auto p-4 space-y-3 h-[450px] min-h-[450px]">
               {summary && (
-      <div ref={summaryBubbleRef} className="bg-[#FFFBEB] border border-[#FDE68A] text-[#8A6D3B] px-4 py-3 rounded-xl max-w-[75%]">
-        <span className="block text-[12px] font-IRANYekanBold mb-1"> {t('summary.label')}</span>
-        <p className="font-IRANYekanMedium whitespace-pre-line leading-7 text-[13px]">
-          {summary}
-        </p>
-      </div>
-    )}
-   
+                <div className="mb-3 px-3 py-2 rounded-lg bg-[#F0F9FF] border border-[#BAE6FD] text-[#0C4A6E] flex items-center justify-between">
+                  <div className="flex items-center gap-2 min-w-0">
+                    {/* آیکن سنجاق */}
+                    <svg width="16" height="16" viewBox="0 0 24 24" className="shrink-0">
+                      <path d="M14 2l8 8-2 2-2-2-4 4 2 2-2 2-4-4-6 6-2-2 6-6-4-4 2-2 2 2 4-4-2-2 2-2z" fill="currentColor" />
+                    </svg>
+                    <span className="font-IRANYekanBold shrink-0">{t('summary.pinTitle')}</span>
+                    <span className="mx-2 opacity-60">|</span>
+                    <span className="truncate max-w-[60ch] font-IRANYekanMedium">{truncate(summary)}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => summaryBubbleRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
+                      className="text-xs underline font-IRANYekanBold"
+                    >
+                      {t('summary.goToMessage')}
+                    </button>
+
+                  </div>
+                </div>
+              )}
+              <div ref={listRef} className="w-full flex-1 overflow-y-auto p-4 space-y-3 h-[450px] min-h-[450px]">
+                {summary && (
+                  <div ref={summaryBubbleRef} className="bg-[#FFFBEB] border border-[#FDE68A] text-[#8A6D3B] px-4 py-3 rounded-xl max-w-[75%]">
+                    <span className="block text-[12px] font-IRANYekanBold mb-1"> {t('summary.label')}</span>
+                    <p className="font-IRANYekanMedium whitespace-pre-line leading-7 text-[13px]">
+                      {summary}
+                    </p>
+                  </div>
+                )}
+
 
                 {messagesLoading ? (
                   <div className="text-gray-500 text-sm font-IRANYekanExtra">{t('loading.messages')}</div>
                 ) : (
-                  messages?.map((msg, index) => (
+                  messages?.map((msg, index) => (<>
                     <div key={index} className={`flex ${msg.sender === "user" ? "justify-start" : "justify-end"}`}>
-                      <p>{}</p>
+                      <p>{ }</p>
                       {msg.type === "summary" ? (
                         <div className="bg-cg text-gray-700 text-sm p-3 rounded-xl space-y-4 max-w-[75%]">
-                         
+
                           <div className="text-sm text-gray-700 whitespace-pre-line font-IRANYekanMedium">{msg.text}</div>
-                        
-                          
+
+
                         </div>
                       ) : msg.type === "recommendations" ? (
                         <div className="bg-cg text-gray-700 text-sm p-3 rounded-xl space-y-4 max-w-[75%]">
@@ -481,20 +492,43 @@ const dir = isFA ? "rtl" : "ltr";
                         </div>
                       ) : (
                         <div
-                          className={`max-w-[75%] px-4 py-2 text-sm font-IRANYekanMedium ${
-                            msg.sender === "user"
-                              ? "bg-cb text-blue-800 rounded-tr-xl rounded-tl-xl rounded-br-xl rounded-bl-sm"
-                              : "bg-cg text-gray-700 rounded-tl-xl rounded-bl-xl rounded-tr-xl rounded-br-sm"
-                          }`}
+                          className={`max-w-[75%] px-4 py-2 text-sm font-IRANYekanMedium ${msg.sender === "user"
+                            ? "bg-cb text-blue-800 rounded-tr-xl rounded-tl-xl rounded-br-xl rounded-bl-sm"
+                            : "bg-cg text-gray-700 rounded-tl-xl rounded-bl-xl rounded-tr-xl rounded-br-sm"
+                            }`}
                         >
-                          {msg.text}
+                          {
+                            msg.text
+                          }
+
                         </div>
                       )}
+
                     </div>
+                    {index === messages.length - 1 && sending ? (
+                      <div className="w-full flex justify-end">
+                        <div
+                          className={`max-w-[75%] px-4 py-2 text-sm font-IRANYekanMedium  bg-cg text-gray-700 rounded-tl-xl rounded-bl-xl rounded-tr-xl rounded-br-sm
+                            `}
+                        >
+                          <div className="bg-none">
+                            <BeatLoader
+                              color={'#2E3F59'}
+                              loading={sending}
+                              size={8}
+                              aria-label="Loading Spinner"
+                              data-testid="loader"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    ) : null}
+                  </>
                   ))
                 )}
                 <div ref={endRef} />
               </div>
+
 
               <div className="w-full mt-4 flex items-center gap-2">
                 <input
@@ -518,7 +552,7 @@ const dir = isFA ? "rtl" : "ltr";
         </div>
       </div>
 
-     
+
     </div>
   );
 };

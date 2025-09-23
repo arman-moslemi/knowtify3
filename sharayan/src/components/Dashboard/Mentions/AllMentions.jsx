@@ -6,10 +6,10 @@ import { Link } from "react-router-dom";
 import Cookies from 'universal-cookie';
 import Chatbot from "../../../assets/img/robot.gif"
 import { useTranslation } from "react-i18next";
-const AllMentions = ({ data, recheck, setRecheck, setFilters, filters,currentPage, setCurrentPage }) => {
+const AllMentions = ({ data, recheck, setRecheck, likerecheck, setLikeRecheck, setFilters, filters, currentPage, setCurrentPage }) => {
   const { t, i18n } = useTranslation("mention");
   const isFA = (i18n.language || "fa").startsWith("fa");
-const dir = isFA ? "rtl" : "ltr";
+  const dir = isFA ? "rtl" : "ltr";
   const [isSortDropdownOpen, setIsSortDropdownOpen] = useState(false); // وضعیت باز و بسته شدن دراپ‌داون مرتب‌سازی
   const [isStatusDropdownOpen, setIsStatusDropdownOpen] = useState(false); // وضعیت باز و بسته شدن دراپ‌داون وضعیت خواندن
   const [selectedSortOption, setSelectedSortOption] = useState(() => "newest"); // مقدار پیش‌فرض مرتب‌سازی
@@ -34,11 +34,11 @@ const dir = isFA ? "rtl" : "ltr";
 
   const handleSelectStatusOption = (key) => {
     setSelectedStatusOption(key);
-  
+
     let favourite = null;
     if (key === "liked") favourite = true;
     else if (key === "unliked") favourite = false;
-  
+
     setFilters((prev) => ({ ...prev, favourite }));
     setIsStatusDropdownOpen(false);
   };
@@ -47,14 +47,14 @@ const dir = isFA ? "rtl" : "ltr";
     setMentionsData((prevData) => prevData.filter((mention, index) => index !== mentionId));
   };
   const sortOptions = [
-    { key: "newest",    label: t("sort.options.newest") },
+    { key: "newest", label: t("sort.options.newest") },
     { key: "influence", label: t("sort.options.influence") },
   ];
-  
+
   const statusOptions = [
-    { key: "liked",   label: t("status.options.liked") },
+    { key: "liked", label: t("status.options.liked") },
     { key: "unliked", label: t("status.options.unliked") },
-    { key: "all",     label: t("status.options.all") },
+    { key: "all", label: t("status.options.all") },
   ]; // مقادیر وضعیت خواندن
   const [mentionsData, setMentionsData] = useState([
     {
@@ -249,34 +249,34 @@ const dir = isFA ? "rtl" : "ltr";
           <div className="flex items-center gap-1">
             {/* باکس مرتب‌سازی */}
             <div className="flex items-center relative">
-              <span className={`font-IRANYekanExtra text-secondColor md:text-sm ${isFA ? "ml-2": "mr-2" } `}>
-              {t("sort.label")}
+              <span className={`font-IRANYekanExtra text-secondColor md:text-sm ${isFA ? "ml-2" : "mr-2"} `}>
+                {t("sort.label")}
               </span>
               <div className="relative">
                 <div
                   className="border border-midGray rounded-[5px] w-[120px] h-[35px] font-IRANYekanMedium text-midGray px-[10px] flex items-center justify-between cursor-pointer"
                   onClick={toggleSortDropdown}
                 >
-                <span className="text-midGray">
-  { (sortOptions.find(o => o.key === selectedSortOption) || {}).label }
-</span>
+                  <span className="text-midGray">
+                    {(sortOptions.find(o => o.key === selectedSortOption) || {}).label}
+                  </span>
                   <FaCaretDown fill="#c1c1c1" />
                 </div>
 
                 {/* دراپ‌داون مرتب‌سازی */}
                 {isSortDropdownOpen && (
                   <div className="absolute right-0 mt-1 w-[120px] bg-white rounded-md shadow-dropbox-shadow z-10">
-              <ul>
-  {sortOptions.map((opt) => (
-    <li
-      key={opt.key}
-      onClick={() => handleSelectSortOption(opt.key)}
-      className="px-3 py-2 hover:bg-gray-200 cursor-pointer font-IRANYekanMedium text-sm"
-    >
-      {opt.label}
-    </li>
-  ))}
-</ul>
+                    <ul>
+                      {sortOptions.map((opt) => (
+                        <li
+                          key={opt.key}
+                          onClick={() => handleSelectSortOption(opt.key)}
+                          className="px-3 py-2 hover:bg-gray-200 cursor-pointer font-IRANYekanMedium text-sm"
+                        >
+                          {opt.label}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 )}
               </div>
@@ -290,23 +290,23 @@ const dir = isFA ? "rtl" : "ltr";
                   className="border border-midGray rounded-[5px] w-[120px] h-[35px] font-IRANYekanMedium text-midGray px-[10px] flex items-center justify-between cursor-pointer"
                   onClick={toggleStatusDropdown}
                 >
-{ (statusOptions.find(o => o.key === selectedStatusOption) || {}).label }                  <FaCaretDown fill="#c1c1c1" />
+                  {(statusOptions.find(o => o.key === selectedStatusOption) || {}).label}                  <FaCaretDown fill="#c1c1c1" />
                 </div>
 
                 {/* دراپ‌داون وضعیت خواندن */}
                 {isStatusDropdownOpen && (
                   <div className="absolute right-0 mt-1 w-[120px] bg-white rounded-md shadow-dropbox-shadow z-10">
-                   <ul>
-  {statusOptions.map((opt) => (
-    <li
-      key={opt.key}
-      onClick={() => handleSelectStatusOption(opt.key)}
-      className="px-3 py-2 hover:bg-gray-200 cursor-pointer font-IRANYekanMedium text-sm"
-    >
-      {opt.label}
-    </li>
-  ))}
-</ul>
+                    <ul>
+                      {statusOptions.map((opt) => (
+                        <li
+                          key={opt.key}
+                          onClick={() => handleSelectStatusOption(opt.key)}
+                          className="px-3 py-2 hover:bg-gray-200 cursor-pointer font-IRANYekanMedium text-sm"
+                        >
+                          {opt.label}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 )}
               </div>
@@ -328,6 +328,7 @@ const dir = isFA ? "rtl" : "ltr";
         <MentionCard
           id={mention.id}
           recheck={recheck} setRecheck={setRecheck}
+          likerecheck={likerecheck} setLikeRecheck={setLikeRecheck}
           key={index}
           imageSrc={mention["source_type"]}
           title={mention["source_name"]}
@@ -340,6 +341,8 @@ const dir = isFA ? "rtl" : "ltr";
           text={mention["short_description"]}
           mainText={mention["description"]}
           comment={mention["comments_count"]}
+          authorUrl={mention["author_url"]}
+          url={mention["url"]}
           like={mention.likes}
           share={mention.shares}
           onDelete={() => handleDelete(index)}
@@ -372,13 +375,13 @@ const dir = isFA ? "rtl" : "ltr";
             disabled={currentPage === 1}
             className="px-2 py-2 bg-gray-300 rounded-l-md"
           >
-            {isFA?<FaArrowLeft fill={"#c1c1c1"} fontSize={12} /> :  <FaArrowLeft fill={"#c1c1c1"} fontSize={12} />}
+            {isFA ? <FaArrowLeft fill={"#c1c1c1"} fontSize={12} /> : <FaArrowLeft fill={"#c1c1c1"} fontSize={12} />}
           </button>
           {Array.from({ length: currentGroupEnd - currentGroupStart + 1 }, (_, i) => (
             <button
               key={i}
               onClick={() => handlePageClick(currentGroupStart + i)}
-              className={`px-1 py-2 ${isFA? "font-IRANYekanMedium" : "font-TimesNewRoman"} ${currentPage === currentGroupStart + i ? " text-mainColor" : "text-[#c1c1c1]"
+              className={`px-1 py-2 ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"} ${currentPage === currentGroupStart + i ? " text-mainColor" : "text-[#c1c1c1]"
                 }`}
             >
               {currentGroupStart + i}
@@ -389,8 +392,8 @@ const dir = isFA ? "rtl" : "ltr";
             disabled={currentPage === totalPages}
             className="px-2 py-2 bg-gray-300 rounded-r-md"
           >
-                        {isFA?<FaArrowRight fill={"#c1c1c1"} fontSize={12} /> :  <FaArrowRight fill={"#c1c1c1"} fontSize={12} />}
-                        </button>
+            {isFA ? <FaArrowRight fill={"#c1c1c1"} fontSize={12} /> : <FaArrowRight fill={"#c1c1c1"} fontSize={12} />}
+          </button>
         </div>
         {/* <div className="flex items-center mr-4">
           <input

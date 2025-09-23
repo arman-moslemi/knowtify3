@@ -18,7 +18,10 @@ const UserDetail = () => {
     const [showModal, setShowModal] = useState(false);
     const [showPasswordModal, setShowPasswordModal] = useState(false);
     const [saving, setSaving] = useState(false);
+    const [passAlert, setPassAlert] = useState("");
     const [saveError, setSaveError] = useState("");
+    const [newPassword, setNewPassword] = useState("");
+    const [repeatPassword, setRepeatPassword] = useState("");
     const [form, setForm] = useState({
         fullName: "",
         email: "",
@@ -150,6 +153,50 @@ const UserDetail = () => {
             setSaving(false);
         }
     };
+    const handleChangePassword = async () => {
+        if (newPassword.trim() === "" || repeatPassword.trim() === "") {
+            setPassAlert("رمز عبور نمی‌تواند خالی باشد");
+            return;
+        }
+
+        if (newPassword !== repeatPassword) {
+            setPassAlert("رمزها یکسان نیستند");
+            return;
+        }
+
+        const cookies = new Cookies();
+        const token = cookies.get("token");
+        if (!token) {
+            alert("توکن ورود یافت نشد. لطفاً دوباره وارد شوید.");
+            return;
+        }
+
+        try {
+            await axios.post(
+                apiUrl + "reset-password",
+                {
+                    password: newPassword,
+                    email: form.email,
+                }, // 👈 adjust if backend expects another key
+                {
+                    headers: {
+                        Authorization: `${token}`,
+                        "Content-Type": "application/json",
+                        language: defaultLanguage,
+                    },
+                }
+            );
+
+            // alert("رمز عبور با موفقیت تغییر یافت");
+            setShowPasswordModal(false);
+            setShowModal(true);
+            setNewPassword("");
+            setRepeatPassword("");
+        } catch (e) {
+            console.error(e);
+            alert("خطا در تغییر رمز عبور. دوباره تلاش کنید.");
+        }
+    };
     return (
 
         <>
@@ -225,6 +272,8 @@ const UserDetail = () => {
                                         iconColor="#ced6e3"
                                         type="password"
                                         placeholder={t('password_modal.new_password')}
+                                        value={newPassword}
+                                        onChange={(e) => setNewPassword(e.target.value)}
                                         rtl={isFA}
                                     />
                                 </div>
@@ -237,15 +286,21 @@ const UserDetail = () => {
                                         iconColor="#ced6e3"
                                         type="password"
                                         placeholder={t('password_modal.repeat_password')}
+                                        value={repeatPassword}
+                                        onChange={(e) => setRepeatPassword(e.target.value)}
                                         rtl={isFA}
                                     />
+                                </div>
+                                <div className="mb-3">
+                                    <p className="font-IRANYekanBold text-[13px] text-mainRed">{passAlert}</p>
                                 </div>
 
 
                                 <div className="flex justify-center space-x-4">
                                     <button
-                                        onClick={() => setShowPasswordModal(false)}
-                                        className="bg-green text-white px-4 py-2 rounded-md font-IRANYekanBold mx-2">
+                                        onClick={handleChangePassword}
+                                        className="bg-green text-white px-4 py-2 rounded-md font-IRANYekanBold mx-2"
+                                    >
                                         {t('buttons.save')}
                                     </button>
 

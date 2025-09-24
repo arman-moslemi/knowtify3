@@ -132,7 +132,9 @@ const VerifyForm = () => {
 
           console.log('okkkkk');
 
-          navigate("/registration");
+          navigate("/setPassword", {
+            state: { email, }
+          });
 
           // const data = response?.data || [];
           // setData(data);

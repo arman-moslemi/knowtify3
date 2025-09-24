@@ -5,6 +5,7 @@ import { ImSpinner8 } from "react-icons/im"; // آیکون اسپینر
 import LoginImg from "../../../assets/icon/login/loginImg";
 import { InputWithIcon } from "../../General";
 
+
 import ButtonMain from "../../General/ButtonMain";
 import { Link } from "react-router-dom";
 import { axiosReq } from "../../../commons/axiosReq";
@@ -24,6 +25,7 @@ const SignUpForm = () => {
   const [email, setEmail] = useState("");
   const [companyName, setCompanyName] = useState("");
   const [password, setPassword] = useState("");
+
   const [checkPassword, setCheckPassword] = useState("");
   const [securityCode, setSecurityCode] = useState("");
   const [generatedCode, setGeneratedCode] = useState(generateSecurityCode());
@@ -466,6 +468,8 @@ const SignUpForm = () => {
           </div>
         </div>
       </div>
+
+
 
     </div>
   );

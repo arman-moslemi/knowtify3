@@ -172,11 +172,10 @@ const UserDetail = () => {
         }
 
         try {
-            await axios.post(
-                apiUrl + "reset-password",
+            await axios.put(
+                apiUrl + "user/password",
                 {
-                    password: newPassword,
-                    email: form.email,
+                    new_password: newPassword,
                 }, // 👈 adjust if backend expects another key
                 {
                     headers: {

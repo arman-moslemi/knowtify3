@@ -4,7 +4,7 @@ import { FaLock, FaRedo } from "react-icons/fa";
 import LoginImg from "../../assets/icon/login/loginImg";
 // import { InputWithIcon } from "../General";
 import Cookies from 'universal-cookie';
-import { InputWithIcon } from "../../components";
+import { InputWithIcon, MainModal } from "../../components";
 // import ButtonMain from "../General/ButtonMain";
 import ButtonMain from "../../components/General/ButtonMain";
 import { axiosReq } from "../../commons/axiosReq";
@@ -23,7 +23,7 @@ const VerifyEmail = () => {
     const { email, name, phoneNumber, companyName, password } = location.state || {};
 
     const [verifyCode, setVerifyCode] = useState("");
-
+    const [showModal, setShowModal] = useState(false);
     const [securityCode, setSecurityCode] = useState("");
     const [generatedCode, setGeneratedCode] = useState(generateSecurityCode());
 
@@ -100,6 +100,7 @@ const VerifyEmail = () => {
 
     // مدیریت ارسال فرم
     const handleSubmit = async (e) => {
+
         e.preventDefault();
         if (validateForm()) {
             setLoading(true);
@@ -135,8 +136,8 @@ const VerifyEmail = () => {
 
 
                     console.log('okkkkk');
-
-                    navigate("/registration");
+                    setShowModal(true);
+                    // navigate("/registration");
 
                     // const data = response?.data || [];
                     // setData(data);
@@ -172,8 +173,8 @@ const VerifyEmail = () => {
                         <Link
                             to="/"
                             className={`text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor ${isFA ? "ml-2" : "mr-2"}`}
-                            >
-                          {t("back_to_site")}
+                        >
+                            {t("back_to_site")}
                         </Link>
                         {isFA ? <MinimalLeftIcon /> : <MinimalRightIcon />}
                     </div>
@@ -217,7 +218,7 @@ const VerifyEmail = () => {
                     {/* نمایش کد تولید شده */}
                     <div
                         className={`text-sm font-extrabold text-gray-500 bg-verifyBg h-[40px] w-[30%] rounded-md flex justify-center items-center ${errors.securityCode ? "mt-[10px]" : "mt-[28px]"
-                            } ${isFA ? "mr-4": "ml-4"}`}
+                            } ${isFA ? "mr-4" : "ml-4"}`}
                     >
                         {generatedCode}
                     </div>
@@ -241,7 +242,7 @@ const VerifyEmail = () => {
                         <Link
                             to="/signup"
                             className={`text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor ${isFA ? "ml-2" : "mr-2"}`}
-                            >
+                        >
                             {t("register")}
                         </Link>
                         {isFA ? <MinimalLeftIcon /> : <MinimalRightIcon />}
@@ -267,7 +268,7 @@ const VerifyEmail = () => {
                         <Link
                             to="/signup"
                             className={`text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor ${isFA ? "ml-2" : "mr-2"}`}
-                            >
+                        >
                             {t("register")}
                         </Link>
                         {isFA ? <MinimalLeftIcon /> : <MinimalRightIcon />}
@@ -280,13 +281,40 @@ const VerifyEmail = () => {
                         <Link
                             to="/"
                             className={`text-xs font-IRANYekanBold ml-2 pb-1 text-mainColor border-b border-dashed border-mainColor ${isFA ? "ml-2" : "mr-2"}`}
-                            >
-                          {t("back_to_site")}
+                        >
+                            {t("back_to_site")}
                         </Link>
                         {isFA ? <MinimalLeftIcon /> : <MinimalRightIcon />}
                     </div>
                 </div>
             </div>
+            {showModal && (
+                <MainModal
+                    w={"22%"}
+                    title={""}
+                    setShowModal={setShowModal}
+                    buttonName={null}>
+                    <div className="text-center">
+                        <p className="text-center text-black text-[17px] font-IRANYekanBold my-4">
+                            {t('Success.modal_title')}
+                        </p>
+
+                        <p className="text-center text-black text-[15px] font-IRANYekanMedium pb-2 my-4">
+                            {t('Success.modal_text')}
+                        </p>
+
+                        <div className="flex justify-center space-x-4">
+                            <button
+                                onClick={() => { setShowModal(false); navigate("/"); }}
+                                className="bg-green text-white px-4 py-2 rounded-md font-IRANYekanBold mx-2">
+                                {t('Success.modal_button')}
+                            </button>
+
+                        </div>
+                    </div>
+                </MainModal>
+            )
+            }
         </div>
     );
 };

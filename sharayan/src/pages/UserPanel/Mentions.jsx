@@ -100,7 +100,10 @@ const Mentions = () => {
         if ((response?.status === 200 || response?.status === 204)) {
           // var ss = [];
           // ss.push(response.data)
-          setLoading(false)
+          if (response.data != null) {
+
+            setLoading(false)
+          }
           setData(response.data);
           const response2 = await axiosReq("alert/tags/" + cookies.get("projectId"), "get")
           setTags(response2?.data?.tags)

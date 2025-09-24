@@ -2,7 +2,7 @@
 
 // ---------- Analysis.jsx (Parent) ----------
 import React, { useRef, useState } from "react";
-import { Emotions, Mentions, TagsBox, Writer, TrendingHashtags, WordCloudComponent, SourceBox, ReportFormat } from "../../components/Dashboard";
+import { Emotions, Mentions, TagsBox, Writer, TrendingHashtags, WordCloudComponent, SourceBox, ReportFormat, AgeBox } from "../../components/Dashboard";
 import { ButtonMain, MainModal } from "../../components";
 import { useTranslation } from "react-i18next";
 import jsPDF from "jspdf";
@@ -111,9 +111,9 @@ export default function Analysis() {
                     <div className="col-span-1 bg-white rounded-xl"><Mentions /></div>
                 </div>
                 <div className="grid grid-cols-6 e1440:grid-cols-1 gap-5 mb-5">
+                    <div className="col-span-2 bg-white rounded-xl"> <AgeBox /></div>
                     <div className="col-span-2 bg-white rounded-xl"><TagsBox /></div>
                     <div className="col-span-2 bg-white rounded-xl"><SourceBox /></div>
-                    <div className="col-span-2 bg-white rounded-xl"> {/* reserve */}</div>
                 </div>
                 <div className="grid grid-cols-1 gap-5 mb-5"><div className="col-span-1 bg-white rounded-xl"><Writer /></div></div>
                 <div className="grid grid-cols-1 gap-5 mb-5"><div className="col-span-1 bg-white rounded-xl"><TrendingHashtags /></div></div>

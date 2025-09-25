@@ -299,7 +299,7 @@ const Emotions = ({ id, stDate, enDate, timeRange }) => {
             {t("title")}
           </span>
         </div>
-        <DateRangePicker filters={filters} setFilters={setFilters} />
+        <DateRangePicker filters={filters} setFilters={setFilters} timeRange={timeRange} />
       </div>
       <div className="en-digit-chart p-[10px] xs:p-0 my-[30px]" style={{ width: "100%", height: "300px", fontFamily: isFA ? 'IRANYekanBold' : 'Times New Roman' }}>
         <ResponsiveContainer

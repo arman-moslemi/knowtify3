@@ -1,97 +1,124 @@
 {
-    "page": {
-        "title": "ثبت نام",
-        "subtitle": "ابتدا با توجه به نوع نیاز خود اشتراک مورد نظر خود را انتخاب کنید و یا ویژگی های دلخواه خود را در اشتراک ویژه شخصی سازی کنید."
-      },
-      "plans": {
-        "bronze": "برنزی",
-        "silver": "نقره‌ای",
-        "gold": "طلایی",
-        "special": "ویژه"
-      },
-      "buttons": {
-        "personalize": "شخصی سازی",
-        "plans": "اشتراک ها",
-        "buy": "خرید اشتراک",
-        "submit_request": "ثبت درخواست"
-      },
-      "modals": {
-        "buy_title1": "خرید اشتراک برنزی",
-        "buy_title2": "خرید اشتراک نقره‌ای",
-        "buy_title3": "خرید اشتراک طلایی",
-        "special_title": "خرید اشتراک ویژه",
-        "description" : "جهت هماهنگی‌های بیشتر شماره تماس خود را وارد کنید.",
-        "phone": "شماره تماس"
-      }, 
-      "labels": {
-        "monthly": "ماهیانه",
-        "order": "سفارش",
-        "price_suffix": "تومان"
-      },
-      "prices": {
+  "page": {
+    "title": "ثبت نام",
+    "subtitle": "ابتدا با توجه به نوع نیاز خود اشتراک مورد نظر خود را انتخاب کنید و یا ویژگی های دلخواه خود را در اشتراک ویژه شخصی سازی کنید."
+  },
+  "plans": {
+    "bronze": "برنزی",
+    "silver": "نقره‌ای",
+    "gold": "طلایی",
+    "special": "ویژه"
+  },
+  "buttons": {
+    "personalize": "شخصی سازی",
+    "plans": "اشتراک ها",
+    "buy": "خرید اشتراک",
+    "submit_request": "ثبت درخواست"
+  },
+  "modals": {
+    "buy_title1": "خرید اشتراک برنزی",
+    "buy_title2": "خرید اشتراک نقره‌ای",
+    "buy_title3": "خرید اشتراک طلایی",
+    "special_title": "خرید اشتراک ویژه",
+    "description": "جهت هماهنگی‌های بیشتر شماره تماس خود را وارد کنید.",
+    "phone": "شماره تماس"
+  },
+  "labels": {
+    "monthly": "ماهیانه",
+    "order": "سفارش",
+    "price_suffix": "تومان"
+  },
+  "prices": {
     "bronze": "۱.۵ میلیون تومان",
     "silver": "۳.۵ میلیون تومان",
     "gold": "۶ میلیون تومان"
   },
-    "rows": {
-      "topics": "تعداد موضوعات",
-      "keywords_per_topic": "تعداد کلمات کلیدی به ازای هر موضوع",
-      "messages_per_topic": "تعداد پیام های رصد شده به ازای هر موضوع",
-      "monthly_reports": "تعداد گزارش PDF/Excel در ماه",
-      "refresh_rate": "نرخ به روز رسانی داده",
-      "chatbot_daily": "چت بات تحلیلی (تعداد سوال روزانه)",
-      "numeric_report": "گزارش آماری عددی",
-      "smart_analysis": "تحلیل هوشمند",
-      "filter_platform": "فیلتر بر اساس بستر",
-      "filter_date": "فیلتر بر اساس تاریخ",
-      "filter_sentiment": "فیلتر بر اساس نوع احساس",
-      "sentiment_analysis": "تحلیل احساسات",
-      "hashtag_analysis": "تحلیل هشتگ",
-      "word_cloud": "ابر کلمات",
-      "competitor_compare": "مقایسه با رقبا",
-      "similar_opinions": "ارائه نظرات مشابه",
-      "smart_survey": "نظرسنجی هوشمند",
-      "influencer_analysis": "تحلیل اینفلوئنسر",
-      "report_customization": "شخصی سازی گزارش"
+  "rows": {
+    "topics": "تعداد موضوعات",
+    "keywords_per_topic": "تعداد کلمات کلیدی به ازای هر موضوع",
+    "messages_per_topic": "تعداد پیام های رصد شده به ازای هر موضوع",
+    "monthly_reports": "تعداد گزارش PDF/Excel در ماه",
+    "refresh_rate": "نرخ به روز رسانی داده",
+    "chatbot_daily": "چت بات تحلیلی (تعداد سوال روزانه)",
+    "numeric_report": "گزارش آماری عددی",
+    "smart_analysis": "تحلیل هوشمند",
+    "filter_platform": "فیلتر بر اساس بستر",
+    "filter_date": "فیلتر بر اساس تاریخ",
+    "filter_sentiment": "فیلتر بر اساس نوع احساس",
+    "sentiment_analysis": "تحلیل احساسات",
+    "hashtag_analysis": "تحلیل هشتگ",
+    "word_cloud": "ابر کلمات",
+    "competitor_compare": "مقایسه با رقبا",
+    "similar_opinions": "ارائه نظرات مشابه",
+    "smart_survey": "نظرسنجی هوشمند",
+    "influencer_analysis": "تحلیل اینفلوئنسر",
+    "report_customization": "شخصی سازی گزارش"
+  },
+  "error": "مشکلی پیش آمد! لطفا دوباره تلاش کنید.",
+  "special": {
+    "badgeTitle": "ویژه",
+    "monthly": "ماهیانه",
+    "customize": "شخصی سازی",
+    "select_placeholder": "انتخاب کنید",
+    "price_suffix": "تومان",
+    "yes": "بله",
+    "no": "خیر",
+    "options": {
+      "topicNumber": [
+        "10000",
+        "20000",
+        "30000",
+        "60000"
+      ],
+      "keywordNumber": [
+        "25",
+        "50",
+        "100",
+        "200"
+      ],
+      "mentionNumber": [
+        "10",
+        "30",
+        "60",
+        "100"
+      ],
+      "reportNumber": [
+        "5",
+        "10",
+        "15",
+        "20"
+      ],
+      "mentionUpdateTime": [
+        "هر 3 ساعت",
+        "هر 2 ساعت",
+        "هر 1 ساعت",
+        "لحظه‌ای"
+      ],
+      "chatbot": [
+        "5",
+        "10",
+        "15",
+        "20"
+      ]
     },
-    "error":"مشکلی پیش آمد! لطفا دوباره تلاش کنید.",
-    "special": {
-      "badgeTitle": "ویژه",
+    "pricing": {
+      "label": "قیمت نمونه",
+      "amount": "125000"
+    }
+  },
+  "purchase_modal": {
+    "plan_options": {
       "monthly": "ماهیانه",
-      "customize": "شخصی سازی",
-      "select_placeholder": "انتخاب کنید",
-      "price_suffix": "تومان",
-      "yes": "بله",
-      "no": "خیر",
-      "options": {
-        "topicNumber": ["10000", "20000", "30000", "60000"],
-        "keywordNumber": ["25", "50", "100", "200"],
-        "mentionNumber": ["10", "30", "60", "100"],
-        "reportNumber": ["5", "10", "15", "20"],
-        "mentionUpdateTime": ["هر 3 ساعت", "هر 2 ساعت", "هر 1 ساعت", "لحظه‌ای"],
-        "chatbot": ["5", "10", "15", "20"]
-      },
-      "pricing": {
-        "label": "قیمت نمونه",
-        "amount": "125000"
-      }
-      
+      "quarterly": "سه ماهه",
+      "yearly": "سالیانه"
     },
-    "purchase_modal": {
-        "plan_options": {
-          "monthly": "ماهیانه",
-          "quarterly": "سه ماهه",
-          "yearly": "سالیانه"
-        },
-        "prices": {
-          "currency_suffix": "تومان",
-          "monthly": "125000",
-          "quarterly": "225000",
-          "yearly": "225000",
-          "old_yearly": "281250",
-          "discount_badge": "20%"
-        }
-      }
-    
+    "prices": {
+      "currency_suffix": "تومان",
+      "monthly": "195000",
+      "quarterly": "225000",
+      "yearly": "225000",
+      "old_yearly": "281250",
+      "discount_badge": "20%"
+    }
   }
-  
+}

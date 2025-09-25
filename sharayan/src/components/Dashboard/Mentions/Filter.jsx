@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { FilterIcon, TimeIcon, SourceIcon, EmotionIcon, InfluenceIcon, LocationIcon, TagsIcon, SettingIcon } from "../../../assets/icon";
-import { FaChevronLeft, FaChevronRight,FaCaretDown, FaTimes, FaSearch, FaPlus, FaTrash, FaPen } from "react-icons/fa";
+import { FaChevronLeft, FaChevronRight, FaCaretDown, FaTimes, FaSearch, FaPlus, FaTrash, FaPen } from "react-icons/fa";
 import MainModal from "../../../components/General/MainModal"
 import { InputWithIcon } from "../../General";
 import SourcBox from "./SourceBox";
@@ -9,13 +9,14 @@ import InfluenceBox from "./InfluenceBox";
 import ButtonMain from "../../General/ButtonMain";
 import DatePicker from "react-multi-date-picker"
 import { useTranslation } from "react-i18next";
+import DateRangePicker from "../All/DateRangePicker";
 // نکته: این کامپوننت انتظار دارد از والد، props های زیر بیاید:
 // setFilters: تابع ست‌کردن استیت فیلترها در والد
 // filter: شیء فیلتر فعلی والد
 const Filter = ({ onToggleFilter, setFilters, filters, tagss, recheck, setRecheck }) => {
   const { t, i18n } = useTranslation("mention");
   const isFA = (i18n.language || "fa").startsWith("fa");
-const dir = isFA ? "rtl" : "ltr";
+  const dir = isFA ? "rtl" : "ltr";
   const [isTextVisible, setIsTextVisible] = useState(true);
   const [isTimeDropdownOpen, setIsTimeDropdownOpen] = useState(false);
   const [selectedTimeRange, setSelectedTimeRange] = useState(t("ranges.last30"));
@@ -49,9 +50,9 @@ const dir = isFA ? "rtl" : "ltr";
     try { return new Intl.DateTimeFormat("en-GB", { year: "numeric", month: "2-digit", day: "2-digit" }).format(d); }
     catch { return ""; }
   };
-  
+
   const formatForLabel = (d) => (isFA ? formatFa(d) : formatEn(d));
-  
+
   // ست‌کردن روی فیلتر والد
   const applyRangeToFilter = (start, end) => {
     // به تاریخ روزانه normalize می‌کنیم
@@ -271,7 +272,7 @@ const dir = isFA ? "rtl" : "ltr";
         <div className="flex items-center">
           <FilterIcon fill={isTextVisible ? "#c1c1c1" : "#FFC727"} />
           {isTextVisible && (
-            <span className={`font-IRANYekanExtra text-base text-secondColor ${isFA? "mr-[8px]" : "ml-[8px]"} `}>
+            <span className={`font-IRANYekanExtra text-base text-secondColor ${isFA ? "mr-[8px]" : "ml-[8px]"} `}>
               {t('filters.panelTitle')}
             </span>
           )}
@@ -293,7 +294,7 @@ const dir = isFA ? "rtl" : "ltr";
               // }); setRecheck(!recheck)
             }} color="white">
               <p className="text-mainColor">
-              {t('filters.clearButton')}
+                {t('filters.clearButton')}
               </p>
             </ButtonMain>
           </div>
@@ -313,137 +314,8 @@ const dir = isFA ? "rtl" : "ltr";
 
       {/* بازه زمانی */}
       <div className={`flex items-center b1115:justify-between b1115:w-full  b1115:ml-0 ${isTextVisible ? "justify-between" : "justify-center"} my-5 b1115:my-3`}>
-        <div className="flex items-center b1115:ml-4 ml-2">
-          <TimeIcon fill={isTextVisible ? "#c1c1c1" : "#FFC727"} />
-          {isTextVisible && (
-            <span className={`font-IRANYekanBold text-base text-black ${isFA? "mr-2" : "ml-2"}`}>
-               {t('filters.time.label')}
-            </span>
-          )}
-        </div>
+        <DateRangePicker filters={filters} setFilters={setFilters} />
 
-        {isTextVisible && (
-          <div className="relative">
-            {/* دکمه انتخاب بازه */}
-            <div
-                className={`border border-midGray rounded-[5px] min-w-[145px] w-auto h-[35px] ${isFA? "font-IRANYekanMedium" : "font-TimesNewRoman"} text-midGray px-[10px] flex items-center justify-between cursor-pointer bg-white`}
-                onClick={toggleTimeDropdown}
-            >
-              <span className="text-midGray">{selectedTimeRange}</span>
-              <FaCaretDown fill="#c1c1c1" />
-            </div>
-
-            {/* لیست بازه‌ها */}
-            {isTimeDropdownOpen && (
-              <div className="absolute left-0 mt-0 w-[220px] bg-white rounded-md shadow-dropbox-shadow z-50">
-                <ul className="max-h-[240px] overflow-auto">
-                <li onClick={() => handleTimeRangeSelect(t("ranges.today"))} className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"}`}>{t("ranges.today")}</li>
-<li onClick={() => handleTimeRangeSelect(t("ranges.yesterday"))} className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"}`}>{t("ranges.yesterday")}</li>
-<li onClick={() => handleTimeRangeSelect(t("ranges.last7"))} className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"}`}>{t("ranges.last7")}</li>
-<li onClick={() => handleTimeRangeSelect(t("ranges.last30"))} className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"}`}>{t("ranges.last30")}</li>
-<li
-  onClick={() => handleTimeRangeSelect(t("filters.time.custom"))}
-  className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"} ${isCustomOpen ? "bg-gray-50" : ""}`}
->
-  {t("filters.time.custom")}
-</li>
-
-                </ul>
-
-                {/* ساب‌منو: باکس سفید سمت راست دراپ‌دان */}
-                {isCustomOpen && (
-                  <div className={`absolute top-0 ${isFA ? "left-[calc(100%+8px)]" : "right-[calc(100%+8px)]"} w-[360px] bg-white rounded-md shadow-xl z-50 p-4`}>
-                    {/* فلش کوچیک */}
-                    <div className="absolute top-3 -left-2 w-0 h-0 border-y-[8px] border-y-transparent border-r-[8px] border-r-white drop-shadow" />
-
-                    <div className="font-IRANYekanBold text-gray-500 mb-2">{t("filters.time.customTitle")}</div>
-
-
-                    <div className="flex items-center gap-3">
-                      {/* از تاریخ */}
-                      <div className="flex-1">
-                      <label className="block text-[12px] font-IRANYekanBold text-gray-500 mb-1">{t("filters.time.from")}</label>
-                      {/* <DatePicker
-                          show={showFromPicker}
-                          position="center"
-                          direction="rtl"
-                          locale="fa"
-                          defaultValue={fromDate || undefined}
-                        inputClass={`w-full h-[38px] border border-gray-300 ${isFA? "font-IRANYekanMedium" : "font-TimesNewRoman"} rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]`}                          inputAttributes={{ placeholder: "از تاریخ" }}
-                          onChange={(e) => {
-                            const d = new Date(e.value);
-                            setFromDate(d);
-                            setShowFromPicker(false);
-                            setShowToPicker(true);
-                          }}
-                        /> */}
-                     <DatePicker
-  show={showFromPicker}
-  onChange={(dateObject) => {
-    if (!dateObject) return;
-    const d = dateObject?.toDate?.() || new Date(dateObject);
-    setFromDate(d);
-    setShowFromPicker(false);
-    setShowToPicker(true);
-  }}
-  inputAttributes={{ placeholder: t("filters.time.from") }}
-  inputClass={`w-full h-[38px] border border-gray-300 ${isFA? "font-IRANYekanMedium" : "font-TimesNewRoman"} rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]`}
-/>
-
-                      </div>
-
-                      {/* تا تاریخ */}
-                      <div className="flex-1">
-                      <label className="block text-[12px] font-IRANYekanBold text-gray-500 mb-1">{t("filters.time.to")}</label>
-                      {/* <DatePicker
-                          show={showToPicker}
-                          position="center"
-                          direction="rtl"
-                          locale="fa"
-                          defaultValue={toDate || undefined}
-                          inputClass="w-full h-[38px] border font-IRANYekanMedium border-gray-300 rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]"
-                          inputAttributes={{ placeholder: "تا تاریخ" }}
-                          onChange={(e) => {
-                            const d = new Date(e.value);
-                            setToDate(d);
-                            setShowToPicker(false);
-                          }}
-                        /> */}
-
-<DatePicker
-  onChange={(dateObject) => {
-    if (!dateObject) return;
-    const d = dateObject?.toDate?.() || new Date(dateObject);
-    setToDate(d);
-    setShowToPicker(false);
-  }}
-  inputAttributes={{ placeholder: t("filters.time.to") }}
-inputClass={`w-full h-[38px] border border-gray-300 ${isFA? "font-IRANYekanMedium" : "font-TimesNewRoman"} rounded-md px-2 text-sm focus:outline-none focus:border-[#0b94ca]`}/>
-
-                      </div>
-                    </div>
-
-                    <div className="flex justify-end gap-2 mt-4">
-                      <button
-                        onClick={applyCustomRange}
-                        disabled={!fromDate || !toDate}
-                        className="px-3 py-1.5 rounded-md text-sm bg-mainColor font-IRANYekanBold hover:bg-bronzs text-white disabled:opacity-50"
-                      >
-                      {t('filters.time.apply')}
-                      </button>
-                      <button
-                        onClick={cancelCustomRange}
-                        className="px-3 py-1.5 rounded-md text-sm bg-gray-200 font-IRANYekanBold text-gray-700"
-                      >
-                        {t('filters.time.cancel')}
-                      </button>
-                    </div>
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
-        )}
       </div>
 
       {/* سایر فیلترها */}
@@ -451,9 +323,9 @@ inputClass={`w-full h-[38px] border border-gray-300 ${isFA? "font-IRANYekanMediu
         <div className={`flex items-center b1115:justify-start ${isTextVisible ? "justify-between" : "justify-center"} my-5 b1115:my-3`}>
           <div className="flex items-center">
             <SourceIcon fill={isTextVisible ? "#c1c1c1" : "#FFC727"} />
-            {isTextVisible && <span className={`font-IRANYekanBold text-base text-black ${isFA? "mr-2" : "ml-2"}`}>
+            {isTextVisible && <span className={`font-IRANYekanBold text-base text-black ${isFA ? "mr-2" : "ml-2"}`}>
               {t('filters.sections.sources')}
-              </span>}
+            </span>}
           </div>
         </div>
         {isTextVisible && <SourcBox filters={filters} setFilters={setFilters} />}
@@ -463,9 +335,9 @@ inputClass={`w-full h-[38px] border border-gray-300 ${isFA? "font-IRANYekanMediu
         <div className={`flex items-center b1115:ml-0 b1115:justify-start ${isTextVisible ? "justify-between" : "justify-center"}  ${isTextVisible ? "mt-12" : "my-5"} mb-5 b1115:my-3`}>
           <div className="flex items-center">
             <EmotionIcon fill={isTextVisible ? "#c1c1c1" : "#FFC727"} />
-            {isTextVisible && <span className={`font-IRANYekanBold text-base text-black ${isFA? "mr-2" : "ml-2"}`}>
+            {isTextVisible && <span className={`font-IRANYekanBold text-base text-black ${isFA ? "mr-2" : "ml-2"}`}>
               {t('filters.sections.emotions')}
-              </span>}
+            </span>}
           </div>
         </div>
         {isTextVisible && <EmotionBox filters={filters} setFilters={setFilters} />}
@@ -475,9 +347,9 @@ inputClass={`w-full h-[38px] border border-gray-300 ${isFA? "font-IRANYekanMediu
         <div className={`flex items-center b1115:ml-0 b1115:justify-start md:w-full  ${isTextVisible ? "justify-between" : "justify-center"} ${isTextVisible ? "mt-12" : "my-5"} mb-5 b1115:my-3`}>
           <div className="flex items-center md:w-full md:justify-start">
             <InfluenceIcon fill={isTextVisible ? "#c1c1c1" : "#FFC727"} />
-            {isTextVisible && <span className={`font-IRANYekanBold text-base text-black ${isFA? "mr-2" : "ml-2"}`}>
+            {isTextVisible && <span className={`font-IRANYekanBold text-base text-black ${isFA ? "mr-2" : "ml-2"}`}>
               {t('filters.sections.influence')}
-              </span>}
+            </span>}
           </div>
         </div>
         {isTextVisible && <InfluenceBox filters={filters} setFilters={setFilters} />}
@@ -523,9 +395,9 @@ inputClass={`w-full h-[38px] border border-gray-300 ${isFA? "font-IRANYekanMediu
           <div className={`flex items-center ${isTextVisible ? "justify-between" : "justify-center"} w-full`}>
             <div className="flex b1115:ml-3">
               <TagsIcon fill={isTextVisible ? "#c1c1c1" : "#FFC727"} />
-              {isTextVisible && <span className={`font-IRANYekanBold text-base text-black ${isFA? "mr-2" : "ml-2"}`}>
+              {isTextVisible && <span className={`font-IRANYekanBold text-base text-black ${isFA ? "mr-2" : "ml-2"}`}>
                 {t('filters.sections.tags')}
-                </span>}
+              </span>}
             </div>
             {/* {isTextVisible && (
               <div className="hover:cursor-pointer" onClick={toggleTagModal}>
@@ -572,8 +444,8 @@ inputClass={`w-full h-[38px] border border-gray-300 ${isFA? "font-IRANYekanMediu
       {/* مدال تگ‌ها */}
       {
         showTagModal && (
-          <MainModal w={"40%"} title= {t('tags.manageTitle')} buttonName={t('tags.save')} setShowModal={setShowTagModal}>
-            <InputWithIcon marginBlock="10px" placeholder={t('tags.searchPlaceholder')}icon={<FaSearch />} />
+          <MainModal w={"40%"} title={t('tags.manageTitle')} buttonName={t('tags.save')} setShowModal={setShowTagModal}>
+            <InputWithIcon marginBlock="10px" placeholder={t('tags.searchPlaceholder')} icon={<FaSearch />} />
 
             <span className="font-IRANYekanBold text-base text-black">{t('tags.addNewTitle')}</span>
             <div className="flex items-center justify-between my-2">
@@ -602,7 +474,7 @@ inputClass={`w-full h-[38px] border border-gray-300 ${isFA? "font-IRANYekanMediu
                         onChange={(e) => setNewTagText(e.target.value)}
                       />
                       <button onClick={handleSave} className="ml-2 bg-mainColor text-white px-2 py-1 rounded-md font-IRANYekanMedium mr-2 h-[40px]">
-                      {t('tags.save')}
+                        {t('tags.save')}
                       </button>
                     </div>
                   ) : (
@@ -635,14 +507,14 @@ inputClass={`w-full h-[38px] border border-gray-300 ${isFA? "font-IRANYekanMediu
         showConfirmModal && (
           <MainModal w={"10%"} title={t('modals.delete.title')} buttonName={null}>
             <p className="text-center text-black font-IRANYekanMedium my-4">
-            {t('modals.delete.question')}
+              {t('modals.delete.question')}
             </p>
             <div className="flex justify-center mt-4">
               <button onClick={confirmDelete} className="bg-redBg text-white px-4 py-2 rounded-md font-IRANYekanBold mx-2">
-              {t('modals.delete.confirm')}
+                {t('modals.delete.confirm')}
               </button>
               <button onClick={cancelDelete} className="bg-gray-300 text-black px-4 py-2 rounded-md font-IRANYekanBold mx-2">
-              {t('modals.delete.cancel')}
+                {t('modals.delete.cancel')}
               </button>
             </div>
           </MainModal>

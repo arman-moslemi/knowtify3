@@ -8,7 +8,7 @@ import { RegisterRowTitles, RegisterRowOrder, RegisterRowSpecialOrder, MainModal
 import Thing10 from "../../../assets/icon/User/Thing10";
 import { useTranslation } from "react-i18next";
 const RegisterMain = () => {
- const { t, i18n } = useTranslation("registerTable");
+    const { t, i18n } = useTranslation("registerTable");
     const isFA = (i18n.language || "fa").startsWith("fa");
     const dir = isFA ? "rtl" : "ltr";
     const navigate = useNavigate(); // ⬅️ to redirect user
@@ -24,7 +24,7 @@ const RegisterMain = () => {
     const collection = [
         {
             title: "bronze",
-           // monthlyPrice: "1.5 میلیون",
+            // monthlyPrice: "1.5 میلیون",
             topicNumber: "2",
             keywordNumber: "3",
             mentionNumber: "3000",
@@ -32,9 +32,9 @@ const RegisterMain = () => {
             mentionsUpdateTime: isFA ? "هر 6 ساعت" : "Every 6 hours",
             chatbotAnswers: "10",
             chartAnalysis: true,
-            smartAnalysis:false,
+            smartAnalysis: false,
             platformFiltering: true,
-            dateFiltering:true,
+            dateFiltering: true,
             sentimentFiltering: true,
             sentimentAnalysis: true,
             hashtagCloud: true,
@@ -45,13 +45,13 @@ const RegisterMain = () => {
             authorAnalysis: false,
 
             reportCustomization: false,
-            
+
             modal: setShowBronzeModal,
 
         },
         {
             title: "silver",
-           // monthlyPrice: "3.5 میلیون",
+            // monthlyPrice: "3.5 میلیون",
             topicNumber: "4",
             keywordNumber: "5",
             mentionNumber: "6000",
@@ -59,9 +59,9 @@ const RegisterMain = () => {
             mentionsUpdateTime: isFA ? "هر 1 ساعت" : "Every 1 hours",
             chatbotAnswers: "50",
             chartAnalysis: true,
-            smartAnalysis:false,
+            smartAnalysis: false,
             platformFiltering: true,
-            dateFiltering:true,
+            dateFiltering: true,
             sentimentFiltering: true,
             sentimentAnalysis: true,
             hashtagCloud: true,
@@ -76,7 +76,7 @@ const RegisterMain = () => {
         },
         {
             title: "gold",
-           // monthlyPrice: "6 میلیون",
+            // monthlyPrice: "6 میلیون",
             topicNumber: "6",
             keywordNumber: "10",
             mentionNumber: "12000",
@@ -84,10 +84,10 @@ const RegisterMain = () => {
             mentionsUpdateTime: isFA ? "لحظه‌ای" : "Real-time",
             chatbotAnswers: "150",
             chartAnalysis: true,
-            smartAnalysis:true,
+            smartAnalysis: true,
             platformFiltering: true,
-            dateFiltering:true,
-            sentimentFiltering:true ,
+            dateFiltering: true,
+            sentimentFiltering: true,
             sentimentAnalysis: true,
             hashtagCloud: true,
             wordCloud: true,
@@ -124,7 +124,7 @@ const RegisterMain = () => {
                     console.log('okkkkk');
                     setDays(null);
                     setShowBronzeModal(false);
-                    navigate("/setUpProject");
+                    navigate("/");
 
                 }
 
@@ -154,7 +154,7 @@ const RegisterMain = () => {
                     console.log('okkkkk');
                     setDays(null);
                     setShowSilverModal(false);
-                    navigate("/setUpProject");
+                    navigate("/");
 
                 }
 
@@ -184,7 +184,7 @@ const RegisterMain = () => {
                     console.log('okkkkk');
                     setDays(null);
                     setShowGoldModal(false);
-                    navigate("/setUpProject");
+                    navigate("/");
 
                 }
 
@@ -249,7 +249,7 @@ const RegisterMain = () => {
 
 
     return (
-        <div dir={dir } className="relative pt-[46px] md:pt-[35px] px-[50px] md:px-[15px] pb-[300px] md:pb-[100px] bg-ThingPic3-bg bg-no-repeat bg-[left_bottom_8rem] ">
+        <div dir={dir} className="relative pt-[46px] md:pt-[35px] px-[50px] md:px-[15px] pb-[300px] md:pb-[100px] bg-ThingPic3-bg bg-no-repeat bg-[left_bottom_8rem] ">
             <div className="mb-[32px] md:mb-0">
                 <p className={` text-[20px] mb-[10px] ${isFA ? "font-IRANYekanExtra" : "font-EnglishTitle"}`}>{t('page.title')}</p>
                 <p className={`${isFA ? "font-IRANYekanBold" : "font-EnglishFont"} text-[18px]`}>{t('page.subtitle')}</p>
@@ -294,8 +294,8 @@ const RegisterMain = () => {
             </div>
 
             {showBronzeModal ?
-             <MainModal w={'22%'} title={t('modals.buy_title1')} buttonName={t('buttons.buy')} setShowModal={setShowBronzeModal}
-              modalFunction={buySubscriptionBronze}><RegisterRowOrderModal setDays={setDays} /></MainModal> : null}
+                <MainModal w={'22%'} title={t('modals.buy_title1')} buttonName={t('buttons.buy')} setShowModal={setShowBronzeModal}
+                    modalFunction={buySubscriptionBronze}><RegisterRowOrderModal setDays={setDays} /></MainModal> : null}
             {showSilverModal ? <MainModal w={'22%'} title={t('modals.buy_title2')} buttonName={t('buttons.buy')} setShowModal={setShowSilverModal} modalFunction={buySubscriptionSilver} ><RegisterRowOrderModal setDays={setDays} /></MainModal> : null}
             {showGoldModal ? <MainModal w={'22%'} title={t('modals.buy_title3')} buttonName={t('buttons.buy')} setShowModal={setShowGoldModal} modalFunction={buySubscriptionGold} ><RegisterRowOrderModal setDays={setDays} /></MainModal> : null}
             {showSpecialModal ? <MainModal w={'22%'} title={t('modals.special_title')} buttonName={t('buttons.submit_request')} setShowModal={setShowSpecialModal} modalFunction={buySubscriptionSpecial} ><RegisterRowSpecialModal /></MainModal> : null}

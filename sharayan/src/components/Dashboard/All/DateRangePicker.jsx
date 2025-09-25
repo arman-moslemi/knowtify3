@@ -22,6 +22,7 @@ const DateRangePicker = ({ filters, setFilters, defaultRange = "last30" }) => {
     const [showFromPicker, setShowFromPicker] = useState(false);
     const [showToPicker, setShowToPicker] = useState(false);
 
+
     // --- Helpers ---
     const startOfDay = (d) => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; };
     const endOfDay = (d) => { const x = new Date(d); x.setHours(23, 59, 59, 999); return x; };
@@ -59,7 +60,9 @@ const DateRangePicker = ({ filters, setFilters, defaultRange = "last30" }) => {
     const handleTimeRangeSelect = (key) => {
         if (key !== "custom") {
             setSelectedTimeRange(t(`ranges.${key}`));
-            setIsCustomOpen(false); setShowFromPicker(false); setShowToPicker(false); setIsTimeDropdownOpen(false);
+
+            setIsCustomOpen(false); setShowFromPicker(false);
+            setShowToPicker(false); setIsTimeDropdownOpen(false);
             const range = getPredefinedRange(key);
             if (range) applyRangeToFilter(range.start, range.end);
             return;

@@ -187,7 +187,7 @@ const Navbar = () => {
             </Menu>
 
           </div>
-          <a href="" className={` xl:text-[20px] ${isFA ? "font-IRANYekanExtra text-[18px]" : "font-EnglishFont font-bold text-[20px]"} text-mainColor mr-2 xl:mr-0 border-b-[2px] border-mainColor border-dashed`}>{t('cta.demo')}</a>
+          <a href="/signup" className={` xl:text-[20px] ${isFA ? "font-IRANYekanExtra text-[18px]" : "font-EnglishFont font-bold text-[20px]"} text-mainColor mr-2 xl:mr-0 border-b-[2px] border-mainColor border-dashed`}>{t('cta.demo')}</a>
         </div>
         <div className="flex justify-start items-center">
           <a className={`w-[120px] xl:w-[100px] h-[40px] ${isFA ? "ml-2" : "mr-2"}`}><ButtonMain btFunction={() => navigate("signup")} color={'secondColor'}>{t('cta.signup')}</ButtonMain></a>
@@ -304,7 +304,7 @@ const Navbar = () => {
                   </Menu>
 
                 </div>
-                <a href="" className="text-[25px] xl:text-[20px] font-IRANYekanExtra text-mainColor mt-5 mr-2 xl:mr-0 border-b-[2px] border-mainColor border-dashed">
+                <a href="/signup" className="text-[25px] xl:text-[20px] font-IRANYekanExtra text-mainColor mt-5 mr-2 xl:mr-0 border-b-[2px] border-mainColor border-dashed">
 
                   {t('cta.demo')}
                 </a>

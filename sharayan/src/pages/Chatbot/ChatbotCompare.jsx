@@ -1,19 +1,21 @@
 import React, { useEffect, useRef, useState } from "react";
 import SendIcon from "../../assets/icon/chatbot/SendIcon";
 import { MentionsIcon } from "../../assets/icon";
-import { FaChevronLeft ,FaChevronRight } from "react-icons/fa";
+import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { axiosReq } from "../../commons/axiosReq";
 import { ButtonMain, MainModal } from "../../components";
 import Cookies from "universal-cookie";
 import MentionCardChatBot from "../../components/Dashboard/Mentions/MentionCardChatBot";
 import { useTranslation } from "react-i18next";
+import { BeatLoader } from "react-spinners";
+
 // ⬇️ برای تست صفحه‌ی پُر، این را true بگذار. برای اتصال واقعی false کن.
 const DEMO = true;
 
 const ChatbotMentions = () => {
   const { t, i18n } = useTranslation("chatbot");
-    const isFA = (i18n.language || "fa").startsWith("fa");
+  const isFA = (i18n.language || "fa").startsWith("fa");
   const dir = isFA ? "rtl" : "ltr";
   const { sessionId: routeSessionId } = useParams();
   const navigate = useNavigate();
@@ -291,7 +293,7 @@ const ChatbotMentions = () => {
   if (loading) {
     return (
       <div className="w-full h-screen flex items-center justify-center bg-white">
-          <div className="text-center">
+        <div className="text-center">
           <p className="text-lg font-IRANYekanExtra text-secondColor mb-2">{t('loading.page.title')}</p>
           <p className="text-sm text-gray-500 font-IRANYekanBold">{t('loading.page.subtitle')}</p>
         </div>
@@ -307,14 +309,14 @@ const ChatbotMentions = () => {
       <div className="w-[80%] mx-auto flex items-center justify-between lg:w-full mb-5">
         <div className="w-[120px] h-[40px]">
           <ButtonMain btFunction={openModal}>
-          {t('buttons.viewMentions')}
+            {t('buttons.viewMentions')}
           </ButtonMain>
         </div>
         {
           showModal && (
             <MainModal
-            w={"60%"}
-            title={t('modal.mentionsTitle')}
+              w={"60%"}
+              title={t('modal.mentionsTitle')}
               setShowModal={setShowModal}
               buttonName={null}
             >
@@ -331,8 +333,8 @@ const ChatbotMentions = () => {
                 {/* لیست */}
                 {messagesLoading ? (
                   <div className="p-4 text-gray-500 text-sm font-IRANYekanMedium">
-                   {t('loading.mentions')}
-                    </div>
+                    {t('loading.mentions')}
+                  </div>
                 ) : (
                   Array.isArray(mentions) && mentions.length > 0 ? (
                     <div className="max-h-[60vh] overflow-y-auto space-y-3 pr-1">
@@ -365,7 +367,7 @@ const ChatbotMentions = () => {
 
                           title={mn.sourceName}
                           follower={mn.follower}
-                          influence={t('influence')+ mn.authorScore}
+                          influence={t('influence') + mn.authorScore}
                           date={mn.publishedAt?.split("T")[0]}
                           time={mn.publishedAt?.split("T")[1].substring(0, 5)}
                           emotion={mn.sentiment}
@@ -380,7 +382,7 @@ const ChatbotMentions = () => {
                     </div>
                   ) : (
                     <div className="p-4 text-gray-500 text-sm text-center">
-                            {t('modals.empty')}
+                      {t('modals.empty')}
                     </div>
                   )
                 )}
@@ -391,7 +393,7 @@ const ChatbotMentions = () => {
                     onClick={() => setShowModal(false)}
                     className="bg-green text-white px-4 py-2 rounded-md font-IRANYekanBold mx-2"
                   >
-                        {t('modal.close')}
+                    {t('modal.close')}
                   </button>
                 </div>
               </div>
@@ -400,10 +402,10 @@ const ChatbotMentions = () => {
           )
         }
 
-       <Link to={'/dashboard/mentions'} className="flex items-center justify-end font-IRANYekanBold mb-2 text-[#265069]">
-               {t('nav.back')}
-                 {isFA ? <FaChevronLeft/> : <FaChevronRight/>  }
-               </Link>
+        <Link to={'/dashboard/mentions'} className="flex items-center justify-end font-IRANYekanBold mb-2 text-[#265069]">
+          {t('nav.back')}
+          {isFA ? <FaChevronLeft /> : <FaChevronRight />}
+        </Link>
       </div>
       <div className="w-[80%] mx-auto lg:w-full ">
         <div className="grid grid-cols-5 gap-2 w-full">
@@ -461,7 +463,7 @@ const ChatbotMentions = () => {
                 {messagesLoading ? (
                   <div className="text-gray-500 text-sm font-IRANYekanExtra">{t('loading.messages')} </div>
                 ) : (
-                  messages?.map((msg, index) => (
+                  messages?.map((msg, index) => (<>
                     <div key={index} className={`flex ${msg.sender === "user" ? "justify-start" : "justify-end"} `}>
                       <p>{ }</p>
                       {msg.type === "summary" ? (
@@ -489,6 +491,25 @@ const ChatbotMentions = () => {
                         </div>
                       )}
                     </div>
+                    {index === messages.length - 1 && sending ? (
+                      <div className="w-full flex justify-end">
+                        <div
+                          className={`max-w-[75%] px-4 py-2 text-sm font-IRANYekanMedium  bg-cg text-gray-700 rounded-tl-xl rounded-bl-xl rounded-tr-xl rounded-br-sm
+                                            `}
+                        >
+                          <div className="bg-none">
+                            <BeatLoader
+                              color={'#2E3F59'}
+                              loading={sending}
+                              size={8}
+                              aria-label="Loading Spinner"
+                              data-testid="loader"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    ) : null}
+                  </>
                   ))
                 )}
                 <div ref={endRef} />
@@ -517,7 +538,7 @@ const ChatbotMentions = () => {
       </div>
 
 
-    </div>
+    </div >
   );
 };
 

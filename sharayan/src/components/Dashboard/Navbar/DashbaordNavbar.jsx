@@ -46,7 +46,7 @@ const DashbaordNavbar = ({ onMenuClick }) => {
       });
       const p = res?.data || {};
       const fullName =
-        p.full_name ||
+        p.fullName ||
         p.name ||
         [p.first_name, p.last_name].filter(Boolean).join(" ").trim();
       if (fullName) {
@@ -189,7 +189,7 @@ const DashbaordNavbar = ({ onMenuClick }) => {
               <span className="text-sm font-IRANYekanExtra text-white">{avatarLetter}</span>
             </div>
             <span className="font-IRANYekanBold text-base text-secondColor ml-4">
-              {displayName}
+              {cookies?.get("user")?.fullName}
             </span>
 
             <div onClick={() => setShowDetailBox(!showDetailBox)} className="hover:cursor-pointer">
@@ -201,7 +201,8 @@ const DashbaordNavbar = ({ onMenuClick }) => {
               <div className={`px-[10px] pt-[20px] pb-[10px] border-b border-b-[#e6e6e6] flex ${isFA ? "flex-row" : "flex-row-reverse"} items-center justify-between`}>
                 <div className="flex flex-col">
                   <span className="font-IRANYekanBold text-sm text-black">
-                    {t("subscription.days_left_title")}
+                    {/* {t("subscription.days_left_title")} */}
+                    {cookies?.get("user")?.fullName}
                   </span>
                   <span className={`${isFA ? "font-IRANYekanMedium  text-[10px]" : "font-EnglishFont  text-[14px]"}  text-black`}>
                     {t("subscription.days_left_value", { count: 12 })}

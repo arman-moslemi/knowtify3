@@ -77,7 +77,9 @@ const LoginUser = () => {
     try {
       const res = await axios.get(apiUrl + "user", {
         headers: {
-          Authorization: ensureBearer(token), 'X-Frame-Options': 'Deny',
+          // Authorization: ensureBearer(token),
+          Authorization: token,
+          'X-Frame-Options': 'Deny',
           'X-Content-Type-Options': "nosniff",
           'X-XSS-Protection': "1; mode=block",
           "Referrer-Policy": "same-origin",
@@ -86,6 +88,7 @@ const LoginUser = () => {
         }
       });
       const raw = res?.data || {};
+
       return {
         email: raw?.email || "",
         phoneNumber: raw?.["phone-number"] || raw?.phone_number || raw?.phoneNumber || "",

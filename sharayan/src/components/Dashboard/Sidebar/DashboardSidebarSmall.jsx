@@ -31,7 +31,7 @@ const DashboardSidebarSmall = ({ setShowModal }) => {
       setProjectName(st.name);
       try {
         localStorage.setItem("selectedProject", JSON.stringify(st));
-      } catch {}
+      } catch { }
       return;
     }
     try {
@@ -51,12 +51,12 @@ const DashboardSidebarSmall = ({ setShowModal }) => {
                   "selectedProject",
                   JSON.stringify({ id: saved.id, name })
                 );
-              } catch {}
+              } catch { }
             }
           })
-          .catch(() => {});
+          .catch(() => { });
       }
-    } catch {}
+    } catch { }
   }, [location.key]);
 
   // بستن مودال روی کلیک پس‌زمینه

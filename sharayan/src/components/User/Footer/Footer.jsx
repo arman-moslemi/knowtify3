@@ -55,7 +55,7 @@ const Footer = () => {
                     <div><Linkedin/></div>
                 </div> */}
             </div>
-            <a referrerpolicy='origin' target='_blank' href='https://trustseal.enamad.ir/?id=649213&Code=OWtipXmeqV2CfknPwHEXcNgbw27nIqC5'>
+            <a referrerpolicy='origin' target='_blank' href='https://trustseal.enamad.ir/?id=649213&Code=OWtipXmeqV2CfknPwHEXcNgbw27nIqC5' rel="noreferrer">
                 {/* <img referrerpolicy='origin' src='https://trustseal.enamad.ir/logo.aspx?id=649213&Code=OWtipXmeqV2CfknPwHEXcNgbw27nIqC5' alt="Remote" style='cursor:pointer' code='OWtipXmeqV2CfknPwHEXcNgbw27nIqC5' /> */}
                 <img src={pic} alt="img" />
             </a>

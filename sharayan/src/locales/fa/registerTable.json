@@ -114,10 +114,10 @@
     },
     "prices": {
       "currency_suffix": "تومان",
-      "monthly": "195000",
-      "quarterly": "225000",
-      "yearly": "225000",
-      "old_yearly": "281250",
+      "monthly": "1.5",
+      "quarterly": "4.300",
+      "yearly": "16",
+      "old_yearly": "18",
       "discount_badge": "20%"
     }
   }

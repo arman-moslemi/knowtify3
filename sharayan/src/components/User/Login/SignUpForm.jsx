@@ -204,30 +204,28 @@ const SignUpForm = () => {
       setLoading(true);
       try {
         // 1️⃣ Send email to backend
-        const response = await axiosReq(`sign-up`, "post",
-          {
-            email: email,
-          }
-        );
-        console.log("Response from API:");
-        console.log(response);
+        //   const response = await axiosReq(`sign-up`, "post",
+        //     {
+        //       email: email,
+        //     }
+        //   );
+        //   console.log("Response from API:");
+        //   console.log(response);
 
-        if (response?.status === 200 || response?.status === 204) {
+        //   if (response?.status === 200 || response?.status === 204) {
 
 
-          navigate("/verifyEmail", {
-            state: { email, name, phoneNumber, companyName, password }
-          });
+        //     navigate("/verifyEmail", {
+        //       state: { email, name, phoneNumber, companyName, password }
+        //     });
 
-          // const data = response?.data || [];
-          // setData(data);
-        }
+        //   }
 
       }
 
-      // if (!res.ok) throw new Error("Failed to send email");
+      // // if (!res.ok) throw new Error("Failed to send email");
 
-      // 2️⃣ Navigate with the rest of data
+      // // 2️⃣ Navigate with the rest of data
 
 
       catch (err) {

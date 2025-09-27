@@ -6,6 +6,9 @@ import { Link } from "react-router-dom";
 import Cookies from 'universal-cookie';
 import Chatbot from "../../../assets/img/robot.gif"
 import { useTranslation } from "react-i18next";
+import jalaali from "jalaali-js";
+import { defaultLanguage } from "../../../commons/inFormTypes";
+
 const AllMentions = ({ data, recheck, setRecheck, likerecheck, setLikeRecheck, setFilters, filters, currentPage, setCurrentPage }) => {
   const { t, i18n } = useTranslation("mention");
   const isFA = (i18n.language || "fa").startsWith("fa");
@@ -31,7 +34,12 @@ const AllMentions = ({ data, recheck, setRecheck, likerecheck, setLikeRecheck, s
     }));
     setIsSortDropdownOpen(false);
   };
-
+  const toJalali = (gDateStr) => {
+    if (!gDateStr) return "";
+    const [gy, gm, gd] = gDateStr.split("-").map(Number); // "2025-08-18"
+    const { jy, jm, jd } = jalaali.toJalaali(gy, gm, gd);
+    return `${jy}/${String(jm).padStart(2, "0")}/${String(jd).padStart(2, "0")}`;
+  };
   const handleSelectStatusOption = (key) => {
     setSelectedStatusOption(key);
 
@@ -335,7 +343,7 @@ const AllMentions = ({ data, recheck, setRecheck, likerecheck, setLikeRecheck, s
           socialName={mention["source_type"]}
           follower={mention["author_followers"]}
           influence={t('card.influencePrefix') + mention["author_score"]}
-          date={mention["published_at"]?.split("T")[0]}
+          date={defaultLanguage == "fa" ? toJalali(mention["published_at"]?.split("T")[0]) : mention["published_at"]?.split("T")[0]}
           time={mention["published_at"]?.split("T")[1].substring(0, 5)}
           emotion={mention["sentiment"]}
           text={mention["short_description"]}

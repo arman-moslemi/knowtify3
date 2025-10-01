@@ -9,7 +9,7 @@ import { useTranslation } from "react-i18next";
 import jalaali from "jalaali-js";
 import { defaultLanguage } from "../../../commons/inFormTypes";
 
-const AllMentions = ({ data, recheck, setRecheck, likerecheck, setLikeRecheck, setFilters, filters, currentPage, setCurrentPage }) => {
+const AllMentions = ({ data, recheck, setRecheck, likerecheck, setLikeRecheck, setFilters, filters, currentPage, setCurrentPage, tagss }) => {
   const { t, i18n } = useTranslation("mention");
   const isFA = (i18n.language || "fa").startsWith("fa");
   const dir = isFA ? "rtl" : "ltr";
@@ -361,6 +361,7 @@ const AllMentions = ({ data, recheck, setRecheck, likerecheck, setLikeRecheck, s
           commentLink={mention.commentLink}
           isLikeds={mention.favourite}
           tags={mention.tags}
+          tagAll={tagss}
         // tags={["سیاسی"]}
         />
       )) : null}

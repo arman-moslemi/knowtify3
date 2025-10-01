@@ -25,6 +25,7 @@ const MentionCard = ({
     like,
     tags,
     mainText,
+    tagAll,
     share,
     onDelete,
     isSelected, onSelect, commentLink, isLikeds, id, recheck, setRecheck, likerecheck, setLikeRecheck
@@ -104,30 +105,30 @@ const MentionCard = ({
     const tagSet = async (namess) => {
         try {
             const cookies = new Cookies();
-            // setTags([...tags, namess])
-            console.log(namess)
-            var ss = [...tagss, namess]
-            // const response = await axiosReq("mention/" + state?.project?.id + "/340", "get");
-            const response = await axiosReq("mention/" + cookies.get("projectId") + "/" + id, "put", {
 
-                // started_at: "2025-08-26 00:00:00.000",
-                favourite: isLiked,
-                tags: ss,
+            // only add namess if it’s not already in tagss
+            const ss = tagss.includes(namess) ? tagss : [...tagss, namess];
 
+            const response = await axiosReq(
+                "mention/" + cookies.get("projectId") + "/" + id,
+                "put",
+                {
+                    favourite: isLiked,
+                    tags: ss,
+                }
+            );
 
-
-            });
-            console.log(response)
+            console.log(response);
 
             if (response?.status === 200 || response?.status === 204) {
-                setRecheck(!recheck)
-                setIsTagBoxVisible(false)
+                setRecheck(!recheck);
+                setIsTagBoxVisible(false);
             }
-
         } catch (error) {
             console.error("Error fetching user data:", error);
         }
     };
+
 
     const deleteMention = async () => {
         try {
@@ -356,6 +357,20 @@ const MentionCard = ({
                                     >
                                         <FaPlus fill="#fff" fontSize={20} />
                                     </button>
+                                </div>
+                                <div className="absolute left-0 mt-0 w-[220px] bg-white rounded-md shadow z-50">
+                                    <ul className="max-h-[240px] overflow-auto">
+                                        {tagAll?.map((key) => (
+                                            <li
+                                                key={key}
+                                                onClick={() => tagSet(key)}
+                                                // onClick={() => handleTimeRangeSelect(key)}
+                                                className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"}`}
+                                            >
+                                                {key}
+                                            </li>
+                                        ))}
+                                    </ul>
                                 </div>
                             </div>
                         )}

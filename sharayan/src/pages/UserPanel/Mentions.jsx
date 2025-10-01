@@ -256,7 +256,8 @@ const Mentions = () => {
           </div>
 
           <div className="bg-white rounded-xl p-[20px]">
-            <AllMentions data={data} recheck={recheck} setRecheck={setRecheck} likerecheck={likerecheck} setLikeRecheck={setLikeRecheck} setFilters={setFilters} filters={filters} currentPage={currentPage} setCurrentPage={setCurrentPage} />
+            <AllMentions data={data} recheck={recheck} setRecheck={setRecheck} tagss={tags}
+              likerecheck={likerecheck} setLikeRecheck={setLikeRecheck} setFilters={setFilters} filters={filters} currentPage={currentPage} setCurrentPage={setCurrentPage} />
           </div>
         </div>
 

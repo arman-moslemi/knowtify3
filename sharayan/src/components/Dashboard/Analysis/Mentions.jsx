@@ -9,7 +9,7 @@ import jalaali from "jalaali-js";
 import DatePicker from "react-multi-date-picker"
 
 import { useTranslation } from "react-i18next";
-const Mentions = ({ id, stDate, enDate, timeRange }) => {
+const Mentions = ({ id, stDate, enDate, timeRange, onLabelChange }) => {
   const { t, i18n } = useTranslation("analytics");
   const isFA = (i18n.language || "fa").startsWith("fa");
 
@@ -277,8 +277,13 @@ const Mentions = ({ id, stDate, enDate, timeRange }) => {
           </span>
 
         </div>
-        <DateRangePicker filters={filters} setFilters={setFilters} />
-      </div>
+        <DateRangePicker
+          filters={filters}
+          setFilters={setFilters}
+          timeRange={timeRange}
+          onLabelChange={onLabelChange}
+          propagateToParent={false}
+        />      </div>
       <div className="p-[10px] xs:p-0 my-[30px]" style={{ width: "100%", height: "300px" }}>
         <ResponsiveContainer width="100%" height="100%">
           <LineChart

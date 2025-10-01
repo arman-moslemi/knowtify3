@@ -193,9 +193,13 @@ const Compare = ({
           </span>
         </div>
         <div className={`flex items-center b1115:justify-start b1115:ml-8 ${isTextVisible ? "justify-between" : "justify-center"}  `}>
-
-          <DateRangePicker filters={filters} setFilters={setFilters} />
-
+          <DateRangePicker
+            filters={filters}
+            setFilters={setFilters}
+            defaultRange="last30"
+            onLabelChange={setSelectedTimeRange}
+            timeRange={selectedTimeRange}
+          />
         </div>
       </div>
       <div className="bg-lightYellow border-r-[5px] mb-4 items-center border-mainColor rounded-xl w-full px-[15px] h-[70px] flex flex-wrap justify-between">
@@ -220,7 +224,12 @@ const Compare = ({
             <div className="border xs:border-0 border-midGray rounded-md">
               {/* <CompareEmotions /> */}
 
-              <Emotions stDate={stDate} enDate={enDate} timeRange={selectedTimeRange} />
+              <Emotions
+                stDate={stDate}
+                enDate={enDate}
+                timeRange={selectedTimeRange}
+                onLabelChange={setSelectedTimeRange}
+              />
 
             </div>
           </div>

@@ -9,7 +9,7 @@ import { FaCaretDown } from "react-icons/fa";
 
 import DatePicker from "react-multi-date-picker"
 import { useTranslation } from "react-i18next";
-const Emotions = ({ id, stDate, enDate, timeRange }) => {
+const Emotions = ({ id, stDate, enDate, timeRange, onLabelChange }) => {
   const { t, i18n } = useTranslation("analytics");
   const isFA = (i18n.language || "fa").startsWith("fa");
   const [isTextVisible, setIsTextVisible] = useState(true);
@@ -110,7 +110,13 @@ const Emotions = ({ id, stDate, enDate, timeRange }) => {
     }
   }, [stDate, enDate]);
 
-
+  useEffect(() => {
+    setFilters(prev => ({
+      ...prev,
+      started_at: stDate ? (stDate.slice(0, 10) || stDate) : "",
+      finished_at: enDate ? (enDate.slice(0, 10) || enDate) : ""
+    }));
+  }, [stDate, enDate]);
 
   // const data = [
   //   {
@@ -299,8 +305,15 @@ const Emotions = ({ id, stDate, enDate, timeRange }) => {
             {t("title")}
           </span>
         </div>
-        <DateRangePicker filters={filters} setFilters={setFilters} timeRange={timeRange} />
+        <DateRangePicker
+          filters={filters}
+          setFilters={setFilters}
+          timeRange={timeRange}
+          onLabelChange={onLabelChange}
+          propagateToParent={false}
+        />
       </div>
+
       <div className="en-digit-chart p-[10px] xs:p-0 my-[30px]" style={{ width: "100%", height: "300px", fontFamily: isFA ? 'IRANYekanBold' : 'Times New Roman' }}>
         <ResponsiveContainer
           width="100%"

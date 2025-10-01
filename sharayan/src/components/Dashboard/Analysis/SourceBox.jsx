@@ -22,7 +22,7 @@ import { Tooltip } from "recharts";
 
 
 
-const SourceBox = ({ id, stDate, enDate, timeRange }) => {
+const SourceBox = ({ id, stDate, enDate, timeRange, onLabelChange }) => {
   const { t, i18n } = useTranslation("analytics");
   const isFA = (i18n.language || "fa").startsWith("fa");
 
@@ -329,8 +329,13 @@ const SourceBox = ({ id, stDate, enDate, timeRange }) => {
           </span>
         </div>
 
-        <DateRangePicker filters={filters} setFilters={setFilters} />
-
+        <DateRangePicker
+          filters={filters}
+          setFilters={setFilters}
+          timeRange={timeRange}
+          onLabelChange={onLabelChange}
+          propagateToParent={false}
+        />
       </div>
 
       <div className="grid grid-cols-2 mt-[20px] px-[10px]">

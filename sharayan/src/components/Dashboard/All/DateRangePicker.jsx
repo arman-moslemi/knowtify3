@@ -6,8 +6,9 @@ import persian_fa from "react-date-object/locales/persian_fa";
 import { TimeIcon } from "../../../assets/icon";
 import { useTranslation } from "react-i18next";
 import { defaultLanguage } from "../../../commons/inFormTypes";
-
-const DateRangePicker = ({ filters, setFilters, defaultRange = "last30" }) => {
+const DateRangePicker = ({ filters, setFilters, defaultRange = "last30", onLabelChange, timeRange,
+    propagateToParent = true
+}) => {
     const { t, i18n } = useTranslation("analytics");
     const isFA = (i18n.language || "fa").startsWith("fa");
 
@@ -21,9 +22,12 @@ const DateRangePicker = ({ filters, setFilters, defaultRange = "last30" }) => {
     const [toDatej, setToDatej] = useState(null);
     const [showFromPicker, setShowFromPicker] = useState(false);
     const [showToPicker, setShowToPicker] = useState(false);
-
-
-    // --- Helpers ---
+    const notifyParent = (label) => {
+        if (propagateToParent) {
+            onLabelChange?.(label);
+        }
+    }
+    // helpers unchanged...
     const startOfDay = (d) => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; };
     const endOfDay = (d) => { const x = new Date(d); x.setHours(23, 59, 59, 999); return x; };
     const formatDateForAPI = (date) => date.toISOString().slice(0, 10);
@@ -32,41 +36,36 @@ const DateRangePicker = ({ filters, setFilters, defaultRange = "last30" }) => {
         const now = new Date();
         switch (key) {
             case "today": return { start: startOfDay(now), end: endOfDay(now) };
-            case "yesterday": {
-                const y = new Date(now); y.setDate(y.getDate() - 1);
-                return { start: startOfDay(y), end: endOfDay(y) };
-            }
-            case "last7": {
-                const s = new Date(now); s.setDate(s.getDate() - 6);
-                return { start: startOfDay(s), end: endOfDay(now) };
-            }
-            case "last30": {
-                const s = new Date(now); s.setDate(s.getDate() - 29);
-                return { start: startOfDay(s), end: endOfDay(now) };
-            }
+            case "yesterday": { const y = new Date(now); y.setDate(y.getDate() - 1); return { start: startOfDay(y), end: endOfDay(y) }; }
+            case "last7": { const s = new Date(now); s.setDate(s.getDate() - 6); return { start: startOfDay(s), end: endOfDay(now) }; }
+            case "last30": { const s = new Date(now); s.setDate(s.getDate() - 29); return { start: startOfDay(s), end: endOfDay(now) }; }
             default: return null;
         }
     };
 
     const applyRangeToFilter = (start, end) => {
-        setFilters((prev) => ({
+        setFilters(prev => ({
             ...prev,
             started_at: formatDateForAPI(start),
             finished_at: formatDateForAPI(end),
         }));
     };
 
-    // --- Handlers ---
     const handleTimeRangeSelect = (key) => {
         if (key !== "custom") {
-            setSelectedTimeRange(t(`ranges.${key}`));
+            const label = t(`ranges.${key}`);
+            setSelectedTimeRange(label);
+            notifyParent(label);
+            setIsCustomOpen(false);
+            setShowFromPicker(false);
+            setShowToPicker(false);
+            setIsTimeDropdownOpen(false);
 
-            setIsCustomOpen(false); setShowFromPicker(false);
-            setShowToPicker(false); setIsTimeDropdownOpen(false);
             const range = getPredefinedRange(key);
             if (range) applyRangeToFilter(range.start, range.end);
             return;
         }
+
         setIsCustomOpen(true);
         setIsTimeDropdownOpen(true);
         setShowFromPicker(true);
@@ -74,9 +73,14 @@ const DateRangePicker = ({ filters, setFilters, defaultRange = "last30" }) => {
 
     const applyCustomRange = () => {
         if (!fromDate || !toDate) return;
+
         let s = new Date(fromDate), e = new Date(toDate);
         if (s > e) [s, e] = [e, s];
-        setSelectedTimeRange(`${fromDatej} | ${toDatej}`);
+
+        const label = `${fromDatej} | ${toDatej}`;
+        setSelectedTimeRange(label);
+        notifyParent(label);                  // ⬅️ notify parent
+
         applyRangeToFilter(s, e);
         setIsTimeDropdownOpen(false);
         setIsCustomOpen(false);
@@ -90,11 +94,24 @@ const DateRangePicker = ({ filters, setFilters, defaultRange = "last30" }) => {
         setShowToPicker(false);
     };
 
-    // --- Init ---
+    // init: apply default and notify parent of the initial label
     useEffect(() => {
         const range = getPredefinedRange(defaultRange);
-        if (range) applyRangeToFilter(range.start, range.end);
-    }, []);
+        if (range) {
+            applyRangeToFilter(range.start, range.end);
+        }
+        const initialLabel = t(`ranges.${defaultRange}`);
+        setSelectedTimeRange(initialLabel);
+        notifyParent(initialLabel); // only notifies when propagateToParent===true
+
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [defaultRange, i18n.language]);
+    useEffect(() => {
+        if (typeof timeRange === "string" && timeRange !== selectedTimeRange) {
+            setSelectedTimeRange(timeRange);
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [timeRange]);
 
     return (
         <div className={`flex items-center b1115:justify-start b1115:ml-8 ${isTextVisible ? "justify-between" : "justify-center"}`}>

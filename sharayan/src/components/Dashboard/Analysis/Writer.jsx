@@ -17,7 +17,7 @@ import { axiosReq } from "../../../commons/axiosReq";
 import DatePicker from "react-multi-date-picker"
 import Cookies from "universal-cookie";
 import { useTranslation } from "react-i18next";
-const Writer = ({ id, stDate, enDate, timeRange }) => {
+const Writer = ({ id, stDate, enDate, timeRange, onLabelChange }) => {
 
     const { t, i18n } = useTranslation("analytics");
     const isFA = (i18n.language || "fa").startsWith("fa");
@@ -316,56 +316,63 @@ const Writer = ({ id, stDate, enDate, timeRange }) => {
                 {t("title8")}
             </span>
         </div>
-        <DateRangePicker filters={filters} setFilters={setFilters} />
-    </div> < div className="overflow-x-auto w-[96%] mx-auto my-[20px] rounded-lg border border-[#f1f1f3]" > <table className="table-auto w-full min-w-[500px] border-collapse  ">
+        <DateRangePicker
+            filters={filters}
+            setFilters={setFilters}
+            timeRange={timeRange}
+            onLabelChange={onLabelChange}
+            propagateToParent={false}
+        />
+    </div>
+        < div className="overflow-x-auto w-[96%] mx-auto my-[20px] rounded-lg border border-[#f1f1f3]" > <table className="table-auto w-full min-w-[500px] border-collapse  ">
 
-        <thead className="">
-            <tr>
-                <th
-                    className={`w-1/12 border-b border-dashed border-[#f1f1f3] px-4 py-[20px] ${isFA ? "text-right" : "text-left"} text-base font-IRANYekanExtra text-secondColor`}>{t("table.row")}</th>
-                <th
-                    className={`w-4/12 border-b border-dashed border-[#f1f1f3] px-4 py-[20px] ${isFA ? "text-right" : "text-left"} text-base font-IRANYekanExtra text-secondColor`}>{t("table.author")}</th>
-                <th
+            <thead className="">
+                <tr>
+                    <th
+                        className={`w-1/12 border-b border-dashed border-[#f1f1f3] px-4 py-[20px] ${isFA ? "text-right" : "text-left"} text-base font-IRANYekanExtra text-secondColor`}>{t("table.row")}</th>
+                    <th
+                        className={`w-4/12 border-b border-dashed border-[#f1f1f3] px-4 py-[20px] ${isFA ? "text-right" : "text-left"} text-base font-IRANYekanExtra text-secondColor`}>{t("table.author")}</th>
+                    <th
 
-                    className={`w-3/12 border-b border-dashed border-[#f1f1f3] px-4 py-[20px] ${isFA ? "text-center" : "text-center"} text-base font-IRANYekanExtra text-secondColor`}>{t("table.mentions")}</th>
-                <th
-                    className={`w-3/12 border-b border-dashed border-[#f1f1f3] px-4 py-[20px] ${isFA ? "text-center" : "text-center"} text-base font-IRANYekanExtra text-secondColor`}>{t("table.influence")}</th>
+                        className={`w-3/12 border-b border-dashed border-[#f1f1f3] px-4 py-[20px] ${isFA ? "text-center" : "text-center"} text-base font-IRANYekanExtra text-secondColor`}>{t("table.mentions")}</th>
+                    <th
+                        className={`w-3/12 border-b border-dashed border-[#f1f1f3] px-4 py-[20px] ${isFA ? "text-center" : "text-center"} text-base font-IRANYekanExtra text-secondColor`}>{t("table.influence")}</th>
 
-            </tr>
-        </thead>
+                </tr>
+            </thead>
 
-        <tbody>
-            {data.slice(0, visibleRows).map((row, index) => (<tr
-                key={index}
-                className={`${index % 2 === 0
-                    ? "bg-white"
-                    : "bg-gray-50"} last:border-b-0 border-b border-dashed border-[#f1f1f3]`}>
-                <td className={`px-4 py-[20px]  ${isFA ? "text-right font-IRANYekanMedium" : "text-left font-TimesNewRoman"}text-sm font-IRANYekanMedium`}>
-                    {row.listNumber}
-                </td>
-                <td
-                    className={` px-4 py-[20px]  ${isFA ? "text-right font-IRANYekanMedium" : "text-left font-TimesNewRoman"}  text-base font-IRANYekanMedium`}>
-                    <Link to={""} className="flex items-center">
-                        {/* Link to social media */}
-                        <div className={`w-[25px] h-[25px] rounded-full ${isFA ? "ml-3 font-IRANYekanMedium" : "mr-3 font-TimesNewRoman"}`}>{row.socialIcon}</div>
-                        <span>{row.writerName}</span>
-                    </Link>
-                </td>
+            <tbody>
+                {data.slice(0, visibleRows).map((row, index) => (<tr
+                    key={index}
+                    className={`${index % 2 === 0
+                        ? "bg-white"
+                        : "bg-gray-50"} last:border-b-0 border-b border-dashed border-[#f1f1f3]`}>
+                    <td className={`px-4 py-[20px]  ${isFA ? "text-right font-IRANYekanMedium" : "text-left font-TimesNewRoman"}text-sm font-IRANYekanMedium`}>
+                        {row.listNumber}
+                    </td>
+                    <td
+                        className={` px-4 py-[20px]  ${isFA ? "text-right font-IRANYekanMedium" : "text-left font-TimesNewRoman"}  text-base font-IRANYekanMedium`}>
+                        <Link to={""} className="flex items-center">
+                            {/* Link to social media */}
+                            <div className={`w-[25px] h-[25px] rounded-full ${isFA ? "ml-3 font-IRANYekanMedium" : "mr-3 font-TimesNewRoman"}`}>{row.socialIcon}</div>
+                            <span>{row.writerName}</span>
+                        </Link>
+                    </td>
 
 
-                <td className={` px-4 py-[20px]  ${isFA ? "text-center font-IRANYekanMedium" : "text-center font-TimesNewRoman"} text-base font-IRANYekanMedium`}>
-                    {row.mention}
+                    <td className={` px-4 py-[20px]  ${isFA ? "text-center font-IRANYekanMedium" : "text-center font-TimesNewRoman"} text-base font-IRANYekanMedium`}>
+                        {row.mention}
 
-                </td>
-                <td className={` px-4 py-[20px]  text-center text-base ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"} `}>
-                    {row.influence}
+                    </td>
+                    <td className={` px-4 py-[20px]  text-center text-base ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"} `}>
+                        {row.influence}
 
-                </td>
-            </tr>
-            ))}
+                    </td>
+                </tr>
+                ))}
 
-        </tbody>
-    </table> </div>
+            </tbody>
+        </table> </div>
         <div className="w-[140px] xs:w-[94%] h-[40px] mx-auto block mb-5">
             <ButtonMain text="14" btFunction={loadMoreRows}>
                 <p className="text-[16px]">

@@ -114,11 +114,11 @@ const ChatbotMentions = () => {
         const id = cookies.get("projectId");
         const res = await axiosReq(`alert/compare/${id}/${location?.state?.ids} `, "get");
 
-        // const arr = Array.isArray(res?.data?.messages) ? res.data.messages : [];
-        // normalized = arr.map(m => ({
-        //   sender: m.role === "user" ? "user" : "assistant",
-        //   text: m.content ?? "",
-        // }));
+        const arr = Array.isArray(res?.data?.messages) ? res.data.messages : [];
+        normalized = arr.map(m => ({
+          sender: m.role === "user" ? "user" : "assistant",
+          text: m.content ?? "",
+        }));
 
         const rawSummary = res?.data?.comparison_summary;
         console.log(rawSummary);

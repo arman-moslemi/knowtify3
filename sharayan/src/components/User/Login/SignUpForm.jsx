@@ -203,23 +203,23 @@ const SignUpForm = () => {
     if (validateForm()) {
       setLoading(true);
       try {
-        // 1️⃣ Send email to backend
-        //   const response = await axiosReq(`sign-up`, "post",
-        //     {
-        //       email: email,
-        //     }
-        //   );
-        //   console.log("Response from API:");
-        //   console.log(response);
+        // 1 Send email to backend
+        const response = await axiosReq(`sign-up`, "post",
+          {
+            email: email,
+          }
+        );
+        console.log("Response from API:");
+        console.log(response);
 
-        //   if (response?.status === 200 || response?.status === 204) {
+        if (response?.status === 200 || response?.status === 204) {
 
 
-        //     navigate("/verifyEmail", {
-        //       state: { email, name, phoneNumber, companyName, password }
-        //     });
+          navigate("/verifyEmail", {
+            state: { email, name, phoneNumber, companyName, password }
+          });
 
-        //   }
+        }
 
       }
 
@@ -466,8 +466,6 @@ const SignUpForm = () => {
           </div>
         </div>
       </div>
-
-
 
     </div>
   );

@@ -4,17 +4,20 @@ import { axiosReqAdmin } from "../../../commons/axiosReqAdmin";
 import TickWhite from "../../../assets/icon/User/TickWhite";
 import CloseWhite from "../../../assets/icon/User/CloseWhite";
 import { ButtonMain, TableMain, RegisterRowTitles, InputWithIcon, MainModal, EditSubscriptionEnterModal } from "../../../components";
+import { link, useNavigate } from "react-router-dom";
 const SpecialSubscriptionRequestInfo = ({ requestID, userFullName, userPhoneNumber }) => {
 
     const [showEnterModal, setShowEnterModal] = useState(false);
     const [data, setData] = useState([]);
+    const navigate = useNavigate();
     const [sendData, setSendData] = useState({
         specialAccountRequestID: requestID || "",
-        fullName: userFullName || "",
-        phoneNumber: userPhoneNumber || "",
-        "monthly-cost": "",
-        "three-months-discount": "",
-        "yearly-discount": "",
+        FullName: userFullName || "",
+        PhoneNumber: userPhoneNumber || "",
+        "OneMonthCost": "",
+        "ThreeMonthDis": "",
+        "yearlyDis": "",
+        "paymentUrl": "",
     });
 
     const enterModalFunction = () => {
@@ -54,13 +57,14 @@ const SpecialSubscriptionRequestInfo = ({ requestID, userFullName, userPhoneNumb
         try {
             const response = await axiosReqAdmin(
                 "Admins/ValuationAccount",
-                "post",
+                "put",
                 sendData
             );
 
             if (response?.status === 200 || response?.status === 201) {
                 console.log("Data sent successfully:", response.data);
                 alert("اطلاعات با موفقیت ارسال شد ✅");
+                navigate("/mainAdmin/detailSubscriptionSpecial");
             } else {
                 console.warn("Unexpected response:", response);
                 alert("خطا در ارسال اطلاعات ❌");
@@ -90,7 +94,7 @@ const SpecialSubscriptionRequestInfo = ({ requestID, userFullName, userPhoneNumb
                     <div className="flex ">
                         <div className="mt-[105px] w-[330px] ml-[35px] sm:ml-2"><RegisterRowTitles /></div>
                         <div>
-                            <div className="w-[190px] xs:w-[150px] xs:y408:w-[135px] h-[1060px] rounded-[10px] bg-white shadow-row flex flex-col items-center">
+                            <div className="w-[190px] xs:w-[150px] xs:y408:w-[135px] h-[1155px] rounded-[10px] bg-white shadow-row flex flex-col items-center">
                                 <div className={` w-[154px] relative h-[89px] rounded-[10px] flex justify-center items-center -mt-[18px] bg-gradient-to-l from-speciale to-specials`}>
                                     <p className="text-[30px] font-IRANYekanExtra text-white">ویژه</p>
                                     <div className=" w-4 h-4 bg-transparent right-0 -mb-[40.5px] shadow-4xl  absolute rounded-br-[12px]"></div>
@@ -99,26 +103,26 @@ const SpecialSubscriptionRequestInfo = ({ requestID, userFullName, userPhoneNumb
                                     <div className="absolute bg-white w-[78px] h-[18px] -mb-[7px] bottom-0 left-0 skew-y-12 "></div>
                                 </div>
                                 <div className="w-full">
-                                    <div className="h-[70px] w-full mt-[20px] flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                                        <p className="font-IRANYekanBold text-[23px]">{data.topics_number}</p>
+                                    <div className="h-[70px] w-full mt-[16px] flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
+                                        <p className="font-IRANYekanBold text-[23px]">{data.topicsNumber}</p>
                                     </div>
-                                    <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                                        <p className="font-IRANYekanBold text-[23px]">{data.key_words_number}</p>
+                                    <div className="h-[54px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
+                                        <p className="font-IRANYekanBold text-[23px]">{data.keyWordsNumber}</p>
                                     </div>
-                                    <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                                        <p className="font-IRANYekanBold text-[23px]">{data.mentions_number}</p>
+                                    <div className="h-[54px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
+                                        <p className="font-IRANYekanBold text-[23px]">{data.mentionsNumber}</p>
                                     </div>
-                                    <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                                        <p className="font-IRANYekanBold text-[23px]">{data.reports_number}</p>
+                                    <div className="h-[54px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
+                                        <p className="font-IRANYekanBold text-[23px]">{data.reportsNumber}</p>
                                     </div>
-                                    <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                                        <p className="font-IRANYekanBold text-[22px]">هر {data.mentions_update_time} ساعت</p>
+                                    <div className="h-[54px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
+                                        <p className="font-IRANYekanBold text-[22px]">هر {data.mentionsUpdateTime} ساعت</p>
                                     </div>
-                                    <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                                        <p className="font-IRANYekanBold text-[23px]">{data.chat_bot_answers}</p>
+                                    <div className="h-[54px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
+                                        <p className="font-IRANYekanBold text-[23px]">{data.chatBotAnswers}</p>
                                     </div>
-                                    <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                                        {data.chart_analysis === true ?
+                                    <div className="h-[54px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
+                                        {data.chartAnalysis === true ?
                                             <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
                                                 <TickWhite />
                                                 {/* <CloseWhite/> */}
@@ -130,8 +134,8 @@ const SpecialSubscriptionRequestInfo = ({ requestID, userFullName, userPhoneNumb
                                             </div>
                                         }
                                     </div>
-                                    <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                                        {data.ai_driven_features === true ?
+                                    <div className="h-[54px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
+                                        {data.aiDrivenAnswers === true ?
                                             <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
                                                 <TickWhite />
                                                 {/* <CloseWhite/> */}
@@ -143,8 +147,8 @@ const SpecialSubscriptionRequestInfo = ({ requestID, userFullName, userPhoneNumb
                                             </div>
                                         }
                                     </div>
-                                    <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                                        {data.platform_filtering === true ?
+                                    <div className="h-[54px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
+                                        {data.platformFiltering === true ?
                                             <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
                                                 <TickWhite />
                                                 {/* <CloseWhite/> */}
@@ -156,8 +160,8 @@ const SpecialSubscriptionRequestInfo = ({ requestID, userFullName, userPhoneNumb
                                             </div>
                                         }
                                     </div>
-                                    <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                                        {data.date_filtering === true ?
+                                    <div className="h-[54px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
+                                        {data.dateFiltering === true ?
                                             <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
                                                 <TickWhite />
                                                 {/* <CloseWhite/> */}
@@ -169,8 +173,8 @@ const SpecialSubscriptionRequestInfo = ({ requestID, userFullName, userPhoneNumb
                                             </div>
                                         }
                                     </div>
-                                    <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                                        {data.sentiment_filtering === true ?
+                                    <div className="h-[54px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
+                                        {data.sentimentFiltering === true ?
                                             <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
                                                 <TickWhite />
                                                 {/* <CloseWhite/> */}
@@ -182,8 +186,8 @@ const SpecialSubscriptionRequestInfo = ({ requestID, userFullName, userPhoneNumb
                                             </div>
                                         }
                                     </div>
-                                    <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                                        {data.sentiment_analysis === true ?
+                                    <div className="h-[54px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
+                                        {data.sentimentAnalysis === true ?
                                             <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
                                                 <TickWhite />
                                                 {/* <CloseWhite/> */}
@@ -195,8 +199,8 @@ const SpecialSubscriptionRequestInfo = ({ requestID, userFullName, userPhoneNumb
                                             </div>
                                         }
                                     </div>
-                                    <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                                        {data.hashtag_cloud === true ?
+                                    <div className="h-[54px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
+                                        {data.hashtagCloud === true ?
                                             <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
                                                 <TickWhite />
                                                 {/* <CloseWhite/> */}
@@ -208,8 +212,8 @@ const SpecialSubscriptionRequestInfo = ({ requestID, userFullName, userPhoneNumb
                                             </div>
                                         }
                                     </div>
-                                    <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                                        {data.words_cloud === true ?
+                                    <div className="h-[54px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
+                                        {data.wordsCloud === true ?
                                             <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
                                                 <TickWhite />
                                                 {/* <CloseWhite/> */}
@@ -222,7 +226,7 @@ const SpecialSubscriptionRequestInfo = ({ requestID, userFullName, userPhoneNumb
                                         }
                                     </div>
                                     <div className="h-[70px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                                        {data.competitors_comparison === true ?
+                                        {data.competitorsComparison === true ?
                                             <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
                                                 <TickWhite />
                                                 {/* <CloseWhite/> */}
@@ -235,7 +239,7 @@ const SpecialSubscriptionRequestInfo = ({ requestID, userFullName, userPhoneNumb
                                         }
                                     </div>
                                     <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                                        {data.similar_mentions === true ?
+                                        {data.similarMentions === true ?
                                             <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
                                                 <TickWhite />
                                                 {/* <CloseWhite/> */}
@@ -248,7 +252,7 @@ const SpecialSubscriptionRequestInfo = ({ requestID, userFullName, userPhoneNumb
                                         }
                                     </div>
                                     <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                                        {data.intelligent_polling === true ?
+                                        {data.intelligentPolling === true ?
                                             <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
                                                 <TickWhite />
                                                 {/* <CloseWhite/> */}
@@ -261,7 +265,7 @@ const SpecialSubscriptionRequestInfo = ({ requestID, userFullName, userPhoneNumb
                                         }
                                     </div>
                                     <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                                        {data.author_analysis === true ?
+                                        {data.authorAnalysis === true ?
                                             <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
                                                 <TickWhite />
                                                 {/* <CloseWhite/> */}
@@ -274,7 +278,7 @@ const SpecialSubscriptionRequestInfo = ({ requestID, userFullName, userPhoneNumb
                                         }
                                     </div>
                                     <div className="h-[53px] w-full mb-5 flex justify-center items-center ">
-                                        {data.report_customization === true ?
+                                        {data.reportCustomization === true ?
                                             <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
                                                 <TickWhite />
                                                 {/* <CloseWhite/> */}
@@ -292,10 +296,10 @@ const SpecialSubscriptionRequestInfo = ({ requestID, userFullName, userPhoneNumb
                     </div>
                     <div className="mr-[70px] b1115:mr-0 b1115:mt-[40px] mt-[95px]">
                         {[
-                            { label: "هزینه خرید اشتراک یک ماهه", key: "monthly-cost" },
-                            { label: "درصد تخفیف اشتراک سه ماهه", key: "three-months-discount" },
-                            { label: "درصد تخفیف اشتراک سالانه", key: "yearly-discount" },
-                            { label: "لینک پرداخت", key: "" },
+                            { label: "هزینه خرید اشتراک یک ماهه", key: "OneMonthCost" },
+                            { label: "درصد تخفیف اشتراک سه ماهه", key: "ThreeMonthDis" },
+                            { label: "درصد تخفیف اشتراک سالانه", key: "yearlyDis" },
+                            { label: "لینک پرداخت", key: "paymentUrl" },
                         ].map((item) => (
                             <div key={item.key} className="flex items-center mb-[32px]">
                                 <p className="font-IRANYekanExtra text-[17px] w-[226px] ml-2">

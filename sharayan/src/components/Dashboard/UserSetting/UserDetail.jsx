@@ -78,13 +78,10 @@ const UserDetail = () => {
                     const normalized = {
                         email: raw?.email || fromCookies.email,
                         fullName:
-                            raw?.["full-name"] || raw?.full_name || raw?.fullName || fromCookies.fullName,
-                        company: raw?.company || fromCookies.company,
+                            raw?.["full_name"],
+                        company: raw?.company,
                         phoneNumber:
-                            raw?.["phone-number"] ||
-                            raw?.phone_number ||
-                            raw?.phoneNumber ||
-                            fromCookies.phoneNumber,
+                            raw?.["phone_number"],
                     };
                     setForm((f) => ({ ...f, ...normalized }));
                     // کش دوباره در کوکی برای دفعات بعد
@@ -107,8 +104,8 @@ const UserDetail = () => {
             return;
         }
         const payload = {
-            "full-name": form.fullName?.trim(),
-            "phone-number": form.phoneNumber?.trim(),
+            "full_name": form.fullName?.trim(),
+            "phone_number": form.phoneNumber?.trim(),
             "company": form.company?.trim(),
             "email": form.email?.trim(), // اگر سرور اجازه ویرایش ایمیل می‌دهد
         };
@@ -131,18 +128,19 @@ const UserDetail = () => {
             const raw = res?.data || {};
             const normalized = {
                 email: toStr(raw?.email ?? payload.email ?? ""),
-                fullName: toStr(raw?.["full-name"] || raw?.full_name || raw?.fullName || payload["full-name"] || ""),
+                fullName: toStr(raw?.["full_name"]),
                 company: toStr(raw?.company ?? payload.company ?? ""),
                 phoneNumber: toStr(
-                    raw?.["phone-number"] || raw?.phone_number || raw?.phoneNumber || payload["phone-number"] || ""
-                ),
+                    raw?.["phone_number"]),
             };
 
             // فرم و کوکی را به‌روز کن
             setForm(f => ({ ...f, ...normalized }));
             cookies.set("user", JSON.stringify(normalized), { path: "/" });
+            cookies.set("displayName", toStr(raw?.["full_name"]), { path: "/" });
 
             setShowModal(true); // موفقیت
+            await window.location.reload();
         } catch (e) {
             console.error(e);
             setSaveError(

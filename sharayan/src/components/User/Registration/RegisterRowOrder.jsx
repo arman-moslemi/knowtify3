@@ -162,7 +162,7 @@ ${planClass} `}>
                     <p className="text-[14px] xs:text-[13px] font-IRANYekanMedium text-white border-b-[1px] border-dashed pb-[1px]">{t('labels.order')}</p>
                 </div>
                 <div>
-                    <p className="text-[18px] xs:text-[15px] font-IRANYekanExtra text-white">{priceText}</p>
+                    <p className="text-[18px] xs:text-[15px] font-IRANYekanExtra text-white">{props?.data?.monthly_cost} تومان</p>
                 </div>
             </button>
         </div>

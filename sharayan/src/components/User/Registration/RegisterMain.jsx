@@ -20,88 +20,232 @@ const RegisterMain = () => {
     const [showSpecialModal, setShowSpecialModal] = useState(false);
     const [personalization, setPersonalization] = useState(false);
     const [days, setDays] = useState(null); // ⬅️ state for days
+    const [bronzeData, setBronzeData] = useState({
+        "topics_number": "",
+        "key_words_number": "",
+        "mentions_number": "",
+        "reports_number": "",
+        "mentions_update_time": "",
+        "chat_bot_answers": "",
+        "chart_analysis": false,
+        "ai_driven_features": false,
+        "platform_filtering": false,
+        "date_filtering": false,
+        "sentiment_filtering": false,
+        "sentiment_analysis": false,
+        "hashtag_cloud": false,
+        "words_cloud": false,
+        "competitors_comparison": false,
+        "similar_mentions": false,
+        "intelligent_polling": false,
+        "author_analysis": false,
+        "report_customization": false,
+        "monthly_cost": "",
+        "three_months_discount": "",
+        "yearly_discount": "",
+        "account_type": "",
+    });
+    const [silverData, setSilverData] = useState({
+        "topics_number": "",
+        "key_words_number": "",
+        "mentions_number": "",
+        "reports_number": "",
+        "mentions_update_time": "",
+        "chat_bot_answers": "",
+        "chart_analysis": false,
+        "ai_driven_features": false,
+        "platform_filtering": false,
+        "date_filtering": false,
+        "sentiment_filtering": false,
+        "sentiment_analysis": false,
+        "hashtag_cloud": false,
+        "words_cloud": false,
+        "competitors_comparison": false,
+        "similar_mentions": false,
+        "intelligent_polling": false,
+        "author_analysis": false,
+        "report_customization": false,
+        "monthly_cost": "",
+        "three_months_discount": "",
+        "yearly_discount": "",
+        "account_type": "",
+    });
+    const [goldenData, setGoldenData] = useState({
+        "topics_number": "",
+        "key_words_number": "",
+        "mentions_number": "",
+        "reports_number": "",
+        "mentions_update_time": "",
+        "chat_bot_answers": "",
+        "chart_analysis": false,
+        "ai_driven_features": false,
+        "platform_filtering": false,
+        "date_filtering": false,
+        "sentiment_filtering": false,
+        "sentiment_analysis": false,
+        "hashtag_cloud": false,
+        "words_cloud": false,
+        "competitors_comparison": false,
+        "similar_mentions": false,
+        "intelligent_polling": false,
+        "author_analysis": false,
+        "report_customization": false,
+        "monthly_cost": "",
+        "three_months_discount": "",
+        "yearly_discount": "",
+        "account_type": "",
+    });
+
+
+
+    const normalizeBooleans = (obj) => {
+        return Object.fromEntries(
+            Object.entries(obj).map(([k, v]) => [
+                k,
+                v === "true" ? true : v === "false" ? false : v,
+            ])
+        );
+    };
+
+    const getBronzeData = async () => {
+        try {
+            const response = await axiosReq(`account/type/bronze`, "get");
+            console.log('bronze');
+            console.log(response.data);
+            if (response?.status === 200 || response?.status === 204) {
+                const normalized = normalizeBooleans(response?.data || {});
+                setBronzeData((prev) => ({ ...prev, ...normalized }));
+            }
+        } catch (error) {
+            console.error("Error fetching bronze data:", error);
+        }
+    };
+    const getSilverData = async () => {
+        try {
+            const response = await axiosReq(`account/type/silver`, "get");
+            console.log('silver');
+            console.log(response.data);
+            if (response?.status === 200 || response?.status === 204) {
+                const normalized = normalizeBooleans(response?.data || {});
+                setSilverData((prev) => ({ ...prev, ...normalized }));
+            }
+        } catch (error) {
+            console.error("Error fetching silver data:", error);
+        }
+    };
+    const getGoldenData = async () => {
+        try {
+            const response = await axiosReq(`account/type/golden`, "get");
+            console.log('golden');
+            console.log(response.data);
+            if (response?.status === 200 || response?.status === 204) {
+                const normalized = normalizeBooleans(response?.data || {});
+                setGoldenData((prev) => ({ ...prev, ...normalized }));
+            }
+        } catch (error) {
+            console.error("Error fetching golden data:", error);
+        }
+    };
+
+    useEffect(() => {
+        getBronzeData();
+        getSilverData();
+        getGoldenData();
+    }, []);
 
     const collection = [
         {
             title: "bronze",
-            // monthlyPrice: "1.5 میلیون",
-            topicNumber: "2",
-            keywordNumber: "3",
-            mentionNumber: "3000",
-            reportNumber: "5",
-            mentionsUpdateTime: isFA ? "هر 6 ساعت" : "Every 6 hours",
-            chatbotAnswers: "10",
-            chartAnalysis: true,
-            smartAnalysis: false,
-            platformFiltering: true,
-            dateFiltering: true,
-            sentimentFiltering: true,
-            sentimentAnalysis: true,
-            hashtagCloud: true,
-            wordCloud: true,
-            competitorsComparison: false,
-            similarMentions: false,
-            intelligentPoll: false,
-            authorAnalysis: false,
-
-            reportCustomization: false,
-
+            topicNumber: bronzeData.topics_number,
+            keywordNumber: bronzeData.key_words_number,
+            mentionNumber: bronzeData.mentions_number,
+            reportNumber: bronzeData.reports_number,
+            mentionsUpdateTime: isFA ? `هر ${bronzeData.mentions_update_time} ساعت` : `Every ${bronzeData.mentions_update_time} hour`,
+            chatbotAnswers: bronzeData.chat_bot_answers,
+            chartAnalysis: bronzeData.chart_analysis,
+            smartAnalysis: bronzeData.ai_driven_answers,
+            platformFiltering: bronzeData.platform_filtering,
+            dateFiltering: bronzeData.date_filtering,
+            sentimentFiltering: bronzeData.sentiment_filtering,
+            sentimentAnalysis: bronzeData.sentiment_analysis,
+            hashtagCloud: bronzeData.hashtag_cloud,
+            wordCloud: bronzeData.words_cloud,
+            competitorsComparison: bronzeData.competitors_comparison,
+            similarMentions: bronzeData.similar_mentions,
+            intelligentPoll: bronzeData.intelligent_polling,
+            authorAnalysis: bronzeData.author_analysis,
+            reportCustomization: bronzeData.report_customization,
+            monthly_cost: bronzeData.monthly_cost,
+            three_months_cost: bronzeData.three_months_cost,
+            three_months_discount: bronzeData.three_months_discount,
+            three_months_discounted_cost: bronzeData.three_months_discounted_cost,
+            yearly_cost: bronzeData.yearly_cost,
+            yearly_discount: bronzeData.yearly_discount,
+            yearly_discounted_cost: bronzeData.yearly_discounted_cost,
             modal: setShowBronzeModal,
-
         },
         {
             title: "silver",
-            // monthlyPrice: "3.5 میلیون",
-            topicNumber: "4",
-            keywordNumber: "5",
-            mentionNumber: "6000",
-            reportNumber: "10",
-            mentionsUpdateTime: isFA ? "هر 1 ساعت" : "Every 1 hours",
-            chatbotAnswers: "50",
-            chartAnalysis: true,
-            smartAnalysis: false,
-            platformFiltering: true,
-            dateFiltering: true,
-            sentimentFiltering: true,
-            sentimentAnalysis: true,
-            hashtagCloud: true,
-            wordCloud: true,
-            competitorsComparison: true,
-            similarMentions: true,
-            intelligentPoll: false,
-            authorAnalysis: false,
-
-            reportCustomization: false,
+            topicNumber: silverData.topics_number,
+            keywordNumber: silverData.key_words_number,
+            mentionNumber: silverData.mentions_number,
+            reportNumber: silverData.reports_number,
+            mentionsUpdateTime: isFA ? `هر ${silverData.mentions_update_time} ساعت` : `Every ${silverData.mentions_update_time} hour`,
+            chatbotAnswers: silverData.chat_bot_answers,
+            chartAnalysis: silverData.chart_analysis,
+            smartAnalysis: silverData.ai_driven_answers,
+            platformFiltering: silverData.platform_filtering,
+            dateFiltering: silverData.date_filtering,
+            sentimentFiltering: silverData.sentiment_filtering,
+            sentimentAnalysis: silverData.sentiment_analysis,
+            hashtagCloud: silverData.hashtag_cloud,
+            wordCloud: silverData.words_cloud,
+            competitorsComparison: silverData.competitors_comparison,
+            similarMentions: silverData.similar_mentions,
+            intelligentPoll: silverData.intelligent_polling,
+            authorAnalysis: silverData.author_analysis,
+            reportCustomization: silverData.report_customization,
+            monthly_cost: silverData.monthly_cost,
+            three_months_cost: silverData.three_months_cost,
+            three_months_discount: silverData.three_months_discount,
+            three_months_discounted_cost: silverData.three_months_discounted_cost,
+            yearly_cost: silverData.yearly_cost,
+            yearly_discount: silverData.yearly_discount,
+            yearly_discounted_cost: silverData.yearly_discounted_cost,
             modal: setShowSilverModal,
         },
         {
             title: "gold",
-            // monthlyPrice: "6 میلیون",
-            topicNumber: "6",
-            keywordNumber: "10",
-            mentionNumber: "12000",
-            reportNumber: "20",
-            mentionsUpdateTime: isFA ? "لحظه‌ای" : "Real-time",
-            chatbotAnswers: "150",
-            chartAnalysis: true,
-            smartAnalysis: true,
-            platformFiltering: true,
-            dateFiltering: true,
-            sentimentFiltering: true,
-            sentimentAnalysis: true,
-            hashtagCloud: true,
-            wordCloud: true,
-            competitorsComparison: true,
-            similarMentions: true,
-            intelligentPoll: true,
-            authorAnalysis: true,
-
-            reportCustomization: true,
+            topicNumber: goldenData.topics_number,
+            keywordNumber: goldenData.key_words_number,
+            mentionNumber: goldenData.mentions_number,
+            reportNumber: goldenData.reports_number,
+            mentionsUpdateTime: isFA ? `هر ${goldenData.mentions_update_time} ساعت` : `Every ${goldenData.mentions_update_time} hour`,
+            chatbotAnswers: goldenData.chat_bot_answers,
+            chartAnalysis: goldenData.chart_analysis,
+            smartAnalysis: goldenData.ai_driven_answers,
+            platformFiltering: goldenData.platform_filtering,
+            dateFiltering: goldenData.date_filtering,
+            sentimentFiltering: goldenData.sentiment_filtering,
+            sentimentAnalysis: goldenData.sentiment_analysis,
+            hashtagCloud: goldenData.hashtag_cloud,
+            wordCloud: goldenData.words_cloud,
+            competitorsComparison: goldenData.competitors_comparison,
+            similarMentions: goldenData.similar_mentions,
+            intelligentPoll: goldenData.intelligent_polling,
+            authorAnalysis: goldenData.author_analysis,
+            reportCustomization: goldenData.report_customization,
+            monthly_cost: goldenData.monthly_cost,
+            three_months_cost: goldenData.three_months_cost,
+            three_months_discount: goldenData.three_months_discount,
+            three_months_discounted_cost: goldenData.three_months_discounted_cost,
+            yearly_cost: goldenData.yearly_cost,
+            yearly_discount: goldenData.yearly_discount,
+            yearly_discounted_cost: goldenData.yearly_discounted_cost,
             modal: setShowGoldModal,
         },
 
     ];
-
 
 
     const buySubscriptionBronze = async () => {
@@ -295,9 +439,9 @@ const RegisterMain = () => {
 
             {showBronzeModal ?
                 <MainModal w={'22%'} title={t('modals.buy_title1')} buttonName={t('buttons.buy')} setShowModal={setShowBronzeModal}
-                    modalFunction={buySubscriptionBronze}><RegisterRowOrderModal setDays={setDays} /></MainModal> : null}
-            {showSilverModal ? <MainModal w={'22%'} title={t('modals.buy_title2')} buttonName={t('buttons.buy')} setShowModal={setShowSilverModal} modalFunction={buySubscriptionSilver} ><RegisterRowOrderModal setDays={setDays} /></MainModal> : null}
-            {showGoldModal ? <MainModal w={'22%'} title={t('modals.buy_title3')} buttonName={t('buttons.buy')} setShowModal={setShowGoldModal} modalFunction={buySubscriptionGold} ><RegisterRowOrderModal setDays={setDays} /></MainModal> : null}
+                    modalFunction={buySubscriptionBronze}><RegisterRowOrderModal setDays={setDays} data={collection[0]} /></MainModal> : null}
+            {showSilverModal ? <MainModal w={'22%'} title={t('modals.buy_title2')} buttonName={t('buttons.buy')} setShowModal={setShowSilverModal} modalFunction={buySubscriptionSilver} ><RegisterRowOrderModal setDays={setDays} data={collection[1]} /></MainModal> : null}
+            {showGoldModal ? <MainModal w={'22%'} title={t('modals.buy_title3')} buttonName={t('buttons.buy')} setShowModal={setShowGoldModal} modalFunction={buySubscriptionGold} ><RegisterRowOrderModal setDays={setDays} data={collection[2]} /></MainModal> : null}
             {showSpecialModal ? <MainModal w={'22%'} title={t('modals.special_title')} buttonName={t('buttons.submit_request')} setShowModal={setShowSpecialModal} modalFunction={buySubscriptionSpecial} ><RegisterRowSpecialModal /></MainModal> : null}
 
         </div>

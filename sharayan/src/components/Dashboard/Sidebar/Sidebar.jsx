@@ -494,7 +494,7 @@ const Sidebar = ({ sideBarOpen, props }) => {
                     }
                 </li>
             </ul>
-            <hr className="border-b border-b-borderGray mb-4" />
+            <hr className="border-b border-b-borderGray my-4" />
             <div className="flex justify-between items-center w-full">
                 <Link
                     to={'/dashboard/projects'}

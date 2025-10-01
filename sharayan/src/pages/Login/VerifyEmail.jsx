@@ -137,7 +137,7 @@ const VerifyEmail = () => {
 
                     console.log('okkkkk');
                     setShowModal(true);
-                    // navigate("/registration");
+                    navigate("/registration");
 
                     // const data = response?.data || [];
                     // setData(data);

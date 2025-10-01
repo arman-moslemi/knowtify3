@@ -45,10 +45,9 @@ const DashbaordNavbar = ({ onMenuClick }) => {
         headers: { Authorization: token },
       });
       const p = res?.data || {};
-      const fullName =
-        p.fullName ||
-        p.name ||
-        [p.first_name, p.last_name].filter(Boolean).join(" ").trim();
+      console.log(99)
+      console.log(p.full_name)
+      const fullName = p.full_name
       if (fullName) {
         cookies.set("displayName", fullName, { path: "/" });
         updateNameFromValues(fullName, cookies.get("email"));
@@ -190,6 +189,7 @@ const DashbaordNavbar = ({ onMenuClick }) => {
             </div>
             <span className="font-IRANYekanBold text-base text-secondColor ml-4">
               {cookies?.get("user")?.fullName}
+              {/* {displayName} */}
             </span>
 
             <div onClick={() => setShowDetailBox(!showDetailBox)} className="hover:cursor-pointer">
@@ -282,10 +282,10 @@ const DashbaordNavbar = ({ onMenuClick }) => {
                 </div>
                 <img src={StarImg} className="w-[32px]" />
               </div>
-              <Link to="/login" onClick={handleLogout} className="px-[10px] pt-[10px] pb-[10px] flex items-center justify-start">
+              <div onClick={handleLogout} className="px-[10px] pt-[10px] pb-[10px] flex items-center justify-start">
                 <ExitIcon />
                 <span className="font-IRANYekanBold text-sm text-black mr-2">خروج از حساب کاربری</span>
-              </Link>
+              </div>
             </div>
           ) : null}
         </div>

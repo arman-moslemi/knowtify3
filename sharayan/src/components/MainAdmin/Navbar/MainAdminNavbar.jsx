@@ -149,7 +149,7 @@ const MainAdminNavbar = ({ onMenuClick }) => {
                 </div>
                 <img src={StarImg} className="w-[32px]" />
               </div>
-              <Link to="login" className="px-[10px] pt-[10px] pb-[10px] flex items-center justify-start">
+              <Link to="loginAdmin" className="px-[10px] pt-[10px] pb-[10px] flex items-center justify-start">
                 <ExitIcon />
                 <span className="font-IRANYekanBold text-sm text-black mr-2">خروج از حساب کاربری</span>
               </Link>

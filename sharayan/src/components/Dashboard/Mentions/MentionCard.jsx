@@ -257,7 +257,7 @@ const MentionCard = ({
                             {text}
                             <span
 
-                                className="mx-2 text-mainColor text-[15px] hover:underline cursor-pointer select-none"
+                                className="mx-2 text-mainColor font-IRANYekanExtra text-[32px] hover:underline cursor-pointer select-none"
                                 title={isFA ? "مشاهده بیشتر" : "Read more"}
                             >
                                 …

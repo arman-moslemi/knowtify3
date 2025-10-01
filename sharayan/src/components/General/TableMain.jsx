@@ -207,14 +207,14 @@ const TableMain = ({ setId1, tableName, titleRow, chek, list, setShowDetailModal
                               <th className="text-[15px] pl-4 text-right font-IRANYekanBold text-secondColor">{item?.requestCreationTime}</th>
                               <th className="text-[15px] pl-4 text-right font-IRANYekanBold text-secondColor">{item?.userPhoneNumber}</th>
                               <th className="text-[15px] pl-4 text-right font-IRANYekanBold text-secondColor">{item?.userEmail}</th>
-                              {item?.requestStatus === "جدید" ?
-                                <th className="text-[15px] pl-4 h-[60px] flex text-center justify-center items-center font-IRANYekanBold text-secondColor"><div className="w-[111px] h-[24px] rounded-[50px] bg-textYellow flex items-center justify-center"><p className="font-IRANYekanExtra text-[12px] text-white">{item?.status}</p></div></th>
+                              {item?.requestStatus === "pending" ?
+                                <th className="text-[15px] pl-4 h-[60px] flex text-center justify-center items-center font-IRANYekanBold text-secondColor"><div className="w-[111px] h-[24px] rounded-[50px] bg-textYellow flex items-center justify-center"><p className="font-IRANYekanExtra text-[12px] text-white">جدید</p></div></th>
                                 :
-                                item?.requestStatus === "pending" ?
+                                item?.requestStatus === "Pending Payment" ?
                                   <th className="text-[15px] pl-4 h-[60px] flex text-center justify-center items-center font-IRANYekanBold text-secondColor"><div className="w-[111px] h-[24px] rounded-[50px] bg-statusRed flex items-center justify-center"><p className="font-IRANYekanExtra text-[12px] text-white">در انتظار پرداخت</p></div></th>
                                   :
-                                  item?.requestStatus === "پرداخت شده" ?
-                                    <th className="text-[15px] pl-4 h-[60px] flex text-center justify-center items-center font-IRANYekanBold text-secondColor"><div className="w-[111px] h-[24px] rounded-[50px] bg-statusGreen flex items-center justify-center"><p className="font-IRANYekanExtra text-[12px] text-white">{item?.status}</p></div></th>
+                                  item?.requestStatus === "Payment Done" ?
+                                    <th className="text-[15px] pl-4 h-[60px] flex text-center justify-center items-center font-IRANYekanBold text-secondColor"><div className="w-[111px] h-[24px] rounded-[50px] bg-statusGreen flex items-center justify-center"><p className="font-IRANYekanExtra text-[12px] text-white">پرداخت شده</p></div></th>
                                     :
                                     null
                               }

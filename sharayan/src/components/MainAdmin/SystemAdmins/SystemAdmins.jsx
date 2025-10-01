@@ -52,16 +52,16 @@ const SystemAdmins = () => {
 
   const managementModalFunction = async () => {
     await dispatch(updateApiAccessAdmin({
-        id: id1,
-        allocateAccount_Ability: accessInitialValues.allocateAccount_Ability,
-        userBackup_Ability: accessInitialValues.userBackup_Ability,
-        userDeleting_Ability: accessInitialValues.userDeleting_Ability,
-        userEditing_Ability: accessInitialValues.userEditing_Ability
+      id: id1,
+      allocateAccount_Ability: accessInitialValues.allocateAccount_Ability,
+      userBackup_Ability: accessInitialValues.userBackup_Ability,
+      userDeleting_Ability: accessInitialValues.userDeleting_Ability,
+      userEditing_Ability: accessInitialValues.userEditing_Ability
     })).unwrap();
 
     await dispatch(fetchAdmins()).unwrap();
     setShowManagementModal(false);
-};
+  };
   const warningModalFunction = () => {
     setShowWarningModal(false);
   }
@@ -264,9 +264,22 @@ const SystemAdmins = () => {
           setInitialValues={setInitialValues}
           create={true}
           onSubmit={async (values) => {
-            await dispatch(addNewAdmin(values)).unwrap();
-            await dispatch(fetchAdmins());
-            setShowCreateModal(false);
+            try {
+              await dispatch(addNewAdmin(values)).unwrap();
+              await dispatch(fetchAdmins());
+              setShowCreateModal(false);
+            } catch (err) {
+              // Try to display a readable message
+              console.error("Failed to create admin:", err);
+
+              // If it's an object, show its fields
+              const errorMessage =
+                err?.message ||
+                err?.error ||
+                JSON.stringify(err, null, 2);
+
+              alert(`Error: ${errorMessage}`);
+            }
           }}
         />
       </MainModal> : null}

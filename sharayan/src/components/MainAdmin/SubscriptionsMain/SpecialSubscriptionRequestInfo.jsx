@@ -100,91 +100,191 @@ const SpecialSubscriptionRequestInfo = ({ requestID, userFullName, userPhoneNumb
                                 </div>
                                 <div className="w-full">
                                     <div className="h-[70px] w-full mt-[20px] flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                                        <p className="font-IRANYekanBold text-[23px]">1000</p>
+                                        <p className="font-IRANYekanBold text-[23px]">{data.topics_number}</p>
                                     </div>
                                     <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                                        <p className="font-IRANYekanBold text-[23px]">5</p>
+                                        <p className="font-IRANYekanBold text-[23px]">{data.key_words_number}</p>
                                     </div>
                                     <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                                        <p className="font-IRANYekanBold text-[23px]">3</p>
+                                        <p className="font-IRANYekanBold text-[23px]">{data.mentions_number}</p>
                                     </div>
                                     <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                                        <p className="font-IRANYekanBold text-[23px]">2</p>
+                                        <p className="font-IRANYekanBold text-[23px]">{data.reports_number}</p>
                                     </div>
                                     <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                                        <p className="font-IRANYekanBold text-[22px]">هر 12 ساعت</p>
+                                        <p className="font-IRANYekanBold text-[22px]">هر {data.mentions_update_time} ساعت</p>
                                     </div>
                                     <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                                        <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
-                                            {/* <TickWhite/> */}
-                                            <CloseWhite />
-                                        </div>
+                                        <p className="font-IRANYekanBold text-[23px]">{data.chat_bot_answers}</p>
                                     </div>
                                     <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                                        <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
-                                            <TickWhite />
-                                            {/* <CloseWhite/> */}
-                                        </div>
+                                        {data.chart_analysis === true ?
+                                            <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
+                                                <TickWhite />
+                                                {/* <CloseWhite/> */}
+                                            </div>
+                                            :
+                                            <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
+                                                {/* <TickWhite/> */}
+                                                <CloseWhite />
+                                            </div>
+                                        }
                                     </div>
                                     <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                                        <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
-                                            <TickWhite />
-                                            {/* <CloseWhite/> */}
-                                        </div>
+                                        {data.ai_driven_features === true ?
+                                            <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
+                                                <TickWhite />
+                                                {/* <CloseWhite/> */}
+                                            </div>
+                                            :
+                                            <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
+                                                {/* <TickWhite/> */}
+                                                <CloseWhite />
+                                            </div>
+                                        }
                                     </div>
                                     <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                                        <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
-                                            <TickWhite />
-                                            {/* <CloseWhite/> */}
-                                        </div>
+                                        {data.platform_filtering === true ?
+                                            <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
+                                                <TickWhite />
+                                                {/* <CloseWhite/> */}
+                                            </div>
+                                            :
+                                            <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
+                                                {/* <TickWhite/> */}
+                                                <CloseWhite />
+                                            </div>
+                                        }
                                     </div>
                                     <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                                        <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
-                                            {/* <TickWhite/> */}
-                                            <CloseWhite />
-                                        </div>
+                                        {data.date_filtering === true ?
+                                            <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
+                                                <TickWhite />
+                                                {/* <CloseWhite/> */}
+                                            </div>
+                                            :
+                                            <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
+                                                {/* <TickWhite/> */}
+                                                <CloseWhite />
+                                            </div>
+                                        }
                                     </div>
                                     <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                                        <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
-                                            {/* <TickWhite/> */}
-                                            <CloseWhite />
-                                        </div>
+                                        {data.sentiment_filtering === true ?
+                                            <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
+                                                <TickWhite />
+                                                {/* <CloseWhite/> */}
+                                            </div>
+                                            :
+                                            <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
+                                                {/* <TickWhite/> */}
+                                                <CloseWhite />
+                                            </div>
+                                        }
                                     </div>
                                     <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                                        <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
-                                            {/* <TickWhite/> */}
-                                            <CloseWhite />
-                                        </div>
+                                        {data.sentiment_analysis === true ?
+                                            <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
+                                                <TickWhite />
+                                                {/* <CloseWhite/> */}
+                                            </div>
+                                            :
+                                            <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
+                                                {/* <TickWhite/> */}
+                                                <CloseWhite />
+                                            </div>
+                                        }
                                     </div>
                                     <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                                        <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
-                                            {/* <TickWhite/> */}
-                                            <CloseWhite />
-                                        </div>
+                                        {data.hashtag_cloud === true ?
+                                            <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
+                                                <TickWhite />
+                                                {/* <CloseWhite/> */}
+                                            </div>
+                                            :
+                                            <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
+                                                {/* <TickWhite/> */}
+                                                <CloseWhite />
+                                            </div>
+                                        }
+                                    </div>
+                                    <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
+                                        {data.words_cloud === true ?
+                                            <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
+                                                <TickWhite />
+                                                {/* <CloseWhite/> */}
+                                            </div>
+                                            :
+                                            <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
+                                                {/* <TickWhite/> */}
+                                                <CloseWhite />
+                                            </div>
+                                        }
                                     </div>
                                     <div className="h-[70px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                                        <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
-                                            {/* <TickWhite/> */}
-                                            <CloseWhite />
-                                        </div>
+                                        {data.competitors_comparison === true ?
+                                            <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
+                                                <TickWhite />
+                                                {/* <CloseWhite/> */}
+                                            </div>
+                                            :
+                                            <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
+                                                {/* <TickWhite/> */}
+                                                <CloseWhite />
+                                            </div>
+                                        }
                                     </div>
                                     <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                                        <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
-                                            <TickWhite />
-                                            {/* <CloseWhite/> */}
-                                        </div>
+                                        {data.similar_mentions === true ?
+                                            <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
+                                                <TickWhite />
+                                                {/* <CloseWhite/> */}
+                                            </div>
+                                            :
+                                            <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
+                                                {/* <TickWhite/> */}
+                                                <CloseWhite />
+                                            </div>
+                                        }
                                     </div>
                                     <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                                        <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
-                                            <TickWhite />
-                                            {/* <CloseWhite/> */}
-                                        </div>
+                                        {data.intelligent_polling === true ?
+                                            <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
+                                                <TickWhite />
+                                                {/* <CloseWhite/> */}
+                                            </div>
+                                            :
+                                            <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
+                                                {/* <TickWhite/> */}
+                                                <CloseWhite />
+                                            </div>
+                                        }
+                                    </div>
+                                    <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
+                                        {data.author_analysis === true ?
+                                            <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
+                                                <TickWhite />
+                                                {/* <CloseWhite/> */}
+                                            </div>
+                                            :
+                                            <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
+                                                {/* <TickWhite/> */}
+                                                <CloseWhite />
+                                            </div>
+                                        }
                                     </div>
                                     <div className="h-[53px] w-full mb-5 flex justify-center items-center ">
-                                        <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
-                                            {/* <TickWhite/> */}
-                                            <CloseWhite />
-                                        </div>
+                                        {data.report_customization === true ?
+                                            <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
+                                                <TickWhite />
+                                                {/* <CloseWhite/> */}
+                                            </div>
+                                            :
+                                            <div className={` h-[28px] w-[28px] rounded-[5px] flex justify-center items-center bg-gradient-to-l from-speciale to-specials `}>
+                                                {/* <TickWhite/> */}
+                                                <CloseWhite />
+                                            </div>
+                                        }
                                     </div>
                                 </div>
                             </div>

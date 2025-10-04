@@ -10,6 +10,7 @@ import MinimalRightIcon from "../../../assets/icon/login/minimalRight";
 import Cookies from 'universal-cookie';
 import { apiUrl, defaultLanguage } from "../../../commons/inFormTypes";
 import axios from "axios";
+import { axiosReq } from "../../../commons/axiosReq";
 import { useTranslation } from "react-i18next";
 
 const generateSecurityCode = () => Math.floor(100000 + Math.random() * 900000);
@@ -30,6 +31,7 @@ const LoginUser = () => {
   const [loading, setLoading] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
   const [snipper, setSnipper] = useState(false);
+  const [existData, setExistData] = useState(false);
 
   const navigate = useNavigate();
   const [errors, setErrors] = useState({ email: "", password: "", securityCode: "" });
@@ -101,6 +103,34 @@ const LoginUser = () => {
     }
   };
 
+  const normalizeBooleans = (obj) => {
+    return Object.fromEntries(
+      Object.entries(obj).map(([k, v]) => [
+        k,
+        v === "true" ? true : v === "false" ? false : v,
+      ])
+    );
+  };
+
+  const Submit2 = async () => {
+    try {
+      const response = await axiosReq(`account`, "get");
+      console.log('xxxxx');
+      console.log(response.data);
+      if (response?.status === 200 || response?.status === 204) {
+        const normalized = normalizeBooleans(response?.data || {});
+        if (normalized.exist == true) {
+          navigate("/dashboard/projects");
+        }
+        else {
+          navigate("/registration");
+        }
+      }
+    } catch (error) {
+      console.error("Error fetching golden data:", error);
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!validateForm()) return;
@@ -140,7 +170,8 @@ const LoginUser = () => {
         if (profile.company) cookies.set("company", profile.company, cookieOpts);
         if (profile.phoneNumber) cookies.set("phoneNumber", profile.phoneNumber, cookieOpts);
         setSnipper(false);
-        navigate("/dashboard/projects");
+        Submit2()
+        // navigate("/dashboard/projects");
       } else setSnipper(false);
     } catch (error) {
       console.log(error);

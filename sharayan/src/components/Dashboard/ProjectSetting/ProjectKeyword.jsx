@@ -129,10 +129,10 @@ const ProjectKeyword = ({ updateData, onUpdate, setUpdateData, handleUpdate }) =
           {tags.map((tag, index) => (
             <div
               key={index}
-              className="flex ml-2 items-center justify-between py-1 px-2 mb-2 min-w-[100px] bg-lightYellow h-[30px] rounded-full"
+              className="flex ml-2 items-center justify-center py-1 px-2 mb-2 min-w-[60px] bg-lightYellow h-[30px] rounded-full"
             >
-              <span className="text-mainColor font-IRANYekanMedium text-[12px]">{tag}</span>
-              <div className="flex items-center">
+              <span className="text-mainColor font-IRANYekanMedium text-[15px]">{tag}</span>
+              {/* <div className="flex items-center">
                 <div
                   className="hover:cursor-pointer h-[20px] w-[20px] mr-2 rounded-full bg-mainColor flex items-center justify-center"
                   onClick={() => openEditModal(index)}
@@ -145,7 +145,7 @@ const ProjectKeyword = ({ updateData, onUpdate, setUpdateData, handleUpdate }) =
                 >
                   <FaTrash className="text-white" fontSize={10} />
                 </div>
-              </div>
+              </div> */}
             </div>
           ))}
         </div>

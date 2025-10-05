@@ -122,6 +122,38 @@
         "required": "Please enter a keyword"
       }
     },
+    "telegramWord": {
+      "title": "Telgram channels names",
+      "help": "Telgram channels names!",
+      "addButton": "Add",
+      "modal": {
+        "add": {
+          "title": "Telgram channels",
+          "placeholder": "Type a Telgram channels  here",
+          "confirm": "Add",
+          "cancel": "Close",
+          "success": "Telgram channels  added successfully!"
+        },
+        "edit": {
+          "title": "Edit selected Telgram channels ",
+          "placeholder": "Type a Telgram channels  here",
+          "confirm": "Save",
+          "cancel": "Close",
+          "success": "Telgram channels  updated successfully!"
+        },
+        "delete": {
+          "title": "",
+          "question": "Are you sure you want to delete this Telgram channels ?",
+          "yes": "Yes",
+          "no": "No",
+          "success": "Telgram channels  deleted successfully!"
+        },
+        "continue": "Continue"
+      },
+      "errors": {
+        "required": "Please enter a Telgram channels "
+      }
+    },
     "common": {
       "buttons": {
         "add": "Add",

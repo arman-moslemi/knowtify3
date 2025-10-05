@@ -490,10 +490,9 @@ const ChatbotMentions = () => {
                   </div>
                 )}
 
-                {analysis && (
+                {/* {analysis && (
                   <div className="mb-3 px-3 py-2 rounded-lg bg-[#F0F9FF] border border-[#BAE6FD] text-[#0C4A6E] flex items-center justify-between">
                     <div className="flex items-center gap-2 min-w-0">
-                      {/* آیکن سنجاق */}
                       <svg width="16" height="16" viewBox="0 0 24 24" className="shrink-0">
                         <path d="M14 2l8 8-2 2-2-2-4 4 2 2-2 2-4-4-6 6-2-2 6-6-4-4 2-2 2 2 4-4-2-2 2-2z" fill="currentColor" />
                       </svg>
@@ -519,7 +518,7 @@ const ChatbotMentions = () => {
                       {analysis}
                     </p>
                   </div>
-                )}
+                )} */}
 
                 {messagesLoading ? (
                   <div className="text-gray-500 text-sm font-IRANYekanExtra">{t('loading.messages')}</div>

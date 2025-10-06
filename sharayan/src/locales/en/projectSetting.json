@@ -124,7 +124,7 @@
     },
     "telegramWord": {
       "title": "Telgram channels names",
-      "help": "Telgram channels names!",
+      "help": "In this section, you can add the Telegram channels you’d like to be specially monitored and analyzed. Enter the channel addresses without “@” and without the link. For example: ❌ t.me/varzesh3 ❌ @varzesh3 ✅ varzesh3 ",
       "addButton": "Add",
       "modal": {
         "add": {

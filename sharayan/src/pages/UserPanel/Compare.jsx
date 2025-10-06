@@ -219,42 +219,47 @@ const Compare = ({
           <span className="font-IRANYekanExtra text-mainColor text-[15px]">
           </span>
         </div>
-        <div className={`flex items-center b1115:justify-start b1115:ml-8 ${isTextVisible ? "justify-between" : "justify-center"}  `}>
-          <DateRangePicker
-            filters={filters}
-            setFilters={setFilters}
-            defaultRange="last30"
-            onLabelChange={setSelectedTimeRange}
-            timeRange={selectedTimeRange}
-          />
+        <div className="flex">
+          <div className={`flex items-center b1115:justify-start b1115:ml-8 ${isTextVisible ? "justify-between" : "justify-center"}  `}>
+            <DateRangePicker
+              filters={filters}
+              setFilters={setFilters}
+              defaultRange="last30"
+              onLabelChange={setSelectedTimeRange}
+              timeRange={selectedTimeRange}
+            />
+          </div>
+          <div className="w-[110px] mr-4 h-[40px]">
+            <ButtonMain btFunction={() => setAnalisModal(true)}>
+              <p >
+                {t('banner.competitor')}
+              </p>
+            </ButtonMain>
+          </div>
         </div>
       </div>
-      <div className="bg-lightYellow border-r-[5px] mb-4 items-center border-mainColor rounded-xl w-full px-[15px] h-[70px] flex flex-wrap justify-between">
-        <div className="flex items-center w-[80%]">
-          <img src={Gif} alt="" className="w-[60px]" />
-          <p className="font-IRANYekanBold text-[14px] text-secondColor">
-            {t('banner.helper')}
-          </p>
-        </div>
-        <div className="w-[90px] h-[40px]">
-          <ButtonMain btFunction={() => navigate("/dashboard/chatbotCompare", { state: { ids: selectedProjectId } })}>
-            <p >
-              {t('banner.cta')}
+      <div className="flex justify-between items-center">
+        <div className="bg-lightYellow border-r-[5px] mb-4 mt-4 items-center border-mainColor rounded-xl w-[100%] px-[15px] h-[70px] flex flex-wrap justify-between">
+          <div className="flex items-center w-[80%]">
+            <img src={Gif} alt="" className="w-[60px]" />
+            <p className="font-IRANYekanBold text-[14px] text-secondColor">
+              {t('banner.helper')}
             </p>
-          </ButtonMain>
+          </div>
+          <div className="w-[90px] h-[40px]">
+            <ButtonMain btFunction={() => navigate("/dashboard/chatbotCompare", { state: { ids: selectedProjectId } })}>
+              <p >
+                {t('banner.cta')}
+              </p>
+            </ButtonMain>
+          </div>
+
         </div>
 
       </div>
-      <div className="w-[90px] h-[40px]">
-        <ButtonMain btFunction={() => setAnalisModal(true)}>
-          <p >
-            {t('banner.competitor')}
-          </p>
-        </ButtonMain>
-      </div>
       <div className="grid grid-cols-2 lg:grid-cols-1 gap-5">
         <div className="col-span-1">
-          <div className="bg-white rounded-xl p-[15px] my-[10px] flex justify-center items-center"><p className="text-[20px] text-secondColor font-IRANYekanBold">{projectName}</p></div>
+          <div className="bg-white rounded-xl p-[15px] mb-[10px] flex justify-center items-center"><p className="text-[20px] text-secondColor font-IRANYekanBold">{projectName}</p></div>
           <div className="bg-white rounded-xl p-[20px] xs:px-0 my-[10px]">
             <div className="border xs:border-0 border-midGray rounded-md">
               {/* <CompareEmotions /> */}
@@ -405,7 +410,7 @@ const Compare = ({
               onChange={(e) => setDes(e.target.value)}
               // onKeyDown={handleKeyDown}
               placeholder={t('modal.placeholder')}
-              className="font-IRANYekanMedium w-full flex-1 border border-[#0b94ca] rounded-full px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#0b94ca]"
+              className="font-IRANYekanMedium w-full h-[100px] mt-7 flex-1 border border-borderGray2 rounded-lg p-2 text-[15px] focus:outline-none focus:ring-1 focus:ring-midGray"
             />
             <div className="flex justify-center mt-4">
               <button

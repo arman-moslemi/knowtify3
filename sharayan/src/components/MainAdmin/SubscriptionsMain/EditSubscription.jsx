@@ -23,7 +23,7 @@ const EditSubscription = (props) => {
     "mentions_update_time": "",
     "chat_bot_answers": "",
     "chart_analysis": false,
-    "ai_driven_features": false,
+    "ai_driven_answers": false,
     "platform_filtering": false,
     "date_filtering": false,
     "sentiment_filtering": false,
@@ -261,7 +261,7 @@ const EditSubscription = (props) => {
                 {
                   [
                     { name: "a", key: "chart_analysis" },
-                    { name: "b", key: "ai_driven_features" },
+                    { name: "b", key: "ai_driven_answers" },
                     { name: "c", key: "platform_filtering" },
                     { name: "d", key: "date_filtering" },
                     { name: "e", key: "sentiment_filtering" },

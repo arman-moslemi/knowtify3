@@ -1,19 +1,27 @@
 
 
 // ---------- Analysis.jsx (Parent) ----------
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Emotions, Mentions, TagsBox, Writer, TrendingHashtags, WordCloudComponent, SourceBox, ReportFormat, AgeBox } from "../../components/Dashboard";
 import { ButtonMain, MainModal } from "../../components";
 import { useTranslation } from "react-i18next";
 import jsPDF from "jspdf";
+import Cookies from "universal-cookie";
 import html2canvas from "html2canvas";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
 export default function Analysis() {
     const location = useLocation();
-
+    const [userType, setUserType] = useState(null);
     const { t } = useTranslation("analytics");
     const [showEnterModal, setShowEnterModal] = useState(location?.state?.show ? true : false);
+
+    useEffect(() => {
+        const cookies = new Cookies();
+        const type = cookies.get("type");
+        setUserType(type);
+        console.log("Cookie type:", type);
+    }, []);
 
     // What to include in the report + optional logo
     const [reportSettings, setReportSettings] = useState({
@@ -115,7 +123,7 @@ export default function Analysis() {
                     <div className="col-span-2 bg-white rounded-xl"><TagsBox /></div>
                     <div className="col-span-2 bg-white rounded-xl"><SourceBox /></div>
                 </div>
-                <div className="grid grid-cols-1 gap-5 mb-5"><div className="col-span-1 bg-white rounded-xl"><Writer /></div></div>
+                {userType === 'bronze' ? null : <div className="grid grid-cols-1 gap-5 mb-5"><div className="col-span-1 bg-white rounded-xl"><Writer /></div></div>}
                 <div className="grid grid-cols-1 gap-5 mb-5"><div className="col-span-1 bg-white rounded-xl"><TrendingHashtags /></div></div>
                 <div className="grid grid-cols-1 gap-5 mb-5"><div className="col-span-1 bg-white rounded-xl"><WordCloudComponent /></div></div>
             </div>

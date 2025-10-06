@@ -120,6 +120,9 @@ const LoginUser = () => {
       if (response?.status === 200 || response?.status === 204) {
         const normalized = normalizeBooleans(response?.data || {});
         if (normalized.exist == true) {
+          const cookies = new Cookies();
+          const cookieOpts = rememberMe ? { path: "/", maxAge: 60 * 60 * 24 * 7 } : { path: "/" };
+          cookies.set("type", normalized.type, cookieOpts);
           navigate("/dashboard/projects");
         }
         else {
@@ -158,6 +161,8 @@ const LoginUser = () => {
         cookies.set("token", token, cookieOpts);
         cookies.set("email", normalizedEmail, cookieOpts);
         const profile = await fetchProfile(token);
+        console.log('xzxzxxzz');
+        console.log(profile);
         const displayName = profile.fullName || guessNameFromEmail(normalizedEmail);
         const userForCookie = {
           email: profile.email || normalizedEmail,

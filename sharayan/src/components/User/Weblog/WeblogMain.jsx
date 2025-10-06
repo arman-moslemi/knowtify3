@@ -1,188 +1,43 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import RightSmallGray from "../../../assets/icon/User/RightSmallGray";
 import LeftSmallGray from "../../../assets/icon/User/LeftSmallGray";
 import { WeblogBigBox, WeblogSmallBox } from "../../../components";
+import { axiosReq } from "../../../commons/axiosReq";
+import { axiosReqAdmin } from "../../../commons/axiosReqAdmin";
+import { apiAsset } from "../../../commons/inFormTypes";
+import { useTranslation } from "react-i18next";
 
 const WeblogMain = (props) => {
 
   const [selectedMentions, setSelectedMentions] = useState({});
   const [currentPage, setCurrentPage] = useState(1);
+  const { t, i18n } = useTranslation("articles");
 
 
-  const [data, setData] = useState([
-    {
-      imageSrc: "Telegram",
-      title: "کانال اطلاع رسانی مهندس رضوی",
-      socialName: "تلگرام",
-      follower: "12 دنبال کننده",
-      influence: "میزان نفوذ 5/10",
-      date: "1403/07/05",
-      time: "12:43",
-      emotion: "مثبت",
-      text: "لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان گرافیک است، چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است، و برای شرایط فعلی تکنولوژی مورد نیاز، و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می باشد، کتابهای زیادی در شصت و سه درصد گذشته حال و آینده، شناخت فراوان جامعه و متخصصان را می طلبد، تا با نرم افزارها شناخت بیشتری را برای طراحان رایانه ای علی الخصوص طراحان خلاقی، و فرهنگ پیشرو در زبان فارسی ایجاد کرد، در این صورت می توان امید داشت که تمام و دشواری موجود در ارائه راهکارها، و شرایط سخت تایپ به پایان رسد و زمان مورد نیاز شامل حروفچینی دستاوردهای اصلی، و جوابگوی سوالات پیوسته اهل دنیای موجود طراحی اساسا مورد استفاده قرار گیرد.",
-      comment: "12",
-      like: "5",
-      share: "40",
-    },
-    {
-      imageSrc: "Twitter",
-      title: "آگهی‌های جدید در توییتر",
-      socialName: "توییتر",
-      follower: "5 دنبال کننده",
-      influence: "میزان نفوذ 4/10",
-      date: "1403/07/10",
-      time: "14:00",
-      emotion: "منفی",
-      text: "لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان گرافیک است، چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است، و برای شرایط فعلی تکنولوژی مورد نیاز، و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می باشد، کتابهای زیادی در شصت و سه درصد گذشته حال و آینده، شناخت فراوان جامعه و متخصصان را می طلبد، تا با نرم افزارها شناخت بیشتری را برای طراحان رایانه ای علی الخصوص طراحان خلاقی، و فرهنگ پیشرو در زبان فارسی ایجاد کرد، در این صورت می توان امید داشت که تمام و دشواری موجود در ارائه راهکارها، و شرایط سخت تایپ به پایان رسد و زمان مورد نیاز شامل حروفچینی دستاوردهای اصلی، و جوابگوی سوالات پیوسته اهل دنیای موجود طراحی اساسا مورد استفاده قرار گیرد.",
-      comment: "8",
-      like: "3",
-      share: "20",
-    },
-    {
-      imageSrc: "Youtube",
-      title: "ویدیوهای جدید در یوتیوب",
-      socialName: "یوتیوب",
-      follower: "100 دنبال کننده",
-      influence: "میزان نفوذ 8/10",
-      date: "1403/07/15",
-      time: "16:00",
-      emotion: "مثبت",
-      text: "ویدیوها در یوتیوب می‌توانند به سرعت محبوب شوند...",
-      comment: "25",
-      like: "50",
-      share: "100",
-    },
-    {
-      imageSrc: "Telegram",
-      title: "پست جدید در کانال تلگرام",
-      socialName: "تلگرام",
-      follower: "200 دنبال کننده",
-      influence: "میزان نفوذ 7/10",
-      date: "1403/07/20",
-      time: "18:30",
-      emotion: "خنثی",
-      text: "لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان گرافیک است، چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است، و برای شرایط فعلی تکنولوژی مورد نیاز، و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می باشد، کتابهای زیادی در شصت و سه درصد گذشته حال و آینده، شناخت فراوان جامعه و متخصصان را می طلبد، تا با نرم افزارها شناخت بیشتری را برای طراحان رایانه ای علی الخصوص طراحان خلاقی، و فرهنگ پیشرو در زبان فارسی ایجاد کرد، در این صورت می توان امید داشت که تمام و دشواری موجود در ارائه راهکارها، و شرایط سخت تایپ به پایان رسد و زمان مورد نیاز شامل حروفچینی دستاوردهای اصلی، و جوابگوی سوالات پیوسته اهل دنیای موجود طراحی اساسا مورد استفاده قرار گیرد.",
-      comment: "30",
-      like: "15",
-      share: "60",
-    },
-    {
-      imageSrc: "Telegram",
-      title: "پست جدید در کانال تلگرام",
-      socialName: "تلگرام",
-      follower: "200 دنبال کننده",
-      influence: "میزان نفوذ 7/10",
-      date: "1403/07/20",
-      time: "18:30",
-      emotion: "خنثی",
-      text: "پست‌های جدید می‌توانند تاثیر زیادی در ارتباطات داشته باشند...",
-      comment: "30",
-      like: "15",
-      share: "60",
-    },
-    {
-      imageSrc: "Telegram",
-      title: "پست جدید در کانال تلگرام",
-      socialName: "تلگرام",
-      follower: "200 دنبال کننده",
-      influence: "میزان نفوذ 7/10",
-      date: "1403/07/20",
-      time: "18:30",
-      emotion: "خنثی",
-      text: "پست‌های جدید می‌توانند تاثیر زیادی در ارتباطات داشته باشند...",
-      comment: "30",
-      like: "15",
-      share: "60",
-    },
-    {
-      imageSrc: "Telegram",
-      title: "کانال اطلاع رسانی مهندس رضوی",
-      socialName: "تلگرام",
-      follower: "12 دنبال کننده",
-      influence: "میزان نفوذ 5/10",
-      date: "1403/07/05",
-      time: "12:43",
-      emotion: "مثبت",
-      text: "لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ...",
-      comment: "12",
-      like: "5",
-      share: "40",
-    },
-    {
-      imageSrc: "Twitter",
-      title: "آگهی‌های جدید در توییتر",
-      socialName: "توییتر",
-      follower: "5 دنبال کننده",
-      influence: "میزان نفوذ 4/10",
-      date: "1403/07/10",
-      time: "14:00",
-      emotion: "منفی",
-      text: "توییت‌ها همیشه به سرعت منتشر می‌شوند و تاثیر زیادی دارند...",
-      comment: "8",
-      like: "3",
-      share: "20",
-    },
-    {
-      imageSrc: "Youtube",
-      title: "ویدیوهای جدید در یوتیوب",
-      socialName: "یوتیوب",
-      follower: "100 دنبال کننده",
-      influence: "میزان نفوذ 8/10",
-      date: "1403/07/15",
-      time: "16:00",
-      emotion: "مثبت",
-      text: "ویدیوها در یوتیوب می‌توانند به سرعت محبوب شوند...",
-      comment: "25",
-      like: "50",
-      share: "100",
-    },
-    {
-      imageSrc: "Telegram",
-      title: "پست جدید در کانال تلگرام",
-      socialName: "تلگرام",
-      follower: "200 دنبال کننده",
-      influence: "میزان نفوذ 7/10",
-      date: "1403/07/20",
-      time: "18:30",
-      emotion: "خنثی",
-      text: "پست‌های جدید می‌توانند تاثیر زیادی در ارتباطات داشته باشند...",
-      comment: "30",
-      like: "15",
-      share: "60",
-    },
-    {
-      imageSrc: "Telegram",
-      title: "پست جدید در کانال تلگرام",
-      socialName: "تلگرام",
-      follower: "200 دنبال کننده",
-      influence: "میزان نفوذ 7/10",
-      date: "1403/07/20",
-      time: "18:30",
-      emotion: "خنثی",
-      text: "پست‌های جدید می‌توانند تاثیر زیادی در ارتباطات داشته باشند...",
-      comment: "30",
-      like: "15",
-      share: "60",
-    },
-    {
-      imageSrc: "Telegram",
-      title: "پست جدید در کانال تلگرام",
-      socialName: "تلگرام",
-      follower: "200 دنبال کننده",
-      influence: "میزان نفوذ 7/10",
-      date: "1403/07/20",
-      time: "18:30",
-      emotion: "خنثی",
-      text: "پست‌های جدید می‌توانند تاثیر زیادی در ارتباطات داشته باشند...",
-      comment: "30",
-      like: "15",
-      share: "60",
-    },
-  ]);
+  const [data, setData] = useState([]);
 
   const itemsPerPage = 4; // تعداد آیتم‌ها در هر صفحه
   const pagesPerGroup = 3; // تعداد صفحات برای نمایش در هر گروه (گام)
+  const fetchArticles = async () => {
+    try {
+      const res = await axiosReqAdmin("Admins/GetWeblogPage", "get");
+      if (res?.status === 200) {
+        console.log('nmnmn');
+        console.log(res);
+        const parsedData = res.data;
 
+        setData(parsedData);
+      } else {
+        console.warn("Unexpected API structure:", res);
+      }
+    } catch (err) {
+      console.error("❌ Error fetching alerts:", err);
+    }
+  };
+
+  useEffect(() => {
+    fetchArticles();
+  }, []);
   // محاسبه داده‌های مربوط به صفحه فعلی
   // const currentData = mentionsData.slice(
   //   (currentPage - 1) * itemsPerPage,
@@ -224,11 +79,21 @@ const WeblogMain = (props) => {
         <div className="pr-[15px] flex justify-start items-center">
           <div className="w-[23px] h-[10px] rounded-[50px] shadow-smallyellow bg-mainColor "></div>
           <div className="w-[10px] h-[10px] rounded-full shadow-smallyellow bg-mainColor mr-[5px] ml-[10px]"></div>
-          <p className="font-IRANYekanExtra text-[30px] text-textColor">وبلاگ</p>
+          <p className="font-IRANYekanExtra text-[30px] text-textColor">{t('Weblog')}</p>
         </div>
-        <div className="w-full pt-[22px] px-[40px] h800:px-[15px] flex flex-wrap">
-          <div className="w-[72%] xl:w-[100%] ml-[2%] xl:ml-0 mb-10 h800:hidden "><WeblogBigBox date={data[0].date} title={data[0].title} text /></div>
-          <div className="w-[26%] xl:w-[49%] xl:sm:w-[100%] xl:ml-[2%] xl:sm:ml-0 mb-10"><WeblogSmallBox /></div>
+        <div className="w-full pt-[30px] px-[40px] h800:px-[15px] grid grid-cols-6 gap-4">
+          {/* <div className="w-[72%] xl:w-[100%] ml-[2%] xl:ml-0 mb-10 h800:hidden "><WeblogBigBox date={data[0].date} title={data[0].title} text /></div> */}
+          {
+            data?.map((item) => {
+              return (
+
+                <div className=" col-span-2 xl:col-span-3 xl:sm:col-span-6 ">
+                  <WeblogSmallBox date={item.datePublished} title={item.tittle} t={t} image={apiAsset + item.mainPicture} slug={item.slug} text />
+                </div>
+              )
+            })
+          }
+          {/* <div className="w-[26%] xl:w-[49%] xl:sm:w-[100%] xl:ml-[2%] xl:sm:ml-0 mb-10"><WeblogSmallBox /></div>
           <div className="w-[32%] xl:w-[49%] xl:sm:w-[100%] ml-[2%] xl:ml-0 mb-10"><WeblogSmallBox /></div>
           <div className="w-[32%] xl:w-[49%] xl:sm:w-[100%] ml-[2%] sm:ml-0 mb-10"><WeblogSmallBox /></div>
           <div className="w-[32%] xl:w-[49%] xl:sm:w-[100%] mb-10"><WeblogSmallBox /></div>
@@ -236,7 +101,8 @@ const WeblogMain = (props) => {
           <div className="w-[32%] xl:w-[49%] xl:sm:w-[100%] ml-[2%] xl:ml-0 mb-10"><WeblogSmallBox /></div>
           <div className="w-[32%] xl:w-[49%] xl:sm:w-[100%] xl:ml-[2%] xl:sm:ml-0 mb-10"><WeblogSmallBox /></div>
           <div className="w-[26%] xl:w-[49%] xl:sm:w-[100%] ml-[2%] xl:ml-0"><WeblogSmallBox /></div>
-          <div className="w-[72%] xl:w-[100%] h800:hidden"><WeblogBigBox /></div>
+          <div className="w-[26%] xl:w-[49%] xl:sm:w-[100%] ml-[2%] xl:ml-0"><WeblogSmallBox /></div> */}
+          {/* <div className="w-[72%] xl:w-[100%] h800:hidden"><WeblogBigBox /></div> */}
         </div>
         <div className="w-full flex justify-center mt-[59px]">
           <button

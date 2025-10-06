@@ -25,6 +25,7 @@ const ChatbotMentions = () => {
   const listRef = useRef(null);
   const endRef = useRef(null);
   const [summary, setSummary] = useState("");
+  const [analysis, setAnalysis] = useState("");
   // UI states
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
@@ -114,6 +115,8 @@ const ChatbotMentions = () => {
     setMessagesLoading(true); // بهتره true بشه
     try {
       let summaryText = "";
+      let analysisText = "";
+
       let normalized = [];
       let mentionList = [];
       if (DEMO) {
@@ -143,6 +146,23 @@ const ChatbotMentions = () => {
         }
 
         setSummary(summaryText || "");
+
+
+        const rawAnalis = res?.data?.alert_analysis;
+        console.log(rawAnalis);
+        if (typeof rawAnalis === "string") {
+          analysisText = rawAnalis;
+        } else if (Array.isArray(rawAnalis)) {
+          analysisText = rawAnalis
+            .map(x => typeof x === "string" ? x : (x?.alert_analysis || ""))
+            .filter(Boolean)
+            .join("\n\n");
+        } else if (rawAnalis && typeof rawAnalis === "object") {
+          analysisText = rawAnalis.alert_analysis || "";
+        }
+
+        setAnalysis(analysisText || "");
+
 
 
         const mentionArr = Array.isArray(res?.data?.relevant_mentions) ? res.data.relevant_mentions : [];
@@ -297,6 +317,7 @@ const ChatbotMentions = () => {
   };
   const [summaryModalOpen, setSummaryModalOpen] = useState(false);
   const summaryBubbleRef = useRef(null);
+  const analysisBubbleRef = useRef(null);
 
   // UI
   if (loading) {
@@ -469,6 +490,35 @@ const ChatbotMentions = () => {
                   </div>
                 )}
 
+                {/* {analysis && (
+                  <div className="mb-3 px-3 py-2 rounded-lg bg-[#F0F9FF] border border-[#BAE6FD] text-[#0C4A6E] flex items-center justify-between">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <svg width="16" height="16" viewBox="0 0 24 24" className="shrink-0">
+                        <path d="M14 2l8 8-2 2-2-2-4 4 2 2-2 2-4-4-6 6-2-2 6-6-4-4 2-2 2 2 4-4-2-2 2-2z" fill="currentColor" />
+                      </svg>
+                      <span className="font-IRANYekanBold shrink-0">{t('summary.pinTitle')}</span>
+                      <span className="mx-2 opacity-60">|</span>
+                      <span className="truncate max-w-[60ch] font-IRANYekanMedium">{truncate(analysis)}</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={() => analysisBubbleRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
+                        className="text-xs underline font-IRANYekanBold"
+                      >
+                        {t('summary.goToMessage')}
+                      </button>
+
+                    </div>
+                  </div>
+                )}
+                {analysis && (
+                  <div ref={analysisBubbleRef} className="bg-[#FFFBEB] border border-[#FDE68A] text-[#8A6D3B] px-4 py-3 rounded-xl max-w-[75%]">
+                    <span className="block text-[12px] font-IRANYekanBold mb-1"> {t('summary.label')}</span>
+                    <p className="font-IRANYekanMedium whitespace-pre-line leading-7 text-[13px]">
+                      {analysis}
+                    </p>
+                  </div>
+                )} */}
 
                 {messagesLoading ? (
                   <div className="text-gray-500 text-sm font-IRANYekanExtra">{t('loading.messages')}</div>

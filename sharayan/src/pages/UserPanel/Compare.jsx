@@ -13,6 +13,8 @@ import {
   Mentions,
   Writer,
 } from "../../components/Dashboard";
+import MainModal from "../../components/General/MainModal"
+
 // import CompareAge2 from "../../components/Dashboard/Compare/CompareAge2";
 // import CompareEmotions2 from "../../components/Dashboard/Compare/CompareEmotions2";
 // import CompareMentions2 from "../../components/Dashboard/Compare/CompareMentions2";
@@ -37,16 +39,41 @@ const Compare = ({
   const dir = isFA ? "rtl" : "ltr";
   const [isSecondaryProjectDev, setIsSecondaryProjectDev] = useState(false);
   const [data, setData] = useState([]);
-
+  const cookies = new Cookies();
   const [isTextVisible, setIsTextVisible] = useState(true);
   const [isTimeDropdownOpen, setIsTimeDropdownOpen] = useState(false);
   const [selectedTimeRange, setSelectedTimeRange] = useState(t("ranges.last30"));
   const [isLocationDropDown, setIsLocationDropDown] = useState(false);
+  const [showDetailModal, setShowDetailModal] = useState(false);
+  const [analisModal, setAnalisModal] = useState(false);
+  const [compText, setCompText] = useState();
+  const [des, setDes] = useState();
 
+  const detailModalFunction = async () => {
+    try {
+      setCompText("")
+      setAnalisModal(false)
+      setShowDetailModal(true);
+      const res = await axiosReq("alert/recommend-competitor/" + cookies.get("projectId"), "post", { description: des });
+      if (res?.status === 200) {
 
+        const parsedData = res.data?.recommendation;
+        setCompText(parsedData)
 
+      } else {
+        console.warn("Unexpected API structure:", res);
+      }
+    } catch (err) {
+      console.error("❌ Error fetching alerts:", err);
+    }
+  }
+  const analisModalFunction = async () => {
+
+    setAnalisModal(false);
+
+  }
   const [selectedProject, setSelectedProject] = useState();
-  const cookies = new Cookies();
+
   const projectName = cookies.get("projectName");
 
   const [filters, setFilters] = useState({
@@ -216,6 +243,14 @@ const Compare = ({
             </p>
           </ButtonMain>
         </div>
+
+      </div>
+      <div className="w-[90px] h-[40px]">
+        <ButtonMain btFunction={() => setAnalisModal(true)}>
+          <p >
+            {t('banner.competitor')}
+          </p>
+        </ButtonMain>
       </div>
       <div className="grid grid-cols-2 lg:grid-cols-1 gap-5">
         <div className="col-span-1">
@@ -349,6 +384,47 @@ const Compare = ({
         }
 
       </div>
+      {
+        showDetailModal ?
+          <MainModal w={'40%'} title={""} setShowModal={setShowDetailModal} modalFunction={detailModalFunction}><p className={`${isFA ? "font-IRANYekanMedium" : "font-EnglishFont"} text-[14px] border-t-[1px] border-borderGray text-justify leading-7 mb-2 pt-4 mt-3`}>{compText}</p></MainModal>
+          :
+          null
+      }
+      {
+        analisModal ?
+          <MainModal w={'40%'} title={""} buttonName={null} setShowModal={setAnalisModal} modalFunction={analisModalFunction}>
+
+
+
+
+
+
+
+            <textarea
+              type="text"
+              onChange={(e) => setDes(e.target.value)}
+              // onKeyDown={handleKeyDown}
+              placeholder={t('modal.placeholder')}
+              className="font-IRANYekanMedium w-full flex-1 border border-[#0b94ca] rounded-full px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#0b94ca]"
+            />
+            <div className="flex justify-center mt-4">
+              <button
+                onClick={detailModalFunction}
+                className="bg-green text-white px-4 py-2 rounded-md font-IRANYekanBold mx-2"
+              >
+                {t('modal.start')}
+              </button>
+              <button
+                onClick={() => setAnalisModal(false)}
+                className="bg-gray-300 text-black px-4 py-2 rounded-md font-IRANYekanBold mx-2"
+              >
+                {t('custom.cancel')}
+              </button>
+            </div>
+          </MainModal>
+          :
+          null
+      }
     </div>
   );
 };

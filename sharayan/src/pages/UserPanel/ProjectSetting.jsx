@@ -6,6 +6,7 @@ import { ButtonMain } from "../../components";
 import Cookies from "universal-cookie";
 // ✅ Inline ButtonMain component so it supports onClick
 import { useTranslation } from "react-i18next";
+import ProjectTelegramWord from "../../components/Dashboard/ProjectSetting/ProjectTelegramWord";
 const ProjectSetting = () => {
     const { t, i18n } = useTranslation("projectSetting");
     const location = useLocation();
@@ -22,7 +23,8 @@ const ProjectSetting = () => {
             required_key_words: [],
             included_key_words: [],
             excluded_key_words: [],
-            language: ""
+            language: "",
+            telegram_channels: []
         });
 
     const fetchAlertById = async () => {
@@ -103,7 +105,14 @@ const ProjectSetting = () => {
                     setUpdateData={
                         setUpdateData
                     } handleUpdate={handleUpdate} />
-
+                < ProjectTelegramWord updateData={
+                    updateData
+                }
+                    alertData={alertData}
+                    setAlertData={setAlertData}
+                    setUpdateData={
+                        setUpdateData
+                    } handleUpdate={handleUpdate} />
                 {/* <ProjectSelectSource updateData={updateData} setUpdateData={setUpdateData}/> */}
 
             </>

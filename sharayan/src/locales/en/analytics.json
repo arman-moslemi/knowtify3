@@ -57,5 +57,25 @@
   },
   "fallback": {
     "empty": "No items found."
+  },
+  "modal": {
+    "analysis": "analysis",
+    "reportButton": "report"
+  },
+  "report": {
+    "Coustomize PDF": "Coustomize PDF",
+    "PDF": "PDF",
+    "report": "report",
+    "Emotions": "Emotions",
+    "Writers": "Writers",
+    "Mentions": "Mentions",
+    "Trending hashtags": "Trending hashtags",
+    "Word Cloud": "Word Cloud",
+    "Tags": "Tags",
+    "UploadLogo": "Upload Logo",
+    "UploadLogoDes": "Upload Logo Description",
+    "ChooseLogo": "Choose Logo",
+    "close": "close",
+    "create report": "create report"
   }
 }

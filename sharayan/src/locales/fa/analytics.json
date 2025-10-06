@@ -57,5 +57,25 @@
   },
   "fallback": {
     "empty": "موردی یافت نشد."
+  },
+  "modal": {
+    "analysis": "آنالیز",
+    "reportButton": "گزارش گیری"
+  },
+  "report": {
+    "Coustomize PDF": "گزارش خود را شخصی سازی کنید.",
+    "PDF": "PDF",
+    "report": "گزارش",
+    "Emotions": "احساسات",
+    "Writers": "تولیدکنندگان محتوا",
+    "Mentions": "منشن‌ها",
+    "Trending hashtags": "هشتگ های ترند",
+    "Word Cloud": "ابر کلمات",
+    "Tags": "تگ ها",
+    "UploadLogo": "بارگذاری لوگو",
+    "UploadLogoDes": "می‌توانید لوگو سازمان خود را برای نمایش در گزارش انتخاب کنید.",
+    "ChooseLogo": "لوگوی خود را انتخاب کنید",
+    "close": "بستن",
+    "create report": "ایجاد گزارش"
   }
 }

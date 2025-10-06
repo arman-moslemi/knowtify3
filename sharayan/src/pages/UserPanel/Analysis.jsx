@@ -9,12 +9,18 @@ import jsPDF from "jspdf";
 import Cookies from "universal-cookie";
 import html2canvas from "html2canvas";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { axiosReq } from "../../commons/axiosReq";
+import Cookies from "universal-cookie";
+import { defaultLanguage } from "../../commons/inFormTypes";
 
 export default function Analysis() {
     const location = useLocation();
     const [userType, setUserType] = useState(null);
     const { t } = useTranslation("analytics");
+
     const [showEnterModal, setShowEnterModal] = useState(location?.state?.show ? true : false);
+    const [showAnalysisModal, setShowAnalysisModal] = useState(false);
+    const [compText, setCompText] = useState();
 
     useEffect(() => {
         const cookies = new Cookies();
@@ -103,14 +109,42 @@ export default function Analysis() {
 
         pdf.save('dashboard-report.pdf');
     };
+    const detailModalFunction = async () => {
+        try {
+            const cookies = new Cookies();
 
+            setCompText("")
+            setShowAnalysisModal(true)
+            const res = await axiosReq("analysis/text/" + cookies.get("projectId"), "get");
+            if (res?.status === 200) {
+
+                const parsedData = res.data?.alert_analysis;
+                setCompText(parsedData)
+
+            } else {
+                console.warn("Unexpected API structure:", res);
+            }
+        } catch (err) {
+            console.error("❌ Error fetching alerts:", err);
+        }
+    }
     return (
         <>
-            <div className="w-[90px] h-[40px] md:mx-auto xs:mt-5 mx-5">
-                <ButtonMain btFunction={() => setShowEnterModal(true)} className="w-[90px] h-[40px] md:mx-auto xs:mt-5">
-                    {t("report.button", { defaultValue: " گزارش گیری" })}
-                </ButtonMain>
+            <div className="w-[30%] h-[40px] flex justify-between md:mx-auto xs:mt-5 mx-5">
+                <div className="w-[40%] h-[40px] flex justify-between md:mx-auto xs:mt-5 mx-5">
+
+                    <ButtonMain btFunction={() => setShowEnterModal(true)} className="w-[90px] h-[40px] md:mx-auto xs:mt-5">
+                        {t("modal.reportButton")}
+                    </ButtonMain>
+                </div>
+                <div className="w-[40%] h-[40px] flex justify-between md:mx-auto xs:mt-5 mx-5">
+
+                    <ButtonMain btFunction={() => detailModalFunction()} className="w-full h-[40px] mx-5 md:mx-auto xs:mt-5">
+                        {t("modal.analysis")}
+                    </ButtonMain>
+                </div>
             </div>
+
 
             {/* Visible dashboard (your existing layout) */}
             <div className="p-5">
@@ -148,7 +182,7 @@ export default function Analysis() {
             </div>
 
             {showEnterModal && (
-                <MainModal w={"40%"} title={'گزارش'} buttonName={null} setShowModal={setShowEnterModal}>
+                <MainModal w={"40%"} title={t('report.report')} buttonName={null} setShowModal={setShowEnterModal}>
                     <ReportFormat
                         settings={reportSettings}
                         onChange={setReportSettings}
@@ -156,9 +190,16 @@ export default function Analysis() {
                         setFilters={setFilters}
                         onGenerate={exportReportPdf}
                         onClose={() => setShowEnterModal(false)}
+                        t={t}
                     />
                 </MainModal>
             )}
+            {
+                showAnalysisModal ?
+                    <MainModal w={'40%'} title={""} setShowModal={setShowAnalysisModal} modalFunction={detailModalFunction}><p className={`${defaultLanguage == "fa" ? "font-IRANYekanMedium" : "font-EnglishFont"} text-[14px] border-t-[1px] border-borderGray text-justify leading-7 mb-2 pt-4 mt-3`}>{compText}</p></MainModal>
+                    :
+                    null
+            }
         </>
     );
 }

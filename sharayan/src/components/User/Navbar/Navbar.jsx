@@ -122,7 +122,7 @@ const Navbar = () => {
         </div>
       </MenuItems>
             </Menu> */}
-            {/* <Menu as="div" className="relative inline-block text-left ml-11 xl:ml-8">
+            <Menu as="div" className="relative inline-block text-left ml-11 xl:ml-8">
               <div>
                 <NavLink to={"/weblog"} end
                   className={({ isActive }) =>
@@ -138,7 +138,7 @@ const Navbar = () => {
               </div>
 
 
-            </Menu> */}
+            </Menu>
             <Menu as="div" className="relative inline-block text-left ml-11 xl:ml-8">
               <div>
                 <NavLink to={"/contactUs"} end
@@ -243,7 +243,7 @@ const Navbar = () => {
 
 
                   </Menu>
-                  {/* <Menu as="div" className={`relative inline-block text-left ${isFA ? "ml-11 xl:ml-8" : "ml-0 xl:ml-0"}  mt-4`}>
+                  <Menu as="div" className={`relative inline-block text-left ${isFA ? "ml-11 xl:ml-8" : "ml-0 xl:ml-0"}  mt-4`}>
                     <div>
                       <MenuButton
                         className="inline-flex w-full justify-center items-center test font-IRANYekanBold text-white text-[20px] xl:text-[17px]">
@@ -255,7 +255,7 @@ const Navbar = () => {
                     </div>
 
 
-                  </Menu> */}
+                  </Menu>
 
                   <Menu as="div" className={`relative inline-block text-left ${isFA ? "ml-11 xl:ml-8" : "ml-0 xl:ml-0"}  mt-4`}>
                     <div>

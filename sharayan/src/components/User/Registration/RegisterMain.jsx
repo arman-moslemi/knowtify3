@@ -7,6 +7,7 @@ import { axiosReq } from "../../../commons/axiosReq";
 import { RegisterRowTitles, RegisterRowOrder, RegisterRowSpecialOrder, MainModal, RegisterRowOrderModal, RegisterRowSpecialModal } from "../../../components";
 import Thing10 from "../../../assets/icon/User/Thing10";
 import { useTranslation } from "react-i18next";
+import { defaultLanguage } from "../../../commons/inFormTypes";
 const RegisterMain = () => {
     const { t, i18n } = useTranslation("registerTable");
     const isFA = (i18n.language || "fa").startsWith("fa");
@@ -175,13 +176,13 @@ const RegisterMain = () => {
             intelligentPoll: bronzeData.intelligent_polling,
             authorAnalysis: bronzeData.author_analysis,
             reportCustomization: bronzeData.report_customization,
-            monthly_cost: bronzeData.monthly_cost,
-            three_months_cost: bronzeData.three_months_cost,
+            monthly_cost: defaultLanguage == "fa" ? bronzeData.monthly_cost : bronzeData.monthly_cost * 25 * 0.000001,
+            three_months_cost: defaultLanguage == "fa" ? bronzeData.three_months_cost : bronzeData.three_months_cost * 25 * 0.000001,
             three_months_discount: bronzeData.three_months_discount,
-            three_months_discounted_cost: bronzeData.three_months_discounted_cost,
-            yearly_cost: bronzeData.yearly_cost,
+            three_months_discounted_cost: defaultLanguage == "fa" ? bronzeData.three_months_discounted_cost : bronzeData.three_months_discounted_cost * 25 * 0.000001,
+            yearly_cost: defaultLanguage == "fa" ? bronzeData.yearly_cost : 25 * 0.000001 * bronzeData.yearly_cost,
             yearly_discount: bronzeData.yearly_discount,
-            yearly_discounted_cost: bronzeData.yearly_discounted_cost,
+            yearly_discounted_cost: defaultLanguage == "fa" ? bronzeData.yearly_discounted_cost : bronzeData.yearly_discounted_cost * 25 * 0.000001,
             modal: setShowBronzeModal,
         },
         {
@@ -205,13 +206,13 @@ const RegisterMain = () => {
             intelligentPoll: silverData.intelligent_polling,
             authorAnalysis: silverData.author_analysis,
             reportCustomization: silverData.report_customization,
-            monthly_cost: silverData.monthly_cost,
-            three_months_cost: silverData.three_months_cost,
+            monthly_cost: defaultLanguage == "fa" ? silverData.monthly_cost : 25 * 0.000001 * silverData.monthly_cost,
+            three_months_cost: defaultLanguage == "fa" ? silverData.three_months_cost : 25 * 0.000001 * silverData.three_months_cost,
             three_months_discount: silverData.three_months_discount,
-            three_months_discounted_cost: silverData.three_months_discounted_cost,
-            yearly_cost: silverData.yearly_cost,
+            three_months_discounted_cost: defaultLanguage == "fa" ? silverData.three_months_discounted_cost : 25 * 0.000001 * silverData.three_months_discounted_cost,
+            yearly_cost: defaultLanguage == "fa" ? silverData.yearly_cost : 25 * 0.000001 * silverData.yearly_cost,
             yearly_discount: silverData.yearly_discount,
-            yearly_discounted_cost: silverData.yearly_discounted_cost,
+            yearly_discounted_cost: defaultLanguage == "fa" ? silverData.yearly_discounted_cost : 25 * 0.000001 * silverData.yearly_discounted_cost,
             modal: setShowSilverModal,
         },
         {
@@ -235,13 +236,13 @@ const RegisterMain = () => {
             intelligentPoll: goldenData.intelligent_polling,
             authorAnalysis: goldenData.author_analysis,
             reportCustomization: goldenData.report_customization,
-            monthly_cost: goldenData.monthly_cost,
-            three_months_cost: goldenData.three_months_cost,
+            monthly_cost: defaultLanguage == "fa" ? goldenData.monthly_cost : 25 * 0.000001 * goldenData.monthly_cost,
+            three_months_cost: defaultLanguage == "fa" ? goldenData.three_months_cost : 25 * 0.000001 * goldenData.three_months_cost,
             three_months_discount: goldenData.three_months_discount,
-            three_months_discounted_cost: goldenData.three_months_discounted_cost,
-            yearly_cost: goldenData.yearly_cost,
+            three_months_discounted_cost: defaultLanguage == "fa" ? goldenData.three_months_discounted_cost : 25 * 0.000001 * goldenData.three_months_discounted_cost,
+            yearly_cost: defaultLanguage == "fa" ? goldenData.yearly_cost : 25 * 0.000001 * goldenData.yearly_cost,
             yearly_discount: goldenData.yearly_discount,
-            yearly_discounted_cost: goldenData.yearly_discounted_cost,
+            yearly_discounted_cost: defaultLanguage == "fa" ? goldenData.yearly_discounted_cost : 25 * 0.000001 * goldenData.yearly_discounted_cost,
             modal: setShowGoldModal,
         },
 

@@ -266,6 +266,13 @@ const Mentions = ({ id, stDate, enDate, timeRange, onLabelChange }) => {
       // sort: ""
     }));
   };
+  const toEn = (v) => {
+    if (v === null || v === undefined) return v;
+    const s = String(v);
+    return s
+      .replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 0x06F0))
+      .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x0660));
+  };
 
   return (
     <>
@@ -284,7 +291,7 @@ const Mentions = ({ id, stDate, enDate, timeRange, onLabelChange }) => {
           onLabelChange={onLabelChange}
           propagateToParent={false}
         />      </div>
-      <div className="p-[10px] xs:p-0 my-[30px]" style={{ width: "100%", height: "300px" }}>
+      <div className="en-digit-chart p-[10px] xs:p-0 my-[30px]" style={{ width: "100%", height: "300px" }}>
         <ResponsiveContainer width="100%" height="100%">
           <LineChart
             data={data}
@@ -297,7 +304,7 @@ const Mentions = ({ id, stDate, enDate, timeRange, onLabelChange }) => {
           >
             <CartesianGrid strokeDasharray="3 3" />
             <XAxis dataKey="name" />
-            <YAxis tickMargin={40} />
+            <YAxis tickFormatter={toEn} tickMargin={40} />
             <Tooltip />
             <Legend />
             <Line type="monotone" dataKey="mention" name={t("series2.mentions")} stroke="#ffc727" activeDot={{ r: 8 }} />

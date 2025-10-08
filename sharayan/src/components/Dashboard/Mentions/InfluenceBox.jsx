@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 const InfluenceBox = ({ filters, setFilters }) => {
   const { t, i18n } = useTranslation("mention");
   const isFA = (i18n.language || "fa").startsWith("fa");
-const dir = isFA ? "rtl" : "ltr";
+  const dir = isFA ? "rtl" : "ltr";
   const [range, setRange] = useState([0, 100]); // مقدار اولیه برای بازه
 
   const min = 0;
@@ -23,7 +23,7 @@ const dir = isFA ? "rtl" : "ltr";
   const steps = Array.from({ length: (max - min) / step + 1 }, (_, i) => min + i * step);
 
   return (
-    <div className="w-full b1115:pt-[14px] b1115:pl-0 max-w-lg mx-auto md:mb-3">
+    <div className="w-full xs:w-[250px] b1115:pt-[14px] b1115:pl-0 max-w-lg mx-auto b1115:mx-2 b md:mb-3">
       <RangeSlider
         onInput={(newRange) => toggleSource(newRange)}
         min={min}

@@ -278,7 +278,7 @@ const Filter = ({ onToggleFilter, setFilters, filters, tagss, recheck, setRechec
           )}
         </div>
         <div className="flex items-center">
-          <div className={` h-[40px] ml-3 ${isTextVisible ? "block" : "hidden"}`} onClick={clearFilters}>
+          <div className={` h-[40px] mx-3 ${isTextVisible ? "block" : "hidden"}`} onClick={clearFilters}>
             <ButtonMain btFunction={() => {
               window.location.reload()
               // setFilters({
@@ -313,14 +313,17 @@ const Filter = ({ onToggleFilter, setFilters, filters, tagss, recheck, setRechec
       </div>
 
       {/* بازه زمانی */}
-      <div className={`flex items-center b1115:justify-between b1115:w-full  b1115:ml-0 ${isTextVisible ? "justify-between" : "justify-center"} my-5 b1115:my-3`}>
-        <DateRangePicker filters={filters} setFilters={setFilters} />
-
-      </div>
+      {isTextVisible ?
+        <div className={`flex items-center b1115:justify-between b1115:w-full  b1115:ml-0 ${isTextVisible ? "justify-between" : "justify-center"} my-5 b1115:my-3`}>
+          <DateRangePicker filters={filters} setFilters={setFilters} />
+        </div>
+        :
+        <div className="w-full flex justify-center mt-4 items-center"><TimeIcon fill="#ffc727" /></div>
+      }
 
       {/* سایر فیلترها */}
-      <div className="b1115:flex b1115:justify-between b1115:w-full b1115:items-center">
-        <div className={`flex items-center b1115:justify-start ${isTextVisible ? "justify-between" : "justify-center"} my-5 b1115:my-3`}>
+      <div className="b1115:flex b1115:justify-start b1115:w-full b1115:items-center b1115:mt-2 b1115:xs:mt-5">
+        <div className={`flex items-center ${isFA ? "b1115:mr-0" : "b1115:mr-8"}  b1115:justify-start ${isTextVisible ? "justify-between" : "justify-center"} my-5 b1115:my-3`}>
           <div className="flex items-center">
             <SourceIcon fill={isTextVisible ? "#c1c1c1" : "#FFC727"} />
             {isTextVisible && <span className={`font-IRANYekanBold text-base text-black ${isFA ? "mr-2" : "ml-2"}`}>
@@ -331,8 +334,8 @@ const Filter = ({ onToggleFilter, setFilters, filters, tagss, recheck, setRechec
         {isTextVisible && <SourcBox filters={filters} setFilters={setFilters} />}
       </div>
 
-      <div className="b1115:flex b1115:justify-between b1115:w-full b1115:items-center">
-        <div className={`flex items-center b1115:ml-0 b1115:justify-start ${isTextVisible ? "justify-between" : "justify-center"}  ${isTextVisible ? "mt-12" : "my-5"} mb-5 b1115:my-3`}>
+      <div className="b1115:flex b1115:justify-start b1115:w-full b1115:items-center b1115:mt-2 b1115:xs:mt-8">
+        <div className={`flex items-center b1115:ml-0 ${isFA ? "b1115:ml-4" : "b1115:mr-8"} b1115:justify-start ${isTextVisible ? "justify-between" : "justify-center"}  ${isTextVisible ? "mt-12" : "my-5"} mb-5 b1115:my-3`}>
           <div className="flex items-center">
             <EmotionIcon fill={isTextVisible ? "#c1c1c1" : "#FFC727"} />
             {isTextVisible && <span className={`font-IRANYekanBold text-base text-black ${isFA ? "mr-2" : "ml-2"}`}>
@@ -343,9 +346,9 @@ const Filter = ({ onToggleFilter, setFilters, filters, tagss, recheck, setRechec
         {isTextVisible && <EmotionBox filters={filters} setFilters={setFilters} />}
       </div>
 
-      <div className="b1115:flex b1115:justify-between b1115:w-full b1115:items-center b1115:min-w-[370px] b1115:md:min-w-[310px] md:flex-col md:items-start ">
-        <div className={`flex items-center b1115:ml-0 b1115:justify-start md:w-full  ${isTextVisible ? "justify-between" : "justify-center"} ${isTextVisible ? "mt-12" : "my-5"} mb-5 b1115:my-3`}>
-          <div className="flex items-center md:w-full md:justify-start">
+      <div className="b1115:flex b1115:justify-start b1115:w-full b1115:items-center b1115:min-w-[370px] b1115:md:min-w-[310px] b1115:md:q339:min-w-[100px] md:flex-col md:items-start b1115:mt-2 b1115:xs:mt-4">
+        <div className={`flex items-center b1115:ml-0 ${isFA ? "b1115:ml-4" : "b1115:mr-8"} b1115:justify-start md:w-full  ${isTextVisible ? "justify-between" : "justify-center"} ${isTextVisible ? "mt-12" : "my-5"} mb-5 b1115:my-3`}>
+          <div className="flex items-center md:pl-4 md:w-full md:justify-start">
             <InfluenceIcon fill={isTextVisible ? "#c1c1c1" : "#FFC727"} />
             {isTextVisible && <span className={`font-IRANYekanBold text-base text-black ${isFA ? "mr-2" : "ml-2"}`}>
               {t('filters.sections.influence')}
@@ -390,12 +393,12 @@ const Filter = ({ onToggleFilter, setFilters, filters, tagss, recheck, setRechec
 
 
       {/* تگ‌ها */}
-      <div className="b1115:flex b1115:justify-between b1115:w-full  b1115:items-center b1115:mt-2">
-        <div className={`flex items-center b1115:ml-3 b1115:justify-start ${isTextVisible ? "justify-between" : "justify-center"} ${isTextVisible ? "mt-12" : "my-5"} mb-5 b1115:my-3`}>
+      <div className="b1115:flex b1115:justify-between b1115:w-full  b1115:items-center b1115:mt-2 b1115:xs:mt-5">
+        <div className={`flex items-center  b1115:justify-start ${isTextVisible ? "justify-between" : "justify-center"} ${isTextVisible ? "mt-12" : "my-5"} mb-5 b1115:my-3`}>
           <div className={`flex items-center ${isTextVisible ? "justify-between" : "justify-center"} w-full`}>
-            <div className="flex b1115:ml-3">
+            <div className="flex ">
               <TagsIcon fill={isTextVisible ? "#c1c1c1" : "#FFC727"} />
-              {isTextVisible && <span className={`font-IRANYekanBold text-base text-black ${isFA ? "mr-2" : "ml-2"}`}>
+              {isTextVisible && <span className={`font-IRANYekanBold  text-base text-black ${isFA ? "mr-2 min-w-[60px]" : "ml-2"}`}>
                 {t('filters.sections.tags')}
               </span>}
             </div>
@@ -418,7 +421,7 @@ const Filter = ({ onToggleFilter, setFilters, filters, tagss, recheck, setRechec
                 role="button"
                 aria-pressed={isSelected}
                 className={
-                  `flex ml-2 items-center justify-between py-1 px-2 mb-2 b1115:mb-1 min-w-[100px] h-[30px] rounded-full cursor-pointer transition-colors
+                  `flex ml-2 items-center justify-between py-1 px-2 mb-2 b1115:mb-1 w-fit h-[30px] rounded-full cursor-pointer transition-colors
            ${isSelected ? "bg-mainColor" : "bg-lightYellow"}`
                 }
               >

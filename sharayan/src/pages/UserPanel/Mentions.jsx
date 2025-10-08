@@ -234,11 +234,11 @@ const Mentions = () => {
   return (
     <>
       <div
-        className={`px-[20px] md:px-3 mt-4 grid ${filterOpen ? "grid-cols-7" : "grid-cols-12"
+        className={`px-[20px] md:px-3 mt-4 grid ${filterOpen ? "grid-cols-9" : "grid-cols-9"
           } gap-4 b1115:flex b1115:flex-col-reverse`}
       >
         <div
-          className={`transition-all duration-300 ${filterOpen ? "col-span-5" : "col-span-11"
+          className={`transition-all duration-300 ${filterOpen ? "col-span-6" : "col-span-8"
             }`}
         >
           <div className="bg-lightYellow border-r-[5px] md:pb-4 mb-4 items-center border-mainColor md:block rounded-xl w-full px-[15px] min-h-[70px] flex flex-wrap justify-between">
@@ -262,7 +262,7 @@ const Mentions = () => {
         </div>
 
         <div
-          className={`bg-white rounded-xl transition-all duration-300 ${filterOpen ? "col-span-2" : "col-span-1"
+          className={`bg-white rounded-xl transition-all duration-300 ${filterOpen ? "col-span-3" : "col-span-1"
             }`}
         >
           <Filter onToggleFilter={toggleFilter} setFilters={setFilters} filters={filters} tagss={tags} recheck={recheck} setRecheck={setRecheck} />

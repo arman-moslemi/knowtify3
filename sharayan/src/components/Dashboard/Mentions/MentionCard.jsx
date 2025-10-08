@@ -193,9 +193,9 @@ const MentionCard = ({
 
     return (
         <div className="flex flex-col border-dashed border border-[#e6e6e6] rounded-md  w-[100%] my-4 ">
-            <div className="flex items-center justify-between p-4 border-dashed border-b border-[#e6e6e6]">
-                <div className="flex items-center">
-                    <div className={`bg-lightYellow w-[40px] h-[40px] rounded-full flex justify-center items-center ${isFA ? "ml-2" : "mr-2"} `}>
+            <div className="flex xs:flex-col items-center justify-between p-4 border-dashed border-b border-[#e6e6e6]">
+                <div className="flex xs:flex-col items-center">
+                    <div className={`bg-lightYellow w-[40px] h-[40px] xs:mb-4 rounded-full flex justify-center items-center ${isFA ? "ml-2" : "mr-2"} `}>
                         {imageSrc === "telegram" && <Telegram width="25px" height="25px" />}
                         {imageSrc === "twitter" && <Twitter width="25px" height="25px" />}
                         {imageSrc === "youtube" && <YoutubeIcon width="25px" height="25px" />}
@@ -230,7 +230,7 @@ const MentionCard = ({
                         </div>
                     </div>
                 </div>
-                <div className="flex items-center">
+                <div className="flex items-center xs:mt-4">
                     {/* تغییر آیکون قلب به پر یا خالی بر اساس وضعیت لایک */}
 
                     <div className="cursor-pointer" onClick={handleLikeClick}>
@@ -277,7 +277,7 @@ const MentionCard = ({
                     )}
                 </p>
             </div>
-            <div className="flex items-center justify-between p-4 md:p-2">
+            <div className="flex  items-center justify-between p-4 md:p-2">
                 <div className="flex items-center">
                     {like === "0" ? null
                         :
@@ -325,7 +325,7 @@ const MentionCard = ({
                     </span>
                 </div> */}
                 </div>
-                <div className="flex items-center ">
+                <div className="flex q339:flex-col items-center ">
                     <div className="flex items-center hover:cursor-pointer mx-2 md:mr-3" onClick={() => window.open(url, "_blank", "noopener")} >
                         <FaLink fill="#2c3e50" fontSize={"15px"} />
                         <span className="font-IRANYekanBold text-[#2c3e50] mr-1 text-sm">

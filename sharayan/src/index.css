@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-@import "./assets/fonts/stylesheet.css"; 
+@import "./assets/fonts/stylesheet.css";
 
 
 body {
@@ -18,6 +18,7 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+
 input[type="number"]::-webkit-inner-spin-button,
 input[type="number"]::-webkit-outer-spin-button {
   -webkit-appearance: none;
@@ -33,6 +34,7 @@ input[type="number"] {
   0% {
     transform: rotate(0deg);
   }
+
   100% {
     transform: rotate(360deg);
   }
@@ -40,90 +42,116 @@ input[type="number"] {
 
 .animate-spin {
   animation: spin 1s linear infinite;
-  margin:auto !important;
+  margin: auto !important;
   display: block;
 }
+
 /* استایل سفارشی برای اسکرول‌بار */
 ::-webkit-scrollbar {
-  width: 8px; /* عرض اسکرول‌بار */
-  height: 8px; /* ارتفاع اسکرول‌بار برای اسکرول افقی */
+  width: 8px;
+  /* عرض اسکرول‌بار */
+  height: 8px;
+  /* ارتفاع اسکرول‌بار برای اسکرول افقی */
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #b3b3b3; /* رنگ دسته اسکرول */
-  border-radius: 10px; /* گرد کردن گوشه‌ها */
+  background: #b3b3b3;
+  /* رنگ دسته اسکرول */
+  border-radius: 10px;
+  /* گرد کردن گوشه‌ها */
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #8a8a8a; /* رنگ هنگام هاور */
+  background: #8a8a8a;
+  /* رنگ هنگام هاور */
 }
 
 ::-webkit-scrollbar-track {
-  background: #f4f4f4; /* رنگ زمینه اسکرول‌بار */
-  border-radius: 10px; /* گرد کردن گوشه‌ها */
+  background: #f4f4f4;
+  /* رنگ زمینه اسکرول‌بار */
+  border-radius: 10px;
+  /* گرد کردن گوشه‌ها */
 }
 
 /* برای سایر مرورگرها */
 .scrollable {
-  scrollbar-color: #b3b3b3 #f4f4f4; /* رنگ دسته و زمینه */
-  scrollbar-width: thin; /* باریک کردن اسکرول */
+  scrollbar-color: #b3b3b3 #f4f4f4;
+  /* رنگ دسته و زمینه */
+  scrollbar-width: thin;
+  /* باریک کردن اسکرول */
 }
-#myRounded > div > div  {
+
+#myRounded>div>div {
   border-radius: 50px !important;
   height: 35px !important;
 }
-#myRounded input{
-font-size: 12px;
+
+#myRounded input {
+  font-size: 12px;
 }
-#detailBox{
+
+#detailBox {
   box-shadow: 0 1px 30px 5px rgba(166, 166, 166, 0.15), 0 1px 30px 5px rgba(166, 166, 166, 0.15);
 }
+
 .dynamic-padding {
   transition: padding-right 0.3s ease;
 }
+
 .dynamic-padding.menu-open {
   padding-right: 350px !important;
 }
+
 .dynamic-padding.menu-closed {
   padding-right: 120px !important;
 }
+
 /* تغییر رنگ نوار فعال (مقدار انتخاب‌شده) */
 .range-slider__track--active {
-  background-color: #ffc727 !important; /* رنگ زرد */
+  background-color: #ffc727 !important;
+  /* رنگ زرد */
 }
 
 /* تغییر رنگ دستگیره‌ها */
 .range-slider__thumb {
   background-color: #ffc727 !important;
-  width:9px !important;
-  height:9px !important; /* رنگ زرد */
-  border: none !important; /* اضافه کردن حاشیه */
+  width: 9px !important;
+  height: 9px !important;
+  /* رنگ زرد */
+  border: none !important;
+  /* اضافه کردن حاشیه */
 }
-.range-slider{
-  height:4px !important;
+
+.range-slider {
+  height: 4px !important;
 }
+
 /* تغییر رنگ نوار غیر فعال (خاکستری) */
 .range-slider__track {
-  background-color: #d9d9d9 !important; /* رنگ خاکستری */
+  background-color: #d9d9d9 !important;
+  /* رنگ خاکستری */
 }
-.range-slider .range-slider__range{
+
+.range-slider .range-slider__range {
   background-color: #ffc727 !important;
 }
-.pageTitle{
+
+.pageTitle {
   font-family: IRANYekanExtra;
-  color:#2e3f59;
-  font-size:15px;
-  margin-right:10px;
-  margin-left:5px;
+  color: #2e3f59;
+  font-size: 15px;
+  margin-right: 10px;
+  margin-left: 5px;
 }
+
 @keyframes fadeInSlide {
   0% {
-		transform: scale(0.5);
-	}
+    transform: scale(0.5);
+  }
 
-	100% {
-		transform: scale(1);
-	}
+  100% {
+    transform: scale(1);
+  }
 }
 
 
@@ -132,7 +160,7 @@ font-size: 12px;
   animation: fadeInSlide 2s ease 0s 1 normal forwards;
 }
 
-.recharts-text{
+/* .recharts-text{
   font-family:IRANYekanNormal;
   font-size: 10px !important;
 }
@@ -147,62 +175,72 @@ font-size: 12px;
 }
 .recharts-default-tooltip{
   font-family: IRANYekanMedium !important;
-}
+} */
 .floating-button {
   position: fixed;
   bottom: 20px;
   left: 20px;
   width: 70px;
   height: 70px;
-  background-color: #2e3f59; /* رنگ پس‌زمینه دکمه */
+  background-color: #2e3f59;
+  /* رنگ پس‌زمینه دکمه */
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
   cursor: pointer;
-  animation: float 2s ease-in-out infinite; /* انیمیشن برای تکان دادن دکمه */
+  animation: float 2s ease-in-out infinite;
+  /* انیمیشن برای تکان دادن دکمه */
   transition: transform 0.3s ease;
   z-index: 1000;
 }
 
 .floating-button:hover {
-  transform: scale(1.1); /* بزرگ شدن دکمه در حالت هاور */
+  transform: scale(1.1);
+  /* بزرگ شدن دکمه در حالت هاور */
 }
 
 @keyframes float {
   0% {
     transform: translateY(0);
   }
+
   50% {
-    transform: translateY(-10px); /* حرکت بالا */
+    transform: translateY(-10px);
+    /* حرکت بالا */
   }
+
   100% {
     transform: translateY(0);
   }
 }
+
 #chatBack {
   padding: 20px;
   background-image: url('./assets/img/chatbot/chatBack.png');
   background-size: cover;
   background-position: center;
-  background-color: #fff; 
-  
+  background-color: #fff;
+
 }
-.css-1m8qzkt{
+
+.css-1m8qzkt {
   z-index: 10000;
   font-family: IRANSans;
 }
 
 .en-digit-chart {
-  font-family: IRANYekan, sans-serif;  /* بدون !important */
+  font-family: IRANYekan, sans-serif;
+  /* بدون !important */
 }
 
 /* فقط متن‌های داخل چارت و Tooltip و Legend اعداد رو لاتین کن */
 .en-digit-chart text,
 .en-digit-chart .recharts-default-tooltip,
 .en-digit-chart .recharts-legend-item-text {
-  font-family: Inter, "Segoe UI", Arial, IRANYekan, sans-serif; /* Inter/Segoe اول = اعداد لاتین */
+  font-family: Inter, "Segoe UI", Arial, IRANYekan, sans-serif;
+  /* Inter/Segoe اول = اعداد لاتین */
   direction: ltr;
   unicode-bidi: plaintext;
 }

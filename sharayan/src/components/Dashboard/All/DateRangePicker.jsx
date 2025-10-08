@@ -114,11 +114,11 @@ const DateRangePicker = ({ filters, setFilters, defaultRange = "last30", onLabel
     }, [timeRange]);
 
     return (
-        <div className={`flex items-center b1115:justify-start b1115:ml-8 ${isTextVisible ? "justify-between" : "justify-center"}`}>
-            <div className="flex items-center b1115:ml-4 ml-2">
+        <div className={`flex items-center w370:flex-col b1115:justify-start ${isTextVisible ? "justify-between" : "justify-center"}`}>
+            <div className="flex items-center w370:mb-1">
                 <TimeIcon fill={isTextVisible ? "#c1c1c1" : "#FFC727"} />
                 {isTextVisible && (
-                    <span className={`font-IRANYekanBold ${isFA ? "mr-2" : "ml-2"} text-base text-black`}>
+                    <span className={`font-IRANYekanBold ${isFA ? "mr-2" : "mx-2"} text-base text-black`}>
                         {t("pick.label")}
                     </span>
                 )}
@@ -128,7 +128,7 @@ const DateRangePicker = ({ filters, setFilters, defaultRange = "last30", onLabel
                 <div className="relative">
                     {/* Button */}
                     <div
-                        className={`border border-midGray rounded-[5px] min-w-[145px] h-[35px] ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"} text-midGray px-[10px] flex items-center justify-between cursor-pointer bg-white`}
+                        className={`border border-midGray rounded-[5px] min-w-[145px] w370:min-w-[164px] h-[35px] ${isFA ? "font-IRANYekanMedium mr-2" : "font-TimesNewRoman"} text-midGray px-[10px] flex items-center justify-between cursor-pointer bg-white`}
                         onClick={() => setIsTimeDropdownOpen(!isTimeDropdownOpen)}
                     >
                         <span>{selectedTimeRange}</span>
@@ -137,7 +137,7 @@ const DateRangePicker = ({ filters, setFilters, defaultRange = "last30", onLabel
 
                     {/* Dropdown */}
                     {isTimeDropdownOpen && (
-                        <div className="absolute left-0 mt-0 w-[220px] bg-white rounded-md shadow z-50">
+                        <div className={`absolute left-0 mt-0 ${isFA ? "w-[220px] b1115:w-[146px]" : "w-[146px]"}  bg-white rounded-md shadow z-50`}>
                             <ul className="max-h-[240px] overflow-auto">
                                 {["today", "yesterday", "last7", "last30", "custom"].map((key) => (
                                     <li
@@ -152,7 +152,7 @@ const DateRangePicker = ({ filters, setFilters, defaultRange = "last30", onLabel
 
                             {/* Custom submenu */}
                             {isCustomOpen && (
-                                <div className="absolute top-0 left-[calc(100%+8px)] w-[360px] bg-white rounded-md shadow-xl z-50 p-4">
+                                <div className={`absolute  ${isFA ? "left-[calc(100%+8px)] top-0 b1115:right-[150px] b1115:top-[8px]" : "right-[150px] top-[8px]"}  w-[360px] bg-white rounded-md shadow-xl z-50 p-4`}>
                                     <div className="font-IRANYekanBold text-gray-500 mb-2">{t("custom.title")}</div>
                                     <div className="flex items-center gap-3">
                                         {/* From */}

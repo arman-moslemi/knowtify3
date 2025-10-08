@@ -340,8 +340,8 @@ const Emotions = ({ id, stDate, enDate, timeRange, onLabelChange }) => {
             <Tooltip
               formatter={(value, name) => [toEn(value), name]}
               labelFormatter={toEn}
-              wrapperStyle={{ fontFamily: 'Inter, "Segoe UI", Arial, IRANYekan, sans-serif' }}
-              contentStyle={{ fontFamily: 'Inter, "Segoe UI", Arial, IRANYekan, sans-serif', fontSize: 12 }}
+              wrapperStyle={{ fontFamily: 'Inter, "Segoe UI", Arial, sans-serif' }}
+              contentStyle={{ fontFamily: 'Inter, "Segoe UI", Arial, sans-serif', fontSize: 12 }}
             />
             <Legend wrapperStyle={{ fontFamily: 'IRANYekan, sans-serif', fontSize: 12 }} />
 

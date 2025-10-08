@@ -347,11 +347,11 @@ const Writer = ({ id, stDate, enDate, timeRange, onLabelChange }) => {
                     className={`${index % 2 === 0
                         ? "bg-white"
                         : "bg-gray-50"} last:border-b-0 border-b border-dashed border-[#f1f1f3]`}>
-                    <td className={`px-4 py-[20px]  ${isFA ? "text-right font-IRANYekanMedium" : "text-left font-TimesNewRoman"}text-sm font-IRANYekanMedium`}>
+                    <td className={`px-4 py-[20px]  ${isFA ? "text-right font-IRANYekanMedium" : "text-left font-TimesNewRoman"}text-sm `}>
                         {row.listNumber}
                     </td>
                     <td
-                        className={` px-4 py-[20px]  ${isFA ? "text-right font-IRANYekanMedium" : "text-left font-TimesNewRoman"}  text-base font-IRANYekanMedium`}>
+                        className={` px-4 py-[20px]  ${isFA ? "text-right font-IRANYekanMedium" : "text-left font-TimesNewRoman"}  text-base `}>
                         <Link to={""} className="flex items-center">
                             {/* Link to social media */}
                             <div className={`w-[25px] h-[25px] rounded-full ${isFA ? "ml-3 font-IRANYekanMedium" : "mr-3 font-TimesNewRoman"}`}>{row.socialIcon}</div>
@@ -360,7 +360,7 @@ const Writer = ({ id, stDate, enDate, timeRange, onLabelChange }) => {
                     </td>
 
 
-                    <td className={` px-4 py-[20px]  ${isFA ? "text-center font-IRANYekanMedium" : "text-center font-TimesNewRoman"} text-base font-IRANYekanMedium`}>
+                    <td className={` px-4 py-[20px]  ${isFA ? "text-center font-IRANYekanMedium" : "text-center font-TimesNewRoman"} text-base `}>
                         {row.mention}
 
                     </td>

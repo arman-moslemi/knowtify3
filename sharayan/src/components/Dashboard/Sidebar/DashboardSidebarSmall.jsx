@@ -1,6 +1,10 @@
-import { useLocation, Link } from "react-router-dom";
+import { useLocation, Link, useNavigate } from "react-router-dom";
 import WhiteLogo from "../../../assets/img/knowtifyWhite.png";
 import CloseWhite from "../../../assets/icon/User/CloseWhite";
+import { FaCaretDown, FaChevronRight } from "react-icons/fa";
+import { FaCaretUp } from "react-icons/fa";
+import * as XLSX from "xlsx";
+import { saveAs } from "file-saver";
 import ButtonMain from "../../General/ButtonMain";
 import {
   UpIcon,
@@ -16,12 +20,16 @@ import Cookies from "universal-cookie";
 import { FaChevronLeft } from "react-icons/fa";
 import { useEffect, useState } from "react";
 import { axiosReq } from "../../../commons/axiosReq";
+import { useTranslation } from "react-i18next";
 
 const DashboardSidebarSmall = ({ setShowModal }) => {
+  const { t, i18n } = useTranslation("sideBar");
+  const isFA = (i18n.language || "fa").startsWith("fa");
   const location = useLocation();
   const isActive = (path) => location.pathname === path;
-
+  const [texts, setTexts] = useState(false);
   const cookies = new Cookies();
+  let navigate = useNavigate();
   const [projectName, setProjectName] = useState("");
 
   // همگام با دسکتاپ: گرفتن نام پروژه از state/localStorage/API
@@ -71,6 +79,193 @@ const DashboardSidebarSmall = ({ setShowModal }) => {
       "relative flex items-center my-[10px] pr-6 py-4"
   });
 
+  const [filters, setFilters] = useState({
+    started_at: "",
+    finished_at: "",
+    sources: ["twitter", "telegram", "instagram"],
+    sentiment: [-1, 0, 1],
+    tags: [],
+    author_score_min: 0,
+    author_score_max: 100,
+    sort: "published_at",
+    favourite: null
+  });
+  const startOfDay = (d) => {
+    const x = new Date(d);
+    x.setHours(0, 0, 0, 0);
+    return x;
+  };
+  const endOfDay = (d) => {
+    const x = new Date(d);
+    x.setHours(23, 59, 59, 999);
+    return x;
+  };
+
+  const formatDateForAPI = (date) => date.toISOString().slice(0, 10);
+
+
+  const applyRangeToFilter = () => {
+    // به تاریخ روزانه normalize می‌کنیم
+    const now = new Date();
+    const s = startOfDay(now);
+    const e = endOfDay(now);
+    s.setMonth(s.getMonth() - 3)
+    setFilters((prev) => ({
+      ...prev,
+      started_at: formatDateForAPI(s),
+      finished_at: formatDateForAPI(e),
+    }));
+  };
+
+  const getMentions = async () => {
+    try {
+
+      console.log(filters)
+
+      const cookies = new Cookies();
+      const now = new Date();
+      const s = startOfDay(now);
+      const e = endOfDay(now);
+      s.setMonth(s.getMonth() - 3)
+      console.log(99)
+      console.log(s)
+      console.log(e)
+      // const response = await axiosReq("mention/" + state?.project?.id + "/340", "get");
+      const response = await axiosReq("mentions/" + cookies.get("projectId"), "post", {
+
+        // started_at: "2025-08-26 00:00:00.000",
+        started_at: formatDateForAPI(s) + " " + "00:00:00.000",
+        finished_at: formatDateForAPI(e) + " " + "00:00:00.000",
+        sources: filters.sources,
+        sentiment: filters.sentiment,
+        tags: filters.tags,
+        author_score_min: filters?.author_score_min,
+        author_score_max: filters?.author_score_max,
+        sort: filters?.sort,
+        favourite: filters?.favourite
+
+      });
+      console.log(response)
+
+      if ((response?.status === 200 || response?.status === 204)) {
+        // var ss = [];
+        // ss.push(response.data)
+        // setLoading(false)
+        // setData(response.data);
+        var prot = []
+
+        response?.data?.map((item, index) => {
+          console.log(88)
+
+          prot.push({
+            listNumber: index + 1,
+            title: item?.title,
+            description: item?.description,
+            short_description: item?.short_description,
+            published_at: item?.published_at,
+            source_type: item?.source_type,
+            source_name: item?.source_name,
+            sentiment: item?.sentiment,
+            author_name: item?.author_name,
+            author_score: item?.author_score,
+            author_followers: item?.author_followers,
+
+          })
+        })
+        return prot;
+
+      }
+    } catch (error) {
+      console.error("Error fetching user data:", error);
+    }
+  };
+  const getAuthors = async () => {
+    console.log(55);
+    const now = new Date();
+    const s = startOfDay(now);
+    const e = endOfDay(now);
+    s.setMonth(s.getMonth() - 3)
+    console.log(99)
+    console.log(s)
+    console.log(e)
+    console.log(filters.started_at);
+    console.log(filters.finished_at);
+    try {
+      const response = await axiosReq(`analysis/authors-list/${cookies.get("projectId")}`, "post",
+        {
+          start_date: formatDateForAPI(s) + " " + "00:00:00.000",
+          finish_date: formatDateForAPI(e) + " " + "23:59:59.000",
+        }
+      );
+      console.log("Response from API3:");
+      console.log(response);
+
+      if (response?.status === 200 || response?.status === 204) {
+        var prot = []
+
+        response?.data?.map((item, index) => {
+          console.log(88)
+
+          prot.push({
+            listNumber: index + 1,
+            writerName: item?.name,
+            socialIcon: item?.source,
+            mentions_count: item?.mentions_count,
+            influence: item?.score,
+
+          })
+        })
+        return prot;
+        // const data = response?.data || [];
+        // setData(data);
+      }
+
+    } catch (error) {
+      console.error("Error fetching user data:", error);
+    }
+  };
+
+  const exportToExcel = async () => {
+    // Sample data
+
+
+    applyRangeToFilter();
+    const data = await getMentions();
+    console.log(data)
+
+
+    // Convert JSON to worksheet
+    const worksheet = XLSX.utils.json_to_sheet(data);
+
+    // Create workbook and append sheet
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Sheet1");
+
+    // Generate Excel file and download
+    const excelBuffer = XLSX.write(workbook, { bookType: "xlsx", type: "array" });
+    const blob = new Blob([excelBuffer], { type: "application/octet-stream" });
+    saveAs(blob, "data.xlsx");
+  };
+  const exportToExcelAuthor = async () => {
+
+    applyRangeToFilter();
+    const data = await getAuthors();
+    console.log(data)
+
+
+    // Convert JSON to worksheet
+    const worksheet = XLSX.utils.json_to_sheet(data);
+
+    // Create workbook and append sheet
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Sheet1");
+
+    // Generate Excel file and download
+    const excelBuffer = XLSX.write(workbook, { bookType: "xlsx", type: "array" });
+    const blob = new Blob([excelBuffer], { type: "application/octet-stream" });
+    saveAs(blob, "data.xlsx");
+  };
+
   return (
     <>
       <div
@@ -85,11 +280,11 @@ const DashboardSidebarSmall = ({ setShowModal }) => {
               <button onClick={() => setShowModal(false)}>
                 <CloseWhite />
               </button>
-              <div className="h-[30px] w-[75px]">
+              <div className={`h-[30px]  ${isFA ? "w-[75px]" : "w-[90px]"}`}>
                 <ButtonMain text="14">
                   <div className="flex items-center justify-center">
                     <UpIcon />
-                    <p className="text-[16px]">ارتقا</p>
+                    <p className="text-[16px] ml-1">{t('buttons.upgrade')}</p>
                   </div>
                 </ButtonMain>
               </div>
@@ -100,7 +295,7 @@ const DashboardSidebarSmall = ({ setShowModal }) => {
           <ul className="mt-20">
             {/* آیتم پروژه (بدون لینک) مثل دسکتاپ */}
             <li>
-              <div className="relative flex items-center my-[10px] pr-6 py-4">
+              <div className={`relative flex items-center my-[10px] ${isFA ? "pr-6" : "pl-4"} py-4`}>
                 {isActive("/dashboard/projects") && (
                   <span
                     className="absolute right-0 top-0 h-full w-[8px] bg-mainColor rounded-l-[20px]"
@@ -108,74 +303,82 @@ const DashboardSidebarSmall = ({ setShowModal }) => {
                   ></span>
                 )}
                 <ProjectIcon fill="#fff" width="25px" height="25px" />
-                <span className="text-white font-IRANYekanMedium mr-4 block">
-                  {projectName || "نام پروژه"}
+                <span className={`text-white font-IRANYekanMedium ${isFA ? "mr-4" : "ml-4"}  block`}>
+                  {projectName || t('project.name_placeholder')}
                 </span>
               </div>
             </li>
 
             {/* منشن‌ها */}
             <li>
-              <Link {...closeAnd("/dashboard/mentions")}>
-                {isActive("/dashboard/mentions") && (
-                  <span
-                    className="absolute right-0 top-0 h-full w-[8px] bg-mainColor rounded-l-[20px]"
-                    style={{ content: "''" }}
-                  ></span>
-                )}
-                <MentionsIcon fill="#fff" width="25px" height="25px" />
-                <span className="text-white font-IRANYekanMedium mr-4 block">
-                  منشن‌ها
-                </span>
-              </Link>
+              <div className={`${isFA ? "" : "pl-4"}`}>
+                <Link {...closeAnd("/dashboard/mentions")}>
+                  {isActive("/dashboard/mentions") && (
+                    <span
+                      className="absolute right-0 top-0 h-full w-[8px] bg-mainColor rounded-l-[20px]"
+                      style={{ content: "''" }}
+                    ></span>
+                  )}
+                  <MentionsIcon fill="#fff" width="25px" height="25px" />
+                  <span className={`text-white font-IRANYekanMedium ${isFA ? "mr-4" : "ml-4"} block`}>
+                    {t('menu.mentions')}
+                  </span>
+                </Link>
+              </div>
             </li>
 
             {/* آنالیزها */}
             <li>
-              <Link {...closeAnd("/dashboard/analysis")}>
-                {isActive("/dashboard/analysis") && (
-                  <span
-                    className="absolute right-0 top-0 h-full w-[8px] bg-mainColor rounded-l-[20px]"
-                    style={{ content: "''" }}
-                  ></span>
-                )}
-                <AnalysisIcon fill="#fff" width="25px" height="25px" />
-                <span className="text-white font-IRANYekanMedium mr-4 block">
-                  آنالیزها
-                </span>
-              </Link>
+              <div className={`${isFA ? "" : "pl-4"}`}>
+                <Link {...closeAnd("/dashboard/analysis")}>
+                  {isActive("/dashboard/analysis") && (
+                    <span
+                      className="absolute right-0 top-0 h-full w-[8px] bg-mainColor rounded-l-[20px]"
+                      style={{ content: "''" }}
+                    ></span>
+                  )}
+                  <AnalysisIcon fill="#fff" width="25px" height="25px" />
+                  <span className={`text-white font-IRANYekanMedium ${isFA ? "mr-4" : "ml-4"} block`}>
+                    {t('menu.analysis')}
+                  </span>
+                </Link>
+              </div>
             </li>
 
             {/* مقایسه */}
             <li>
-              <Link {...closeAnd("/dashboard/compare")}>
-                {isActive("/dashboard/compare") && (
-                  <span
-                    className="absolute right-0 top-0 h-full w-[8px] bg-mainColor rounded-l-[20px]"
-                    style={{ content: "''" }}
-                  ></span>
-                )}
-                <CompareIcon fill="#fff" width="25px" height="25px" />
-                <span className="text-white font-IRANYekanMedium mr-4 block">
-                  مقایسه
-                </span>
-              </Link>
+              <div className={`${isFA ? "" : "pl-4"}`}>
+                <Link {...closeAnd("/dashboard/compare")}>
+                  {isActive("/dashboard/compare") && (
+                    <span
+                      className="absolute right-0 top-0 h-full w-[8px] bg-mainColor rounded-l-[20px]"
+                      style={{ content: "''" }}
+                    ></span>
+                  )}
+                  <CompareIcon fill="#fff" width="25px" height="25px" />
+                  <span className={`text-white font-IRANYekanMedium ${isFA ? "mr-4" : "ml-4"} block`}>
+                    {t('menu.compare')}
+                  </span>
+                </Link>
+              </div>
             </li>
 
             {/* تنظیمات پروژه */}
             <li>
-              <Link {...closeAnd("/dashboard/projectSetting")}>
-                {isActive("/dashboard/projectSetting") && (
-                  <span
-                    className="absolute right-0 top-0 h-full w-[8px] bg-mainColor rounded-l-[20px]"
-                    style={{ content: "''" }}
-                  ></span>
-                )}
-                <SettingIcon fill="#fff" width="25px" height="25px" />
-                <span className="text-white font-IRANYekanMedium mr-4 block">
-                  تنظیمات پروژه
-                </span>
-              </Link>
+              <div className={`${isFA ? "" : "pl-4"}`}>
+                <Link {...closeAnd("/dashboard/projectSetting")}>
+                  {isActive("/dashboard/projectSetting") && (
+                    <span
+                      className="absolute right-0 top-0 h-full w-[8px] bg-mainColor rounded-l-[20px]"
+                      style={{ content: "''" }}
+                    ></span>
+                  )}
+                  <SettingIcon fill="#fff" width="25px" height="25px" />
+                  <span className={`text-white font-IRANYekanMedium ${isFA ? "mr-4" : "ml-4"} block`}>
+                    {t('menu.project_setting')}
+                  </span>
+                </Link>
+              </div>
             </li>
           </ul>
 
@@ -183,54 +386,102 @@ const DashboardSidebarSmall = ({ setShowModal }) => {
 
           {/* گزارش‌ها */}
           <span className="text-white font-IRANYekanBold mt-4 mx-4 block">
-            گزارش‌ها
+            {t('sections.reports')}
           </span>
-          <ul>
-            {/* گزارش PDF */}
+          <ul className="mb-4">
             <li>
-              <Link {...closeAnd("/dashboard/pdf")}>
-                {isActive("/dashboard/pdf") && (
+              <button
+                onClick={() => navigate("/dashboard/analysis", { state: { show: true } })}
+                className={`relative flex items-center my-[10px]  ${isFA ? "pr-6" : "pl-6"} py-4`}>
+                {isActive("/dashboard/pdfReport") && (
                   <span
                     className="absolute right-0 top-0 h-full w-[8px] bg-mainColor rounded-l-[20px]"
-                    style={{ content: "''" }}
-                  ></span>
+                    style={{
+                      content: "''"
+                    }}></span>
                 )}
                 <PdfIcon fill="#fff" width="25px" height="25px" />
-                <span className="text-white font-IRANYekanMedium mr-4 block">
-                  گزارش با فرمت PDF
+                <span
+                  className={`text-white font-IRANYekanMedium ${isFA ? "mr-4" : "ml-4"}  `}>
+                  {t('menu.pdf_report')}
                 </span>
-              </Link>
+              </button>
             </li>
-
-            {/* گزارش Excel */}
             <li>
-              <Link {...closeAnd("/dashboard/excel")}>
-                {isActive("/dashboard/excel") && (
-                  <span
-                    className="absolute right-0 top-0 h-full w-[8px] bg-mainColor rounded-l-[20px]"
-                    style={{ content: "''" }}
-                  ></span>
-                )}
-                <ExcelIcon fill="#fff" width="25px" height="25px" />
-                <span className="text-white font-IRANYekanMedium mr-4 block">
-                  گزارش با فرمت Excel
-                </span>
-              </Link>
+
+              <button onClick={() => setTexts(!texts)} className="flex justify-between items-center w-full pl-6 pr-6 pt-2 pb-2 " >
+                <div className="flex">
+                  <ExcelIcon fill="#fff" width="25px" height="25px" />
+
+                  <p className={`text-white font-IRANYekanMedium ml-4 mr-[10px]  `}>{t('menu.excel_report')}</p>
+                </div>
+                {texts === true ?
+                  <FaCaretUp fill="#fff" />
+                  :
+                  <FaCaretDown fill="#fff" />
+                }
+              </button>
+              {texts === true ?
+                <ul className="mb-4">
+                  <li>
+                    <Link
+                      //to="/mainAdmin/aboutUs"
+                      onClick={() => exportToExcel()}
+                      className={`relative flex items-center ${isFA ? "" : "ml-7"}  pr-12 pt-4 pb-2`}>
+                      {isActive("/mainAdmin/aboutUs") && (
+                        <span
+                          className="absolute right-0 top-0 h-full w-[8px] bg-mainColor rounded-l-[20px]"
+                          style={{
+                            content: "''"
+                          }}></span>
+                      )}
+                      <span
+                        className={`text-white font-IRANYekanMedium mr-[10px]  `}>
+                        {t('menu.mentions')}
+                      </span>
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      onClick={() => exportToExcelAuthor()}
+                      className={`relative flex items-center ${isFA ? "" : "ml-7"}  pr-12 py-2`}>
+                      {isActive("/mainAdmin/contactUs") && (
+                        <span
+                          className="absolute right-0 top-0 h-full w-[8px] bg-mainColor rounded-l-[20px]"
+                          style={{
+                            content: "''"
+                          }}></span>
+                      )}
+                      <span
+                        className={`text-white font-IRANYekanMedium mr-[10px]  `}>
+                        {t('menu.writers')}
+                      </span>
+                    </Link>
+                  </li>
+
+                </ul>
+                :
+                null
+              }
             </li>
           </ul>
 
           <hr className="border-b border-b-borderGray mb-4" />
 
           {/* بازگشت به لیست پروژه‌ها (مثل دسکتاپ) */}
-          <div className="flex justify-between items-center px-4 pb-6">
+          <div className={`flex ${isFA ? "justify-between" : "justify-start ml-1"}   items-center px-4 pb-6`}>
             <Link
               to={"/dashboard/projects"}
               onClick={() => setShowModal(false)}
               className="font-IRANYekanBold text-mainColor"
             >
-              بازگشت به لیست پروژه ها
+              {t('menu.back_to_projects')}
             </Link>
-            <FaChevronLeft className="text-mainColor" />
+            {isFA ?
+              <FaChevronLeft className="text-mainColor" />
+              :
+              <FaChevronRight className="text-mainColor ml-4" />
+            }
           </div>
         </div>
       </div>

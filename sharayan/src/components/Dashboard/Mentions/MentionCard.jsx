@@ -9,6 +9,9 @@ import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
 import { axiosReq } from "../../../commons/axiosReq";
 import { useTranslation } from "react-i18next";
+import RedditIcon from "../../../assets/icon/dashboard/RedditIcon";
+// import Reddit from "../../../assets/icon/dashboard/social/reddit.png";
+
 const MentionCard = ({
     imageSrc,
     title,
@@ -191,6 +194,7 @@ const MentionCard = ({
                         {imageSrc === "youtube" && <YoutubeIcon width="25px" height="25px" />}
                         {imageSrc === "instagram" && <Instagram width="25px" height="25px" />}
                         {imageSrc === "webIcon" && <WebIcon width="25px" height="25px" />}
+                        {imageSrc === "reddit" && <RedditIcon width="25px" height="25px" />}
 
                     </div>
                     <div className="flex flex-col">

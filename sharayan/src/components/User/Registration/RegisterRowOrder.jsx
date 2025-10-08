@@ -1,6 +1,7 @@
 import CloseWhite from "../../../assets/icon/User/CloseWhite";
 import TickWhite from "../../../assets/icon/User/TickWhite";
 import { useTranslation } from "react-i18next";
+import { defaultLanguage } from "../../../commons/inFormTypes";
 const gradientByType = (type) => {
     switch (type) {
         case "bronze": return "bg-gradient-to-l from-bronze to-bronzs";
@@ -13,9 +14,7 @@ const gradientByType = (type) => {
 const RegisterRowOrder = (props) => {
     const { t, i18n } = useTranslation("registerTable");
     const isFA = (i18n.language || "fa").startsWith("fa");
-    console.log(3333)
 
-    console.log(props?.data?.data)
     const type = props?.data?.title; // 👈 کلید ثابت
     const planClass = gradientByType(type);
     console.log("ROW DATA:", props?.data);
@@ -162,7 +161,7 @@ ${planClass} `}>
                     <p className="text-[14px] xs:text-[13px] font-IRANYekanMedium text-white border-b-[1px] border-dashed pb-[1px]">{t('labels.order')}</p>
                 </div>
                 <div>
-                    <p className="text-[18px] xs:text-[15px] font-IRANYekanExtra text-white">{props?.data?.monthly_cost} تومان</p>
+                    <p className={`${isFA ? "font-IRANYekanBold text-[18px]" : "font-EnglishFont text-[18px]"} xs:text-[15px] text-white  `}>{props?.data?.monthly_cost.toFixed(2) - 0.01} {t('purchase_modal.prices.currency_suffix')}</p>
                 </div>
             </button>
         </div>

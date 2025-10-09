@@ -246,18 +246,14 @@ const AllMentions = ({ data, recheck, setRecheck, likerecheck, setLikeRecheck, s
         <div className="flex items-center md:mb-4">
           <MentionsIcon width="25px" height="25px" fill="#2e3f59" />
           <span className="pageTitle">{t("title")}</span>
-          <span className="font-IRANYekanExtra text-secondColor ml-2"></span>
-          <span className="font-IRANYekanExtra text-mainColor text-[15px]">
-            {/* مسعود پزشکیان */}
-          </span>
         </div>
 
         {/* بخش مرتب‌سازی و وضعیت */}
         <div className="flex items-center">
-          <div className="flex items-center gap-1">
+          <div className="flex xs:flex-col items-center gap-1">
             {/* باکس مرتب‌سازی */}
-            <div className="flex items-center relative">
-              <span className={`font-IRANYekanExtra text-secondColor md:text-sm ${isFA ? "ml-2" : "mr-2"} `}>
+            <div className="flex xs:flex-col items-center relative">
+              <span className={`font-IRANYekanExtra text-secondColor xs:mb-3 md:text-sm ${isFA ? "ml-2" : "mr-2"} `}>
                 {t("sort.label")}
               </span>
               <div className="relative">
@@ -291,7 +287,7 @@ const AllMentions = ({ data, recheck, setRecheck, likerecheck, setLikeRecheck, s
             </div>
 
             {/* باکس وضعیت خواندن */}
-            <div className="flex items-center relative">
+            <div className="flex items-center relative xs:mt-2">
 
               <div className="relative">
                 <div

@@ -1,25 +1,34 @@
 
 
 // ---------- Analysis.jsx (Parent) ----------
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { AnalysisIcon, TimeIcon } from "../../assets/icon";
 import { Emotions, Mentions, TagsBox, Writer, TrendingHashtags, WordCloudComponent, SourceBox, ReportFormat, AgeBox } from "../../components/Dashboard";
 import { ButtonMain, MainModal } from "../../components";
-import { useTranslation } from "react-i18next";
+
 import jsPDF from "jspdf";
+import Cookies from "universal-cookie";
 import html2canvas from "html2canvas";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { axiosReq } from "../../commons/axiosReq";
-import Cookies from "universal-cookie";
+import { useTranslation } from "react-i18next";
 import { defaultLanguage } from "../../commons/inFormTypes";
 
 export default function Analysis() {
     const location = useLocation();
-
-    const { t } = useTranslation("analytics");
-
+    const [userType, setUserType] = useState(null);
+    const { t, i18n } = useTranslation("analytics");
+    const isFA = (i18n.language || "fa").startsWith("fa"); // ⬅️ برای راست‌چین
     const [showEnterModal, setShowEnterModal] = useState(location?.state?.show ? true : false);
     const [showAnalysisModal, setShowAnalysisModal] = useState(false);
     const [compText, setCompText] = useState();
+
+    useEffect(() => {
+        const cookies = new Cookies();
+        const type = cookies.get("type");
+        setUserType(type);
+        console.log("Cookie type:", type);
+    }, []);
 
     // What to include in the report + optional logo
     const [reportSettings, setReportSettings] = useState({
@@ -122,18 +131,31 @@ export default function Analysis() {
     }
     return (
         <>
-            <div className="w-[30%] h-[40px] flex justify-between md:mx-auto xs:mt-5 mx-5">
-                <div className="w-[40%] h-[40px] flex justify-between md:mx-auto xs:mt-5 mx-5">
-
-                    <ButtonMain btFunction={() => setShowEnterModal(true)} className="w-[90px] h-[40px] md:mx-auto xs:mt-5">
-                        {t("modal.reportButton")}
-                    </ButtonMain>
+            <div className="w-[100%] bg-none px-5 h-[40px] flex justify-between items-center ">
+                <div className="flex md:mb-6 items-center">
+                    <AnalysisIcon fill="#2E3F59" width="30px" height="30px" />
+                    <span className={`font-IRANYekanExtra text-[15px] text-secondColor ${isFA ? "mr-2" : "ml-2"}`}>
+                        {t('title0')}
+                    </span>
+                    <span className="font-IRANYekanExtra text-mainColor text-[15px] mr-[10px]">
+                    </span>
+                    <span className="font-IRANYekanExtra text-secondColor mx-2"></span>
+                    <span className="font-IRANYekanExtra text-mainColor text-[15px]">
+                    </span>
                 </div>
-                <div className="w-[40%] h-[40px] flex justify-between md:mx-auto xs:mt-5 mx-5">
+                <div className="flex">
+                    <div className="w-[110px] h-[40px] flex justify-between md:mx-auto xs:mt-5 mx-5">
 
-                    <ButtonMain btFunction={() => detailModalFunction()} className="w-full h-[40px] mx-5 md:mx-auto xs:mt-5">
-                        {t("modal.analysis")}
-                    </ButtonMain>
+                        <ButtonMain btFunction={() => setShowEnterModal(true)} className="w-[90px] h-[40px] md:mx-auto xs:mt-5">
+                            {t("modal.reportButton")}
+                        </ButtonMain>
+                    </div>
+                    <div className="w-[90px] h-[40px] flex justify-between xs:mt-5 ">
+
+                        <ButtonMain btFunction={() => detailModalFunction()} className="w-full h-[40px] mx-5 md:mx-auto xs:mt-5">
+                            {t("modal.analysis")}
+                        </ButtonMain>
+                    </div>
                 </div>
             </div>
 
@@ -144,12 +166,12 @@ export default function Analysis() {
                     <div className="col-span-1 bg-white rounded-xl"><Emotions /></div>
                     <div className="col-span-1 bg-white rounded-xl"><Mentions /></div>
                 </div>
-                <div className="grid grid-cols-6 e1440:grid-cols-1 gap-5 mb-5">
+                <div className="grid grid-cols-6 d1690:grid-cols-1 gap-5 mb-5">
                     <div className="col-span-2 bg-white rounded-xl"> <AgeBox /></div>
                     <div className="col-span-2 bg-white rounded-xl"><TagsBox /></div>
                     <div className="col-span-2 bg-white rounded-xl"><SourceBox /></div>
                 </div>
-                <div className="grid grid-cols-1 gap-5 mb-5"><div className="col-span-1 bg-white rounded-xl"><Writer /></div></div>
+                {userType === 'bronze' ? null : <div className="grid grid-cols-1 gap-5 mb-5"><div className="col-span-1 bg-white rounded-xl"><Writer /></div></div>}
                 <div className="grid grid-cols-1 gap-5 mb-5"><div className="col-span-1 bg-white rounded-xl"><TrendingHashtags /></div></div>
                 <div className="grid grid-cols-1 gap-5 mb-5"><div className="col-span-1 bg-white rounded-xl"><WordCloudComponent /></div></div>
             </div>

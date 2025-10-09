@@ -223,7 +223,7 @@ const TagsBox = () => {
           ry="5"
         />
         <text
-          x={ex + (cos >= 0 ? 1 : -0.5) * 72}
+          x={ex + (cos >= 0 ? 1 : 0.5) * 72}
           y={ey - (cos >= 0 ? 0 : -25)}
           textAnchor={textAnchor}
           fill="#000"

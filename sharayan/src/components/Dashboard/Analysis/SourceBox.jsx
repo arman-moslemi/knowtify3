@@ -66,9 +66,15 @@ const SourceBox = ({ id, stDate, enDate, timeRange, onLabelChange }) => {
           rx="5"
           ry="5"
         />
-        <text x={ex + (cos >= 0 ? 1 : -0.5) * 52} y={ey - (cos >= 0 ? 0 : -25)} textAnchor={textAnchor} fill="#000" style={{ fontSize: '14px', fontFamily: isFA ? 'IRANYekanBold' : 'Times New Roman' }}>
-          {percentText}
-        </text>
+        {isFA ?
+          <text x={ex + (cos >= 0 ? 1 : -0.5) * 52} y={ey - (cos >= 0 ? 0 : -25)} textAnchor={textAnchor} fill="#000" style={{ fontSize: '14px', fontFamily: isFA ? 'IRANYekanBold' : 'Times New Roman' }}>
+            {percentText}
+          </text>
+          :
+          <text x={ex + (cos >= 0 ? 1 : -0.1) * 52} y={ey - (cos >= 0 ? 0 : -25)} textAnchor={textAnchor} fill="#000" style={{ fontSize: '14px', fontFamily: isFA ? 'IRANYekanBold' : 'Times New Roman' }}>
+            {percentText}
+          </text>
+        }
       </g>
     );
   };

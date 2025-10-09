@@ -14,10 +14,10 @@ const EmotionBox = ({ setFilters, filters }) => {
     };
     const { t, i18n } = useTranslation("mention");
     const isFA = (i18n.language || "fa").startsWith("fa");
-  const dir = isFA ? "rtl" : "ltr";
+    const dir = isFA ? "rtl" : "ltr";
     return (
         <>
-            <div className="grid grid-cols-3 gap-3 b1115:ml-0 md:flex md:flex-wrap md:mt-5">
+            <div className="grid grid-cols-3 xs:grid-cols-1 gap-3 b1115:ml-0 ">
                 <div className="col-span-1 flex items-center">
                     <div className="flex items-center space-x-2">
                         <input
@@ -30,7 +30,7 @@ const EmotionBox = ({ setFilters, filters }) => {
                         <label htmlFor="checkbox1" className="flex items-center">
 
                             <span className="text-[#6eab61] mr-2 font-IRANYekanBold text-sm">
-                            {t('card.sentiment.positive')}
+                                {t('card.sentiment.positive')}
                             </span>
                         </label>
                     </div>
@@ -46,7 +46,7 @@ const EmotionBox = ({ setFilters, filters }) => {
                         <label htmlFor="checkbox1" className="flex items-center">
 
                             <span className="text-black mr-2 font-IRANYekanBold text-sm">
-                            {t('card.sentiment.neutral')}
+                                {t('card.sentiment.neutral')}
                             </span>
                         </label>
                     </div>
@@ -62,7 +62,7 @@ const EmotionBox = ({ setFilters, filters }) => {
                         <label htmlFor="checkbox1" className="flex items-center">
 
                             <span className="text-[#ff0012] mr-2 font-IRANYekanBold text-sm">
-                            {t('card.sentiment.negative')}
+                                {t('card.sentiment.negative')}
                             </span>
                         </label>
                     </div>

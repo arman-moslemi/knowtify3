@@ -8,6 +8,7 @@ import { InputWithIcon } from "../../General";
 import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
 import { axiosReq } from "../../../commons/axiosReq";
+import { FaCaretDown, FaArrowRight, FaArrowLeft } from "react-icons/fa";
 import { useTranslation } from "react-i18next";
 import RedditIcon from "../../../assets/icon/dashboard/RedditIcon";
 // import Reddit from "../../../assets/icon/dashboard/social/reddit.png";
@@ -40,6 +41,8 @@ const MentionCard = ({
     const [isLiked, setIsLiked] = useState(isLikeds);
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isTagBoxVisible, setIsTagBoxVisible] = useState(false);
+    const [isTagBoxAdd, setIsTagBoxAdd] = useState(false);
+    const [isTagBoxAddOld, setIsTagBoxAddOld] = useState(false);
     const [tagss, setTags] = useState(tags ? tags : []);
     const [tag, setTag] = useState();
     const tagBoxRef = useRef(null);
@@ -77,6 +80,12 @@ const MentionCard = ({
     }
     const toggleTagBox = () => {
         setIsTagBoxVisible(prev => !prev);
+    };
+    const toggleTagBoxAdd = () => {
+        setIsTagBoxAdd(prev => !prev);
+    };
+    const toggleTagBoxAddOld = () => {
+        setIsTagBoxAddOld(prev => !prev);
     };
     // تغییر وضعیت لایک
     const handleLikeClick = () => {
@@ -168,6 +177,7 @@ const MentionCard = ({
         const handleClickOutside = (event) => {
             if (tagBoxRef.current && !tagBoxRef.current.contains(event.target)) {
                 setIsTagBoxVisible(false);  // بسته کردن Box وقتی کاربر خارج از اون کلیک می‌کنه
+                setIsTagBoxAdd(false);
             }
         };
 
@@ -186,9 +196,9 @@ const MentionCard = ({
 
     return (
         <div className="flex flex-col border-dashed border border-[#e6e6e6] rounded-md  w-[100%] my-4 ">
-            <div className="flex items-center justify-between p-4 border-dashed border-b border-[#e6e6e6]">
-                <div className="flex items-center">
-                    <div className={`bg-lightYellow w-[40px] h-[40px] rounded-full flex justify-center items-center ${isFA ? "ml-2" : "mr-2"} `}>
+            <div className="flex xs:flex-col items-center justify-between p-4 border-dashed border-b border-[#e6e6e6]">
+                <div className="flex xs:flex-col items-center">
+                    <div className={`bg-lightYellow w-[40px] h-[40px] xs:mb-4 rounded-full flex justify-center items-center ${isFA ? "ml-2" : "mr-2"} `}>
                         {imageSrc === "telegram" && <Telegram width="25px" height="25px" />}
                         {imageSrc === "twitter" && <Twitter width="25px" height="25px" />}
                         {imageSrc === "youtube" && <YoutubeIcon width="25px" height="25px" />}
@@ -224,7 +234,7 @@ const MentionCard = ({
                         </div>
                     </div>
                 </div>
-                <div className="flex items-center">
+                <div className="flex items-center xs:mt-4">
                     {/* تغییر آیکون قلب به پر یا خالی بر اساس وضعیت لایک */}
 
                     <div className="cursor-pointer" onClick={handleLikeClick}>
@@ -271,7 +281,7 @@ const MentionCard = ({
                     )}
                 </p>
             </div>
-            <div className="flex items-center justify-between p-4 md:p-2">
+            <div className="flex  items-center justify-between p-4 md:p-2">
                 <div className="flex items-center">
                     {like === "0" ? null
                         :
@@ -319,7 +329,7 @@ const MentionCard = ({
                     </span>
                 </div> */}
                 </div>
-                <div className="flex items-center ">
+                <div className="flex q339:flex-col items-center ">
                     <div className="flex items-center hover:cursor-pointer mx-2 md:mr-3" onClick={() => window.open(url, "_blank", "noopener")} >
                         <FaLink fill="#2c3e50" fontSize={"15px"} />
                         <span className="font-IRANYekanBold text-[#2c3e50] mr-1 text-sm">
@@ -351,31 +361,55 @@ const MentionCard = ({
                                     }
 
                                 </div>
-                                <div className="flex items-center p-3">
+                                {!isTagBoxAdd && (<div className="flex items-center p-3">
 
-                                    <InputWithIcon onChange={(e) => setTag(e.target.value)} placeholder={t('card.addTagPlaceholder')} width="80%" height="20px" />
                                     <button
-                                        // اضافه کردن تگ به لیست
-                                        className="bg-mainColor mr-2 min-w-[40px] w-[40px] h-[40px] hover:cursor-pointer rounded-lg shadow-smallyellow flex justify-center items-center"
-                                        onClick={() => tagSet(tag)}
+                                        // اضافه کردن تگ
+                                        className="bg-mainColor mx-2 min-w-[40px] w-full h-[40px] hover:cursor-pointer rounded-lg shadow-smallyellow flex justify-center items-center"
+                                        onClick={toggleTagBoxAdd}
                                     >
+                                        <p className="text-[16px] ml-2 font-IRANYekanExtra text-white">افزودن تگ</p>
                                         <FaPlus fill="#fff" fontSize={20} />
                                     </button>
-                                </div>
-                                <div className="absolute left-0 mt-0 w-[220px] bg-white rounded-md shadow z-50">
-                                    <ul className="max-h-[240px] overflow-auto">
-                                        {tagAll?.map((key) => (
-                                            <li
-                                                key={key}
-                                                onClick={() => tagSet(key)}
-                                                // onClick={() => handleTimeRangeSelect(key)}
-                                                className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"}`}
-                                            >
-                                                {key}
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
+                                </div>)}
+                                {isTagBoxAdd && (<div>
+                                    <div className="flex items-center px-3 pt-3 pb-2">
+
+                                        <InputWithIcon onChange={(e) => setTag(e.target.value)} placeholder={t('card.addTagPlaceholder')} height="20px" />
+                                        <button
+                                            // اضافه کردن تگ به لیست
+                                            className="bg-mainColor mr-2 min-w-[40px] w-[40px] h-[40px] hover:cursor-pointer rounded-lg shadow-smallyellow flex justify-center items-center"
+                                            onClick={() => tagSet(tag)}
+                                        >
+                                            <FaPlus fill="#fff" fontSize={20} />
+                                        </button>
+                                    </div>
+                                    <div className="flex items-center px-3 pt-1 pb-2">
+                                        <div
+                                            className="border border-inputBorder rounded-[5px] w-full h-[35px] font-IRANYekanMedium text-midGray px-[10px] flex items-center justify-between cursor-pointer"
+                                            onClick={toggleTagBoxAddOld}
+                                        >
+                                            <span className="text-navbarGray text-[14px]">
+                                                انتخاب از میان تگ ها
+                                            </span>
+                                            <FaCaretDown fill="#c1c1c1" />
+                                        </div>
+                                    </div>
+                                    {isTagBoxAddOld && (<div className="absolute left-4 mt-0 w-[220px] bg-white rounded-md shadow z-50">
+                                        <ul className="max-h-[240px] overflow-auto">
+                                            {tagAll?.map((key) => (
+                                                <li
+                                                    key={key}
+                                                    onClick={() => { tagSet(key); setIsTagBoxVisible(false); setIsTagBoxAdd(false); }}
+                                                    // onClick={() => handleTimeRangeSelect(key)}
+                                                    className={`px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"}`}
+                                                >
+                                                    {key}
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>)}
+                                </div>)}
                             </div>
                         )}
                     </div>

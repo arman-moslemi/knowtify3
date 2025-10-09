@@ -414,29 +414,12 @@ const Sidebar = ({ sideBarOpen, props }) => {
                     </button>
                 </li>
                 <li>
-                    {/* <Link
-                        to="/dashboard/excel"
-                        className={`relative flex items-center my-[10px]  ${isFA ? "pr-6" : "pl-6"} py-4`}>
-                        {isActive("/dashboard/excel") && (
-                            <span
-                                className="absolute right-0 top-0 h-full w-[8px] bg-mainColor rounded-l-[20px]"
-                                style={{
-                                    content: "''"
-                                }}></span>
-                        )}
-                        <ExcelIcon fill="#fff" width="25px" height="25px" />
-                        <span
-                            className={`text-white font-IRANYekanMedium ${isFA ? "mr-4" : "ml-4"}  ${sideBarOpen
-                                ? "block"
-                                : "hidden"}`}>
-                            {t('menu.excel_report')}
-                        </span>
-                    </Link> */}
-                    <button onClick={() => setTexts(!texts)} className="flex justify-between items-center w-full pr-6 pt-4 pb-2 pl-3" >
+
+                    <button onClick={() => setTexts(!texts)} className="flex justify-between items-center w-full pl-6 pr-6 pt-2 pb-2 " >
                         <div className="flex">
                             <ExcelIcon fill="#fff" width="25px" height="25px" />
 
-                            <p className={`text-white font-IRANYekanMedium mr-[10px] ${sideBarOpen
+                            <p className={`text-white font-IRANYekanMedium ml-4 mr-[10px] ${sideBarOpen
                                 ? "block"
                                 : "hidden"} `}>{t('menu.excel_report')}</p>
                         </div>
@@ -452,7 +435,7 @@ const Sidebar = ({ sideBarOpen, props }) => {
                                 <Link
                                     //to="/mainAdmin/aboutUs"
                                     onClick={() => exportToExcel()}
-                                    className="relative flex items-center  pr-12 pt-4 pb-2">
+                                    className={`relative flex items-center ${isFA ? "" : "ml-7"}  pr-12 pt-4 pb-2`}>
                                     {isActive("/mainAdmin/aboutUs") && (
                                         <span
                                             className="absolute right-0 top-0 h-full w-[8px] bg-mainColor rounded-l-[20px]"
@@ -464,14 +447,14 @@ const Sidebar = ({ sideBarOpen, props }) => {
                                         className={`text-white font-IRANYekanMedium mr-[10px] ${sideBarOpen
                                             ? "block"
                                             : "hidden"} `}>
-                                        منشن ها
+                                        {t('menu.mentions')}
                                     </span>
                                 </Link>
                             </li>
                             <li>
                                 <Link
                                     onClick={() => exportToExcelAuthor()}
-                                    className="relative flex items-center  pr-12 py-2">
+                                    className={`relative flex items-center ${isFA ? "" : "ml-7"}  pr-12 py-2`}>
                                     {isActive("/mainAdmin/contactUs") && (
                                         <span
                                             className="absolute right-0 top-0 h-full w-[8px] bg-mainColor rounded-l-[20px]"
@@ -483,7 +466,7 @@ const Sidebar = ({ sideBarOpen, props }) => {
                                         className={`text-white font-IRANYekanMedium mr-[10px] ${sideBarOpen
                                             ? "block"
                                             : "hidden"} `}>
-                                        تولید کنندگان محتوا
+                                        {t('menu.writers')}
                                     </span>
                                 </Link>
                             </li>

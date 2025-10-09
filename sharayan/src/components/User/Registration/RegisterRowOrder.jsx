@@ -51,24 +51,24 @@ const RegisterRowOrder = (props) => {
             </div>
             <div className="w-full">
                 <div className="h-[70px] w-full mt-[15px] flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                    <p className={` text-[25px] xs:text-[18px] ${isFA ? "font-IRANYekanBold" : "font-EnglishFont"}`}>{props?.data?.topicNumber}</p>
+                    <p className={` text-[15px] xs:text-[18px] ${isFA ? "font-IRANYekanBold" : "font-EnglishFont"}`}>{props?.data?.topicNumber}</p>
                 </div>
                 <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                    <p className={` text-[25px] xs:text-[18px] ${isFA ? "font-IRANYekanBold" : "font-EnglishFont"}`}>{props?.data?.keywordNumber}</p>
+                    <p className={` text-[15px] xs:text-[18px] ${isFA ? "font-IRANYekanBold" : "font-EnglishFont"}`}>{props?.data?.keywordNumber}</p>
                 </div>
                 <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                    <p className={` text-[25px] xs:text-[18px] ${isFA ? "font-IRANYekanBold" : "font-EnglishFont"}`}>{props?.data?.mentionNumber}</p>
+                    <p className={` text-[15px] xs:text-[18px] ${isFA ? "font-IRANYekanBold" : "font-EnglishFont"}`}>{props?.data?.mentionNumber}</p>
                 </div>
                 <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                    <p className={` text-[25px] xs:text-[18px] ${isFA ? "font-IRANYekanBold" : "font-EnglishFont"}`}>{props?.data?.reportNumber}</p>
+                    <p className={` text-[15px] xs:text-[18px] ${isFA ? "font-IRANYekanBold" : "font-EnglishFont"}`}>{props?.data?.reportNumber}</p>
                 </div>
                 <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
 
-                    <p className={` text-[25px] xs:text-[18px] ${isFA ? "font-IRANYekanBold" : "font-EnglishFont"}`}> {props?.data?.mentionsUpdateTime}</p>
+                    <p className={` text-[15px] xs:text-[18px] ${isFA ? "font-IRANYekanBold" : "font-EnglishFont"}`}> {props?.data?.mentionsUpdateTime}</p>
 
                 </div>
                 <div className="h-[53px] w-full flex justify-center items-center border-b-[1px] border-dashed border-borderGray">
-                    <p className={` text-[25px] xs:text-[18px] ${isFA ? "font-IRANYekanBold" : "font-EnglishFont"}`}>{props?.data?.chatbotAnswers}</p>
+                    <p className={` text-[15px] xs:text-[18px] ${isFA ? "font-IRANYekanBold" : "font-EnglishFont"}`}>{props?.data?.chatbotAnswers}</p>
                 </div>
 
 

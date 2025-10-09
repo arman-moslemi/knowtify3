@@ -143,7 +143,7 @@ const DashbaordNavbar = ({ onMenuClick }) => {
     <>
       <div
         dir={dir}
-        className="bg-white h-[70px] xl:hidden w-full py-[20px] pl-[50px] flex items-center justify-between"
+        className={`bg-white h-[70px]  w-full py-[20px] ${isFA ? "pl-[50px] xl:hidden" : "pr-[30px] xl:hidden"} flex items-center justify-between`}
         style={{
           ...(dir === "rtl"
             ? { paddingRight: padValue }
@@ -221,30 +221,30 @@ const DashbaordNavbar = ({ onMenuClick }) => {
         </div>
       </div>
       <div
-        className="bg-white hidden h-[70px] z940:h-[102px] z940:sm:h-[142px] w-full py-[20px] pl-[50px] xl:pl-[25px] xl:pr-[25px] xl:flex items-center justify-between z940:flex-wrap"
+        className={`bg-white  hidden  h-[70px] z940:h-[102px] z940:sm:h-[142px] z940:sm:q339:h-[182px] w-full py-[20px] pl-[50px] xl:pl-[25px] xl:pr-[25px] xl:flex items-center justify-between z940:flex-wrap`}
 
       >
-        <div className="flex items-center ml-2 z940:w-full z940:ml-0 z940:justify-between">
-          <div className="ml-4 hover:cursor-pointer" onClick={handleMenuClickSmall}>
+        <div className={`flex items-center  ${isFA ? "ml-2" : "mr-4 q339:mr-0 q339:flex-col-reverse q339:items-start"} z940:w-full z940:ml-0 z940:justify-between`}>
+          <div className={`${isFA ? "ml-4 " : "mt-2"} hover:cursor-pointer`} onClick={handleMenuClickSmall}>
             <Menu width="28px" height="20px" fill="#929292" />
           </div>
           <div className="flex items-center">
-            <div className="flex items-center ml-4">
+            <div className={`flex items-center ${isFA ? "ml-4" : "mr-4 ml-4 q339:ml-0"}`}>
               <Calendar width="21px" height="20px" fill="#929292" />
-              <span className="text-sm font-IRANYekanMedium text-navbarGray mr-2">
+              <span className={`text-sm ${isFA ? "mr-2 font-IRANYekanMedium" : "ml-2 font-EnglishFont"}  text-navbarGray `}>
                 {currentDate}
               </span>
             </div>
-            <div className="flex items-center border-r border-r-navbarGray pr-2">
+            <div className={`flex items-center  ${isFA ? "pr-2 border-r border-r-navbarGray" : "pl-2 border-l border-l-navbarGray"}`}>
               <ClockIcon width="20px" height="20px" fill="#929292" />
-              <span className="text-sm font-IRANYekanMedium text-navbarGray mr-2">
+              <span className={`text-sm ${isFA ? "mr-2 font-IRANYekanMedium" : "ml-2 font-EnglishFont"} text-navbarGray `}>
                 {currentTime}
               </span>
             </div>
           </div>
         </div>
         <div className="flex items-center z940:w-full z940:mt-4 z940:justify-between sm:flex-col-reverse">
-          <div className="sm:w-[100%] sm:flex sm:justify-end" id="myRounded">
+          <div className={`sm:w-[100%] ${isFA ? "sm:flex" : "hidden"}  sm:justify-end`} id="myRounded">
             <InputWithIcon
               icon={<FaSearch />}
               placeholder="جستجو کنید ..."
@@ -254,15 +254,15 @@ const DashbaordNavbar = ({ onMenuClick }) => {
               iconColor="#ced6e3"
             />
           </div>
-          <div className="flex sm:w-[100%] sm:justify-between sm:mb-3 items-center">
-            <Link to="/dashboard/userSetting" className="mx-4 sm:mx-0">
+          <div className={`flex ${isFA ? "sm:w-[100%] sm:justify-between sm:mb-3" : "z940:w-[100%] z940:justify-between z940:mb-3"}  items-center`}>
+            <Link to="/dashboard/userSetting" className={` ${isFA ? "mx-4 sm:mx-1" : ""} `}>
               <SettingIcon width="30px" height="30px" fill="#929292" />
             </Link>
             <div className="flex items-center relative">
               <div className="bg-secondColor w-[30px] h-[30px] min-h-[30px] min-w-[30px] rounded-full flex items-center justify-center ml-3">
                 <span className="text-sm font-IRANYekanExtra text-white">{avatarLetter}</span>
               </div>
-              <span className="font-IRANYekanBold text-base text-secondColor ml-4">
+              <span className={`font-IRANYekanBold text-base text-secondColor  ${isFA ? "ml-4" : "ml-3 mr-1"}`}>
                 {displayName}
               </span>
 

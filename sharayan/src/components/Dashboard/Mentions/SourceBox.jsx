@@ -19,7 +19,7 @@ const SourceBox = ({ filters, setFilters }) => {
 
   return (
     <div className="b1115:flex b1115:justify-start b1115:items-center b1115:mr-4 b1115:ml-0 md:flex-wrap">
-      <div className="grid grid-cols-3 gap-3 mb-6 b1115:mb-1 b1115:ml-3 xs:flex xs:flex-wrap">
+      <div className="grid grid-cols-3 xs:grid-cols-1 gap-3 mb-6 b1115:mb-1 b1115:ml-3 ">
         {/* Telegram */}
         <div className="col-span-1 flex items-center">
           <div className="flex items-center space-x-2">
@@ -70,40 +70,7 @@ const SourceBox = ({ filters, setFilters }) => {
             </label>
           </div>
         </div>
-        {/* reddit */}
-        <div className="col-span-1 flex items-center">
-          <div className="flex items-center space-x-2">
-            <input
-              type="checkbox"
-              id="source-twitter"
-              className="ml-2 h-5 w-5 text-black border-[#c1c1c1] rounded focus:ring-2 focus:ring-blue-500"
-              checked={selected.includes("reddit")}
-              onChange={() => toggleSource("reddit")}
-            />
-            <label htmlFor="source-instagram" className="flex items-center cursor-pointer">
-              <img className="w-8 h-8" src={Reddit} alt="instagram" />
-              <span className="text-midGray mr-2 font-IRANYekanNormal text-sm"></span>
-            </label>
-          </div>
-        </div>
-
-        {/* website */}
-        <div className="col-span-1 flex items-center">
-          <div className="flex items-center space-x-2">
-            <input
-              type="checkbox"
-              id="source-twitter"
-              className="ml-2 h-5 w-5 text-black border-[#c1c1c1] rounded focus:ring-2 focus:ring-blue-500"
-              checked={selected.includes("website")}
-              onChange={() => toggleSource("website")}
-            />
-            <label htmlFor="source-instagram" className="flex items-center cursor-pointer">
-              <img className="w-8 h-8" src={WebPng} alt="instagram" />
-              <span className="text-midGray mr-2 font-IRANYekanNormal text-sm"></span>
-            </label>
-          </div>
-        </div>
-      </div>
+      </div >
 
       {/* اگر بعداً خواستی وب/یوتیوب رو هم فعال کنی، فقط کلیدهای جدید اضافه کن */}
       {/* 
@@ -138,7 +105,7 @@ const SourceBox = ({ filters, setFilters }) => {
         </div>
       </div>
       */}
-    </div>
+    </div >
   );
 };
 

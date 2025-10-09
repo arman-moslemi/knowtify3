@@ -137,11 +137,11 @@ const ProjectsList = () => {
       </div>
 
       <div className="w-[96%] my-[20px] overflow-auto rounded-lg border border-[#f1f1f3]">
-        <table className="w-full min-w-[600px]">
+        <table className="w-full min-w-[400px]">
           <thead>
             <tr className="w-full">
-              <th className={`border-b border-dashed border-[#f1f1f3] px-4 py-[20px] ${isFA ? "text-right": "text-left" } text-base font-IRANYekanExtra text-secondColor`}>{t('headers.row')}</th>
-              <th className={`border-b border-dashed border-[#f1f1f3] px-4 py-[20px] ${isFA ? "text-right": "text-left" } text-base font-IRANYekanExtra text-secondColor`}>{t('headers.project')}</th>
+              <th className={`border-b border-dashed border-[#f1f1f3] px-4 py-[20px] ${isFA ? "text-right" : "text-left"} text-base font-IRANYekanExtra text-secondColor`}>{t('headers.row')}</th>
+              <th className={`border-b border-dashed border-[#f1f1f3] px-4 py-[20px] ${isFA ? "text-right" : "text-left"} text-base font-IRANYekanExtra text-secondColor`}>{t('headers.project')}</th>
               {/* <th className="border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-right text-base font-IRANYekanExtra text-secondColor">کلمات کلیدی</th> */}
               <th className="border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-center text-base font-IRANYekanExtra text-secondColor">{t('headers.actions')}</th>
               <th className="border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-center text-base font-IRANYekanExtra text-secondColor">{t('headers.assistant')}</th>
@@ -178,14 +178,14 @@ const ProjectsList = () => {
         >
           <div className="text-center">
             <p className="text-center text-black font-IRANYekanMedium my-4">
-            {t("modal.delete.message")}
+              {t("modal.delete.message")}
             </p>
             <div className="flex justify-center space-x-4">
               <button
                 className="bg-redBg text-white px-4 py-2 rounded-md font-IRANYekanBold mx-2"
                 onClick={deleteRow}
               >
-               {t("modal.delete.confirm")}
+                {t("modal.delete.confirm")}
               </button>
               <button
                 className="bg-gray-300 text-black px-4 py-2 rounded-md font-IRANYekanBold mx-2"

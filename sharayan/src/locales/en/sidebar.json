@@ -1,21 +1,21 @@
 {
-    "buttons": {
-      "upgrade": "Upgrade"
-    },
-    "project": {
-      "name_placeholder": "Project Name"
-    },
-    "menu": {
-      "mentions": "Mentions",
-      "analysis": "Analytics",
-      "compare": "Compare",
-      "project_setting": "Project Settings",
-      "pdf_report": "PDF Report",
-      "excel_report": "Excel Report",
-      "back_to_projects": "Back to Projects"
-    },
-    "sections": {
-      "reports": "Reports"
-    }
+  "buttons": {
+    "upgrade": "Upgrade"
+  },
+  "project": {
+    "name_placeholder": "Project Name"
+  },
+  "menu": {
+    "mentions": "Mentions",
+    "analysis": "Analytics",
+    "compare": "Compare",
+    "project_setting": "Project Settings",
+    "pdf_report": "PDF Report",
+    "excel_report": "Excel Report",
+    "back_to_projects": "Back to Projects",
+    "writers": "Writers"
+  },
+  "sections": {
+    "reports": "Reports"
   }
-  
+}

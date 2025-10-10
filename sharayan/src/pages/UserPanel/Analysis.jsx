@@ -210,7 +210,7 @@ export default function Analysis() {
             )}
             {
                 showAnalysisModal ?
-                    <MainModal w={'40%'} title={""} setShowModal={setShowAnalysisModal} modalFunction={detailModalFunction}><p className={`${defaultLanguage == "fa" ? "font-IRANYekanMedium" : "font-EnglishFont"} text-[14px] border-t-[1px] border-borderGray text-justify leading-7 mb-2 pt-4 mt-3`}>{compText}</p></MainModal>
+                    <MainModal w={'40%'} title={""} setShowModal={setShowAnalysisModal} modalFunction={detailModalFunction}><p className={`${defaultLanguage == "fa" ? "font-IRANYekanMedium" : "font-EnglishFont"} text-[14px] border-t-[1px] border-borderGray text-justify leading-7 mb-2 pt-20 `}>{compText}</p></MainModal>
                     :
                     null
             }

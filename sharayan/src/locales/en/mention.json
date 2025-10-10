@@ -43,6 +43,8 @@
     "viewComments": "View comments",
     "deleteLabel": "Delete",
     "detailTitle": "Full message",
+    "Add Tags": "Add Tags",
+    "Choose Tags": "Choose Tags",
     "sentiment": {
       "positive": "Positive",
       "negative": "Negative",
@@ -94,5 +96,5 @@
   "empty": {
     "list": "No mentions found."
   },
-  "link" : "Link"
+  "link": "Link"
 }

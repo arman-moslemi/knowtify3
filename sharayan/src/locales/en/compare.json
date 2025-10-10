@@ -20,7 +20,7 @@
   "banner": {
     "helper": "Our smart assistant is here to help you compare. First, pick a second project!",
     "cta": "Start!",
-    "competitor": "competitor"
+    "competitor": "find your competitors"
   },
   "empty": {
     "noProjectsTitle": "You need another project to compare.",
@@ -36,6 +36,6 @@
   },
   "modal": {
     "start": "start",
-    "placeholder": "description"
+    "placeholder": "In this section, you can briefly describe your business so that the AI can analyze it and identify your main competitors.Your description should include your business field, type of products or services, and target market.Example:We are an online platform for selling natural cosmetic products, focused on Iranian brands and young customers"
   }
 }

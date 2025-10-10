@@ -368,7 +368,7 @@ const MentionCard = ({
                                         className="bg-mainColor mx-2 min-w-[40px] w-full h-[40px] hover:cursor-pointer rounded-lg shadow-smallyellow flex justify-center items-center"
                                         onClick={toggleTagBoxAdd}
                                     >
-                                        <p className="text-[16px] ml-2 font-IRANYekanExtra text-white">افزودن تگ</p>
+                                        <p className="text-[16px] ml-2 font-IRANYekanExtra text-white">{t("Add Tags")}</p>
                                         <FaPlus fill="#fff" fontSize={20} />
                                     </button>
                                 </div>)}
@@ -390,7 +390,7 @@ const MentionCard = ({
                                             onClick={toggleTagBoxAddOld}
                                         >
                                             <span className="text-navbarGray text-[14px]">
-                                                انتخاب از میان تگ ها
+                                                {t("Choose Tags")}
                                             </span>
                                             <FaCaretDown fill="#c1c1c1" />
                                         </div>

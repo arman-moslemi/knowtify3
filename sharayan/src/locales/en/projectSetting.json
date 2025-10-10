@@ -60,7 +60,7 @@
     },
     "keywordsInclude": {
       "title": "Must include these words",
-      "help": "Supplementary keywords – all of these keywords must appear simultaneously for the desired information to be collected!",
+      "help": "At least one of these keywords must appear simultaneously for the desired information to be collected",
       "addButton": "Add",
       "modal": {
         "add": {

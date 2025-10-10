@@ -229,7 +229,7 @@ const Compare = ({
               timeRange={selectedTimeRange}
             />
           </div>
-          <div className="w-[110px] mr-4 h-[40px]">
+          <div className="w-[160px] mx-4 h-[40px]">
             <ButtonMain btFunction={() => setAnalisModal(true)}>
               <p >
                 {t('banner.competitor')}

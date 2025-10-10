@@ -26,7 +26,7 @@ const MainModal = (props) => {
         role="dialog" aria-label={t("aria.dialog_label")}
       >
         <div
-          className={`relative ${props.w === "22%"
+          className={`relative  ${props.w === "22%"
             ? "w-[28%] minxl:w-[40%] h800:w-[60%] c550:w-[92%]"
             : props.w === "40%"
               ? "w-[40%] xl:w-[70%] xl:md:w-[96%]"
@@ -37,7 +37,7 @@ const MainModal = (props) => {
                   : "w-[30%]"
             } my-5 mx-auto`}
         >
-          <div className="border-0 rounded-[20px] p-[25px] shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none">
+          <div className="border-0 rounded-[20px]  p-[25px] shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none">
             <div className="flex justify-between items-center">
               <p className="text-[15px] font-IRANYekanExtra ">{props.title}</p>
               <button onClick={() => props.setShowModal(false)} aria-label={t("aria.close_button")}>

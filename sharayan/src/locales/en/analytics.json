@@ -35,6 +35,8 @@
     "telegram": "Telegram",
     "instagram": "Instagram",
     "twitter": "Twitter",
+    "web":"Website",
+    "reddit":"Reddit",
     "positive": "Positive",
     "negative": "Negative",
     "neutral": "Neutral",

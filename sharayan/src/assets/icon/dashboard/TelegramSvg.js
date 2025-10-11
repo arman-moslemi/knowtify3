@@ -2,9 +2,9 @@ import * as React from "react";
 const TelegramSvg = (props) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
-    width={22}
-    height={22}
-    viewBox="0 0 22 22"
+    width={45}
+    height={45}
+    viewBox="0 0 32 32"
     fill="none"
     {...props}
   >

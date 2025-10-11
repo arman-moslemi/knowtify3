@@ -335,7 +335,7 @@ const AllMentions = ({ data, recheck, setRecheck, likerecheck, setLikeRecheck, s
           likerecheck={likerecheck} setLikeRecheck={setLikeRecheck}
           key={index}
           imageSrc={mention["source_type"]}
-          title={mention["source_name"] == "نام کاربر ناشناخته" ? "unknown user" : mention["source_name"]}
+          title={mention["source_name"] == "unknown user" ? "unknown user" : mention["source_name"]}
           socialName={mention["source_type"]}
           follower={mention["author_followers"]}
           influence={t('card.influencePrefix') + mention["author_score"]}

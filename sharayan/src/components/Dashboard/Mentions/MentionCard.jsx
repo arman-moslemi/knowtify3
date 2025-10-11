@@ -12,6 +12,7 @@ import { FaCaretDown, FaArrowRight, FaArrowLeft } from "react-icons/fa";
 import { useTranslation } from "react-i18next";
 import RedditIcon from "../../../assets/icon/dashboard/RedditIcon";
 // import Reddit from "../../../assets/icon/dashboard/social/reddit.png";
+import telegramPng from "../../../assets/icon/dashboard/social/telegram.png";
 
 const MentionCard = ({
     imageSrc,
@@ -199,11 +200,11 @@ const MentionCard = ({
             <div className="flex xs:flex-col items-center justify-between p-4 border-dashed border-b border-[#e6e6e6]">
                 <div className="flex xs:flex items-center">
                     <div className={`bg-lightYellow w-[40px] min-w-[40px] h-[40px] xs:mb-4 rounded-full flex justify-center items-center ${isFA ? "ml-2" : "mr-2"} `}>
-                        {imageSrc === "telegram" && <Telegram width="25px" height="25px" />}
+                        {imageSrc === "telegram" && <img src={telegramPng} className="w-[25px] h-[25px]"/>}
                         {imageSrc === "twitter" && <Twitter width="25px" height="25px" />}
                         {imageSrc === "youtube" && <YoutubeIcon width="25px" height="25px" />}
                         {imageSrc === "instagram" && <Instagram width="25px" height="25px" />}
-                        {imageSrc === "webIcon" && <WebIcon width="25px" height="25px" />}
+                        {imageSrc === "web" && <WebIcon width="25px" height="25px" />}
                         {imageSrc === "reddit" && <RedditIcon width="25px" height="25px" />}
 
                     </div>
@@ -484,7 +485,7 @@ const MentionCard = ({
                                         <div className="flex items-center">
                                             <div className="flex flex-col">
                                                 <span onClick={() => window.open(authorUrl, "_blank", "noopener")} className={`${isFA ? "font-IRANYekanExtra text-sm" : "font-EnglishFont font-bold text-[16px]"}   text-secondColor mb-2`}>
-                                                    {item.author_name ? item.author_name : item.author_name == "نام کاربر ناشناخته" ? "unknown user" : "unknown user"}
+                                                    {item.author_name ? item.author_name : item.author_name == "unknown user" ? "unknown user" : "unknown user"}
                                                 </span>
                                                 <div className="flex items-center md:flex-wrap">
                                                     <span className={`${isFA ? "font-IRANYekanBold text-sm" : "font-EnglishFont font-bold"} text-[12px] text-secondColor`}>

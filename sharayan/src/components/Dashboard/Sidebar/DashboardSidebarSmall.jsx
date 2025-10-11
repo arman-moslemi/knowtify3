@@ -166,7 +166,7 @@ const DashboardSidebarSmall = ({ setShowModal }) => {
             source_type: item?.source_type,
             source_name: item?.source_name,
             sentiment: item?.sentiment,
-            author_name: item?.author_name,
+            author_name: item.author_name ? item.author_name : "unknown user",
             author_score: item?.author_score,
             author_followers: item?.author_followers,
 

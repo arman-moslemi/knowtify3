@@ -444,7 +444,7 @@ const MentionCard = ({
 
                     w={"22%"}
                     title={t('modals.delete.title')}
-                    setShowModal={()=>setIsModalOpen(false)}
+                    setShowModal={() => setIsModalOpen(false)}
                     buttonName={null}
                 >
                     <p className="text-center text-black font-IRANYekanMedium my-4">
@@ -484,7 +484,7 @@ const MentionCard = ({
                                         <div className="flex items-center">
                                             <div className="flex flex-col">
                                                 <span onClick={() => window.open(authorUrl, "_blank", "noopener")} className={`${isFA ? "font-IRANYekanExtra text-sm" : "font-EnglishFont font-bold text-[16px]"}   text-secondColor mb-2`}>
-                                                    {item.author_name}
+                                                    {item.author_name ? item.author_name : item.author_name == "نام کاربر ناشناخته" ? "unknown user" : "unknown user"}
                                                 </span>
                                                 <div className="flex items-center md:flex-wrap">
                                                     <span className={`${isFA ? "font-IRANYekanBold text-sm" : "font-EnglishFont font-bold"} text-[12px] text-secondColor`}>

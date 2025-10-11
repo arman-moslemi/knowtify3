@@ -47,7 +47,7 @@ const Mentions = () => {
   const [filters, setFilters] = useState({
     started_at: "",
     finished_at: "",
-    sources: ["twitter", "telegram", "instagram", "reddit", "website"],
+    sources: ["twitter", "telegram", "instagram", "reddit", "web"],
     sentiment: [-1, 0, 1],
     tags: [],
     author_score_min: 0,

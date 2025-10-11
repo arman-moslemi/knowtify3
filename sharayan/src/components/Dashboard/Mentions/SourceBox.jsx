@@ -77,8 +77,8 @@ const SourceBox = ({ filters, setFilters }) => {
       type="checkbox"
       id="source-web"
       className="ml-2 h-5 w-5 text-black border-midGray rounded focus:ring-2 focus:ring-blue-500"
-      checked={selected.includes("website")}
-      onChange={() => toggleSource("website")}
+      checked={selected.includes("web")}
+      onChange={() => toggleSource("web")}
     />
     <label htmlFor="source-web" className="flex items-center cursor-pointer">
       <img className="w-8 h-8" src={WebPng} alt="web" />

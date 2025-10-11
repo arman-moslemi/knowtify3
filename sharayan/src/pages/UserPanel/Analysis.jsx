@@ -166,7 +166,7 @@ export default function Analysis() {
                     <div className="col-span-1 bg-white rounded-xl"><Emotions /></div>
                     <div className="col-span-1 bg-white rounded-xl"><Mentions /></div>
                 </div>
-                <div className="grid grid-cols-6 d1690:grid-cols-1 gap-5 mb-5">
+                <div className="grid grid-cols-6 b1115:grid-cols-1 gap-5 mb-5">
                     <div className="col-span-2 bg-white rounded-xl"> <AgeBox /></div>
                     <div className="col-span-2 bg-white rounded-xl"><TagsBox /></div>
                     <div className="col-span-2 bg-white rounded-xl"><SourceBox /></div>

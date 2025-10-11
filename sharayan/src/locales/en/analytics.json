@@ -77,6 +77,7 @@
     "UploadLogoDes": "Upload Logo Description",
     "ChooseLogo": "Choose Logo",
     "close": "close",
-    "create report": "create report"
+    "create report": "create report",
+     "title":"report"
   }
 }

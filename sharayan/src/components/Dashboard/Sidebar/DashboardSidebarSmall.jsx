@@ -272,7 +272,7 @@ const DashboardSidebarSmall = ({ setShowModal }) => {
         className="justify-start items-start bg-darkGray bg-opacity-65 flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none"
         onClick={handleBackdropClick}
       >
-        <div className="bg-secondColor w-[290px] min-h-[100vh] h-auto" onClick={stop}>
+        <div className="bg-secondColor w-[290px] min-h-[100vh] h-auto z-1000" onClick={stop}>
           {/* Header */}
           <div className="flex items-center justify-between p-4">
             <img src={WhiteLogo} className="w-[150px]" alt="" />

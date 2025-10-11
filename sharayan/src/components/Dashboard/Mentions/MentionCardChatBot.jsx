@@ -73,9 +73,9 @@ const MentionCardChatBot = ({
 
     return (
         <div className="flex flex-col border-dashed border border-[#e6e6e6] rounded-md  w-[100%] my-4">
-            <div className="flex items-center justify-between p-4 border-dashed border-b border-[#e6e6e6]">
+            <div className="flex items-center justify-between p-4 border-dashed border-b border-[#e6e6e6] flex-wrap">
             <div className="flex items-center">
-                    <div className={`bg-lightYellow w-[40px] h-[40px] rounded-full flex justify-center items-center ${isFA ? "ml-2" : "mr-2"} `}>
+                    <div className={`bg-lightYellow w-[40px] min-w-[40px] h-[40px] rounded-full flex justify-center items-center ${isFA ? "ml-2" : "mr-2"} `}>
                         {imageSrc === "telegram" && <Telegram width="25px" height="25px" />}
                         {imageSrc === "twitter" && <Twitter width="25px" height="25px" />}
                         {imageSrc === "youtube" && <YoutubeIcon width="25px" height="25px" />}
@@ -115,7 +115,7 @@ const MentionCardChatBot = ({
                   
                     <div className={`w-[70px] h-[25px] rounded-full ${emotionColor} flex items-center justify-center mr-3`}>
                         <span className="font-IRANYekanBold text-sm text-white">
-                            {emotion === "neutral" ? t('card.sentiment.neutral') : emotion === "postitive" ? t('card.sentiment.positive') : t('card.sentiment.negative')}
+                            {emotion === "neutral" ? t('card.sentiment.neutral') : emotion === "positive" ? t('card.sentiment.positive')  : emotion ==="negative" ? t('card.sentiment.negative') : null}
                         </span>
                     </div>
                 </div>

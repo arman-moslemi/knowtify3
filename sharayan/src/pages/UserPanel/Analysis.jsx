@@ -144,13 +144,13 @@ export default function Analysis() {
                     </span>
                 </div>
                 <div className="flex">
-                    <div className="w-[110px] h-[40px] flex justify-between md:mx-auto xs:mt-5 mx-5">
+                    <div className="w-[110px] h-[40px] flex justify-between md:mx-auto xs:mt-5 mx-5 md:mr-5">
 
                         <ButtonMain btFunction={() => setShowEnterModal(true)} className="w-[90px] h-[40px] md:mx-auto xs:mt-5">
                             {t("modal.reportButton")}
                         </ButtonMain>
                     </div>
-                    <div className="w-[90px] h-[40px] flex justify-between xs:mt-5 ">
+                    <div className="w-[90px] h-[40px] flex justify-between xs:mt-5  ">
 
                         <ButtonMain btFunction={() => detailModalFunction()} className="w-full h-[40px] mx-5 md:mx-auto xs:mt-5">
                             {t("modal.analysis")}
@@ -210,7 +210,12 @@ export default function Analysis() {
             )}
             {
                 showAnalysisModal ?
-                    <MainModal w={'40%'} title={""} setShowModal={setShowAnalysisModal} modalFunction={detailModalFunction}><p className={`${defaultLanguage == "fa" ? "font-IRANYekanMedium" : "font-EnglishFont"} text-[14px] border-t-[1px] border-borderGray text-justify leading-7 mb-2 pt-20 `}>{compText}</p></MainModal>
+                    <MainModal w={'60%'} title={"Analysis"} setShowModal={setShowAnalysisModal} modalFunction={detailModalFunction}>
+                     <div className="h-[350px] overflow-y-scroll">
+                     <p className={`py-2 px-2 ${defaultLanguage == "fa" ? "font-IRANYekanMedium" : "font-EnglishFont"} text-[14px] border-t-[1px] border-borderGray text-justify leading-7 mb-2 `}>{compText}
+                     </p>
+                     </div>
+                     </MainModal>
                     :
                     null
             }
@@ -219,11 +224,13 @@ export default function Analysis() {
 }
 
 function ReportHeader({ logo, filters }) {
+    const { t, i18n } = useTranslation("analytics");
+    const isFA = (i18n.language || "fa").startsWith("fa");
     const range = (filters.started_at && filters.finished_at) ? `${filters.started_at} تا ${filters.finished_at}` : '';
     return (
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
             <div>
-                <h1 style={{ fontSize: 18, margin: 0 }}>گزارش تحلیل</h1>
+                <h1 style={{ fontSize: 18, margin: 0 }}>{t('report.title')}</h1>
                 {range && <div style={{ fontSize: 12, color: '#666' }}>{range}</div>}
             </div>
             {logo && <img src={logo} alt="logo" style={{ height: 40, objectFit: 'contain' }} />}
@@ -232,9 +239,9 @@ function ReportHeader({ logo, filters }) {
 }
 
 function ReportFooter() {
-    return (
-        <div style={{ marginTop: 16, fontSize: 10, color: '#888', textAlign: 'center' }}>ساخته شده توسط داشبورد شما</div>
-    );
+    // return (
+    //     // <div style={{ marginTop: 16, fontSize: 10, color: '#888', textAlign: 'center' }}>ساخته شده توسط داشبورد شما</div>
+    // );
 }
 
 function SectionGrid({ children }) {

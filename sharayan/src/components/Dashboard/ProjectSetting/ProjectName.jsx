@@ -94,7 +94,7 @@ const ProjectName = ({ alertData, updateData, setUpdateData, handleUpdate }) => 
                             {t('project.settings.title')}
 
                         </span>
-                        <span className="text-mainColor font-IRANYekanExtra text-[15px] mr-3">{inputValue}</span>
+                        <span className="text-mainColor font-IRANYekanExtra text-[15px] mx-3 ">{inputValue}</span>
                         <span className="text-[#929292] font-IRANYekanMedium text-xs mt-1">
                             {/* ساخته شده در تاریخ : 1403/07/25 */}
                         </span>

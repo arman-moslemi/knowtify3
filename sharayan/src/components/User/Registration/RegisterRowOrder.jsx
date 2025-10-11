@@ -40,8 +40,8 @@ const RegisterRowOrder = (props) => {
                 <div className="absolute bg-white w-[78px] h-[18px] -mb-[7px] bottom-0 right-0 -skew-y-12 "></div>
                 <div className="absolute bg-white w-[78px] h-[18px] -mb-[7px] bottom-0 left-0 skew-y-12 "></div>
             </div> */}
-            <div className={`w-[154px] xs:w-[110px] relative h-[89px] rounded-[10px] flex justify-center items-center -mt-[18px] ${planClass}`}>
-                <p className={`${isFA ? "font-IRANYekanExtra" : "font-EnglishTitle"} text-[30px] xs:text-[20px] text-white`}>
+            <div className={`w-[154px] minxl:w-[110px] xs:w-[110px] relative h-[89px] rounded-[10px] flex justify-center items-center -mt-[18px] ${planClass}`}>
+                <p className={`${isFA ? "font-IRANYekanExtra" : "font-EnglishTitle"} text-[30px] minxl:text-[18px] xs:text-[20px] text-white`}>
                     {titleText}
                 </p>
                 <div className=" w-4 h-4 bg-transparent right-0 -mb-[40.5px] shadow-4xl absolute rounded-br-[12px]"></div>

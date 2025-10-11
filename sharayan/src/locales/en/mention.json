@@ -46,9 +46,10 @@
     "Add Tags": "Add Tags",
     "Choose Tags": "Choose Tags",
     "sentiment": {
-      "positive": "Positive",
+      
       "negative": "Negative",
-      "neutral": "Neutral"
+      "neutral": "Neutral",
+      "positive": "Positive"
     }
   },
   "filters": {

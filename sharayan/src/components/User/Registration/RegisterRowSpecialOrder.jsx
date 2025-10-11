@@ -128,8 +128,8 @@ const RegisterRowSpecialOrder = (props) => {
   const chatbot = toList(opts.chatbot);
   return (
     <div dir={dir} className="w-full h-[1190px] rounded-[10px] bg-white shadow-row flex flex-col items-center">
-      <div className=" w-[154px] xs:w-[110px] relative h-[89px] rounded-[10px] flex justify-center items-center -mt-[18px] bg-gradient-to-l from-speciale to-specials ">
-        <p className={`text-[30px] xs:text-[20px] ${isFA ? "font-IRANYekanExtra" : "font-EnglishTitle"} text-white`}>
+      <div className=" w-[154px] minxl:w-[110px] xs:w-[110px] relative h-[89px] rounded-[10px] flex justify-center items-center -mt-[18px] bg-gradient-to-l from-speciale to-specials ">
+        <p className={`text-[30px] xs:text-[20px] minxl:text-[18px] ${isFA ? "font-IRANYekanExtra" : "font-EnglishTitle"} text-white`}>
           {t("special.badgeTitle")}
         </p>
         <div className=" w-4 h-4 bg-transparent right-0 -mb-[40.5px] shadow-4xl  absolute rounded-br-[12px]"></div>

@@ -225,9 +225,11 @@ const DashbaordNavbar = ({ onMenuClick }) => {
 
       >
         <div className={`flex items-center  ${isFA ? "ml-2" : "mr-4 q339:mr-0 q339:flex-col-reverse q339:items-start"} z940:w-full z940:ml-0 z940:justify-between`}>
-          <div className={`${isFA ? "ml-4 " : "mt-2"} hover:cursor-pointer`} onClick={handleMenuClickSmall}>
-            <Menu width="28px" height="20px" fill="#929292" />
-          </div>
+        {!location.pathname.includes("/dashboard/projects") && (
+            <div className="ml-4 hover:cursor-pointer" onClick={handleMenuClick}>
+              <Menu width="28px" height="20px" fill="#929292" />
+            </div>
+          )}
           <div className="flex items-center">
             <div className={`flex items-center ${isFA ? "ml-4" : "mr-4 ml-4 q339:ml-0"}`}>
               <Calendar width="21px" height="20px" fill="#929292" />
@@ -247,7 +249,7 @@ const DashbaordNavbar = ({ onMenuClick }) => {
           <div className={`sm:w-[100%] ${isFA ? "sm:flex" : "hidden"}  sm:justify-end`} id="myRounded">
             <InputWithIcon
               icon={<FaSearch />}
-              placeholder="جستجو کنید ..."
+              placeholder={t('userDashboard.serach.placeholder')}
               type="text"
               width="300px"
 
@@ -276,15 +278,15 @@ const DashbaordNavbar = ({ onMenuClick }) => {
               <div className="px-[10px] pt-[20px] pb-[10px] border-b border-b-[#e6e6e6] flex items-center justify-between">
                 <div className="flex flex-col">
                   <span className="font-IRANYekanBold text-sm text-black">
-                    روزهای باقی‌مانده از اشتراک
+                  {t('subscription.days_left_title')}
                   </span>
-                  <span className="font-IRANYekanMedium text-[10px] text-black">12 روز</span>
+                  <span className={`${isFA ? "font-IRANYekanMedium" : "font-EnglishFont" } text-[10px] text-black`}> {t('subscription.days_left_value')}</span>
                 </div>
                 <img src={StarImg} className="w-[32px]" />
               </div>
               <div onClick={handleLogout} className="px-[10px] pt-[10px] pb-[10px] flex items-center justify-start">
                 <ExitIcon />
-                <span className="font-IRANYekanBold text-sm text-black mr-2">خروج از حساب کاربری</span>
+                <span className="font-IRANYekanBold text-sm text-black mr-2">{t('auth.logout')}</span>
               </div>
             </div>
           ) : null}

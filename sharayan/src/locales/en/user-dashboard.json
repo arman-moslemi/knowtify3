@@ -4,7 +4,7 @@
     },
     "subscription": {
       "days_left_title": "Days remaining in subscription",
-      "days_left_value": "{{count}} days"
+      "days_left_value": "12 days"
     },
     "auth": {
       "logout": "Log out"

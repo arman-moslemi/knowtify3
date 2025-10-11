@@ -33,7 +33,7 @@ const MainModal = (props) => {
               : props.w === "90%"
                 ? "w-[90%] xl:md:w-[96%]"
                 : props.w === "60%"
-                  ? "w-[60%]"
+                  ? "w-[60%] lg:w-[95%]"
                   : "w-[30%]"
             } my-5 mx-auto`}
         >

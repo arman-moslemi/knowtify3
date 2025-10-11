@@ -1,10 +1,10 @@
 {
     "page_title": "Contact Us",
     "boxes": {
-      "phone":   { "title": "Phone",   "text1": "021-44492275", "text2": "" },
-      "email":   { "title": "Email",   "text1": "info@cokatex.com", "text2": "" },
+      "phone":   { "title": "Phone",   "text1": "44492275 21 98+", "text2": "" },
+      "email":   { "title": "Email",   "text1": "info@knowtiffy.com", "text2": "" },
       "address": { "title": "Address", "text1": "Imam Hossein Street, Ashrafi Esfahani Boulevard, Tehran, Iran", "text2": "" },
-      "mobile":  { "title": "Mobile",  "text1": "0933-8829572", "text2": "" }
+      "mobile":  { "title": "Mobile",  "text1": "989338829572+", "text2": "" }
     },
     "about":
     {

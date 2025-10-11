@@ -152,9 +152,9 @@ const DateRangePicker = ({ filters, setFilters, defaultRange = "last30", onLabel
 
                             {/* Custom submenu */}
                             {isCustomOpen && (
-                                <div className={`absolute  ${isFA ? "left-[calc(100%+8px)] top-0 b1115:right-[150px] b1115:top-[8px]" : "right-[150px] top-[8px]"}  w-[360px] bg-white rounded-md shadow-xl z-50 p-4`}>
+                                <div className={`absolute  ${isFA ? "left-[calc(100%+8px)] top-0 b1115:right-[150px] b1115:top-[8px]" : "right-[150px] top-[8px]"}  w-[360px] sm:w-[180px] bg-white rounded-md shadow-xl z-50 p-4`}>
                                     <div className="font-IRANYekanBold text-gray-500 mb-2">{t("custom.title")}</div>
-                                    <div className="flex items-center gap-3">
+                                    <div className="flex items-center gap-3 sm:block">
                                         {/* From */}
                                         <div className="flex-1">
                                             <label className="block text-[12px] font-IRANYekanBold text-gray-500 mb-1">{t("custom.from")}</label>
@@ -217,7 +217,7 @@ const DateRangePicker = ({ filters, setFilters, defaultRange = "last30", onLabel
                                         </div>
                                     </div>
 
-                                    <div className="flex justify-end gap-2 mt-4">
+                                    <div className="flex justify-end gap-2 mt-4 sm:block sm:mx-auto">
                                         <button onClick={applyCustomRange} disabled={!fromDate || !toDate} className="px-3 py-1.5 rounded-md text-sm bg-mainColor text-white disabled:opacity-50">
                                             {t("custom.apply")}
                                         </button>

@@ -197,8 +197,8 @@ const MentionCard = ({
     return (
         <div className="flex flex-col border-dashed border border-[#e6e6e6] rounded-md  w-[100%] my-4 ">
             <div className="flex xs:flex-col items-center justify-between p-4 border-dashed border-b border-[#e6e6e6]">
-                <div className="flex xs:flex-col items-center">
-                    <div className={`bg-lightYellow w-[40px] h-[40px] xs:mb-4 rounded-full flex justify-center items-center ${isFA ? "ml-2" : "mr-2"} `}>
+                <div className="flex xs:flex items-center">
+                    <div className={`bg-lightYellow w-[40px] min-w-[40px] h-[40px] xs:mb-4 rounded-full flex justify-center items-center ${isFA ? "ml-2" : "mr-2"} `}>
                         {imageSrc === "telegram" && <Telegram width="25px" height="25px" />}
                         {imageSrc === "twitter" && <Twitter width="25px" height="25px" />}
                         {imageSrc === "youtube" && <YoutubeIcon width="25px" height="25px" />}
@@ -347,7 +347,7 @@ const MentionCard = ({
 
                         </div>
                         {isTagBoxVisible && (
-                            <div ref={tagBoxRef} className="w-[250px] py-2 bg-white absolute rounded-md shadow-medium-shadow z-10 top-6 left-0 xs:left-[-90px]">
+                            <div ref={tagBoxRef} className="w-[250px] py-2 bg-white absolute rounded-md shadow-medium-shadow z-10 top-6 left-0 lg:-left-[200%]">
                                 <div className="flex flex-wrap px-1 border-b border-dashed border-b-borderGray">
                                     {
                                         tags?.map((item) => {
@@ -444,7 +444,7 @@ const MentionCard = ({
 
                     w={"22%"}
                     title={t('modals.delete.title')}
-
+                    setShowModal={()=>setIsModalOpen(false)}
                     buttonName={null}
                 >
                     <p className="text-center text-black font-IRANYekanMedium my-4">

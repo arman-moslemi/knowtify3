@@ -100,16 +100,16 @@ const WordCloudComponent = () => {
           let size, font;
           if (score <= lower + step) {
             size = "text-xl";
-            font = "font-IRANYekanMedium";
+            font = `${isFA ? "font-IRANYekanMedium": "font-TimesNewRoman"}`;
           } else if (score <= lower + 2 * step) {
             size = "text-2xl";
-            font = "font-IRANYekanExtra";
+            font = `${isFA ? "font-IRANYekanExtra": "font-TimesNewRoman"}`;
           } else if (score <= lower + 3 * step) {
             size = "text-3xl";
-            font = "font-IRANYekanExtra";
+            font = `${isFA ? "font-IRANYekanExtra": "font-TimesNewRoman"}`;
           } else {
             size = "text-4xl";
-            font = "font-IRANYekanExtra";
+            font = `${isFA ? "font-IRANYekanExtra": "font-TimesNewRoman"}`;
           }
 
           // ✅ handle sentiment color
@@ -280,7 +280,7 @@ const WordCloudComponent = () => {
 
   return (
     <>
-      <div className="flex justify-between items-center border-b border-dashed border-[#e6e6e6] p-[10px]">
+      <div className="flex justify-between items-center border-b border-dashed border-[#e6e6e6] p-[10px] flex-wrap">
         <div className="flex items-center">
           <CloudIcon fill="#c1c1c1" />
           <span className={`font-IRANYekanExtra text-[15px] text-secondColor ${isFA ? "mr-2" : "ml-2"}`}>

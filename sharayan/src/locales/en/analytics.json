@@ -1,5 +1,5 @@
 {
-  "title0": "Analyses",
+  "title0": "Analysis",
   "title": "Sentiments",
   "title2": "Mentions",
   "title3": "Sources",
@@ -35,6 +35,8 @@
     "telegram": "Telegram",
     "instagram": "Instagram",
     "twitter": "Twitter",
+    "web":"Website",
+    "reddit":"Reddit",
     "positive": "Positive",
     "negative": "Negative",
     "neutral": "Neutral",
@@ -77,6 +79,7 @@
     "UploadLogoDes": "Upload Logo Description",
     "ChooseLogo": "Choose Logo",
     "close": "close",
-    "create report": "create report"
+    "create report": "create report",
+     "title":"report"
   }
 }

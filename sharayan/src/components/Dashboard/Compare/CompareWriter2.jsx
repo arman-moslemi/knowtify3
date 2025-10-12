@@ -97,7 +97,7 @@ const CompareWriter2 = ({props}) => {
         setVisibleRows(prev => prev + 5); // اضافه کردن 5 ردیف بیشتر
     };
     return ( <> <div
-        className="flex justify-between items-center border-b border-dashed border-[#e6e6e6] p-[10px]">
+        className="flex justify-between items-center border-b border-dashed border-[#e6e6e6] p-[10px] flex-wrap">
         <div className="flex items-center">
             <GroupIcon fill="#c1c1c1"/>
             <span className="font-IRANYekanExtra text-[15px] text-secondColor mr-2">

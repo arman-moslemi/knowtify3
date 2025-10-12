@@ -12,6 +12,7 @@ import { FaCaretDown, FaArrowRight, FaArrowLeft } from "react-icons/fa";
 import { useTranslation } from "react-i18next";
 import RedditIcon from "../../../assets/icon/dashboard/RedditIcon";
 // import Reddit from "../../../assets/icon/dashboard/social/reddit.png";
+import telegramPng from "../../../assets/icon/dashboard/social/telegram.png";
 
 const MentionCard = ({
     imageSrc,
@@ -197,13 +198,13 @@ const MentionCard = ({
     return (
         <div className="flex flex-col border-dashed border border-[#e6e6e6] rounded-md  w-[100%] my-4 ">
             <div className="flex xs:flex-col items-center justify-between p-4 border-dashed border-b border-[#e6e6e6]">
-                <div className="flex xs:flex-col items-center">
-                    <div className={`bg-lightYellow w-[40px] h-[40px] xs:mb-4 rounded-full flex justify-center items-center ${isFA ? "ml-2" : "mr-2"} `}>
-                        {imageSrc === "telegram" && <Telegram width="25px" height="25px" />}
+                <div className="flex xs:flex items-center">
+                    <div className={`bg-lightYellow w-[40px] min-w-[40px] h-[40px] xs:mb-4 rounded-full flex justify-center items-center ${isFA ? "ml-2" : "mr-2"} `}>
+                        {imageSrc === "telegram" && <img src={telegramPng} className="w-[25px] h-[25px]"/>}
                         {imageSrc === "twitter" && <Twitter width="25px" height="25px" />}
                         {imageSrc === "youtube" && <YoutubeIcon width="25px" height="25px" />}
                         {imageSrc === "instagram" && <Instagram width="25px" height="25px" />}
-                        {imageSrc === "webIcon" && <WebIcon width="25px" height="25px" />}
+                        {imageSrc === "web" && <WebIcon width="25px" height="25px" />}
                         {imageSrc === "reddit" && <RedditIcon width="25px" height="25px" />}
 
                     </div>
@@ -347,7 +348,7 @@ const MentionCard = ({
 
                         </div>
                         {isTagBoxVisible && (
-                            <div ref={tagBoxRef} className="w-[250px] py-2 bg-white absolute rounded-md shadow-medium-shadow z-10 top-6 left-0 xs:left-[-90px]">
+                            <div ref={tagBoxRef} className="w-[250px] py-2 bg-white absolute rounded-md shadow-medium-shadow z-10 top-6 left-0 lg:-left-[200%]">
                                 <div className="flex flex-wrap px-1 border-b border-dashed border-b-borderGray">
                                     {
                                         tags?.map((item) => {
@@ -368,7 +369,7 @@ const MentionCard = ({
                                         className="bg-mainColor mx-2 min-w-[40px] w-full h-[40px] hover:cursor-pointer rounded-lg shadow-smallyellow flex justify-center items-center"
                                         onClick={toggleTagBoxAdd}
                                     >
-                                        <p className="text-[16px] ml-2 font-IRANYekanExtra text-white">افزودن تگ</p>
+                                        <p className="text-[16px] ml-2 font-IRANYekanExtra text-white">{t("Add Tags")}</p>
                                         <FaPlus fill="#fff" fontSize={20} />
                                     </button>
                                 </div>)}
@@ -390,7 +391,7 @@ const MentionCard = ({
                                             onClick={toggleTagBoxAddOld}
                                         >
                                             <span className="text-navbarGray text-[14px]">
-                                                انتخاب از میان تگ ها
+                                                {t("Choose Tags")}
                                             </span>
                                             <FaCaretDown fill="#c1c1c1" />
                                         </div>
@@ -444,7 +445,7 @@ const MentionCard = ({
 
                     w={"22%"}
                     title={t('modals.delete.title')}
-
+                    setShowModal={() => setIsModalOpen(false)}
                     buttonName={null}
                 >
                     <p className="text-center text-black font-IRANYekanMedium my-4">
@@ -484,7 +485,7 @@ const MentionCard = ({
                                         <div className="flex items-center">
                                             <div className="flex flex-col">
                                                 <span onClick={() => window.open(authorUrl, "_blank", "noopener")} className={`${isFA ? "font-IRANYekanExtra text-sm" : "font-EnglishFont font-bold text-[16px]"}   text-secondColor mb-2`}>
-                                                    {item.author_name}
+                                                    {item.author_name ? item.author_name : item.author_name == "unknown user" ? "unknown user" : "unknown user"}
                                                 </span>
                                                 <div className="flex items-center md:flex-wrap">
                                                     <span className={`${isFA ? "font-IRANYekanBold text-sm" : "font-EnglishFont font-bold"} text-[12px] text-secondColor`}>

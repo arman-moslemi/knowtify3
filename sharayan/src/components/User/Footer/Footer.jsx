@@ -4,6 +4,7 @@ import Email from "../../../assets/icon/User/Email";
 import Loc from "../../../assets/icon/User/Loc";
 import pic from "../../../assets/img/logo5.png";
 import { useTranslation } from "react-i18next";
+import { defaultLanguage } from "../../../commons/inFormTypes";
 
 const Footer = () => {
     const { t, i18n } = useTranslation("footer");
@@ -55,10 +56,15 @@ const Footer = () => {
                     <div><Linkedin/></div>
                 </div> */}
             </div>
-            <a referrerpolicy='origin' target='_blank' href='https://trustseal.enamad.ir/?id=649213&Code=OWtipXmeqV2CfknPwHEXcNgbw27nIqC5' rel="noreferrer">
-                {/* <img referrerpolicy='origin' src='https://trustseal.enamad.ir/logo.aspx?id=649213&Code=OWtipXmeqV2CfknPwHEXcNgbw27nIqC5' alt="Remote" style='cursor:pointer' code='OWtipXmeqV2CfknPwHEXcNgbw27nIqC5' /> */}
-                <img src={pic} alt="img" />
-            </a>
+            {
+                defaultLanguage == "fa" ?
+                    <a referrerpolicy='origin' target='_blank' href='https://trustseal.enamad.ir/?id=649213&Code=OWtipXmeqV2CfknPwHEXcNgbw27nIqC5' rel="noreferrer">
+                        {/* <img referrerpolicy='origin' src='https://trustseal.enamad.ir/logo.aspx?id=649213&Code=OWtipXmeqV2CfknPwHEXcNgbw27nIqC5' alt="Remote" style='cursor:pointer' code='OWtipXmeqV2CfknPwHEXcNgbw27nIqC5' /> */}
+                        <img src={pic} alt="img" />
+                    </a>
+                    :
+                    null
+            }
         </div>
     )
 }

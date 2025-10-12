@@ -173,14 +173,14 @@ const ChatbotMentions = () => {
           sourceUrl: r.url,
           publishedAt: r.published_at,
           sourceType: r.source_type,
-          sourceName: r.source_name,
+          sourceName: r.source_name == "نام کاربر ناشناخته" ? "unknown user" : r.source_name,
           sentiment: r.sentiment,
           favourite: r.favourite,
           tags: r.tags,
           likes: r.likes,
           commentsCount: r.comments_count,
           shares: r.shares,
-          authorName: r.author_name,
+          authorName: r.author_name ? r.author_name : "unknown user",
           authorUrl: r.author_url,
           authorScore: r.author_score,
           authorFollowers: r.author_followers,
@@ -465,14 +465,14 @@ const ChatbotMentions = () => {
                     <svg width="16" height="16" viewBox="0 0 24 24" className="shrink-0">
                       <path d="M14 2l8 8-2 2-2-2-4 4 2 2-2 2-4-4-6 6-2-2 6-6-4-4 2-2 2 2 4-4-2-2 2-2z" fill="currentColor" />
                     </svg>
-                    <span className="font-IRANYekanBold shrink-0">{t('summary.pinTitle')}</span>
+                    <span className={`${isFA ? "font-IRANYekanBold" : "font-TimesNewRoman"} shrink-0`}>{t('summary.pinTitle')}</span>
                     <span className="mx-2 opacity-60">|</span>
-                    <span className="truncate max-w-[60ch] font-IRANYekanMedium">{truncate(summary)}</span>
+                    <span className={`truncate max-w-[60ch] ${isFA?"font-IRANYekanMedium":"font-TimesNewRoman"} `} >{truncate(summary)}</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => summaryBubbleRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
-                      className="text-xs underline font-IRANYekanBold"
+                      className={`text-xs underline ${isFA ? "font-IRANYekanBold" : "font-TimesNewRoman"}`}
                     >
                       {t('summary.goToMessage')}
                     </button>
@@ -483,8 +483,8 @@ const ChatbotMentions = () => {
               <div ref={listRef} className="w-full flex-1 overflow-y-auto p-4 space-y-3 h-[450px] min-h-[450px]">
                 {summary && (
                   <div ref={summaryBubbleRef} className="bg-[#FFFBEB] border border-[#FDE68A] text-[#8A6D3B] px-4 py-3 rounded-xl max-w-[75%]">
-                    <span className="block text-[12px] font-IRANYekanBold mb-1"> {t('summary.label')}</span>
-                    <p className="font-IRANYekanMedium whitespace-pre-line leading-7 text-[13px]">
+                    <span className={`block text-[12px]  ${isFA ? "font-IRANYekanBold" : "font-TimesNewRoman"} mb-1`}> {t('summary.label')}</span>
+                    <p className={`${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"} whitespace-pre-line leading-7 text-[13px]`}>
                       {summary}
                     </p>
                   </div>
@@ -521,7 +521,7 @@ const ChatbotMentions = () => {
                 )} */}
 
                 {messagesLoading ? (
-                  <div className="text-gray-500 text-sm font-IRANYekanExtra">{t('loading.messages')}</div>
+                  <div className={`text-gray-500 text-sm ${isFA ? "font-IRANYekanExtra" : "font-TimesNewRoman"}`}>{t('loading.messages')}</div>
                 ) : (
                   messages?.map((msg, index) => (<>
                     <div key={index} className={`flex ${msg.sender === "user" ? "justify-start" : "justify-end"}`}>
@@ -529,7 +529,7 @@ const ChatbotMentions = () => {
                       {msg.type === "summary" ? (
                         <div className="bg-cg text-gray-700 text-sm p-3 rounded-xl space-y-4 max-w-[75%]">
 
-                          <div className="text-sm text-gray-700 whitespace-pre-line font-IRANYekanMedium">{msg.text}</div>
+                          <div className={`text-sm text-gray-700 whitespace-pre-line ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"}`}>{msg.text}</div>
 
 
                         </div>
@@ -537,12 +537,12 @@ const ChatbotMentions = () => {
                         <div className="bg-cg text-gray-700 text-sm p-3 rounded-xl space-y-4 max-w-[75%]">
                           <div style={{ marginBottom: "1.5rem" }}>
                             <h2 className="font-bold text-[#265069]">{msg?.text?.city}</h2>
-                            <p className="whitespace-pre-line font-IRANYekanMedium">{msg?.text?.description}</p>
+                            <p className={`whitespace-pre-line ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"}`}>{msg?.text?.description}</p>
                           </div>
                         </div>
                       ) : (
                         <div
-                          className={`max-w-[75%] px-4 py-2 text-sm font-IRANYekanMedium ${msg.sender === "user"
+                          className={`max-w-[75%] px-4 py-2 text-sm ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"} ${msg.sender === "user"
                             ? "bg-cb text-blue-800 rounded-tr-xl rounded-tl-xl rounded-br-xl rounded-bl-sm"
                             : "bg-cg text-gray-700 rounded-tl-xl rounded-bl-xl rounded-tr-xl rounded-br-sm"
                             }`}
@@ -558,7 +558,7 @@ const ChatbotMentions = () => {
                     {index === messages.length - 1 && sending ? (
                       <div className="w-full flex justify-end">
                         <div
-                          className={`max-w-[75%] px-4 py-2 text-sm font-IRANYekanMedium  bg-cg text-gray-700 rounded-tl-xl rounded-bl-xl rounded-tr-xl rounded-br-sm
+                          className={`max-w-[75%] px-4 py-2 text-sm ${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"}  bg-cg text-gray-700 rounded-tl-xl rounded-bl-xl rounded-tr-xl rounded-br-sm
                             `}
                         >
                           <div className="bg-none">
@@ -587,7 +587,7 @@ const ChatbotMentions = () => {
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={handleKeyDown}
                   placeholder={t('chat.inputPlaceholder')}
-                  className="font-IRANYekanMedium flex-1 border border-[#0b94ca] rounded-full px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#0b94ca]"
+                  className={`${isFA ? "font-IRANYekanMedium" : "font-TimesNewRoman"} flex-1 border border-[#0b94ca] rounded-full px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#0b94ca]`}
                 />
                 <button
                   onClick={handleSend}

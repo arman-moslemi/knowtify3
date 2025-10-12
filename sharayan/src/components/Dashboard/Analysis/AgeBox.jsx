@@ -61,15 +61,12 @@ const AgeBox = ({ id, stDate, enDate, timeRange }) => {
           rx="5"
           ry="5"
         />
-        {isFA ?
-          <text x={ex + (cos >= 0 ? 1 : -0.5) * 52} y={ey - (cos >= 0 ? 0 : -25)} dx="7" textAnchor={textAnchor} fill="#000" style={{ fontSize: '14px', fontFamily: isFA ? 'IRANYekanBold' : 'Times New Roman' }}>
+        
+          <text x={ex + (cos >= 0 ? 1 : 0.01) * 5} y={ey - (cos >= 0 ? 0 : -15)} dx="7" textAnchor={textAnchor} fill="#000" style={{ fontSize: '14px', fontFamily: isFA ? 'IRANYekanBold' : 'Times New Roman' }}>
             {percentText}
           </text>
-          :
-          <text x={ex + (cos >= 0 ? 1 : -0.1) * 52} y={ey - (cos >= 0 ? 0 : -25)} dx="7" textAnchor={textAnchor} fill="#000" style={{ fontSize: '14px', fontFamily: isFA ? 'IRANYekanBold' : 'Times New Roman' }}>
-            {percentText}
-          </text>
-        }
+          
+     
       </g>
     );
   };
@@ -324,7 +321,7 @@ const AgeBox = ({ id, stDate, enDate, timeRange }) => {
   };
   return (
     <>
-      <div className="flex justify-between items-center border-b border-dashed border-[#e6e6e6] p-[10px]">
+      <div className="flex justify-between items-center border-b border-dashed border-[#e6e6e6] p-[10px] flex-wrap">
         <div className="flex items-center">
           <JenderIcon fill="#c1c1c1" />
           <span className={`font-IRANYekanExtra text-[15px] text-secondColor ${isFA ? "mr-2" : "ml-2"}`}>

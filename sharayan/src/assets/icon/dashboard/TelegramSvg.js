@@ -1,17 +1,17 @@
 import * as React from "react";
 const TelegramSvg = (props) => (
   <svg
-    width={22}
-    height={22}
-    viewBox="0 0 22 22"
-    fill="none"
     xmlns="http://www.w3.org/2000/svg"
+    width={45}
+    height={45}
+    viewBox="0 0 32 32"
+    fill="none"
     {...props}
   >
     <g clipPath="url(#clip0_1846_21118)">
       <path
         d="M11 22C17.0751 22 22 17.0751 22 11C22 4.92487 17.0751 0 11 0C4.92487 0 0 4.92487 0 11C0 17.0751 4.92487 22 11 22Z"
-        fill="url(#paint0_linear_1846_21118)"
+        fill="#32a3db"
       />
       <path
         d="M7.44629 11.8041L8.75135 15.4163C8.75135 15.4163 8.91451 15.7543 9.08923 15.7543C9.26395 15.7543 11.8626 13.0508 11.8626 13.0508L14.7524 7.46924L7.49286 10.8716L7.44629 11.8041Z"

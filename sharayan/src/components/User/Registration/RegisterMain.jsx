@@ -353,7 +353,7 @@ const RegisterMain = () => {
     useEffect(() => {
         const updateItemsPerPage = () => {
             if (window.innerWidth < 1336 && window.innerWidth > 940) {
-                setItemsPerPage(2);
+                setItemsPerPage(3);
             } else {
                 if (window.innerWidth <= 940) {
                     setItemsPerPage(1);
@@ -394,7 +394,7 @@ const RegisterMain = () => {
 
 
     return (
-        <div dir={dir} className="relative pt-[46px] md:pt-[35px] px-[50px] md:px-[15px] pb-[300px] md:pb-[100px] bg-ThingPic3-bg bg-no-repeat bg-[left_bottom_8rem] ">
+        <div dir={dir} className="relative pt-[46px] md:pt-[35px] px-[50px] minxl:px-[5px] pb-[300px] md:pb-[100px] bg-ThingPic3-bg bg-no-repeat bg-[left_bottom_8rem] ">
             <div className="mb-[32px] md:mb-0">
                 <p className={` text-[20px] mb-[10px] ${isFA ? "font-IRANYekanExtra" : "font-EnglishTitle"}`}>{t('page.title')}</p>
                 <p className={`${isFA ? "font-IRANYekanBold" : "font-EnglishFont"} text-[18px]`}>{t('page.subtitle')}</p>
@@ -408,7 +408,7 @@ const RegisterMain = () => {
                     <div className="w-[100%] mb-10 sm:mb-14 sm:xs:mb-8 hidden minxl:flex justify-end">
                         <div className={` ${personalization ? 'hidden' : 'flex'} xs:flex-col items-center`}>
                             <button onClick={() => setPersonalization(true)} className="w-[120px] hidden sm:flex justify-center items-center text-white rounded-md font-IRANYekanBold text-[16px] h-[43px] ml-[12px] xs:ml-0 xs:mb-4 bg-gradient-to-l from-speciale to-specials">{t('buttons.personalize')}</button>
-                            <div className="flex">
+                            <div className={`flex ${isFA ? "flex-row" : "flex-row-reverse"}`}>
                                 <div className="w-[43px] h-[43px] ml-[6px]"><ButtonMain btFunction={handlePrev} ><div className="flex justify-center"><Right /></div></ButtonMain></div>
                                 <div className="w-[43px] h-[43px]"><ButtonMain btFunction={handleNext} color={"secondColor"}><div className="flex justify-center"><Left /></div></ButtonMain></div>
                             </div>
@@ -427,13 +427,13 @@ const RegisterMain = () => {
 
                     <div className="w-[18%] ml-[2%]"><RegisterRowOrder setShowModal={setShowGoldModal} data={collection} /></div> */}
 
-                                <div className={`w-[18%] ${personalization ? 'sm:hidden' : 'sm:flex'} minxl:w-[30%] minxl:z940:w-[48%] minxl:z940:sm:w-[95%] minxl:z940:sm:xs:w-[100%] sm:mr-[2%] ml-[2%]`}>
+                                <div className={`w-[18%] ${personalization ? 'sm:hidden' : 'sm:flex'} minxl:w-[20%] minxl:z940:w-[48%] minxl:z940:sm:w-[95%] minxl:z940:sm:xs:w-[100%] sm:mr-[2%] ml-[2%]`}>
                                     <RegisterRowOrder setShowModal={collection.modal} data={collection} /></div>
 
                             </>
                         ))}
 
-                        <div className={`w-[18%] ${personalization ? 'sm:flex' : 'sm:hidden'} minxl:w-[30%] minxl:z940:w-[48%] minxl:z940:sm:w-[95%] ml-[1%]`}><RegisterRowSpecialOrder setShowModal={setShowSpecialModal} /></div>
+                        <div className={`w-[18%]  ${personalization ? 'sm:flex' : 'sm:hidden'} minxl:w-[20%] minxl:z940:w-[48%] minxl:z940:sm:w-[95%] ml-[1%]`}><RegisterRowSpecialOrder setShowModal={setShowSpecialModal} /></div>
                     </div>
                 </div>
             </div>

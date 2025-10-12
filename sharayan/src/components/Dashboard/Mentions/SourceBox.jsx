@@ -70,42 +70,44 @@ const SourceBox = ({ filters, setFilters }) => {
             </label>
           </div>
         </div>
-      </div >
+        <div className="col-span-1 flex items-center">
 
-      {/* اگر بعداً خواستی وب/یوتیوب رو هم فعال کنی، فقط کلیدهای جدید اضافه کن */}
-      {/* 
-      <div className="grid grid-cols-2 gap-3 mt-4 b1115:mt-0 b1115:mb-1">
-        <div className="col-span-1 flex items-center">
-          <div className="flex items-center space-x-2">
-            <input
-              type="checkbox"
-              id="source-web"
-              className="ml-2 h-5 w-5 text-black border-midGray rounded focus:ring-2 focus:ring-blue-500"
-              checked={selected.includes("web")}
-              onChange={() => toggleSource("web")}
-            />
-            <label htmlFor="source-web" className="flex items-center cursor-pointer">
-              <img className="w-8 h-8" src={webPng} alt="web" />
-            </label>
-          </div>
-        </div>
-        <div className="col-span-1 flex items-center">
-          <div className="flex items-center space-x-2">
-            <input
-              type="checkbox"
-              id="source-youtube"
-              className="ml-2 h-5 w-5 text-black border-midGray rounded focus:ring-2 focus:ring-blue-500"
-              checked={selected.includes("youtube")}
-              onChange={() => toggleSource("youtube")}
-            />
-            <label htmlFor="source-youtube" className="flex items-center cursor-pointer">
-              <YoutubeIcon />
-            </label>
-          </div>
-        </div>
-      </div>
-      */}
+<div className="flex items-center space-x-2">
+    <input
+      type="checkbox"
+      id="source-web"
+      className="ml-2 h-5 w-5 text-black border-midGray rounded focus:ring-2 focus:ring-blue-500"
+      checked={selected.includes("web")}
+      onChange={() => toggleSource("web")}
+    />
+    <label htmlFor="source-web" className="flex items-center cursor-pointer">
+      <img className="w-8 h-8" src={WebPng} alt="web" />
+    </label>
+  </div>
+
+</div >
+<div className="col-span-1 flex items-center">
+  <div className="flex items-center space-x-2">
+    <input
+      type="checkbox"
+      id="source-web"
+      className="ml-2 h-5 w-5 text-black border-midGray rounded focus:ring-2 focus:ring-blue-500"
+      checked={selected.includes("reddit")}
+      onChange={() => toggleSource("reddit")}
+    />
+    <label htmlFor="source-web" className="flex items-center cursor-pointer">
+      <img className="w-8 h-8" src={Reddit} alt="web" />
+    </label>
+  </div>
+
+</div>
+      </div >
+    
+        {/* اگر بعداً خواستی وب/یوتیوب رو هم فعال کنی، فقط کلیدهای جدید اضافه کن */}
+
+      
     </div >
+
   );
 };
 

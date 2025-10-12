@@ -12,7 +12,7 @@
     "yesterday": "روز گذشته",
     "last7": "7 روز گذشته",
     "last30": "30 روز گذشته",
-     "custom": "بازه دلخواه"
+    "custom": "بازه دلخواه"
   },
   "title": "منشن‌ها",
   "sort": {
@@ -43,6 +43,8 @@
     "viewComments": "مشاهده کامنت‌ها",
     "deleteLabel": "حذف",
     "detailTitle": "متن کامل پیام",
+    "Add Tags": "افزودن تگ",
+    "Choose Tags": "انتخاب از میان تگ ها",
     "sentiment": {
       "positive": "مثبت",
       "negative": "منفی",
@@ -94,5 +96,5 @@
   "empty": {
     "list": "موردی یافت نشد."
   },
-  "link" : "لینک"
+  "link": "لینک"
 }

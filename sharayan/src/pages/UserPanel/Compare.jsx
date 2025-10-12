@@ -207,7 +207,7 @@ const Compare = ({
 
   return (
     <div className="py-[20px] px-[40px] sm:px-[8px]">
-      <div className="flex md:flex-col md:items-start justify-between items-center mb-2">
+      <div className="flex md:flex-col md:items-start justify-between items-center mb-2 flex-wrap">
         <div className="flex md:mb-6 items-center">
           <CompareIcon fill="#2E3F59" width="30px" height="30px" />
           <span className={`font-IRANYekanExtra text-[15px] text-secondColor ${isFA ? "mr-2" : "ml-2"}`}>
@@ -219,7 +219,7 @@ const Compare = ({
           <span className="font-IRANYekanExtra text-mainColor text-[15px]">
           </span>
         </div>
-        <div className="flex">
+        <div className="flex flex-wrap">
           <div className={`flex items-center b1115:justify-start b1115:ml-8 ${isTextVisible ? "justify-between" : "justify-center"}  `}>
             <DateRangePicker
               filters={filters}
@@ -229,7 +229,7 @@ const Compare = ({
               timeRange={selectedTimeRange}
             />
           </div>
-          <div className="w-[110px] mr-4 h-[40px]">
+          <div className="w-[160px] mx-4 h-[40px] xs:ml-auto xs:mt-2">
             <ButtonMain btFunction={() => setAnalisModal(true)}>
               <p >
                 {t('banner.competitor')}
@@ -238,15 +238,15 @@ const Compare = ({
           </div>
         </div>
       </div>
-      <div className="flex justify-between items-center">
-        <div className="bg-lightYellow border-r-[5px] mb-4 mt-4 items-center border-mainColor rounded-xl w-[100%] px-[15px] h-[70px] flex flex-wrap justify-between">
-          <div className="flex items-center w-[80%]">
-            <img src={Gif} alt="" className="w-[60px]" />
+      <div className="flex justify-between items-center md:flex-col md:justify-center">
+        <div className="bg-lightYellow border-r-[5px] mb-4 mt-4 md:block md:h-auto md:text-center items-center border-mainColor rounded-xl w-[100%] px-[15px] h-[70px] flex flex-wrap justify-between">
+          <div className="flex items-center w-[80%] md:block md:w-full">
+            <img src={Gif} alt="" className="w-[60px] md:block md:mx-auto" />
             <p className="font-IRANYekanBold text-[14px] text-secondColor">
               {t('banner.helper')}
             </p>
           </div>
-          <div className="w-[90px] h-[40px]">
+          <div className="w-[90px] h-[40px] md:mx-auto md:my-2">
             <ButtonMain btFunction={() => navigate("/dashboard/chatbotCompare", { state: { ids: selectedProjectId } })}>
               <p >
                 {t('banner.cta')}
@@ -402,14 +402,16 @@ const Compare = ({
 
 
 
-
+          <p className={`mt-2 ${isFA ? "font-IRANYekanMedium" : "font-EnglishFont"}`}>
+          {t('modal.placeholder')}
+          </p>
 
 
             <textarea
               type="text"
               onChange={(e) => setDes(e.target.value)}
               // onKeyDown={handleKeyDown}
-              placeholder={t('modal.placeholder')}
+              placeholder=""
               className="font-IRANYekanMedium w-full h-[100px] mt-7 flex-1 border border-borderGray2 rounded-lg p-2 text-[15px] focus:outline-none focus:ring-1 focus:ring-midGray"
             />
             <div className="flex justify-center mt-4">

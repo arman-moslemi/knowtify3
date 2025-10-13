@@ -350,7 +350,7 @@ const MentionCard = ({
                         </div>
                         {isTagBoxVisible && (
                             <div ref={tagBoxRef} className="w-[250px] py-2 bg-white absolute rounded-md shadow-medium-shadow z-10 top-6 left-0 lg:-left-[200%]">
-                                <div className="flex flex-wrap px-1 border-b border-dashed border-b-borderGray">
+                                <div className="flex flex-wrap px-1 ">
                                     {
                                         tags?.map((item) => {
                                             return (
@@ -380,7 +380,7 @@ const MentionCard = ({
                                         <InputWithIcon onChange={(e) => setTag(e.target.value)} placeholder={t('card.addTagPlaceholder')} height="20px" />
                                         <button
                                             // اضافه کردن تگ به لیست
-                                            className="bg-mainColor mr-2 min-w-[40px] w-[40px] h-[40px] hover:cursor-pointer rounded-lg shadow-smallyellow flex justify-center items-center"
+                                            className={`bg-mainColor ${isFA ? "mr-2" : "ml-2"}   min-w-[40px] w-[40px] h-[40px] hover:cursor-pointer rounded-lg shadow-smallyellow flex justify-center items-center`}
                                             onClick={() => tagSet(tag)}
                                         >
                                             <FaPlus fill="#fff" fontSize={20} />

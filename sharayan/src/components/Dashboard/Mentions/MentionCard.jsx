@@ -193,6 +193,7 @@ const MentionCard = ({
     const normalizedSrc = (imageSrc || "").toLowerCase();
     const isInstagram = normalizedSrc === "instagram";
     const isTelegram = normalizedSrc === "telegram";
+    const isReddit = normalizedSrc === "reddit";
     const isCommentable = (isInstagram || isTelegram) && comment != 0;
 
     return (
@@ -200,7 +201,7 @@ const MentionCard = ({
             <div className="flex xs:flex-col items-center justify-between p-4 border-dashed border-b border-[#e6e6e6]">
                 <div className="flex xs:flex items-center">
                     <div className={`bg-lightYellow w-[40px] min-w-[40px] h-[40px] xs:mb-4 rounded-full flex justify-center items-center ${isFA ? "ml-2" : "mr-2"} `}>
-                        {imageSrc === "telegram" && <img src={telegramPng} className="w-[25px] h-[25px]"/>}
+                        {imageSrc === "telegram" && <img src={telegramPng} className="w-[25px] h-[25px]" />}
                         {imageSrc === "twitter" && <Twitter width="25px" height="25px" />}
                         {imageSrc === "youtube" && <YoutubeIcon width="25px" height="25px" />}
                         {imageSrc === "instagram" && <Instagram width="25px" height="25px" />}
@@ -477,7 +478,7 @@ const MentionCard = ({
             }
             {
                 showCommentModal ?
-                    <MainModal w={'40%'} title={"کامنت ها"} setShowModal={setShowCommentModal} modalFunction={detailModalFunction}>
+                    <MainModal w={'40%'} title={t('card.comments')} setShowModal={setShowCommentModal} modalFunction={detailModalFunction}>
                         <div className="h-[680px] overflow-y-scroll pl-2">
                             {commentData ? commentData?.map((item, index) => (
                                 <div className="flex flex-col border-dashed border border-[#e6e6e6] rounded-md  w-[100%] my-4 ">

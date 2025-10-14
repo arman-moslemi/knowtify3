@@ -97,16 +97,16 @@ const TrendingHashtags = () => {
             let size, font;
             if (count <= lower + step) {
               size = "text-xl";
-              font = "font-IRANYekanMedium";
+              font = `${isFA ? "font-IRANYekanMedium": "font-TimesNewRoman"}`;
             } else if (count <= lower + 2 * step) {
               size = "text-2xl";
-              font = "font-IRANYekanExtra";
+              font = `${isFA ? "font-IRANYekanExtra": "font-TimesNewRoman"}`;
             } else if (count <= lower + 3 * step) {
               size = "text-3xl";
-              font = "font-IRANYekanExtra";
+              font =`${isFA ? "font-IRANYekanExtra": "font-TimesNewRoman"}`;
             } else {
               size = "text-4xl";
-              font = "font-IRANYekanExtra";
+              font = `${isFA ? "font-IRANYekanExtra": "font-TimesNewRoman"}`;
             }
 
             // ✅ handle sentiment color
@@ -298,7 +298,7 @@ const TrendingHashtags = () => {
           {shuffleArray(data).map((item, index) => (
             <span
               key={index}
-              className={`cursor-pointer hover:text-mainColor ${item.color} transition-all ${item.size} ${item.font}`}
+              className={`cursor-pointer hover:text-mainColor ${item.color} transition-all ${isFA?"font-IRANYekanMedium" : "font-EnglishFont"} ${item.size} ${item.font}`}
             >
               {item.word}
             </span>

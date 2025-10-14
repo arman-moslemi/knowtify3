@@ -41,12 +41,12 @@
     "tagsLabel": "Tags",
     "addTagPlaceholder": "Add a new tag",
     "viewComments": "View comments",
+    "comments": "Comments",
     "deleteLabel": "Delete",
     "detailTitle": "Full message",
     "Add Tags": "Add Tags",
     "Choose Tags": "Choose Tags",
     "sentiment": {
-      
       "negative": "Negative",
       "neutral": "Neutral",
       "positive": "Positive"

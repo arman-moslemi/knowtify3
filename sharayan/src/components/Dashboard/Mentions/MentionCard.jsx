@@ -12,6 +12,7 @@ import { FaCaretDown, FaArrowRight, FaArrowLeft } from "react-icons/fa";
 import { useTranslation } from "react-i18next";
 import RedditIcon from "../../../assets/icon/dashboard/RedditIcon";
 // import Reddit from "../../../assets/icon/dashboard/social/reddit.png";
+import telegramPng from "../../../assets/icon/dashboard/social/telegram.png";
 
 const MentionCard = ({
     imageSrc,
@@ -192,6 +193,7 @@ const MentionCard = ({
     const normalizedSrc = (imageSrc || "").toLowerCase();
     const isInstagram = normalizedSrc === "instagram";
     const isTelegram = normalizedSrc === "telegram";
+    const isReddit = normalizedSrc === "reddit";
     const isCommentable = (isInstagram || isTelegram) && comment != 0;
 
     return (
@@ -199,11 +201,11 @@ const MentionCard = ({
             <div className="flex xs:flex-col items-center justify-between p-4 border-dashed border-b border-[#e6e6e6]">
                 <div className="flex xs:flex items-center">
                     <div className={`bg-lightYellow w-[40px] min-w-[40px] h-[40px] xs:mb-4 rounded-full flex justify-center items-center ${isFA ? "ml-2" : "mr-2"} `}>
-                        {imageSrc === "telegram" && <Telegram width="25px" height="25px" />}
+                        {imageSrc === "telegram" && <img src={telegramPng} className="w-[25px] h-[25px]" />}
                         {imageSrc === "twitter" && <Twitter width="25px" height="25px" />}
                         {imageSrc === "youtube" && <YoutubeIcon width="25px" height="25px" />}
                         {imageSrc === "instagram" && <Instagram width="25px" height="25px" />}
-                        {imageSrc === "webIcon" && <WebIcon width="25px" height="25px" />}
+                        {imageSrc === "web" && <WebIcon width="25px" height="25px" />}
                         {imageSrc === "reddit" && <RedditIcon width="25px" height="25px" />}
 
                     </div>
@@ -348,7 +350,7 @@ const MentionCard = ({
                         </div>
                         {isTagBoxVisible && (
                             <div ref={tagBoxRef} className="w-[250px] py-2 bg-white absolute rounded-md shadow-medium-shadow z-10 top-6 left-0 lg:-left-[200%]">
-                                <div className="flex flex-wrap px-1 border-b border-dashed border-b-borderGray">
+                                <div className="flex flex-wrap px-1 ">
                                     {
                                         tags?.map((item) => {
                                             return (
@@ -378,7 +380,7 @@ const MentionCard = ({
                                         <InputWithIcon onChange={(e) => setTag(e.target.value)} placeholder={t('card.addTagPlaceholder')} height="20px" />
                                         <button
                                             // اضافه کردن تگ به لیست
-                                            className="bg-mainColor mr-2 min-w-[40px] w-[40px] h-[40px] hover:cursor-pointer rounded-lg shadow-smallyellow flex justify-center items-center"
+                                            className={`bg-mainColor ${isFA ? "mr-2" : "ml-2"}   min-w-[40px] w-[40px] h-[40px] hover:cursor-pointer rounded-lg shadow-smallyellow flex justify-center items-center`}
                                             onClick={() => tagSet(tag)}
                                         >
                                             <FaPlus fill="#fff" fontSize={20} />
@@ -476,7 +478,7 @@ const MentionCard = ({
             }
             {
                 showCommentModal ?
-                    <MainModal w={'40%'} title={"کامنت ها"} setShowModal={setShowCommentModal} modalFunction={detailModalFunction}>
+                    <MainModal w={'40%'} title={t('card.comments')} setShowModal={setShowCommentModal} modalFunction={detailModalFunction}>
                         <div className="h-[680px] overflow-y-scroll pl-2">
                             {commentData ? commentData?.map((item, index) => (
                                 <div className="flex flex-col border-dashed border border-[#e6e6e6] rounded-md  w-[100%] my-4 ">
@@ -484,7 +486,7 @@ const MentionCard = ({
                                         <div className="flex items-center">
                                             <div className="flex flex-col">
                                                 <span onClick={() => window.open(authorUrl, "_blank", "noopener")} className={`${isFA ? "font-IRANYekanExtra text-sm" : "font-EnglishFont font-bold text-[16px]"}   text-secondColor mb-2`}>
-                                                    {item.author_name ? item.author_name : item.author_name == "نام کاربر ناشناخته" ? "unknown user" : "unknown user"}
+                                                    {item.author_name ? item.author_name : item.author_name == "unknown user" ? "unknown user" : "unknown user"}
                                                 </span>
                                                 <div className="flex items-center md:flex-wrap">
                                                     <span className={`${isFA ? "font-IRANYekanBold text-sm" : "font-EnglishFont font-bold"} text-[12px] text-secondColor`}>

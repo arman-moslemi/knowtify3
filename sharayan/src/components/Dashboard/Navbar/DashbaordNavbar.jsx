@@ -225,8 +225,8 @@ const DashbaordNavbar = ({ onMenuClick }) => {
 
       >
         <div className={`flex items-center  ${isFA ? "ml-2" : "mr-4 q339:mr-0 q339:flex-col-reverse q339:items-start"} z940:w-full z940:ml-0 z940:justify-between`}>
-        {!location.pathname.includes("/dashboard/projects") && (
-            <div className="ml-4 hover:cursor-pointer" onClick={handleMenuClick}>
+          {!location.pathname.includes("/dashboard/projects") && (
+            <div className={`${isFA ? "ml-4" : "q339:mt-4"} hover:cursor-pointer`} onClick={handleMenuClickSmall}>
               <Menu width="28px" height="20px" fill="#929292" />
             </div>
           )}
@@ -278,9 +278,9 @@ const DashbaordNavbar = ({ onMenuClick }) => {
               <div className="px-[10px] pt-[20px] pb-[10px] border-b border-b-[#e6e6e6] flex items-center justify-between">
                 <div className="flex flex-col">
                   <span className="font-IRANYekanBold text-sm text-black">
-                  {t('subscription.days_left_title')}
+                    {t('subscription.days_left_title')}
                   </span>
-                  <span className={`${isFA ? "font-IRANYekanMedium" : "font-EnglishFont" } text-[10px] text-black`}> {t('subscription.days_left_value')}</span>
+                  <span className={`${isFA ? "font-IRANYekanMedium" : "font-EnglishFont"} text-[10px] text-black`}> {t('subscription.days_left_value')}</span>
                 </div>
                 <img src={StarImg} className="w-[32px]" />
               </div>

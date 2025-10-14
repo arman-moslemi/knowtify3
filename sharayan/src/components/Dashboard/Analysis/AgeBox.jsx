@@ -61,15 +61,12 @@ const AgeBox = ({ id, stDate, enDate, timeRange }) => {
           rx="5"
           ry="5"
         />
-        {isFA ?
-          <text x={ex + (cos >= 0 ? 1 : -0.5) * 52} y={ey - (cos >= 0 ? 0 : -25)} dx="7" textAnchor={textAnchor} fill="#000" style={{ fontSize: '14px', fontFamily: isFA ? 'IRANYekanBold' : 'Times New Roman' }}>
-            {percentText}
-          </text>
-          :
-          <text x={ex + (cos >= 0 ? 1 : -0.1) * 52} y={ey - (cos >= 0 ? 0 : -25)} dx="7" textAnchor={textAnchor} fill="#000" style={{ fontSize: '14px', fontFamily: isFA ? 'IRANYekanBold' : 'Times New Roman' }}>
-            {percentText}
-          </text>
-        }
+
+        <text x={ex + (cos >= 0 ? 1 : 0.01) * 5} y={ey - (cos >= 0 ? 0 : -26)} dx="7" textAnchor={textAnchor} fill="#000" style={{ fontSize: '14px', fontFamily: isFA ? 'IRANYekanBold' : 'Times New Roman' }}>
+          {percentText}
+        </text>
+
+
       </g>
     );
   };

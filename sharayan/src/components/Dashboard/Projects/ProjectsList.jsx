@@ -136,36 +136,38 @@ const ProjectsList = () => {
         </div>
       </div>
 
-      <div className="w-[96%] my-[20px] overflow-auto rounded-lg border border-[#f1f1f3]">
-        <table className="w-full min-w-[400px]">
-          <thead>
-            <tr className="w-full">
-              <th className={`border-b border-dashed border-[#f1f1f3] px-4 py-[20px] ${isFA ? "text-right" : "text-left"} text-base font-IRANYekanExtra text-secondColor`}>{t('headers.row')}</th>
-              <th className={`border-b border-dashed border-[#f1f1f3] px-4 py-[20px] ${isFA ? "text-right" : "text-left"} text-base font-IRANYekanExtra text-secondColor`}>{t('headers.project')}</th>
-              {/* <th className="border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-right text-base font-IRANYekanExtra text-secondColor">کلمات کلیدی</th> */}
-              <th className="border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-center text-base font-IRANYekanExtra text-secondColor">{t('headers.actions')}</th>
-              <th className="border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-center text-base font-IRANYekanExtra text-secondColor">{t('headers.assistant')}</th>
+      <div className="w-[96%] my-[20px]  overflow-y-hidden rounded-lg border border-[#f1f1f3]">
+        <div className=" w-full min-w-[400px] overflow-x-auto">
+          <table className="w-full " >
+            <thead>
+              <tr className="w-full">
+                <th className={`border-b border-dashed border-[#f1f1f3] px-4 py-[20px] ${isFA ? "text-right" : "text-left"} text-base font-IRANYekanExtra text-secondColor`}>{t('headers.row')}</th>
+                <th className={`border-b border-dashed border-[#f1f1f3] px-4 py-[20px] ${isFA ? "text-right" : "text-left"} text-base font-IRANYekanExtra text-secondColor`}>{t('headers.project')}</th>
+                {/* <th className="border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-right text-base font-IRANYekanExtra text-secondColor">کلمات کلیدی</th> */}
+                <th className="border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-center text-base font-IRANYekanExtra text-secondColor">{t('headers.actions')}</th>
+                <th className="border-b border-dashed border-[#f1f1f3] px-4 py-[20px] text-center text-base font-IRANYekanExtra text-secondColor">{t('headers.assistant')}</th>
 
-            </tr>
-          </thead>
-          <tbody>
-            {tableData.map((row, index) => (
-              <tr
-                key={index}
-                className={`${index % 2 === 0 ? "bg-white" : "bg-gray-50"
-                  } last:border-b-0 border-b w-full border-dashed border-[#f1f1f3]`}
-              >
-                <td className={`px-4 py-[20px]   ${isFA ? "text-right font-IRANYekanMedium text-sm" : "text-left font-TimesNewRoman text-[16px]"} `}>{row.listNumber}</td>
-                <td className={`px-4 py-[20px]   ${isFA ? "text-right font-IRANYekanMedium text-sm" : "text-left font-TimesNewRoman text-[16px]"} `}>{row.projectName}</td>
-                {/* <td className="px-4 py-[20px] text-right text-sm font-IRANYekanMedium">{row.keyWord}</td> */}
-                <td className="px-4 py-[20px] text-center text-sm font-IRANYekanMedium">{row.action}</td>
-                <td className="px-4 py-[20px] text-center text-sm font-IRANYekanMedium flex justify-center">
-                  {row.chatbot}
-                </td>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {tableData.map((row, index) => (
+                <tr
+                  key={index}
+                  className={`${index % 2 === 0 ? "bg-white" : "bg-gray-50"
+                    } last:border-b-0 border-b w-full border-dashed border-[#f1f1f3]`}
+                >
+                  <td className={`px-4 py-[20px]   ${isFA ? "text-right font-IRANYekanMedium text-sm" : "text-left font-TimesNewRoman text-[16px]"} `}>{row.listNumber}</td>
+                  <td className={`px-4 py-[20px]   ${isFA ? "text-right font-IRANYekanMedium text-sm" : "text-left font-TimesNewRoman text-[16px]"} `}>{row.projectName}</td>
+                  {/* <td className="px-4 py-[20px] text-right text-sm font-IRANYekanMedium">{row.keyWord}</td> */}
+                  <td className="px-4 py-[20px] text-center text-sm font-IRANYekanMedium">{row.action}</td>
+                  <td className="px-4 py-[20px] text-center text-sm font-IRANYekanMedium flex justify-center">
+                    {row.chatbot}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
 
       {/* Modal */}

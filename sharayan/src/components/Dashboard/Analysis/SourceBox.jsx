@@ -66,15 +66,11 @@ const SourceBox = ({ id, stDate, enDate, timeRange, onLabelChange }) => {
           rx="5"
           ry="5"
         />
-        {isFA ?
-          <text x={ex + (cos >= 0 ? 1 : -0.5) * 52} y={ey - (cos >= 0 ? 0 : -25)} textAnchor={textAnchor} fill="#000" style={{ fontSize: '14px', fontFamily: isFA ? 'IRANYekanBold' : 'Times New Roman' }}>
+       
+          <text x={ex + (cos >= 0 ? 1 : -0.5) * 5} y={ey - (cos >= 0 ? 0 : -25)} textAnchor={textAnchor} fill="#000" style={{ fontSize: '14px', fontFamily: isFA ? 'IRANYekanBold' : 'Times New Roman' }}>
             {percentText}
           </text>
-          :
-          <text x={ex + (cos >= 0 ? 1 : -0.1) * 52} y={ey - (cos >= 0 ? 0 : -25)} textAnchor={textAnchor} fill="#000" style={{ fontSize: '14px', fontFamily: isFA ? 'IRANYekanBold' : 'Times New Roman' }}>
-            {percentText}
-          </text>
-        }
+         
       </g>
     );
   };
@@ -154,14 +150,14 @@ const SourceBox = ({ id, stDate, enDate, timeRange, onLabelChange }) => {
             prot.push({
               name: item?.source,
               value: item?.count,
-              fill: item?.source === "telegram" ? '#00aced' : item?.source === "instagram" ? '#dd4b39' : item?.source === "twitter" ? '#000' : null,
+              fill: item?.source === "telegram" ? '#00aced' : item?.source === "instagram" ? '#ad3080' : item?.source === "twitter" ? '#000' : item?.source === "web" ? "#008000" :item?.source==="reddit"?"#ff4601": null,
             })
           }
           else {
             prot.push({
-              name: item?.source === "telegram" ? 'تلگرام' : item?.source === "instagram" ? 'اینستاگرام' : item?.source === "twitter" ? ' توییتر' : null,
+              name: item?.source === "telegram" ? 'تلگرام' : item?.source === "instagram" ? 'اینستاگرام' : item?.source === "twitter" ? ' توییتر' : item?.source === "web" ? "وب" :item?.source==="reddit"?"ردیت": null,
               value: item?.count,
-              fill: item?.source === "telegram" ? '#00aced' : item?.source === "instagram" ? '#dd4b39' : item?.source === "twitter" ? '#000' : null,
+              fill: item?.source === "telegram" ? '#00aced' : item?.source === "instagram" ? '#ad3080' : item?.source === "twitter" ? '#000' : item?.source === "web" ? "#008000" :item?.source==="reddit"?"#ff4601": null,
             })
           }
         })
@@ -347,8 +343,10 @@ const SourceBox = ({ id, stDate, enDate, timeRange, onLabelChange }) => {
       <div className="grid grid-cols-2 mt-[20px] px-[10px]">
         {[
           { key: "telegram", color: "#00aced" },
-          { key: "instagram", color: "#dd4b39" },
-          { key: "twitter", color: "#000000" }
+          { key: "instagram", color: "#ad3080" },
+          { key: "twitter", color: "#000000" },
+          { key: "reddit", color: "#ff4601" },
+          { key: "web", color: "#008000" },
         ].map(item => (
           <div key={item.key} className="col-span-1 flex items-center my-1">
             <div className="w-[13px] h-[13px] rounded-full ml-1" style={{ backgroundColor: item.color }} />

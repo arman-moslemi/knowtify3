@@ -171,7 +171,7 @@ export default function Analysis() {
                     <div className="col-span-2 bg-white rounded-xl"><TagsBox /></div>
                     <div className="col-span-2 bg-white rounded-xl"><SourceBox /></div>
                 </div>
-                {userType === 'bronze' ? null : <div className="grid grid-cols-1 gap-5 mb-5"><div className="col-span-1 bg-white rounded-xl"><Writer /></div></div>}
+                <div className="grid grid-cols-1 gap-5 mb-5"><div className="col-span-1 bg-white rounded-xl"><Writer /></div></div>
                 <div className="grid grid-cols-1 gap-5 mb-5"><div className="col-span-1 bg-white rounded-xl"><TrendingHashtags /></div></div>
                 <div className="grid grid-cols-1 gap-5 mb-5"><div className="col-span-1 bg-white rounded-xl"><WordCloudComponent /></div></div>
             </div>

@@ -100,16 +100,16 @@ const WordCloudComponent = () => {
           let size, font;
           if (score <= lower + step) {
             size = "text-xl";
-            font = "font-IRANYekanMedium";
+            font = `${isFA ? "font-IRANYekanMedium": "font-TimesNewRoman"}`;
           } else if (score <= lower + 2 * step) {
             size = "text-2xl";
-            font = "font-IRANYekanExtra";
+            font = `${isFA ? "font-IRANYekanExtra": "font-TimesNewRoman"}`;
           } else if (score <= lower + 3 * step) {
             size = "text-3xl";
-            font = "font-IRANYekanExtra";
+            font = `${isFA ? "font-IRANYekanExtra": "font-TimesNewRoman"}`;
           } else {
             size = "text-4xl";
-            font = "font-IRANYekanExtra";
+            font = `${isFA ? "font-IRANYekanExtra": "font-TimesNewRoman"}`;
           }
 
           // ✅ handle sentiment color

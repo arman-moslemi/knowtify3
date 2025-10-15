@@ -1,0 +1,73 @@
+
+/* .ck-toolbar {
+    border-bottom: 2px solid #F1F5FF !important;
+}
+.ck-sticky-panel__content {
+    border: none !important;
+}
+
+.ck-content {
+    border: none !important;
+    height: 1180px !important;
+    max-width: 1256px !important;
+    padding-right: 70px !important;
+    padding-left: 70px !important;
+}
+
+.ck-toolbar__items {
+    display: flex;
+    justify-content: center;
+    padding-right: 70px !important;
+    padding-left: 70px !important;
+    padding-bottom: 8px !important;
+}
+
+.ck.ck-editor__editable.ck-focused:not(.ck-editor__nested-editable) {
+    box-shadow: none !important;
+} */
+
+.ql-toolbar.ql-snow {
+    display: flex !important;
+    justify-content: space-evenly !important;
+    padding-left: 40px !important;
+    border-bottom: 2px solid #F1F5FF !important;
+    border-top: none !important;
+    border-right: none !important;
+    border-left: none !important;
+}
+
+.ql-container.ql-snow {
+   height: 1210px !important;
+   border: none !important;
+}
+
+.ql-editor {
+    direction: rtl !important;
+    text-align: right !important;
+    font-family: "IRANYekanNormal" !important;
+    font-size: 14px !important;
+  }
+
+  .ql-picker.ql-font .ql-picker-label[data-value="IRANYekanNormal"]::before, 
+  .ql-picker.ql-font .ql-picker-item[data-value="IRANYekanNormal"]::before
+  {
+      font-family: "IRANYekanNormal" !important;
+      content: "IRANYekanNormal" !important;
+  }
+  
+  .ql-picker.ql-font .ql-picker-label[data-value="IRANYekanBold"]::before, 
+  .ql-picker.ql-font .ql-picker-item[data-value="IRANYekanBold"]::before
+  {
+      font-family: "IRANYekanBold" !important;
+      content: "IRANYekanBold" !important;
+  }
+
+  .ql-editor.ql-blank {
+    font-family: "IRANYekanNormal" !important;
+    font-size: 14px !important;
+  }
+
+  .ql-picker-label::before {
+    margin-right: 12px !important;
+    
+  }

@@ -28,6 +28,23 @@ import Comments from "../pages/UserPanel/Comments";
 /********chatbot******** */
 import ChatbotMentions from "../pages/Chatbot/ChatbotMentions";
 import ChatbotCompare from "../pages/Chatbot/ChatbotCompare";
+/********blog******** */
+import MainAdminNewsCategory from "../pages/MainAdminPage/MainAdminNewsCategory";
+import MainAdminNewsCategoryAdd from "../pages/MainAdminPage/MainAdminNewsCategoryAdd";
+import MainAdminNewsCategoryEdit from "../pages/MainAdminPage/MainAdminNewsCategoryEdit";
+import MainAdminEditNewsRelease from "../pages/MainAdminPage/MainAdminEditNewsRelease";
+import MainAdminEditNews from "../pages/MainAdminPage/MainAdminEditNews";
+import MainAdminPublishedNewses from "../pages/MainAdminPage/MainAdminPublishedNewses";
+import MainAdminRejectedNewses from "../pages/MainAdminPage/MainAdminRejectedNewses";
+import MainAdminScheduledArticles from "../pages/MainAdminPage/MainAdminScheduledArticles";
+import MainAdminNewsPendingConfirmation from "../pages/MainAdminPage/MainAdminNewsPendingConfirmation";
+import MainAdminTagsCategory from "../pages/MainAdminPage/MainAdminTagsCategory";
+import MainAdminTagsCategoryAdd from "../pages/MainAdminPage/MainAdminTagsCategoryAdd";
+import MainAdminTagsCategoryEdit from "../pages/MainAdminPage/MainAdminTagsCategoryEdit";
+import MainAdminUploadNews from "../pages/MainAdminPage/MainAdminUploadNews";
+import MainAdminUploadNewsRelease from "../pages/MainAdminPage/MainAdminUploadNewsRelease";
+import MainAdminUploadNewsConfirmation from "../pages/MainAdminPage/MainAdminUploadNewsConfirmation";
+
 export const router = createBrowserRouter([
     {
         path: "/",
@@ -169,6 +186,90 @@ export const router = createBrowserRouter([
             { path: 'specialSubscriptionRequestInfo', element: <SpecialSubscriptionRequestInfoPage /> },
             { path: 'aboutUs', element: <AdminAboutUsPage /> },
             { path: 'contactUs', element: <AdminContactUsPage /> },
+            //blog
+            {
+                path: 'PublishedNewses',
+                element: <MainAdminPublishedNewses />
+            },
+            {
+                path: 'ScheduledNews',
+                element: <MainAdminScheduledArticles />
+            },
+            {
+                path: 'rejectedNewses',
+                element: <MainAdminRejectedNewses />
+            },
+            {
+                path: 'newsPendingConfirmation',
+                element: <MainAdminNewsPendingConfirmation />
+            },
+
+            {
+                path: 'newsCategory',
+                element: <MainAdminNewsCategory />,
+                children: [
+                    {
+                        path: 'newsCategory/add',
+                        element: <MainAdminNewsCategoryAdd />
+                    }, {
+                        path: 'newsCategory/edit',
+                        element: <MainAdminNewsCategoryEdit />
+                    }
+                ]
+            },
+            {
+                path: 'tagsCategory',
+                element: <MainAdminTagsCategory />,
+                children: [
+                    {
+                        path: 'tagsCategory/add',
+                        element: <MainAdminTagsCategoryAdd />
+                    }, {
+                        path: 'tagsCategory/edit',
+                        element: <MainAdminTagsCategoryEdit />
+                    }
+                ]
+            }, {
+                path: 'uploadNews',
+                element: <MainAdminUploadNews />,
+                children: [
+                    {
+                        path: 'release',
+                        element: <MainAdminUploadNewsRelease />
+                    }, {
+                        path: 'confirmation',
+                        element: <MainAdminUploadNewsConfirmation />
+                    }
+                ]
+            }, {
+                path: 'editNews',
+                element: <MainAdminEditNews />,
+                children: [
+                    {
+                        path: 'editNews/release',
+                        element: <MainAdminEditNewsRelease />
+                    }
+                ]
+            },
+
+            {
+                path: '/mainAdmin/newsCategory',
+                element: <MainAdminNewsCategory />,
+                children: [
+                    {
+                        path: '/mainAdmin/newsCategory/add',
+                        element: <MainAdminNewsCategoryAdd />
+                    }, {
+                        path: '/mainAdmin/newsCategory/edit',
+                        element: <MainAdminNewsCategoryEdit />
+                    }
+                ]
+            },
+
+
+
+
+
         ]
     }
 

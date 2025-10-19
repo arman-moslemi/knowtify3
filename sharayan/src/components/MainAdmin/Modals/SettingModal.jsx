@@ -79,7 +79,7 @@ const SettingModal = ({ setShowModal, title, buttonName, setRecheck, reCheck, da
     var res = allFull(allValues)
     console.log(res)
     if (res) {
-      const dataUser = await axiosReq("Article/UpdateAdminAccess", "put", {
+      const dataUser = await axiosReq("Admins/UpdateAdminAccess", "put", {
         ID: data?.adminId,
         AdminManagement: allValues?.AdminManagement,
         ArticleManagement: allValues?.ArticleManagement,

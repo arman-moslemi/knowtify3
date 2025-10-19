@@ -22,7 +22,7 @@ const MainAdminMacroeconomicIndicators = ({ data }) => {
 
 
 
-        const dataUser = await axiosReq("Article/UpdateIndex", "put", {
+        const dataUser = await axiosReq("Admins/UpdateIndex", "put", {
             IndexId: data?.indexId,
             Title: allValues?.Title,
             Value: allValues?.Value,

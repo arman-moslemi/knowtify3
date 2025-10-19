@@ -7,6 +7,7 @@ import Report from "../../assets/icon/NewsIcons/MainAdmin/NewsReport"
 import { axiosReq } from "../../commons/axiosReq";
 import { useNavigate } from "react-router-dom";
 import Cookies from 'universal-cookie';
+import { axiosReqAdmin } from "../../commons/axiosReqAdmin";
 const MainAdminTagsCategory = () => {
 
     const [showDeleteModal, setShowDeleteModal] = React.useState(false);
@@ -26,7 +27,7 @@ const MainAdminTagsCategory = () => {
 
     });
     const GetData = async () => {
-        const writersData = await axiosReq("Article/GetTags?page=" + page + "&&pageSize=" + row + "&&search=" + search, "get");
+        const writersData = await axiosReqAdmin("Admins/GetTags?page=" + page + "&&pageSize=" + row + "&&search=" + search, "get");
         console.log("slm")
         console.log(writersData)
         console.log("slm")

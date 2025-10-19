@@ -3,7 +3,7 @@ import { useDropzone } from "react-dropzone";
 // import { endpoint } from "@/src/config";
 // import Button from "./Button";
 import Styles from "./Styles/ImageUpload..module.css";
-import { apiUrl } from "../../../commons/inFormTypes";
+import { apiUrl, apiUrlAsp } from "../../../commons/inFormTypes";
 import axios from "axios";
 // import { Typography } from '@mui/material';
 
@@ -71,32 +71,32 @@ const ArticleImageUpload = (props) => {
     //   });
     if (acceptedFiles[0].size < 1000001) {
       // if (acceptedFiles[0].name.split('.')[1] == "pdf") {
-        setFile(acceptedFiles[0]);
-        console.log(acceptedFiles[0])
-        formData.append("FileDetails", acceptedFiles[0]);
-        // formData.append("FileTypeId", props.FileTypeID);
-        // formData.append("OrganizationId", props.OrganizationID);
+      setFile(acceptedFiles[0]);
+      console.log(acceptedFiles[0])
+      formData.append("FileDetails", acceptedFiles[0]);
+      // formData.append("FileTypeId", props.FileTypeID);
+      // formData.append("OrganizationId", props.OrganizationID);
 
-       const dataFile= await axios.post(apiUrl + "Article/UploadPhoto", formData, {
-      //  const dataFile= await axios.post("https://api.amirhosseinmofid.ir/api/Organizations/UploadPhoto", formData, {
-          headers: {
-            "Content-Type": "multipart/form-data",
-            "Authorization": "Bearer " + props.token,
-          }
-          ,
-        });
-        if (dataFile?.status == 200 || dataFile?.status == 204 || dataFile?.status == 201) {
-          // const pieces = dataFile?.data?.split('/')
-          console.log(dataFile?.data)
-          props.setPhoto(dataFile?.data)
-          alert("فایل با موفقیت آپلود شد")
-          // props.setFiles(true)
-         }
-         else {
-           alert("آپلود فایل با خطا شد")
-   
-         }
-      
+      const dataFile = await axios.post(apiUrlAsp + "Admins/UploadPhoto", formData, {
+        //  const dataFile= await axios.post("https://api.amirhosseinmofid.ir/api/Organizations/UploadPhoto", formData, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+          "Authorization": "Bearer " + props.token,
+        }
+        ,
+      });
+      if (dataFile?.status == 200 || dataFile?.status == 204 || dataFile?.status == 201) {
+        // const pieces = dataFile?.data?.split('/')
+        console.log(dataFile?.data)
+        props.setPhoto(dataFile?.data)
+        alert("فایل با موفقیت آپلود شد")
+        // props.setFiles(true)
+      }
+      else {
+        alert("آپلود فایل با خطا شد")
+
+      }
+
     }
     else {
       props.setTitle("حجم باید کمتر از ۵۰۰kb باشد")
@@ -147,13 +147,13 @@ const ArticleImageUpload = (props) => {
 
             {previewUrl && !previewUrl.includes("undefined") && (
               <>
-              <img
-                src={previewUrl}
-                alt="Preview"
-                style={props.userImageStyle}
-                onClick={() => setImageClick(true)}
-              />
-              {/* <p>{file?.name}</p> */}
+                <img
+                  src={previewUrl}
+                  alt="Preview"
+                  style={props.userImageStyle}
+                  onClick={() => setImageClick(true)}
+                />
+                {/* <p>{file?.name}</p> */}
               </>
             )}
             {!previewUrl && (

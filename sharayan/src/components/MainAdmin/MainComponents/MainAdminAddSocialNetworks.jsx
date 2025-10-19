@@ -22,7 +22,7 @@ const MainAdminAddSocialNetworks = ({ data }) => {
 
 
 
-        const dataUser = await axiosReq("Article/UpdateSocial", "put", {
+        const dataUser = await axiosReq("Admins/UpdateSocial", "put", {
             SocialId: data?.socialId,
             SocialName: allValues?.SocialName,
             Link: allValues?.Link,

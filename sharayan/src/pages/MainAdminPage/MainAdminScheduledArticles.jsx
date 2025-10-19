@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { MainAdminNewsesTop, MainAdminTablesNews, MainAdminTablesScheduleNews } from "../../components"
 import { axiosReq } from "../../commons/axiosReq";
 import Cookies from 'universal-cookie';
+import { axiosReqAdmin } from "../../commons/axiosReqAdmin";
 
 const MainAdminPublishedNewses = () => {
 
@@ -31,7 +32,7 @@ const MainAdminPublishedNewses = () => {
         console.log("main:" + admin)
         // var ad = admin ? admin?.split("T")[1] == "Admin" ? admin?.split("T")[0] : 0 : 0
         // var ath = admin ? admin?.split("T")[1] == "Author" ? admin?.split("T")[0] : 0 : 0
-        const writersData = await axiosReq("Article/GetScheduledArticles?page=" + page + "&&pageSize=" + row + "&&search=" + search + "&&category=" + cat + "&&startDate=" + start +
+        const writersData = await axiosReq("Admins/GetScheduledArticles?page=" + page + "&&pageSize=" + row + "&&search=" + search + "&&category=" + cat + "&&startDate=" + start +
             "&&endDate=" + end
             + "&&isProminent=" + prominent + "&&isLast=" + last + "&&isMostViewed=" + most + "&&mainPage=" + main, "get");
         console.log(writersData)
@@ -49,7 +50,7 @@ const MainAdminPublishedNewses = () => {
     const GetData2 = async () => {
 
 
-        const mainCats = await axiosReq("Article/GetCategories", "get");
+        const mainCats = await axiosReqAdmin("Admins/GetCategories", "get");
         console.log(mainCats)
         var catArr = [];
         mainCats?.data?.map((item) => {
@@ -60,13 +61,13 @@ const MainAdminPublishedNewses = () => {
         const cookies = new Cookies();
         //    if (cookies.get('role') == "Admin") {
 
-        //         const admins = await axiosReq("Article/GetAdmins", "get");
+        //         const admins = await axiosReq("Admins/GetAdmins", "get");
         //         console.log(admins)
         //         var adminArr = [];
         //         admins?.data?.map((item) => {
         //             adminArr.push({ value: item.adminId + "TAdmin", label: item.name + " " + item.family, isAdmin: true })
         //         })
-        //         const authors = await axiosReq("Article/GetAuthor", "get");
+        //         const authors = await axiosReq("Admins/GetAuthor", "get");
         //         console.log(authors)
         //         authors?.data?.map((item) => {
         //             adminArr.push({ value: item.authorId + "TAuthor", label: item.authorName + " " + item.authorFamily, isAdmin: false })

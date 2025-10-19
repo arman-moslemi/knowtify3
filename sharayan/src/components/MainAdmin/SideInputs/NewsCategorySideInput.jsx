@@ -88,7 +88,7 @@ const NewsCategorySideInput = () => {
 
     if (res) {
 
-      const dataUser = await axiosReq("Article/CreateCategory", "post", {
+      const dataUser = await axiosReq("Admins/CreateCategory", "post", {
         CategoryName: allValues?.CategoryName,
         Color: allValues?.Color,
         Descreption: allValues?.Descreption,
@@ -124,7 +124,7 @@ const NewsCategorySideInput = () => {
 
     if (res) {
 
-      const dataUser = await axiosReq("Article/UpdateCategory", "put", {
+      const dataUser = await axiosReq("Admins/UpdateCategory", "put", {
         CategoryId: allValues?.CategoryId,
         CategoryName: allValues?.CategoryName,
         Color: allValues?.Color,

@@ -26,7 +26,7 @@ const DeleteModalWriters = ({ setShowModal, title, buttonName, text,
     }
     const deleteAuthor = async () => {
 
-        const dataUser = await axiosReq("Article/DeleteAuthor/" + data?.authorId + "", "put", {
+        const dataUser = await axiosReq("Admins/DeleteAuthor/" + data?.authorId + "", "put", {
 
         });
         console.log(dataUser)
@@ -46,7 +46,7 @@ const DeleteModalWriters = ({ setShowModal, title, buttonName, text,
 
     const blockAuthor = async () => {
 
-        const dataUser = await axiosReq("Article/BlockAuthor/" + data?.authorId + "", "put", {
+        const dataUser = await axiosReq("Admins/BlockAuthor/" + data?.authorId + "", "put", {
 
         });
         console.log(dataUser)

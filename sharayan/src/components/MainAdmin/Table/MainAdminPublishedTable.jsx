@@ -35,6 +35,7 @@ const MainAdminPublishedTable = ({ detail, setting, edit, block, deleted, titleR
     const [showErrorModalStep1,
         setShowErrorModalStep1] = useState(false);
 
+    console.log(8888)
     console.log(data)
     return (
         <div className="rounded-[15px] pt-[15px] px-[15px] pb-[120px] overflow-auto border-borderGray border-2 w-full">
@@ -58,21 +59,21 @@ const MainAdminPublishedTable = ({ detail, setting, edit, block, deleted, titleR
                         null
                 }
                 {
-                    data?.length > 0 ?
+                    data ?
                         data?.map((item, index) => {
                             return (
                                 <tr className="h-[56px] w-full border-b-2 border-borderGray">
                                     <th className="text-[15px] text-right pr-[17px] font-IRANYekanBold">{index + 1 + ((page - 1) * row)}</th>
-                                    <th className="text-[15px] text-right font-IRANYekanBold">{truncate(item?.articleTittle, 60)}</th>
-                                    <th className="text-[15px] text-right font-IRANYekanBold">{item.articleCategories.map((item) => {
+                                    <th className="text-[15px] text-right font-IRANYekanBold">{truncate(item?.tittle, 60)}</th>
+                                    {/* <th className="text-[15px] text-right font-IRANYekanBold">{item.articleCategories.map((item) => {
                                         return (
                                             item?.category?.categoryName + ","
                                         )
-                                    })}</th>
+                                    })}</th> */}
                                     <th className="text-[15px] text-right font-IRANYekanBold">
                                         {item?.datePublished ?
-                                            moment(item?.datePublished?.split("T")[0].replace("-", "/"), 'YYYY/MM/DD').locale('fa').format('YYYY/MM/DD') + " " +
-                                            item?.datePublished?.split("T")[1].substr(0, 5) : null}
+                                            moment(item?.datePublished?.split(" ")[0]?.replace("-", "/"), 'YYYY/MM/DD').locale('fa').format('YYYY/MM/DD') + " " +
+                                            item?.datePublished?.split(" ")[1]?.substr(0, 5) : null}
                                     </th>
                                     <th className="text-[15px] text-right font-IRANYekanBold">
 

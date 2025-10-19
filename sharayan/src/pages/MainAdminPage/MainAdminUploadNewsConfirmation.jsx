@@ -13,7 +13,7 @@ const MainAdminUploadNewsConfirmation = () => {
     const [reject, setReject] = useState("");
 
     const ConfirmArticle = async () => {
-        const dataUser = await axiosReq("Article/ConfirmArticle", "put", {
+        const dataUser = await axiosReq("Admins/ConfirmArticle", "put", {
             ArticleId: location?.state?.id,
 
         });
@@ -30,7 +30,7 @@ const MainAdminUploadNewsConfirmation = () => {
     }
 
     const DenyArticle = async () => {
-        const dataUser = await axiosReq("Article/DenyArticle", "put", {
+        const dataUser = await axiosReq("Admins/DenyArticle", "put", {
             ArticleId: location?.state?.id,
             RejectDescription: reject
         });

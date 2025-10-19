@@ -12,7 +12,7 @@ const MainAdminPublishedNewses = () => {
 
     const [showEditModal, setShowEditModal] = React.useState(false);
     const [showDeleteModal, setShowDeleteModal] = React.useState(false);
-    const [data, setData] = useState();
+    const [data, setData] = useState([]);
     const [search, setSearch] = useState("");
     const [btnSearch, setBtnSearch] = useState(false);
     const [reCheck, setRecheck] = useState(false);
@@ -32,23 +32,20 @@ const MainAdminPublishedNewses = () => {
 
     const GetData = async () => {
         console.log("main:" + admin)
-        var ad = admin ? admin?.split("T")[1] == "Admin" ? admin?.split("T")[0] : 0 : 0
-        var ath = admin ? admin?.split("T")[1] == "Author" ? admin?.split("T")[0] : 0 : 0
+
         const writersData = await axiosReqAdmin("Admins/GetWeblogPage?page=" + page + "&&pageSize=" + row + "&&search=" + search + "&&category=" + cat + "&&startDate=" + start +
-            "&&endDate=" + end + "&&authorId=" + ath
-            + "&&adminId=" + ad
-            + "&&isProminent=" + prominent + "&&isLast=" + last + "&&isMostViewed=" + most + "&&mainPage=" + main, "get");
+            "&&endDate=" + end, "get");
         console.log(22)
         console.log(writersData?.data)
         // setData(writersData?.data)
-        setData(writersData)
-        setCount(writersData?.count)
+        setData(writersData?.data?.data)
+        setCount(writersData?.data?.count)
 
     }
     const GetData2 = async () => {
 
 
-        const mainCats = await axiosReq("Article/GetCategories", "get");
+        const mainCats = await axiosReqAdmin("Admins/GetCategories", "get");
         console.log(mainCats)
         var catArr = [];
         mainCats?.data?.map((item) => {
@@ -94,13 +91,18 @@ const MainAdminPublishedNewses = () => {
                         setProminent={setProminent} setLast={setLast} setMost={setMost} setMain={setMain} admins={admins}
                     >اخبار منتشر شده</MainAdminNewsesTop></div> */}
 
+                {
+                    data.length > 0 ?
 
-                <div className="pt-[20px] px-[20px] pb-[280px]">
-                    <MainAdminPublishedTable detail={true} edit={true} block={false} deleted={true}
-                        setShowEditModal={setShowEditModal} setShowBlockModal={null} setShowDeleteModal={setShowDeleteModal}
-                        titleRow={titleRow} example={example} data={data} setRecheck={setRecheck} reCheck={reCheck}
-                        count={count} page={page} setPage={setPage} row={row} setRow={setRow} />
-                </div>
+                        <div className="pt-[20px] px-[20px] pb-[280px]">
+                            <MainAdminPublishedTable detail={true} edit={true} block={false} deleted={true}
+                                setShowEditModal={setShowEditModal} setShowBlockModal={null} setShowDeleteModal={setShowDeleteModal}
+                                titleRow={titleRow} example={example} data={data} setRecheck={setRecheck} reCheck={reCheck}
+                                count={count} page={page} setPage={setPage} row={row} setRow={setRow} />
+                        </div>
+                        :
+                        null
+                }
 
             </div>
         </div>

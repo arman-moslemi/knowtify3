@@ -113,7 +113,7 @@ const AddModalWriters = ({ setShowModal, title, buttonName, setRecheck, reCheck,
             selectedOptions?.map((item) => {
                 catSel += item?.value + ","
             })
-            const dataUser = await axiosReq("Article/CreateAuthor", "post", {
+            const dataUser = await axiosReq("Admins/CreateAuthor", "post", {
                 NationalCode: allValues?.NationalCode,
                 AuthorName: allValues?.AuthorName,
                 AuthorFamily: allValues?.AuthorFamily,
@@ -166,7 +166,7 @@ const AddModalWriters = ({ setShowModal, title, buttonName, setRecheck, reCheck,
             selectedOptions?.map((item) => {
                 catSel += item?.value + ","
             })
-            const dataUser = await axiosReq("Article/UpdateAuthor", "put", {
+            const dataUser = await axiosReq("Admins/UpdateAuthor", "put", {
                 AuthorId: data?.authorId,
                 NationalCode: allValues?.NationalCode,
                 AuthorName: allValues?.AuthorName,

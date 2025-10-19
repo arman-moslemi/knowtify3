@@ -15,8 +15,9 @@ import moment from 'jalali-moment'
 import Cookies from 'universal-cookie';
 import { Link } from "react-router-dom";
 import ClipLoader from "react-spinners/ClipLoader";
+import { axiosReqAdmin } from "../../../commons/axiosReqAdmin";
 
-const UploadNewsSideInput = ({ cats, text, tags, setRecheck, reCheck, setSearchTag, data, edit, accept, video, image }) => {
+const UploadNewsSideInput = ({ cats, text, textEn, tags, setRecheck, reCheck, setSearchTag, data, edit, accept, video, image, videoEn, imageEn }) => {
   const [selectedOptions, setSelectedOptions] = useState([]);
   // const [publicatiponDate, setPublicatiponDate] = useState();
   // const [publicatiponTime, setPublicatiponTime] = useState();
@@ -39,11 +40,12 @@ const UploadNewsSideInput = ({ cats, text, tags, setRecheck, reCheck, setSearchT
   const [allValues, setAllValues] = useState({
     ArticleTitle: data ? data?.articleTittle : "",
     Slug: data ? data?.slug : "",
+    SlugEn: data ? data?.slugEn : "",
     SecondTitle: data ? data?.secondTitle : "",
     // NewsText: "",
     // MainPicture: "",
     MainPage: data ? data?.mainPage : false,
-    NewsBox: data ? data?.newsBox : "",
+    // NewsBox: data ? data?.newsBox : "",
     IsLast: data ? data?.isLast : false,
     IsProminent: data ? data?.isProminent : false,
     IsMostViewd: data ? data?.isMostViewed : false,
@@ -58,7 +60,7 @@ const UploadNewsSideInput = ({ cats, text, tags, setRecheck, reCheck, setSearchT
     Slug: false,
     // NewsText: false,
     // MainPage: false,
-    NewsBox: false,
+    // NewsBox: false,
     // IsLast: false,
     // IsProminent: false,
     // IsMostViewd: false,
@@ -220,6 +222,7 @@ const UploadNewsSideInput = ({ cats, text, tags, setRecheck, reCheck, setSearchT
       const catval = catSel.substring(0, catSel.length - 1);
       const tagval = tagSel.substring(0, tagSel.length - 1);
       var newsText = text;
+      var newsTextEn = textEn;
 
       if (video?.length > 0) {
         const toSearch = "<p>video</p>"
@@ -250,23 +253,56 @@ const UploadNewsSideInput = ({ cats, text, tags, setRecheck, reCheck, setSearchT
           newsText = text.replace(toSearch, image);
         }
       }
-      const dataUser = await axiosReq("Article/CreateArticle", "post", {
-        ArticleTittle: allValues.ArticleTitle,
+
+
+      if (videoEn?.length > 0) {
+        const toSearch = "<p>video</p>"
+
+        const target = textEn.indexOf(toSearch);
+        console.log(11)
+        const firstPart = textEn.substring(0, target);
+        console.log(22)
+
+        const secondPart = textEn.substring(target + toSearch.length, textEn.length)
+        console.log(33)
+
+        // newsText = firstPart + '<video controls width=320 height=240 ><source src="https://api.bordarna.ir/uploads/output_reduced_size_20250204110821_2c09.mp4" type="video/mp4"></video>' + secondPart;
+        newsTextEn = firstPart + videoEn + secondPart;
+      }
+      if (imageEn?.length > 0) {
+        const toSearch = /<p>image<\/p>/g;
+
+        // If image is an array, use them in order
+        if (Array.isArray(imageEn)) {
+          let counter = 0;
+          newsTextEn = textEn.replace(toSearch, () => {
+            return counter < imageEn.length ? imageEn[counter++] : "<p>image</p>";
+          });
+        }
+        // If image is a single string, replace all with the same
+        else {
+          newsTextEn = textEn.replace(toSearch, imageEn);
+        }
+      }
+      const dataUser = await axiosReqAdmin("Admins/CreateWeblog", "post", {
+        Tittle: allValues.ArticleTitle,
         Slug: allValues.Slug,
-        NewsText: newsText,
-        SecondTitle: allValues.SecondTitle,
+        SlugEn: allValues.SlugEn,
+        Text: newsText,
+        TextEn: newsTextEn,
+        TittleEn: allValues.SecondTitle,
         // MainPicture: photo,
         MainPicture: photo,
         MainPage: allValues.MainPage,
         Categories: catval,
         Tags: tagval,
         // Tags: "1",
-        NewsBox: allValues.NewsBox,
-        IsLast: allValues.IsLast,
-        IsProminent: allValues.IsProminent,
-        IsMostViewed: allValues.IsMostViewd,
-        DatePublished: role == "Admin" ?
-          allValues.DatePublished + "T" + allValues.TimePublished : null
+        // NewsBox: allValues.NewsBox,
+        // IsLast: allValues.IsLast,
+        // IsProminent: allValues.IsProminent,
+        // IsMostViewed: allValues.IsMostViewd,
+        DatePublished:
+          allValues.DatePublished + "T" + allValues.TimePublished
         //  moment(new Date()).locale('fa').format('YYYY/MM/DD')+"T"+moment(new Date()).locale('fa').format('hh:mm') 
 
         // DateModified:"2021-09-01T00:00:00",
@@ -324,6 +360,7 @@ const UploadNewsSideInput = ({ cats, text, tags, setRecheck, reCheck, setSearchT
         tagSel += item?.value + ","
       })
       var newsText = text;
+      var newsTextEn = textEn;
       console.log("video", video)
       if (video?.length > 0) {
         const toSearch = "<p>video</p>"
@@ -354,25 +391,57 @@ const UploadNewsSideInput = ({ cats, text, tags, setRecheck, reCheck, setSearchT
           newsText = text.replace(toSearch, image);
         }
       }
+
+      if (videoEn?.length > 0) {
+        const toSearch = "<p>video</p>"
+
+        const target = textEn.indexOf(toSearch);
+        console.log(11)
+        const firstPart = textEn.substring(0, target);
+        console.log(22)
+
+        const secondPart = textEn.substring(target + toSearch.length, textEn.length)
+        console.log(33)
+
+        // newsText = firstPart + '<video controls width=320 height=240 ><source src="https://api.bordarna.ir/uploads/output_reduced_size_20250204110821_2c09.mp4" type="video/mp4"></video>' + secondPart;
+        newsTextEn = firstPart + videoEn + secondPart;
+      }
+      if (imageEn?.length > 0) {
+        const toSearch = /<p>image<\/p>/g;
+
+        // If image is an array, use them in order
+        if (Array.isArray(imageEn)) {
+          let counter = 0;
+          newsTextEn = textEn.replace(toSearch, () => {
+            return counter < imageEn.length ? imageEn[counter++] : "<p>image</p>";
+          });
+        }
+        // If image is a single string, replace all with the same
+        else {
+          newsTextEn = textEn.replace(toSearch, imageEn);
+        }
+      }
       const catval = catSel.substring(0, catSel.length - 1);
       const tagval = tagSel.substring(0, tagSel.length - 1);
-      const dataUser = await axiosReq("Article/UpdateArticle", "post", {
+      const dataUser = await axiosReqAdmin("Admins/UpdateWeblog", "post", {
         ArticleId: data?.articleId,
         ArticleTittle: allValues.ArticleTitle,
         Slug: allValues.Slug,
-        NewsText: newsText,
-        SecondTitle: allValues.SecondTitle,
+        SlugEn: allValues.SlugEn,
+        Text: newsText,
+        TextEn: newsTextEn,
+        TittleEn: allValues.SecondTitle,
         // MainPicture: photo,
         MainPicture: photo ? photo : data ? data?.mainPicture : "",
         MainPage: allValues.MainPage,
         Categories: catval,
         Tags: tagval,
         // Tags: "1",
-        NewsBox: allValues.NewsBox,
+        // NewsBox: allValues.NewsBox,
         IsLast: allValues.IsLast,
         IsProminent: allValues.IsProminent,
         IsMostViewed: allValues.IsMostViewd,
-        DatePublished: role == "Admin" ? allValues.DatePublished + "T" + allValues.TimePublished : null
+        DatePublished: allValues.DatePublished + "T" + allValues.TimePublished
         // DateModified:"2021-09-01T00:00:00",
       });
       console.log(dataUser)
@@ -430,7 +499,7 @@ const UploadNewsSideInput = ({ cats, text, tags, setRecheck, reCheck, setSearchT
 
   const addTag = async (name) => {
 
-    const dataUser = await axiosReq("Article/CreateTag", "post", {
+    const dataUser = await axiosReq("Admins/CreateTag", "post", {
       Tag: name,
 
     });
@@ -478,7 +547,7 @@ const UploadNewsSideInput = ({ cats, text, tags, setRecheck, reCheck, setSearchT
         </div>
         <div className="mb-[12px]">
           <div>
-            <p className="text-[15px] font-IRANYekanExtra text-mainColor2 mb-1">عنوان دوم خبر (سو تیتر)</p>
+            <p className="text-[15px] font-IRANYekanExtra text-mainColor2 mb-1">عنوان انگلیسی</p>
             <textarea
               name="SecondTitle"
               onChange={changeHandler}
@@ -506,6 +575,29 @@ const UploadNewsSideInput = ({ cats, text, tags, setRecheck, reCheck, setSearchT
             className="h-[35px]  w-full focus:outline-lightGray border-[1px] border-borderGray text-[12px] font-IRANYekanNormal pr-[10px] rounded-[5px] placeholder-lightGray" type="text" />
           {
             allValuesError.Slug ?
+              <span class="flex items-center font-medium tracking-wide text-[#ff0000] text-xs mt-1 ml-1">
+                لطفا فیلد را وارد نمایید !
+              </span>
+              :
+              null
+          }
+        </div>
+        <div className="mb-[21px]">
+          <div className="flex">
+
+            <p className="text-[15px] font-IRANYekanExtra text-mainColor2 mb-1"> نامک انگلیسی</p>
+            <p className="text-[#ff0000]">*</p>
+          </div>
+          <input
+            name="SlugEn"
+            onChange={changeHandler}
+            // onChange={(e)=>console.log(e.target.value)}
+            // onBlur={blurHandler}
+            value={allValues?.SlugEn}
+            // onInput={maxLengthCheck}
+            className="h-[35px]  w-full focus:outline-lightGray border-[1px] border-borderGray text-[12px] font-IRANYekanNormal pr-[10px] rounded-[5px] placeholder-lightGray" type="text" />
+          {
+            allValuesError.SlugEn ?
               <span class="flex items-center font-medium tracking-wide text-[#ff0000] text-xs mt-1 ml-1">
                 لطفا فیلد را وارد نمایید !
               </span>
@@ -569,67 +661,63 @@ const UploadNewsSideInput = ({ cats, text, tags, setRecheck, reCheck, setSearchT
           </div>
         </div>
 
-        {
-          role == "Admin" ?
-            <>
-              <div className="mb-[21px]">
-                <p className="text-[15px] font-IRANYekanExtra text-mainColor2 mb-1">انتخاب تاریخ انتشار </p>
-                <div className="w-full flex justify-start items-center px-3 h-[37px] text-[12px] font-IRANYekanNormal focus:outline-lightGray border-[2px] border-borderGray rounded-[5px]">
-                  <DatePicker placeholder="تاریخ"
-                    name="publicationDate"
-                    // defaultValue={allValues.DatePublished?allValues.DatePublished:null}
+
+        <>
+          <div className="mb-[21px]">
+            <p className="text-[15px] font-IRANYekanExtra text-mainColor2 mb-1">انتخاب تاریخ انتشار </p>
+            <div className="w-full flex justify-start items-center px-3 h-[37px] text-[12px] font-IRANYekanNormal focus:outline-lightGray border-[2px] border-borderGray rounded-[5px]">
+              <DatePicker placeholder="تاریخ"
+                name="publicationDate"
+                // defaultValue={allValues.DatePublished?allValues.DatePublished:null}
 
 
-                    onChange={(e) => { setAllValuesError({ ...allValuesError, DatePublished: false }); setAllValues({ ...allValues, DatePublished: formatDateTime(e.value) }) }}
-                  />
-                </div>
+                onChange={(e) => { setAllValuesError({ ...allValuesError, DatePublished: false }); setAllValues({ ...allValues, DatePublished: formatDateTime(e.value) }) }}
+              />
+            </div>
 
-              </div>
-              <div className="mb-[21px]">
-                <p className="text-[15px] font-IRANYekanExtra text-mainColor2 mb-1">انتخاب زمان انتشار </p>
-                <div className="w-full flex justify-start items-center px-3 h-[37px] text-[12px] font-IRANYekanNormal focus:outline-lightGray border-[2px] border-borderGray rounded-[5px]">
-                  <TimePicker placeholder="زمان"
-                    name="publicationTime"
-                    // defaultValue={allValues.TimePublished}
-                    onChange={(e) => { setAllValuesError({ ...allValuesError, TimePublished: false }); setAllValues({ ...allValues, TimePublished: e.hour > 9 ? e.hour + ":" + e.minute : "0" + e.hour.toString() + ":" + e.minute }) }}
-                  // onChange={(e) => console.log(e)}
+          </div>
+          <div className="mb-[21px]">
+            <p className="text-[15px] font-IRANYekanExtra text-mainColor2 mb-1">انتخاب زمان انتشار </p>
+            <div className="w-full flex justify-start items-center px-3 h-[37px] text-[12px] font-IRANYekanNormal focus:outline-lightGray border-[2px] border-borderGray rounded-[5px]">
+              <TimePicker placeholder="زمان"
+                name="publicationTime"
+                // defaultValue={allValues.TimePublished}
+                onChange={(e) => { setAllValuesError({ ...allValuesError, TimePublished: false }); setAllValues({ ...allValues, TimePublished: e.hour > 9 ? e.hour + ":" + e.minute : "0" + e.hour.toString() + ":" + e.minute }) }}
+              // onChange={(e) => console.log(e)}
 
 
-                  />
-                </div>
+              />
+            </div>
 
-              </div>
+          </div>
 
-              <div className="mb-[25px] flex flex-col">
+          {/* <div className="mb-[25px] flex flex-col">
 
-                <div className="flex items-center mb-[15px]">
-                  <input onChange={(e) => setAllValues({ ...allValues, MainPage: e.target.checked })} checked={allValues.MainPage} className="w-[15px] h-[15px]  accent-mainColor2 " type="checkbox" />
-                  <label className="text-[12px] font-IRANYekanMedium text-mainColor2 mr-[5px]">نمایش خبر در بالای صفحه اصلی (3 خبر)</label>
-                </div>
-                <div className="flex items-center mb-[15px]">
-                  <input onChange={(e) => setAllValues({ ...allValues, IsProminent: e.target.checked })} checked={allValues.IsProminent} className="w-[15px] h-[15px]  accent-mainColor2" type="checkbox" />
-                  <label className="text-[12px] font-IRANYekanMedium text-mainColor2 mr-[5px]">نمایش خبر به عنوان خبر شاخص دسته بندی</label>
-                </div>
-                <div className="flex items-center mb-[15px]">
-                  <input className="w-[15px] h-[15px]  accent-mainColor2" onChange={(e) => setAllValues({ ...allValues, IsLast: e.target.checked })} checked={allValues.IsLast} type="checkbox" />
-                  <label className="text-[12px] font-IRANYekanMedium text-mainColor2 mr-[5px]">نمایش خبر به عنوان مهم ترین خبر (9 خبر)</label>
-                </div>
-                <div className="flex items-center">
-                  <input className="w-[15px] h-[15px]  accent-mainColor2" onChange={(e) => setAllValues({ ...allValues, IsMostViewd: e.target.checked })} checked={allValues.IsMostViewd} type="checkbox" />
-                  <label className="text-[12px] font-IRANYekanMedium text-mainColor2 mr-[5px]">نمایش خبر به عنوان خبر پر بازدید (10 خبر)</label>
-                </div>
-              </div>
-            </>
-            :
-            null
+            <div className="flex items-center mb-[15px]">
+              <input onChange={(e) => setAllValues({ ...allValues, MainPage: e.target.checked })} checked={allValues.MainPage} className="w-[15px] h-[15px]  accent-mainColor2 " type="checkbox" />
+              <label className="text-[12px] font-IRANYekanMedium text-mainColor2 mr-[5px]">نمایش خبر در بالای صفحه اصلی (3 خبر)</label>
+            </div>
+            <div className="flex items-center mb-[15px]">
+              <input onChange={(e) => setAllValues({ ...allValues, IsProminent: e.target.checked })} checked={allValues.IsProminent} className="w-[15px] h-[15px]  accent-mainColor2" type="checkbox" />
+              <label className="text-[12px] font-IRANYekanMedium text-mainColor2 mr-[5px]">نمایش خبر به عنوان خبر شاخص دسته بندی</label>
+            </div>
+            <div className="flex items-center mb-[15px]">
+              <input className="w-[15px] h-[15px]  accent-mainColor2" onChange={(e) => setAllValues({ ...allValues, IsLast: e.target.checked })} checked={allValues.IsLast} type="checkbox" />
+              <label className="text-[12px] font-IRANYekanMedium text-mainColor2 mr-[5px]">نمایش خبر به عنوان مهم ترین خبر (9 خبر)</label>
+            </div>
+            <div className="flex items-center">
+              <input className="w-[15px] h-[15px]  accent-mainColor2" onChange={(e) => setAllValues({ ...allValues, IsMostViewd: e.target.checked })} checked={allValues.IsMostViewd} type="checkbox" />
+              <label className="text-[12px] font-IRANYekanMedium text-mainColor2 mr-[5px]">نمایش خبر به عنوان خبر پر بازدید (10 خبر)</label>
+            </div>
+          </div> */}
+        </>
 
-        }
 
 
 
 
         <div className="mb-[20px]">
-          <div>
+          {/* <div>
             <div className="flex">
 
               <p className="text-[15px] font-IRANYekanExtra text-mainColor2 mb-1">متن باکس</p>
@@ -651,7 +739,7 @@ const UploadNewsSideInput = ({ cats, text, tags, setRecheck, reCheck, setSearchT
                 :
                 null
             }
-          </div>
+          </div> */}
         </div>
         <div >
           <div>

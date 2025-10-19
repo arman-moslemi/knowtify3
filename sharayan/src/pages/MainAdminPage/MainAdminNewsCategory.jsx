@@ -7,6 +7,7 @@ import Report from "../../assets/icon/NewsIcons/MainAdmin/NewsReport"
 import { axiosReq } from "../../commons/axiosReq";
 import { useNavigate } from "react-router-dom";
 import Cookies from 'universal-cookie';
+import { axiosReqAdmin } from "../../commons/axiosReqAdmin";
 const MainAdminNewsCategory = () => {
 
     const [showDeleteModal, setShowDeleteModal] = React.useState(false);
@@ -28,7 +29,7 @@ const MainAdminNewsCategory = () => {
 
     });
     const GetData = async () => {
-        const writersData = await axiosReq("Article/GetCategories?page=" + page + "&&pageSize=" + row + "&&search=" + search, "get");
+        const writersData = await axiosReqAdmin("Admins/GetCategories?page=" + page + "&&pageSize=" + row + "&&search=" + search, "get");
         console.log(writersData)
         setData(writersData?.data)
         setCount(writersData?.count)

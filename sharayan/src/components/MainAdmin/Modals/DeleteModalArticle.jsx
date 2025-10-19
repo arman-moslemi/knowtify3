@@ -8,7 +8,7 @@ const DeleteModalWriters = ({ setShowModal, title, buttonName, text, setRecheck,
         setShowErrorModalStep1] = useState(false);
     const deleteArticle = async () => {
 
-        const dataUser = await axiosReq("Article/DeleteArticle?articleId=" + id + "", "post", {
+        const dataUser = await axiosReq("Admins/DeleteArticle?articleId=" + id + "", "post", {
 
         });
         console.log(dataUser)

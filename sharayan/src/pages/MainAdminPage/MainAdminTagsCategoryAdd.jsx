@@ -85,7 +85,7 @@ const MainAdminTagsCategoryAdd = () => {
 
     if (res) {
 
-      const dataUser = await axiosReq("Article/CreateTag", "post", {
+      const dataUser = await axiosReq("Admins/CreateTag", "post", {
         tag: allValues?.Tag,
 
       });
@@ -120,7 +120,7 @@ const MainAdminTagsCategoryAdd = () => {
 
     if (res) {
 
-      const dataUser = await axiosReq("Article/UpdateTag", "put", {
+      const dataUser = await axiosReq("Admins/UpdateTag", "put", {
         TagId: allValues?.CategoryId,
         Tag: allValues?.CategoryName,
 

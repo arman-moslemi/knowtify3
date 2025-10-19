@@ -3,7 +3,7 @@ import { useDropzone } from "react-dropzone";
 // import { endpoint } from "@/src/config";
 // import Button from "./Button";
 import Styles from "./Styles/ImageUpload..module.css";
-import { apiAsset, apiUrl } from "../../../commons/inFormTypes";
+import { apiAsset, apiUrl, apiUrlAsp } from "../../../commons/inFormTypes";
 import axios from "axios";
 // import { Typography } from '@mui/material';
 import ClipLoader from "react-spinners/ClipLoader";
@@ -59,7 +59,7 @@ const ImageUpload = (props) => {
       // formData.append("FileTypeId", props.FileTypeID);
       // formData.append("OrganizationId", props.OrganizationID);
 
-      const dataFile = await axios.post(apiUrl + "Article/UploadPhoto", formData, {
+      const dataFile = await axios.post(apiUrlAsp + "Admins/UploadPhoto", formData, {
         //  const dataFile= await axios.post("https://api.amirhosseinmofid.ir/api/Organizations/UploadPhoto", formData, {
         headers: {
           "Content-Type": "multipart/form-data",

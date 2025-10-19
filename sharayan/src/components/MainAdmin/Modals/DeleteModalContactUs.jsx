@@ -8,7 +8,7 @@ const DeleteModalContactUs = ({ setShowModal, title, buttonName, text, setRechec
         setShowErrorModalStep1] = useState(false);
     const deleteArticle = async () => {
 
-        const dataUser = await axiosReq("Article/DeleteContact?contactUsId=" + id + "", "delete");
+        const dataUser = await axiosReq("Admins/DeleteContact?contactUsId=" + id + "", "delete");
         console.log(dataUser)
         if (dataUser?.status == 200 || dataUser?.status == 204 || dataUser?.status == 201) {
             setRecheck(!reCheck)

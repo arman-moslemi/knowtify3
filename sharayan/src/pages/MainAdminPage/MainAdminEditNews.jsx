@@ -9,6 +9,7 @@ import { axiosReq } from "../../commons/axiosReq";
 import { useLocation } from "react-router-dom";
 import parse from 'html-react-parser';
 import Cookies from 'universal-cookie';
+import { axiosReqAdmin } from "../../commons/axiosReqAdmin";
 
 const MainAdminEditNews = () => {
     const [data, setData] = useState();
@@ -20,14 +21,14 @@ const MainAdminEditNews = () => {
     const [searchTag, setSearchTag] = useState("");
     const [reCheck, setRecheck] = useState();
     const [video, setVideo] = useState();
-        const [image, setImage] = useState([]);
-    
+    const [image, setImage] = useState([]);
+
     const GetData = async () => {
         console.log(location?.state)
 
         if (location?.state?.id) {
             setAccept(location?.state?.accept)
-            const articleData = await axiosReq("Article/GetArticlebySlug?slug=" + location?.state?.id, "get");
+            const articleData = await axiosReq("Admins/GetArticlebySlug?slug=" + location?.state?.id, "get");
             console.log(articleData)
             setData(articleData)
             let newsText = articleData?.newsText;
@@ -38,7 +39,7 @@ const MainAdminEditNews = () => {
                 const target = match.index;
                 const videoTag = match[0];
                 console.log('Video tag found:', videoTag);
-    
+
                 const firstPart = newsText.substring(0, target);
                 const secondPart = newsText.substring(target + videoTag.length, newsText.length);
 
@@ -47,20 +48,20 @@ const MainAdminEditNews = () => {
                 newsText = firstPart + newVideoTag + secondPart;
                 setVideo(videoTag)
                 setText(newsText);
-            setText(newsText)
+                setText(newsText)
             }
-            else{
+            else {
                 setText(articleData?.newsText)
             }
-          
-            
+
+
 
         }
 
-    const cookies = new Cookies();
+        const cookies = new Cookies();
 
-        const catsData = await axiosReq(cookies.get('role')=="Admin"?"Article/GetCategories":"Article/GetCategoryByAuthorId", "get");
-            console.log(catsData)
+        const catsData = await axiosReqAdmin("Admins/GetCategories", "get");
+        console.log(catsData)
 
         var catArr = [];
         catsData?.data?.map((item) => {
@@ -75,7 +76,7 @@ const MainAdminEditNews = () => {
         GetData();
     }, []);
     const GetTags = async () => {
-        const tagsData = await axiosReq("Article/GetTags?search=" + searchTag, "get");
+        const tagsData = await axiosReqAdmin("Admins/GetTags?search=" + searchTag, "get");
         console.log(1234)
         console.log(tagsData)
 
@@ -115,8 +116,8 @@ const MainAdminEditNews = () => {
                 <div className="w-[29%] ml-[1%]">
                     {
                         data ?
-                            <UploadNewsSideInput edit={true} data={data} cats={cats} text={text}accept={accept} image={image}
-                            tags={tags} reCheck={reCheck} setRecheck={setRecheck} setSearchTag={setSearchTag} video={video} setVideo={setVideo}
+                            <UploadNewsSideInput edit={true} data={data} cats={cats} text={text} accept={accept} image={image}
+                                tags={tags} reCheck={reCheck} setRecheck={setRecheck} setSearchTag={setSearchTag} video={video} setVideo={setVideo}
                             />
                             :
                             null
@@ -125,7 +126,7 @@ const MainAdminEditNews = () => {
                 <div className="w-[70%]">
                     {
                         data ?
-                            <Outlet context={[setText, text, accept, data,video,setVideo,image,setImage]} />
+                            <Outlet context={[setText, text, accept, data, video, setVideo, image, setImage]} />
                             :
                             null
                     }

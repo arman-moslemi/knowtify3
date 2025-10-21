@@ -65,25 +65,23 @@ const MainAdminPublishedTable = ({ detail, setting, edit, block, deleted, titleR
                                 <tr className="h-[56px] w-full border-b-2 border-borderGray">
                                     <th className="text-[15px] text-right pr-[17px] font-IRANYekanBold">{index + 1 + ((page - 1) * row)}</th>
                                     <th className="text-[15px] text-right font-IRANYekanBold">{truncate(item?.tittle, 60)}</th>
-                                    {/* <th className="text-[15px] text-right font-IRANYekanBold">{item.articleCategories.map((item) => {
-                                        return (
-                                            item?.category?.categoryName + ","
-                                        )
-                                    })}</th> */}
+                                    <th className="text-[15px] text-right font-IRANYekanBold">
+                                        {item?.categories?.map((item) => {
+                                            return (
+                                                item?.categoryName + ","
+                                            )
+                                        })}</th>
                                     <th className="text-[15px] text-right font-IRANYekanBold">
                                         {item?.datePublished ?
-                                            moment(item?.datePublished?.split(" ")[0]?.replace("-", "/"), 'YYYY/MM/DD').locale('fa').format('YYYY/MM/DD') + " " +
-                                            item?.datePublished?.split(" ")[1]?.substr(0, 5) : null}
+                                            moment(item?.datePublished?.split("T")[0]?.replace("-", "/"), 'YYYY/MM/DD').locale('fa').format('YYYY/MM/DD') + " " +
+                                            item?.datePublished?.split("T")[1]?.substr(0, 5) : null}
                                     </th>
-                                    <th className="text-[15px] text-right font-IRANYekanBold">
 
-                                        {item.user?.name + " " + item.user?.family
-                                        }                                       </th>
-                                    {titleRow[4] ?
+                                    {/* {titleRow[4] ?
                                         <th className="text-[15px] text-right font-IRANYekanBold">
                                             {item?.views}
                                         </th>
-                                        : null}
+                                        : null} */}
                                     {/* <th className="text-[15px] text-right font-IRANYekanBold">{item?.datePublished}</th> */}
                                     {/* <th className="text-[15px] text-right font-IRANYekanBold">{item?.password}</th> */}
                                     <th><div className="flex pl-[17px] justify-center items-center">

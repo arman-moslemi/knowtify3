@@ -7,7 +7,7 @@ import { axiosReqAdmin } from "../../commons/axiosReqAdmin";
 
 const MainAdminPublishedNewses = () => {
 
-    const titleRow = ["عنوان خبر", "دسته بندی", "تاریخ انتشار", "نویسنده", "بازدید"];
+    const titleRow = ["عنوان خبر", "دسته بندی", "تاریخ انتشار"];
     const example = ["رشد ارز چه آثاری بر روی قیمت خودرو دارد؟", "طلا و ارز", "1403/04/16", "علیرضا بابایی"];
 
     const [showEditModal, setShowEditModal] = React.useState(false);
@@ -34,7 +34,9 @@ const MainAdminPublishedNewses = () => {
         console.log("main:" + admin)
 
         const writersData = await axiosReqAdmin("Admins/GetWeblogPage?page=" + page + "&&pageSize=" + row + "&&search=" + search + "&&category=" + cat + "&&startDate=" + start +
-            "&&endDate=" + end, "get");
+            "&&endDate=" + end, "get", {
+            language: 'fa',
+        });
         console.log(22)
         console.log(writersData?.data)
         // setData(writersData?.data)

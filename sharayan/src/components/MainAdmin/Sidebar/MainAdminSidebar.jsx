@@ -207,7 +207,7 @@ const MainAdminSidebar = ({ sideBarOpen, props }) => {
                         </button>
                         {blog === true ?
                             <ul>
-                                <li>
+                                {/* <li>
                                     <Link
                                         to={"/mainAdmin/newsPendingConfirmation"}
                                         className="relative flex items-center  pr-12 py-2">
@@ -225,7 +225,7 @@ const MainAdminSidebar = ({ sideBarOpen, props }) => {
                                             اخبار در انتظار تایید
                                         </span>
                                     </Link>
-                                </li>
+                                </li> */}
                                 <li>
                                     <Link
                                         to={"/mainAdmin/PublishedNewses"}
@@ -244,7 +244,7 @@ const MainAdminSidebar = ({ sideBarOpen, props }) => {
                                             اخبار منتشر شده                                        </span>
                                     </Link>
                                 </li>
-                                <li>
+                                {/* <li>
                                     <Link
                                         to={"/mainAdmin/rejectedNewses"}
                                         className="relative flex items-center  pr-12 py-2">
@@ -261,7 +261,7 @@ const MainAdminSidebar = ({ sideBarOpen, props }) => {
                                                 : "hidden"} `}>
                                             اخبار رد شده                                       </span>
                                     </Link>
-                                </li>
+                                </li> */}
                                 <li>
                                     <Link
                                         to={"/mainAdmin/ScheduledNews"}

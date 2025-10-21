@@ -3,10 +3,11 @@ import { MainAdminNewsesTop, MainAdminTablesNews, MainAdminTablesScheduleNews } 
 import { axiosReq } from "../../commons/axiosReq";
 import Cookies from 'universal-cookie';
 import { axiosReqAdmin } from "../../commons/axiosReqAdmin";
+import MainAdminPublishedTable from "../../components/MainAdmin/Table/MainAdminPublishedTable";
 
 const MainAdminPublishedNewses = () => {
 
-    const titleRow = ["عنوان خبر", "دسته بندی", "تاریخ انتشار", "نویسنده"];
+    const titleRow = ["عنوان خبر", "دسته بندی", "تاریخ انتشار"];
     const example = ["رشد ارز چه آثاری بر روی قیمت خودرو دارد؟", "طلا و ارز", "1403/04/16", "علیرضا بابایی"];
 
     const [showEditModal, setShowEditModal] = React.useState(false);
@@ -32,12 +33,14 @@ const MainAdminPublishedNewses = () => {
         console.log("main:" + admin)
         // var ad = admin ? admin?.split("T")[1] == "Admin" ? admin?.split("T")[0] : 0 : 0
         // var ath = admin ? admin?.split("T")[1] == "Author" ? admin?.split("T")[0] : 0 : 0
-        const writersData = await axiosReq("Admins/GetScheduledArticles?page=" + page + "&&pageSize=" + row + "&&search=" + search + "&&category=" + cat + "&&startDate=" + start +
+        const writersData = await axiosReqAdmin("Admins/GetScheduledWeblogPage?page=" + page + "&&pageSize=" + row + "&&search=" + search + "&&category=" + cat + "&&startDate=" + start +
             "&&endDate=" + end
-            + "&&isProminent=" + prominent + "&&isLast=" + last + "&&isMostViewed=" + most + "&&mainPage=" + main, "get");
-        console.log(writersData)
-        setData(writersData?.data)
-        setCount(writersData?.count)
+            + "&&isProminent=" + prominent + "&&isLast=" + last + "&&isMostViewed=" + most + "&&mainPage=" + main, "get", {
+            language: 'fa',
+        });
+        console.log(writersData?.data?.data)
+        setData(writersData?.data?.data)
+        setCount(writersData?.data?.count)
 
 
 
@@ -101,7 +104,7 @@ const MainAdminPublishedNewses = () => {
 
 
                 <div className="pt-[20px] px-[20px] pb-[280px]">
-                    <MainAdminTablesScheduleNews detail={true} edit={true} block={false} deleted={true}
+                    <MainAdminPublishedTable detail={true} edit={true} block={false} deleted={true}
                         setShowEditModal={setShowEditModal} setShowBlockModal={null} setShowDeleteModal={setShowDeleteModal}
                         titleRow={titleRow} example={example} data={data} setRecheck={setRecheck} reCheck={reCheck}
                         count={count} page={page} setPage={setPage} row={row} setRow={setRow} />

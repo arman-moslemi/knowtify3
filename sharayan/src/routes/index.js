@@ -246,7 +246,7 @@ export const router = createBrowserRouter([
                 element: <MainAdminEditNews />,
                 children: [
                     {
-                        path: 'editNews/release',
+                        path: 'release',
                         element: <MainAdminEditNewsRelease />
                     }
                 ]

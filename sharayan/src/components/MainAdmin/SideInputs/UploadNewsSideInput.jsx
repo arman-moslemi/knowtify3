@@ -38,17 +38,17 @@ const UploadNewsSideInput = ({ cats, text, textEn, tags, setRecheck, reCheck, se
   let navigate = useNavigate();
 
   const [allValues, setAllValues] = useState({
-    ArticleTitle: data ? data?.articleTittle : "",
+    ArticleTitle: data ? data?.tittle : "",
     Slug: data ? data?.slug : "",
     SlugEn: data ? data?.slugEn : "",
-    SecondTitle: data ? data?.secondTitle : "",
+    SecondTitle: data ? data?.tittleEn : "",
     // NewsText: "",
     // MainPicture: "",
     MainPage: data ? data?.mainPage : false,
     // NewsBox: data ? data?.newsBox : "",
-    IsLast: data ? data?.isLast : false,
-    IsProminent: data ? data?.isProminent : false,
-    IsMostViewd: data ? data?.isMostViewed : false,
+    // IsLast: data ? data?.isLast : false,
+    // IsProminent: data ? data?.isProminent : false,
+    // IsMostViewd: data ? data?.isMostViewed : false,
     // DatePublished:data?data?.datePublished:moment(new Date()).locale('fa').format('YYYY/MM/DD'),
     DatePublished: data ? data?.datePublished : null,
     //  data ?  moment(data?.datePublished?.split("T")[0].replace("-", "/"), 'YYYY/MM/DD').locale('fa').format('YYYY/MM/DD') : "",
@@ -423,9 +423,9 @@ const UploadNewsSideInput = ({ cats, text, textEn, tags, setRecheck, reCheck, se
       }
       const catval = catSel.substring(0, catSel.length - 1);
       const tagval = tagSel.substring(0, tagSel.length - 1);
-      const dataUser = await axiosReqAdmin("Admins/UpdateWeblog", "post", {
-        ArticleId: data?.articleId,
-        ArticleTittle: allValues.ArticleTitle,
+      const dataUser = await axiosReqAdmin("Admins/UpdateWeblog", "put", {
+        Id: data?.id,
+        Tittle: allValues.ArticleTitle,
         Slug: allValues.Slug,
         SlugEn: allValues.SlugEn,
         Text: newsText,
@@ -438,9 +438,9 @@ const UploadNewsSideInput = ({ cats, text, textEn, tags, setRecheck, reCheck, se
         Tags: tagval,
         // Tags: "1",
         // NewsBox: allValues.NewsBox,
-        IsLast: allValues.IsLast,
-        IsProminent: allValues.IsProminent,
-        IsMostViewed: allValues.IsMostViewd,
+        // IsLast: allValues.IsLast,
+        // IsProminent: allValues.IsProminent,
+        // IsMostViewed: allValues.IsMostViewd,
         DatePublished: allValues.DatePublished + "T" + allValues.TimePublished
         // DateModified:"2021-09-01T00:00:00",
       });
@@ -485,14 +485,14 @@ const UploadNewsSideInput = ({ cats, text, textEn, tags, setRecheck, reCheck, se
     setToken(cookies.get('token'));
 
     var catDef = []
-    data?.articleCategories?.map((item) =>
-      catDef.push({ value: item.categoryId, label: item.category.categoryName })
+    data?.categories?.map((item) =>
+      catDef.push({ value: item.categoryId, label: item.categoryName })
     )
     setSelectedOptions(catDef)
 
     var tagDef = []
-    data?.articleTagTbls?.map((item) =>
-      tagDef.push({ value: item.tagId, label: item.tag?.tag })
+    data?.tags?.map((item) =>
+      tagDef.push({ value: item.tagId, label: item.tagName })
     )
     setTag(tagDef)
   }, []);

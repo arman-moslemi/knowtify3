@@ -15,16 +15,20 @@ const WeblogMain = (props) => {
 
 
   const [data, setData] = useState([]);
+  const [count, setCount] = useState(0);
 
-  const itemsPerPage = 4; // تعداد آیتم‌ها در هر صفحه
+  const itemsPerPage = 10; // تعداد آیتم‌ها در هر صفحه
   const pagesPerGroup = 3; // تعداد صفحات برای نمایش در هر گروه (گام)
   const fetchArticles = async () => {
     try {
-      const res = await axiosReqAdmin("Admins/GetWeblogPage", "get");
+      const res = await axiosReqAdmin("Admins/GetWeblogPage?page=" + currentPage + "&&pageSize=" + 10, "get", {
+        language: 'fa',
+      });
       if (res?.status === 200) {
         console.log('nmnmn');
         console.log(res);
-        const parsedData = res.data;
+        const parsedData = res.data?.data;
+        setCount(res?.data?.count)
 
         setData(parsedData);
       } else {
@@ -39,38 +43,38 @@ const WeblogMain = (props) => {
     fetchArticles();
   }, []);
   // محاسبه داده‌های مربوط به صفحه فعلی
-  // const currentData = mentionsData.slice(
-  //   (currentPage - 1) * itemsPerPage,
-  //   currentPage * itemsPerPage
-  // );
+  const currentData = data.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage
+  );
 
   // محاسبه تعداد صفحات
-  // const totalPages = Math.ceil(mentionsData.length / itemsPerPage);
+  const totalPages = Math.ceil(count / itemsPerPage);
 
   // تغییر صفحه به صفحه بعدی
-  // const handleNextPage = () => {
-  //   if (currentPage < totalPages) setCurrentPage(currentPage + 1);
-  // };
+  const handleNextPage = () => {
+    if (currentPage < totalPages) setCurrentPage(currentPage + 1);
+  };
 
   // تغییر صفحه به صفحه قبلی
-  // const handlePreviousPage = () => {
-  //   if (currentPage > 1) setCurrentPage(currentPage - 1);
-  // };
+  const handlePreviousPage = () => {
+    if (currentPage > 1) setCurrentPage(currentPage - 1);
+  };
 
   // تغییر صفحه به صفحه خاص
-  // const handlePageClick = (pageNumber) => {
-  //   setCurrentPage(pageNumber);
-  // };
-  // const currentGroupStart = Math.floor((currentPage - 1) / pagesPerGroup) * pagesPerGroup + 1;
-  // const currentGroupEnd = Math.min(currentGroupStart + pagesPerGroup - 1, totalPages);
-  // const handleSelectAll = (e) => {
-  //   const isChecked = e.target.checked;
-  //   const updatedSelections = {};
-  //   mentionsData.forEach((mention) => {
-  //     updatedSelections[mention.id] = isChecked;
-  //   });
-  //   setSelectedMentions(updatedSelections);
-  // };
+  const handlePageClick = (pageNumber) => {
+    setCurrentPage(pageNumber);
+  };
+  const currentGroupStart = Math.floor((currentPage - 1) / pagesPerGroup) * pagesPerGroup + 1;
+  const currentGroupEnd = Math.min(currentGroupStart + pagesPerGroup - 1, totalPages);
+  const handleSelectAll = (e) => {
+    const isChecked = e.target.checked;
+    const updatedSelections = {};
+    data.forEach((mention) => {
+      updatedSelections[mention.id] = isChecked;
+    });
+    setSelectedMentions(updatedSelections);
+  };
 
 
   return (
@@ -93,16 +97,6 @@ const WeblogMain = (props) => {
               )
             })
           }
-          {/* <div className="w-[26%] xl:w-[49%] xl:sm:w-[100%] xl:ml-[2%] xl:sm:ml-0 mb-10"><WeblogSmallBox /></div>
-          <div className="w-[32%] xl:w-[49%] xl:sm:w-[100%] ml-[2%] xl:ml-0 mb-10"><WeblogSmallBox /></div>
-          <div className="w-[32%] xl:w-[49%] xl:sm:w-[100%] ml-[2%] sm:ml-0 mb-10"><WeblogSmallBox /></div>
-          <div className="w-[32%] xl:w-[49%] xl:sm:w-[100%] mb-10"><WeblogSmallBox /></div>
-          <div className="w-[32%] xl:w-[49%] xl:sm:w-[100%] ml-[2%] sm:ml-0 mb-10"><WeblogSmallBox /></div>
-          <div className="w-[32%] xl:w-[49%] xl:sm:w-[100%] ml-[2%] xl:ml-0 mb-10"><WeblogSmallBox /></div>
-          <div className="w-[32%] xl:w-[49%] xl:sm:w-[100%] xl:ml-[2%] xl:sm:ml-0 mb-10"><WeblogSmallBox /></div>
-          <div className="w-[26%] xl:w-[49%] xl:sm:w-[100%] ml-[2%] xl:ml-0"><WeblogSmallBox /></div>
-          <div className="w-[26%] xl:w-[49%] xl:sm:w-[100%] ml-[2%] xl:ml-0"><WeblogSmallBox /></div> */}
-          {/* <div className="w-[72%] xl:w-[100%] h800:hidden"><WeblogBigBox /></div> */}
         </div>
         <div className="w-full flex justify-center mt-[59px]">
           <button
@@ -111,23 +105,33 @@ const WeblogMain = (props) => {
             className="w-[25px] h-[25px] border-[1px] border-secondColor rounded-full ml-[7px] flex justify-center items-center">
             <RightSmallGray />
           </button>
-          {/* {Array.from({ length: currentGroupEnd - currentGroupStart + 1 }, (_, i) => (
-          <button
-            key={i}
-            onClick={() => handlePageClick(currentGroupStart + i)}
-            className={`px-1 py-2 font-IRANYekanMedium ${
-              currentPage === currentGroupStart + i ? " text-mainColor" : "text-[#c1c1c1]"
-            }`}
-          >
-            {currentGroupStart + i}
+          {Array.from({ length: currentGroupEnd - currentGroupStart + 1 }, (_, i) => (
+            // <button
+            //   key={i}
+            //   onClick={() => handlePageClick(currentGroupStart + i)}
+            //   className={`px-1 py-2 font-IRANYekanMedium ${currentPage === currentGroupStart + i ? " text-mainColor" : "text-[#c1c1c1]"
+            //     }`}
+            // >
+            //   {currentGroupStart + i}
+            // </button>
+            currentPage === currentGroupStart + i ?
+              <button className="w-[25px] h-[25px] border-[1px] bg-secondColor border-secondColor rounded-full ml-[7px] flex justify-center items-center">
+                <p className="text-[14px]  text-white font-IRANYekanBold">{currentGroupStart + i}</p>
+              </button>
+              :
+              <button className="w-[25px] h-[25px] border-[1px] border-secondColor rounded-full ml-[7px] flex justify-center items-center">
+                <p className="text-[14px] text-gray2 font-IRANYekanBold">{currentGroupStart + i}</p>
+              </button>
+          ))}
+          {/* <button className="w-[25px] h-[25px] border-[1px] border-secondColor rounded-full ml-[7px] flex justify-center items-center">
+            <p className="text-[14px] text-gray2 font-IRANYekanBold">3</p>
           </button>
-        ))} */}
-          <button className="w-[25px] h-[25px] border-[1px] border-secondColor rounded-full ml-[7px] flex justify-center items-center"><p className="text-[14px] text-gray2 font-IRANYekanBold">3</p></button>
           <button className="w-[25px] h-[25px] border-[1px]  border-secondColor rounded-full ml-[7px] flex justify-center items-center"><p className="text-[14px] text-gray2 font-IRANYekanBold">2</p></button>
-          <button className="w-[25px] h-[25px] border-[1px] bg-secondColor border-secondColor rounded-full ml-[7px] flex justify-center items-center"><p className="text-[14px]  text-white font-IRANYekanBold">1</p></button>
+          <button className="w-[25px] h-[25px] border-[1px] bg-secondColor border-secondColor rounded-full ml-[7px] flex justify-center items-center">
+            <p className="text-[14px]  text-white font-IRANYekanBold">1</p></button> */}
           <button
-            // onClick={handleNextPage}
-            // disabled={currentPage === totalPages}
+            onClick={handleNextPage}
+            disabled={currentPage === totalPages}
             className="w-[25px] h-[25px] border-[1px] border-secondColor rounded-full flex justify-center items-center">
             <LeftSmallGray />
           </button>

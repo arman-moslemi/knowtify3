@@ -14,7 +14,7 @@ const WeblogSmallBox = (props) => {
                     <p className="font-semibold text-[14px] mb-5">{props.date}</p>
                     <p className="font-IRANYekanExtra text-[16px] mb-5">{props.title}</p>
                 </div>
-                <Link to={'/Admins/' + props.slug}><div className="flex justify-end items-center">
+                <Link to={'/Article/' + props.slug}><div className="flex justify-end items-center">
                     <p className="font-IRANYekanMedium text-[14px] ml-4">{props.t("continue")}</p>
                     <ArrowLeft />
                 </div></Link>

@@ -12,6 +12,7 @@ const WeblogMain = (props) => {
   const [selectedMentions, setSelectedMentions] = useState({});
   const [currentPage, setCurrentPage] = useState(1);
   const { t, i18n } = useTranslation("articles");
+  const isFA = (i18n.language || "fa").startsWith("fa");
 
 
   const [data, setData] = useState([]);
@@ -92,7 +93,7 @@ const WeblogMain = (props) => {
               return (
 
                 <div className=" col-span-2 xl:col-span-3 xl:sm:col-span-6 ">
-                  <WeblogSmallBox date={item.datePublished} title={item.tittle} t={t} image={apiAsset + item.mainPicture} slug={item.slug} text />
+                  <WeblogSmallBox isFA={isFA} date={item.datePublished} title={item.tittle} t={t} image={apiAsset + item.mainPicture} slug={item.slug} text />
                 </div>
               )
             })

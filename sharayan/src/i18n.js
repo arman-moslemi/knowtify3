@@ -44,6 +44,8 @@ import fa_chatbot from "./locales/fa/chatbot.json";
 import en_chatbot from "./locales/en/chatbot.json";
 import fa_projectSetting from "./locales/fa/projectSetting.json";
 import en_projectSetting from "./locales/en/projectSetting.json";
+import fa_articles from "./locales/fa/articles.json";
+import en_articles from "./locales/en/articles.json";
 import { defaultLanguage } from "./commons/inFormTypes";
 // function getInitialLang() {
 //   const q = new URLSearchParams(window.location.search).get("lang");
@@ -83,6 +85,7 @@ i18n
         compare: fa_compare,
         chatbot: fa_chatbot,
         projectSetting: fa_projectSetting,
+        articles: fa_articles
       },
       en: {
         auth: en_auth,
@@ -104,7 +107,8 @@ i18n
         analytics: en_analytics,
         compare: en_compare,
         chatbot: en_chatbot,
-        projectSetting: en_projectSetting
+        projectSetting: en_projectSetting,
+        articles: en_articles
 
       },
     },

@@ -35,6 +35,8 @@
     "telegram": "تلگرام",
     "instagram": "اینستاگرام",
     "twitter": "توئیتر",
+    "reddit": "ردیت",
+    "web": "وب",
     "positive": "مثبت",
     "negative": "منفی",
     "neutral": "خنثی",
@@ -78,6 +80,6 @@
     "ChooseLogo": "لوگوی خود را انتخاب کنید",
     "close": "بستن",
     "create report": "ایجاد گزارش",
-    "title":"گزارش تحلیل"
+    "title": "گزارش تحلیل"
   }
 }

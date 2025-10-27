@@ -186,11 +186,20 @@ const Emotions = ({ id, stDate, enDate, timeRange, onLabelChange }) => {
     catch { return ""; }
   };
   const toEn = (v) => {
+    console.log(22)
+    console.log(v)
     if (v === null || v === undefined) return v;
     const s = String(v);
-    return s
-      .replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 0x06F0))
-      .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x0660));
+    if (isFA) {
+
+      return s.replace(/[0-9]/g, d => String.fromCharCode(d.charCodeAt(0) + 0x06F0 - 48));
+    }
+    else {
+
+      return s.replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 0x06F0))
+        .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x0660));;
+
+    }
   };
 
 
@@ -314,7 +323,7 @@ const Emotions = ({ id, stDate, enDate, timeRange, onLabelChange }) => {
         />
       </div>
 
-      <div className="en-digit-chart p-[10px] xs:p-0 my-[30px]" style={{ width: "100%", height: "300px", fontFamily: isFA ? 'IRANYekanBold' : 'Times New Roman' }}>
+      <div className={`${isFA ? "fa-digit-chart" : "en-digit-chart"} p-[10px] xs:p-0 my-[30px]`} style={{ width: "100%", height: "300px", fontFamily: isFA ? 'IRANYekanBold' : 'Times New Roman' }}>
         <ResponsiveContainer
           width="100%"
           height="100%"

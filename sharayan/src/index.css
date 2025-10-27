@@ -239,7 +239,22 @@ input[type="number"] {
 .en-digit-chart text,
 .en-digit-chart .recharts-default-tooltip,
 .en-digit-chart .recharts-legend-item-text {
-  font-family: Inter, "Segoe UI", Arial, IRANYekan, sans-serif;
+  font-family: IRANYekanBold;
+  /* Inter/Segoe اول = اعداد لاتین */
+  direction: ltr;
+  unicode-bidi: plaintext;
+}
+
+.fa-digit-chart {
+  font-family: IRANYekanBold;
+  /* بدون !important */
+}
+
+/* فقط متن‌های داخل چارت و Tooltip و Legend اعداد رو لاتین کن */
+.fa-digit-chart text,
+.fa-digit-chart .recharts-default-tooltip,
+.fa-digit-chart .recharts-legend-item-text {
+  font-family: IRANYekanBold;
   /* Inter/Segoe اول = اعداد لاتین */
   direction: ltr;
   unicode-bidi: plaintext;

@@ -352,10 +352,10 @@ const Writer = ({ id, stDate, enDate, timeRange, onLabelChange }) => {
                     </td>
                     <td
                         className={` px-4 py-[20px]  ${isFA ? "text-right font-IRANYekanMedium" : "text-left font-TimesNewRoman"}  text-base `}>
-                        <Link to={""} className="flex items-center">
+                        <Link to={""} className="flex items-center ">
                             {/* Link to social media */}
-                            <div className={`w-[25px] h-[25px] rounded-full ${isFA ? "ml-3 font-IRANYekanMedium" : "mr-3 font-TimesNewRoman"}`}>{row.socialIcon}</div>
-                            <span>{row.writerName}</span>
+                            <div className={`w-[25px] h-[25px]  rounded-full ${isFA ? "ml-3 font-IRANYekanMedium" : "mr-3 font-TimesNewRoman"}`}>{row.socialIcon}</div>
+                            <span className="mx-3">{row.writerName}</span>
                         </Link>
                     </td>
 
